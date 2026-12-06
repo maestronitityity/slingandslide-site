@@ -14,6 +14,7 @@ jobs:
     timeout-minutes: 3
     steps:
       - run: |
+          echo "Resend unemailed feedback: $(curl -sS -X POST https://sling-shop.slingandslide.workers.dev/feedback/retry)"
           r=$(curl -fsS https://sling-shop.slingandslide.workers.dev/diag)
           echo "$r" | jq .
           echo "::notice title=Sign-in health::$r"
