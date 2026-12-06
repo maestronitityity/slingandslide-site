@@ -85,6 +85,7 @@ canvas{display:block}
 #menu .sb{width:68px;border:0;border-radius:16px;background:linear-gradient(#bfe6fa,#9fd0ee);color:#24506e;padding:7px 2px 6px;box-shadow:0 4px 0 #6fa9cb;font-family:inherit;text-align:center}
 #menu .sb span{display:block;font-size:30px;line-height:1.1}
 #menu .sb small{display:block;font-size:10px;font-weight:800;margin-top:1px}
+#menu .sb.sbfb{padding:6px 2px;font-size:11px;font-weight:900}
 #menu .sb b{display:block;font-size:11px;font-weight:900;margin-top:1px;background:#24506e;color:#fff;border-radius:8px;padding:2px 0;margin:3px 5px 0}
 #menu .setp{position:absolute;right:92px;top:30%;pointer-events:auto;background:rgba(20,35,50,.92);border-radius:14px;padding:10px}
 #menu .setp button{border:0;border-radius:10px;background:#c2563f;color:#fff;font-weight:800;padding:10px 12px;font-family:inherit}
@@ -308,6 +309,7 @@ canvas{display:block}
 @keyframes cfl{0%{opacity:0;transform:translate(-50%,-30%) scale(.4)}18%{opacity:1;transform:translate(-50%,-100%) scale(1.35)}32%{transform:translate(-50%,-120%) scale(1)}100%{opacity:0;transform:translate(-50%,-300%) scale(1)}}
 #lbm .qr.bonus{background:rgba(180,92,240,.22)}
 body.inmenu #d,body.inmenu #c{visibility:hidden}
+#setm .wn{font-size:12px;line-height:1.4;margin:6px 0 4px;opacity:.95;text-align:left}#setm .wn div{margin:3px 0}
 #fbm{position:fixed;inset:0;z-index:95;background:rgba(8,18,32,.55);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
 #fbm .fbp{width:min(100%,380px);background:linear-gradient(#2e4f74,#22405f);border-radius:20px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.4);overflow:hidden}
 #fbm .fbh{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 6px;font-size:17px}
@@ -945,7 +947,7 @@ function skShow(){const b=skBq.shift(),e=$('skb');e.innerHTML=b.t+(b.s?'<small>'
 function skyFrame(dt){const t=clock.elapsedTime;
  skCl+=((sky?1:0)-skCl)*Math.min(1,dt*(sky?1.3:4));if(!sky&&skCl<.02)skCl=0;
  if(sky)skCy=skH(d)-26;
- skPl.visible=skCl>0&&!spc;spStars.visible=sky&&spc;if(spStars.visible){spStars.position.set(cam.position.x,cam.position.y-30,cam.position.z);spStars.rotation.y=-Pf(d).t;spStars.userData.pl.rotation.y=t*.02}if(skPl.visible){skPl.material.opacity=Math.min(1,skCl*1.15);skPl.position.set(cam.position.x,skCy,cam.position.z);skPM.opacity=Math.min(1,skCl*1.15)}
+ skPl.visible=skCl>0&&!spc;spStars.visible=!!(sky&&spc);/* must be true/false: three.js only hides an object when visible === false */if(spStars.visible)spStars.position.set(cam.position.x,cam.position.y-30,cam.position.z);if(skPl.visible){skPl.material.opacity=Math.min(1,skCl*1.15);skPl.position.set(cam.position.x,skCy,cam.position.z);skPM.opacity=Math.min(1,skCl*1.15)}
  for(const p of skPuff){if(!skPl.visible){p.g.visible=false;continue}p.g.visible=true;if(p.d<d-80||p.d>d+340){let bd=0,bx=0,bs=-1;for(let t=0;t<14;t++){const cd=d+50+Math.random()*280,cx=(Math.random()-.5)*360;let m=1e9;for(const q of skPuff){if(q!==p&&q.d>-9000)m=Math.min(m,Math.hypot(q.d-cd,q.x-cx))}if(m>bs){bs=m;bd=cd;bx=cx}if(m>70)break}p.d=bd;p.x=bx;p.sy=Math.random()*9}const pf=Pf(p.d);p.g.position.set(pf.x+Math.cos(pf.t)*p.x,skCy+p.sy,pf.z+Math.sin(pf.t)*p.x);p.g.rotation.y=-pf.t}
  if(sky){while(skLo<skS.length&&skS[skLo].b<d-45){const s=skS[skLo];if(s.m){S.remove(s.m);s.m.geometry.dispose();s.m=null}skLo++}
   for(let k=skLo;k<skS.length;k++){const s=skS[k];if(s.a>d+200)break;if(!s.m)skBuild(s)}
@@ -976,17 +978,15 @@ function exitSky(){if(!sky)return;spReset();roF=0;vx=Math.max(vx,22);vy=Math.min
 // A Space Launcher (violet pad at the end of every second cloud road) lifts you up; at 200 m you enter Space:
 // low gravity, thinner platforms, longer gaps, a starry sky and its own song. Falling off drops you back into the clouds.
 const SPACE_H=200,SPACE_G=.45,SPACE_PAD_EVERY=5,SPACE_SKY=0x010208,CLOUD_SKY=0x5fb4f7;let spc=0,spLift=0,spRoadN=0,spCloudN=0,spVis=0;
-/* Space sky: ~1,400 tiny stars (a few tinted) and a ringed planet ahead. It travels with the camera and
-   turns with the road, so the planet stays in front. Only materials the game already pre-compiles (no stutter). */
+/* Space sky: ~1,400 tiny stars (a few tinted). It travels with the camera. Only materials the game already pre-compiles (no stutter). */
 const spStars=(()=>{const G=new THREE.Group(),D=THREE.DoubleSide,n=1400,V=6,pos=new Float32Array(n*V*3),col=new Float32Array(n*V*3),T=[[1,1,1],[1,1,1],[1,1,1],[.75,.85,1],[1,.85,.7],[.9,.75,1]];
  for(let i=0;i<n;i++){const u=Math.random()*1.9-.9,a=Math.random()*6.2832,r=Math.sqrt(1-u*u),R0=285,x=r*Math.cos(a)*R0,y=u*R0*.95+40,z=r*Math.sin(a)*R0,s=.3+Math.pow(Math.random(),3)*1.1,b=.45+Math.random()*.55,t=T[Math.random()*T.length|0];
   const ux=-Math.sin(a)*s,uz=Math.cos(a)*s,P=[[x,y+s,z],[x+ux,y,z+uz],[x,y-s,z],[x,y+s,z],[x,y-s,z],[x-ux,y,z-uz]];for(let j=0;j<V;j++){pos.set(P[j],(i*V+j)*3);col.set([b*t[0],b*t[1],b*t[2]],(i*V+j)*3)}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
  const st=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:D}));st.frustumCulled=false;G.add(st);
 
- /* planet with a ring */const pl=new THREE.Mesh(new THREE.SphereGeometry(20,24,16),new THREE.MeshLambertMaterial({color:0x6a4bc4,flatShading:true}));pl.position.set(-70,85,-265);pl.frustumCulled=false;G.add(pl);
- const rg=new THREE.Mesh(new THREE.RingGeometry(27,38,40),new THREE.MeshBasicMaterial({color:0xb9a2ff,transparent:true,opacity:.45,depthWrite:false,side:D}));rg.position.copy(pl.position);rg.rotation.set(1.25,.35,0);rg.frustumCulled=false;G.add(rg);
- G.userData={pl,rg};G.visible=false;S.add(G);return G})();
+
+ G.visible=false;S.add(G);return G})();
 function spReset(){try{spc=0;spLift=0;spRoadN=0;spCloudN=0;spVis=0;SKY_CH.s=CLOUD_SKY;spStars.visible=false}catch(e){}}
 function spRoadSwap(){skS.forEach(s=>{if(s.m){S.remove(s.m);s.m.geometry.dispose()}});skS.length=0;skEv.length=0;skLo=0;skI=0;skMod=0;
  for(let i=feats.length-1;i>=0;i--)if(feats[i].sk){freeObj(feats[i].m);feats.splice(i,1)}clearX();nextXd=nextDmD=nextRbD=nextDiD=1e12}
@@ -1594,7 +1594,7 @@ function showMenu(msg){lastMsg=msg;const m=$('menu');const op=m.querySelector('.
  m.innerHTML=`${tm?`<div class=rtoast>${tm}</div>`:''}
  <div class=mid ${g?'onclick="play()"':''}>${g?'<div class=ct>TAP TO PLAY</div>':''}</div>`+
  (g?`<div class="side l"><button data-k="qs" class=sb onclick="qShow()"><span>📜</span><small>Quests</small><b>${qReady()?qReady()+' ready':'Daily'}</b>${qReady()?'<i class=bd>'+qReady()+'</i>':''}</button><button data-k="lb" class=sb onclick="lbShow()"><span>🏆</span><small>${lbDb?'Rank':'Best'}</small><b id=rkb>${lbTxt()}</b></button></div>
- <div class="side r"><button data-k="ac" class=sb onclick="achShow()"><span>🏅</span><small>Awards</small>${achNew()?'<i class=bd>'+achNew()+'</i>':''}</button><button class=sb onclick="toggleSet()"><span>⚙️</span><small>Settings</small></button></div>`:'')+body+tabs;{const np=m.querySelector('.panel');if(np)np.scrollTop=same?osc:(tab==='skills'?99999:0)}fxApply();tutMenu()}
+ <div class="side r"><button data-k="ac" class=sb onclick="achShow()"><span>🏅</span><small>Awards</small>${achNew()?'<i class=bd>'+achNew()+'</i>':''}</button><button class=sb onclick="toggleSet()"><span>⚙️</span><small>Settings</small></button><button class="sb sbfb" onclick="fbOpen()">Feedback</button></div>`:'')+body+tabs;{const np=m.querySelector('.panel');if(np)np.scrollTop=same?osc:(tab==='skills'?99999:0)}fxApply();tutMenu()}
 function setTab(t){tab=t;setOpen=0;rs=0;renderSet();showMenu(lastMsg)}
 // ---- First-time tips (tutorial). Each shows once; remembered in save.tut ----
 const TUT={
@@ -1662,10 +1662,22 @@ function renderSet(){const e=$('setm');if(!e)return;if(!setOpen){e.style.display
  ${SETS.map(a=>`<div class=spr><span>${a[1]} ${a[2]}</span><b id="sv_${a[0]}">${a[7](SET[a[0]])}</b></div><input type=range min=${a[4]} max=${a[5]} step=${a[6]} value=${SET[a[0]]} oninput="setV('${a[0]}',this.value)"><div class=sph2>${a[3]}</div>`).join('')}
  <button class=spb2 onclick="setDef()">Reset view to default</button>
  <div class=spg>${SETT.map(a=>`<button class="tg${SET[a[0]]?' on':''}" onclick="setT('${a[0]}')"><span>${a[1]}</span><b>${a[2]}</b><small>${SET[a[0]]?'On':'Off'}</small></button>`).join('')}</div>
+ <div class="spd spwn"><b>What's new in ${PATCH.v}</b><div class=wn>${PATCH.n.map(x=>'<div>• '+x+'</div>').join('')}</div><small>Earlier updates are listed in the App Store / Google Play.</small></div>
  <div class="spd spfb"><b>Feedback</b><button class=sreset onclick="fbOpen()">💬 Send feedback</button><small>Ideas, bugs, anything: it goes straight to the developer.</small></div>
  <div class=spd><b>Data</b><button class=sreset onclick="resetSave()">${rs?'Tap again to confirm — this erases everything':'Reset data'}</button><small>Erases all progress, coins, gems and upgrades. Settings are kept.</small></div>
  <div class=spl><a href="${SITE}terms.html" target=_blank rel=noopener>Terms of Service</a><a href="${SITE}privacy.html" target=_blank rel=noopener>Privacy Policy</a></div>
  <div class=spv>Sling &amp; Slide · Version ${window.APP_VER||'web preview'}</div></div>`}
+/* ---- What's new (Settings): only the latest update; earlier ones are in the store listings ---- */
+const PATCH={v:'1.0.6',n:[
+ 'NEW: Space! Climb 200 m above the clouds for low gravity, thin platforms with huge gaps, a starry sky and its own music. Points in Space are worth 25% more than in the clouds. Fall off and you drop back into the clouds.',
+ 'Shields: after blocking a hit you are protected for 2.5 seconds, so a wall of rocks only costs one shield.',
+ 'Unpausing counts down 3-2-1, like after picking a power-up.',
+ '? cubes in the clouds tell you what you got, with a sound for prizes.',
+ 'Settings: turn the red ! bird warnings on or off.',
+ 'Global Rankings: the hourly board is now daily. Score is the most prestigious title.',
+ 'Gems are rarer (sky rings give 1 gem) and hard landings bounce much less, so Jump matters more.',
+ 'New menu music and a tidier menu, plus a Feedback button: we read every message!',
+ 'Better on tablets and large screens, and a tidier 2000 m power-up screen.']};
 /* ---- Feedback: a message (and an optional email for a reply) sent to the developer's inbox via the game server ---- */
 const FB_API='https://sling-shop.slingandslide.workers.dev';
 function fbOpen(){if($('fbm'))return;const o=document.createElement('div');o.id='fbm';
