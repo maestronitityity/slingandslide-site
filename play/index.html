@@ -805,12 +805,12 @@ function skMore(to){while(skEnd<to)skModule()}
 const RL=6.5,LW=4.4,LHW=3.5*LW,ROAD_AT=380;
 let skRoadN=0,skEv=[],skGm=1,skSt=1,skIce=0,skCdB=0,skSr=-1,skCs=0,skFalls=0,skCdW=0,skCdM=0;const skMy=new Set();
 // tile codes: 1 plain, 2 sticky, 8 slippery, 9 supplies, 10 boost, 12 burning
-const SK_TH=[[0xeaf6ff,0xcfe6fb],[0xe6fbef,0xc6f0d8],[0xfff0e2,0xfbd9bd],[0xf0e9ff,0xdccdf8],[0xfffbdc,0xf8efb0],[0xffe8f0,0xf8c9da]],SK_TH_SPACE=[0xc7c2ff,0x9e97f2];
+const SK_TH=[[0xeaf6ff,0xcfe6fb],[0xe6fbef,0xc6f0d8],[0xfff0e2,0xfbd9bd],[0xf0e9ff,0xdccdf8],[0xfffbdc,0xf8efb0],[0xffe8f0,0xf8c9da]],SK_TH_SPACE=[0x7f78d8,0x5f58b8];
 const SK_SP={14:[0x9b5cff,0x7a3ff0],2:[0x8a6a3a,0x765a30],8:[0x6fd6ff,0x55c4f5],9:[0xffd75a,0xf2c23a],10:[0x59f07a,0x3fdc66],12:[0xff7a4f,0xe85a30],13:[0xff7ad9,0xf05bc4],3:[0x6fe0e6,0x58cfd6],4:[0xffc070,0xf0a850]};
 function genRoad(k){const SPC=spc,R=Math.random,WL=()=>R()<.2?465:17|(Math.floor(R()*4)<<6),rows=[],els=[],push=r=>{rows.push(r);els.push(eo)},u=Math.min(1,k/20),X=Math.max(0,k-22),vest=Math.max(34,Math.min(80,.95*(36+Math.min(44,1.6*k)))),uL=Math.min(1,k/32),th=k%SK_TH.length,U=(a,b)=>a+R()*(b-a),RI=(a,b)=>Math.floor(U(a,b+1));
- let cur=3,eo=0;const W=()=>Math.max(1,Math.round(lerp(4.5,2,u)+U(-.6,.6)-Math.min(1,X/8))),LN=()=>Math.max(3,Math.round(lerp(12,5,uL)*U(.55,1.25))),gt=()=>Math.min(3,lerp(.2,.7,u)+X*.04+(R()-.5)*.3),gapR=()=>Math.max(1,Math.round(vest*gt()/RL*(SPC?1.6:1)));
- /* Space: platforms at most 3 lanes wide (2 after a few roads), gaps 1.6x longer (low gravity carries you further) */
- const row=(c0,w,c)=>{if(SPC)w=Math.min(w,k>=4?2:3);const r=[0,0,0,0,0,0,0];const lo=Math.max(0,Math.round(c0-(w-1)/2)),hi=Math.min(6,lo+w-1);for(let i=lo;i<=hi;i++)r[i]=c||1;return r};
+ let cur=3,eo=0;const W=()=>Math.max(1,Math.round(lerp(4.5,2,u)+U(-.6,.6)-Math.min(1,X/8))),LN=()=>Math.max(3,Math.round(lerp(12,5,uL)*U(.55,1.25))),gt=()=>Math.min(3,lerp(.2,.7,u)+X*.04+(R()-.5)*.3),gapR=()=>SPC?Math.max(4,Math.round(vest*Math.min(3.4,1.9+.12*k)*(.85+.3*R())/RL)):Math.max(1,Math.round(vest*gt()/RL));/* Space gaps: 1.9 s of flight at road speed on the first road, +0.12 s per road (max 3.4 s) */
+ /* Space: platforms 2 lanes wide, then 1 from the 3rd Space road */
+ const row=(c0,w,c)=>{if(SPC)w=Math.min(w,k>=2?1:2);const r=[0,0,0,0,0,0,0];const lo=Math.max(0,Math.round(c0-(w-1)/2)),hi=Math.min(6,lo+w-1);for(let i=lo;i<=hi;i++)r[i]=c||1;return r};
  const gap=(g,sh)=>{for(let i=0;i<g;i++)push([0,0,0,0,0,0,0]);const m=1+Math.floor(g*.38);cur=Math.max(1,Math.min(5,cur+Math.max(-m,Math.min(m,sh!=null?sh:RI(-2,2)))))};
  const slab=(n,w,c)=>{for(let i=0;i<n;i++)push(row(cur,w,c))};
  const P={
@@ -852,8 +852,9 @@ function genRoad(k){const SPC=spc,R=Math.random,WL=()=>R()<.2?465:17|(Math.floor
  const pickP=()=>{const c=un.filter(x=>k>=x[2]);let t=c.reduce((a,x)=>a+wt(x),0)*R();for(const x of c){t-=wt(x);if(t<=0)return x[0]}return 'slab'};
  slab(9,7);const np=SPC?6+Math.min(6,k):8+Math.min(8,k);let last='rest';for(let i=0;i<np;i++){gap(Math.max(1,gapR()-(i?0:1)));let n=pickP();if(n===last&&R()<.6)n=pickP();last=n;P[n]()}
  gap(Math.max(1,gapR()-1));P.rest();
- /* Space Launcher: every second cloud road (from road 2) ends with a violet launch pad in the middle lane that lifts you to Space (200 m) */
- if(!SPC&&k%2===1){slab(2,5);for(let i=0;i<3;i++){const r=row(cur,5);r[3]=14;push(r)}slab(3,5)}
+ /* Space Launcher: rare, every 5th cloud road (roads 5, 10, 15...) ends with a violet launch pad in the middle lane that lifts you to Space (200 m).
+    Otherwise you get there yourself: upgrades plus the growing ramps and springs of the cloud roads. */
+ if(!SPC&&k%SPACE_PAD_EVERY===SPACE_PAD_EVERY-1){slab(2,5);for(let i=0;i<3;i++){const r=row(cur,5);r[3]=14;push(r)}slab(3,5)}
  {const pool=k>=1?[8,3,4,10,8]:[8,10,8];for(let i=2;i<rows.length-2;i++){if(R()<.06+.01*Math.min(k,10)){const len=RI(2,4),t=pool[RI(0,pool.length-1)];for(let j=0;j<len&&i+j<rows.length-2;j++)for(let l=0;l<7;l++)if(rows[i+j][l]===1)rows[i+j][l]=t;i+=len+1}}
   for(let i=0;i<rows.length;i++)for(let l=0;l<7;l++)if(rows[i][l]===1){const q=R();if(q<.02)rows[i][l]=33;else if(q<.032)rows[i][l]=10;else if(q<.042&&k>=1)rows[i][l]=8}}
  {const n0=els.length,per=RI(40,70),amp=U(1,Math.min(4,1.5+k*.15)),ph=R()*6.28;for(let i=0;i<n0;i++)els[i]+=amp*Math.sin(i*6.2832/per+ph)*Math.min(1,i/12,(n0-i)/12)}
@@ -907,7 +908,7 @@ function skTileFx(dt){skCdB-=dt;skCs-=dt;skSt=1;skIce=0;{const tg=36+Math.min(44
  if(dr===0)lv=-27;else if(dr===1)lv=27;else if(dr===2){vy=Math.max(vy,0)+28;gr=false}else vy=Math.min(vy,-30)}}if(!c||fl>1)return;
  if(c===13){if(skCs<=0){skCs=.5;AU.sfx('spring');shake=Math.max(shake,.2);if(gr){const sl=slope(d),n=Math.hypot(1,sl);vx=v/n;vy=v*sl/n+24;gr=false;airT=0}else vy=Math.max(vy,0)+14}}else if(c===3){px-=34*dt;lv=Math.max(-14,lv-70*dt)}else if(c===4){px+=34*dt;lv=Math.min(14,lv+70*dt)}else if(c===10){if(gr)v+=55*dt;else vx+=55*dt;boostT=.2;AU.sfx('boost')}else if(c===12&&skCdB<=0){skCdB=1.2;skHurt(.7);scorePop('🔥 SCORCHED','#ff9a5a')}else if(c===2){if(gr)v*=1-1.4*dt;else vx*=1-1.4*dt;if(skCdM<=0){skCdM=1.6;scorePop('🐌 STICKY','#e0b878')}}else if(c===8){skSt=0;skIce=1;}else if(c===14&&!spc&&!spLift){spLift=.001;AU.sfx('rocket',2.5);hap('heavy');shake=Math.max(shake,.45);scorePop('🚀 SPACE LAUNCHER!','#c9a6ff')}else if(c===9){const r=Math.floor((d-s.a)/RL)+s.g.r0*1e4;if(r!==skSr){skSr=r;addScore(30)}}}
 // deck mesh: glowing rails, striped tiles, dark underside; built only while near the player
-const skMat=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true,side:THREE.DoubleSide}),skCol=[[.2,.9,1],[.82,.91,1],[.62,.78,.96],[.36,.5,.74]],skColSp=[[.75,.5,1],[.78,.76,1],[.62,.59,.95],[.3,.26,.55]];
+const skMat=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true,side:THREE.DoubleSide}),skCol=[[.2,.9,1],[.82,.91,1],[.62,.78,.96],[.36,.5,.74]],skColSp=[[.62,.38,1],[.5,.47,.85],[.4,.37,.75],[.16,.13,.34]];
 function skBuild(s){if(s.g)return skBuildG(s);const len=s.b-s.a,rows=Math.max(2,Math.ceil(len/3))+1,pos=new Float32Array(rows*18),col=new Float32Array(rows*18),idx=[],ST=[[0,1],[1,2],[2,3],[0,4],[3,5],[4,5]];
  for(let r=0;r<rows;r++){const dd=s.a+len*r/(rows-1);skCW(s,dd,skO);const pf=Pf(dd),cs=Math.cos(pf.t),sn=Math.sin(pf.t),yy=skH(dd),c=skO.c,w=skO.w,
    xs=[c-w,c-w+.45,c+w-.45,c+w,c-w+.25,c+w-.25],ys=[yy,yy,yy,yy,yy-1.5,yy-1.5],K=spc?skColSp:skCol,tile=K[1+(Math.floor(dd/3)&1)],cl=[K[0],tile,tile,K[0],K[3],K[3]];
@@ -928,7 +929,7 @@ function skShow(){const b=skBq.shift(),e=$('skb');e.innerHTML=b.t+(b.s?'<small>'
 function skyFrame(dt){const t=clock.elapsedTime;
  skCl+=((sky?1:0)-skCl)*Math.min(1,dt*(sky?1.3:4));if(!sky&&skCl<.02)skCl=0;
  if(sky)skCy=skH(d)-26;
- skPl.visible=skCl>0&&!spc;spStars.visible=sky&&spc;if(spStars.visible)spStars.position.set(cam.position.x,cam.position.y-30,cam.position.z);if(skPl.visible){skPl.material.opacity=Math.min(1,skCl*1.15);skPl.position.set(cam.position.x,skCy,cam.position.z);skPM.opacity=Math.min(1,skCl*1.15)}
+ skPl.visible=skCl>0&&!spc;spStars.visible=sky&&spc;if(spStars.visible){spStars.position.set(cam.position.x,cam.position.y-30,cam.position.z);spStars.rotation.y=-Pf(d).t;for(const m of spStars.userData.neb)m.lookAt(cam.position);spStars.userData.pl.rotation.y=t*.02}if(skPl.visible){skPl.material.opacity=Math.min(1,skCl*1.15);skPl.position.set(cam.position.x,skCy,cam.position.z);skPM.opacity=Math.min(1,skCl*1.15)}
  for(const p of skPuff){if(!skPl.visible){p.g.visible=false;continue}p.g.visible=true;if(p.d<d-80||p.d>d+340){let bd=0,bx=0,bs=-1;for(let t=0;t<14;t++){const cd=d+50+Math.random()*280,cx=(Math.random()-.5)*360;let m=1e9;for(const q of skPuff){if(q!==p&&q.d>-9000)m=Math.min(m,Math.hypot(q.d-cd,q.x-cx))}if(m>bs){bs=m;bd=cd;bx=cx}if(m>70)break}p.d=bd;p.x=bx;p.sy=Math.random()*9}const pf=Pf(p.d);p.g.position.set(pf.x+Math.cos(pf.t)*p.x,skCy+p.sy,pf.z+Math.sin(pf.t)*p.x);p.g.rotation.y=-pf.t}
  if(sky){while(skLo<skS.length&&skS[skLo].b<d-45){const s=skS[skLo];if(s.m){S.remove(s.m);s.m.geometry.dispose();s.m=null}skLo++}
   for(let k=skLo;k<skS.length;k++){const s=skS[k];if(s.a>d+200)break;if(!s.m)skBuild(s)}
@@ -958,11 +959,18 @@ function exitSky(){if(!sky)return;spReset();roF=0;vx=Math.max(vx,22);vy=Math.min
 // ================= SPACE: above the clouds from 200 m =================
 // A Space Launcher (violet pad at the end of every second cloud road) lifts you up; at 200 m you enter Space:
 // low gravity, thinner platforms, longer gaps, a starry sky and its own song. Falling off drops you back into the clouds.
-const SPACE_H=200,SPACE_G=.45,SPACE_SKY=0x060a24,CLOUD_SKY=0x5fb4f7;let spc=0,spLift=0,spRoadN=0,spCloudN=0,spVis=0;
-const spStars=(()=>{const n=650,V=6,pos=new Float32Array(n*V*3),col=new Float32Array(n*V*3);for(let i=0;i<n;i++){const u=Math.random()*2-1,a=Math.random()*6.2832,r=Math.sqrt(1-u*u),R0=290,x=r*Math.cos(a)*R0,y=Math.abs(u)*R0*.9+12,z=r*Math.sin(a)*R0,s=.45+Math.random()*.7,b=.6+Math.random()*.4;
-  /* a tiny diamond facing the middle, inside the camera's 320 m draw distance */const ux=-Math.sin(a)*s,uz=Math.cos(a)*s,P=[[x,y+s,z],[x+ux,y,z+uz],[x,y-s,z],[x,y+s,z],[x,y-s,z],[x-ux,y,z-uz]];for(let j=0;j<V;j++){pos.set(P[j],(i*V+j)*3);col.set([b,b,Math.min(1,b+.12)],(i*V+j)*3)}}
+const SPACE_H=200,SPACE_G=.45,SPACE_PAD_EVERY=5,SPACE_SKY=0x010208,CLOUD_SKY=0x5fb4f7;let spc=0,spLift=0,spRoadN=0,spCloudN=0,spVis=0;
+/* Space sky: ~1,400 tiny stars (a few tinted), soft nebula glows and a ringed planet ahead. It travels with the camera and
+   turns with the road, so the planet stays in front. Only materials the game already pre-compiles (no stutter). */
+const spStars=(()=>{const G=new THREE.Group(),D=THREE.DoubleSide,n=1400,V=6,pos=new Float32Array(n*V*3),col=new Float32Array(n*V*3),T=[[1,1,1],[1,1,1],[1,1,1],[.75,.85,1],[1,.85,.7],[.9,.75,1]];
+ for(let i=0;i<n;i++){const u=Math.random()*1.9-.9,a=Math.random()*6.2832,r=Math.sqrt(1-u*u),R0=285,x=r*Math.cos(a)*R0,y=u*R0*.95+40,z=r*Math.sin(a)*R0,s=.3+Math.pow(Math.random(),3)*1.1,b=.45+Math.random()*.55,t=T[Math.random()*T.length|0];
+  const ux=-Math.sin(a)*s,uz=Math.cos(a)*s,P=[[x,y+s,z],[x+ux,y,z+uz],[x,y-s,z],[x,y+s,z],[x,y-s,z],[x-ux,y,z-uz]];for(let j=0;j<V;j++){pos.set(P[j],(i*V+j)*3);col.set([b*t[0],b*t[1],b*t[2]],(i*V+j)*3)}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
- const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));m.frustumCulled=false;m.visible=false;S.add(m);return m})();
+ const st=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:D}));st.frustumCulled=false;G.add(st);
+ /* nebulae: layered faint discs */const neb=[];[[-150,70,-210,0x5a2a9a],[170,30,-190,0x1f4f9a],[40,140,-250,0x8a2a6a],[-60,-20,-260,0x2a3a8a]].forEach(([x,y,z,c])=>{for(let k=0;k<4;k++){const m=new THREE.Mesh(new THREE.CircleGeometry(30+k*22,24),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.1,depthWrite:false,side:D}));m.position.set(x+(Math.random()-.5)*20,y+(Math.random()-.5)*14,z);m.frustumCulled=false;G.add(m);neb.push(m)}});
+ /* planet with a ring */const pl=new THREE.Mesh(new THREE.SphereGeometry(20,24,16),new THREE.MeshLambertMaterial({color:0x6a4bc4,flatShading:true}));pl.position.set(-70,85,-265);pl.frustumCulled=false;G.add(pl);
+ const rg=new THREE.Mesh(new THREE.RingGeometry(27,38,40),new THREE.MeshBasicMaterial({color:0xb9a2ff,transparent:true,opacity:.45,depthWrite:false,side:D}));rg.position.copy(pl.position);rg.rotation.set(1.25,.35,0);rg.frustumCulled=false;G.add(rg);
+ G.userData={neb,pl,rg};G.visible=false;S.add(G);return G})();
 function spReset(){try{spc=0;spLift=0;spRoadN=0;spCloudN=0;spVis=0;SKY_CH.s=CLOUD_SKY;spStars.visible=false}catch(e){}}
 function spRoadSwap(){skS.forEach(s=>{if(s.m){S.remove(s.m);s.m.geometry.dispose()}});skS.length=0;skEv.length=0;skLo=0;skI=0;skMod=0;
  for(let i=feats.length-1;i>=0;i--)if(feats[i].sk){freeObj(feats[i].m);feats.splice(i,1)}clearX();nextXd=nextDmD=nextRbD=nextDiD=1e12}
@@ -972,7 +980,7 @@ function enterSpace(){if(!sky||spc)return;spc=1;spLift=0;spCloudN=skRoadN;spRoad
  if(!spVis){spVis=1;addXp(20+.5*need(save.lvl));addScore(5000);nudge(3);skBanner('🌌 SPACE','+5,000 pts · low gravity · mind the gaps',3)}else skBanner('🌌 BACK IN SPACE',spRoadN?'Resuming Road '+(spRoadN+1):'Low gravity',2.4)}
 function spaceFall(){if(!spc)return;spRoadN=Math.max(0,skRoadN-1);spc=0;spLift=0;lv=0;px=Math.max(-7,Math.min(7,px));spRoadSwap();skRoadN=spCloudN;skCont=1;skD0=d-30;skA=y-45;skEnd=skD0;vx=Math.max(vx,30);/* the cloud road starts behind you, so you always land on it */
  skGm=1;skSt=1;SKY_CH.n='The Clouds';SKY_CH.s=CLOUD_SKY;skMore(d+270);skFlash=.6;shake=Math.max(shake,.3);AU.sfx('angered');hap('warning');
- skBanner('☁ FELL BACK TO THE CLOUDS','find another Space Launcher',2.4)}
+ skBanner('☁ FELL BACK TO THE CLOUDS','climb back up to 200 m',2.4)}
 // The lift: once a Space Launcher fires, you rise steadily until you reach Space
 function spaceStep(dt){if(spc||!sky)return;if(spLift>0){spLift+=dt;gr=false;airT=0;vy=Math.max(vy,48);if(spLift>6)spLift=0}
  if(!gr&&SPACE_CH_H()>=SPACE_H)enterSpace()}
