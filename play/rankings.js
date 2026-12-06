@@ -31,6 +31,11 @@
   const AND = C.getPlatform() === 'android', PN = AND ? 'Google Play Games' : 'Game Center';
   const AUTH = AND ? '/auth/playgames' : '/auth/gamecenter';
   const viewOnly = () => AND && !window.GCP;
+  // iPhone/iPad: Global Rankings with Game Center is fully automatic: no Join / Try again buttons,
+  // everything retries by itself. "Remove me" (Settings) deletes the player's data; they join again
+  // automatically the next time the game is opened.
+  const IOS = !AND;
+  if (IOS) ls.del('ss_lb_off');
 
   async function api(m, path, body) {
     const r = await fetch(API + path, { method: m, headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: 'Bearer ' + tok } : {}) }, body: body ? JSON.stringify(body) : undefined });
@@ -70,28 +75,40 @@
   }
 
   // ---- join with Game Center / Play Games ------------------------------------
-  let joining = false, joinErr = '';
+  let joining = false, joinErr = '', joinTries = 0, joinT = 0;
   async function join() {
     if (off() || joining || !gcOn() || !window.GCP || !window.GCP.identity) return;
-    joining = true; joinErr = '';
+    clearTimeout(joinT); joining = true; joinErr = '';
     try {
       const idn = await window.GCP.identity();
       const r = await api('POST', AUTH, idn);
       if (r.s === 200 && r.j.token) {
         tok = r.j.token; me = { id: r.j.id, nick: r.j.nick };
         ls.set('ss_tok', tok); ls.set('ss_me', JSON.stringify(me));
+        joinTries = 0;
         link();
       } else joinErr = 'the rankings server said ' + ((r.j && r.j.error) || 'HTTP ' + r.s);
     } catch (e) { joinErr = String((e && e.message) || e) || 'no connection'; }
     joining = false;
-    if (joinErr) refresh();
+    if (joinErr) {
+      // iPhone/iPad: keep trying by itself (5 s, 15 s, 30 s, then every minute)
+      if (IOS) { joinTries++; joinT = setTimeout(join, [5e3, 15e3, 30e3][joinTries - 1] || 60e3); }
+      refresh();
+    }
   }
+  // iPhone/iPad: ask Game Center again by itself (Apple shows its sign-in screen if it can), at most every 30 s.
+  let gcAskT = 0;
+  const gcAsk = () => {
+    // (not while Game Center is still answering the launch sign-in: no answer yet means it's busy)
+    if (!IOS || gcOn() || !window.GC || !window.GC.retry || !window.GC.info || Date.now() - gcAskT < 30e3) return;
+    gcAskT = Date.now(); window.GC.retry().catch(() => {}).finally(() => refresh());
+  };
   addEventListener('gc-auth', () => join());
   addEventListener('gc-state', () => refresh());
   // Why Game Center / Play Games isn't signed in (the platform's own message where there is one), with Try again.
   const gcWhy = () => {
     const i = (window.GC && window.GC.info) || {};
-    if (i.waitingForSheet) return PN + ' wants to show a sign-in screen. Tap Try again.';
+    if (i.waitingForSheet) return IOS ? 'Opening Game Center sign-in…' : PN + ' wants to show a sign-in screen. Tap Try again.';
     // Game Center won't show its sign-in screen again in this app after it was closed once (GKError 2),
     // so Try again can't help: the player signs in from the Settings app instead.
     if (!AND && (i.code === 2 || i.code === 6)) return 'Game Center isn\u2019t signed in. Open the <b>Settings app → Game Center</b> on this device and sign in, then come back to the game.';
@@ -99,9 +116,9 @@
     if (i.error) return PN + ' says: “' + esc(i.error) + '”';
     return window.GC && window.GC.info ? PN + ' isn\u2019t signed in for this game yet.' : 'Connecting to ' + PN + '…';
   };
-  const retryBtn = (id) => (window.GC && window.GC.retry ? `<button id=${id}>Try again</button>` : '');
+  const retryBtn = (id) => (!IOS && window.GC && window.GC.retry ? `<button id=${id}>Try again</button>` : '');
   const wireRetry = (root, id) => { const b = root.querySelector('#' + id); if (b) b.onclick = () => { b.disabled = true; b.textContent = 'Trying…'; window.GC.retry().finally(() => refresh()); }; };
-  d.addEventListener('visibilitychange', () => { if (!d.hidden && !tok) join(); });
+  d.addEventListener('visibilitychange', () => { if (!d.hidden && !tok) { join(); gcAsk(); } });
 
   // ---- rankings window: who you are, or how to join ---------------------------
   const baseShow = window.lbShow;
@@ -111,14 +128,14 @@
     if (row) {
       const gcb = gcOn() && !AND ? '<button id=ssgc>Game Center</button>' : '';
       if (viewOnly()) row.innerHTML = `<div class=ssme>The top players worldwide. Posting your own scores from Android is coming soon.</div>`;
-      else if (off()) row.innerHTML = `<div class=ssme>You're not in Global Rankings.</div><button id=ssjn>Join</button>`;
+      else if (off()) row.innerHTML = IOS ? `<div class=ssme>You've been removed from Global Rankings. You'll join again automatically next time you open the game.</div>` : `<div class=ssme>You're not in Global Rankings.</div><button id=ssjn>Join</button>`;
       else if (tok && me) row.innerHTML = `<div class=ssme>Playing as <b>${esc(me.nick || '')}</b></div>${gcb}`;
-      else if (gcOn()) { row.innerHTML = joinErr ? `<div class=ssme>Couldn't join Global Rankings (${esc(joinErr)}).</div><button id=ssjr>Try again</button>${gcb}` : `<div class=ssme>Joining Global Rankings…</div>${gcb}`; const jr = row.querySelector('#ssjr'); if (jr) jr.onclick = () => { jr.disabled = true; join(); }; }
-      else { row.innerHTML = `<div class=ssme>${gcWhy()} Your scores post once you're signed in to ${PN}.</div>${retryBtn('ssgr')}`; wireRetry(row, 'ssgr'); }
+      else if (gcOn()) { row.innerHTML = joinErr ? (IOS ? `<div class=ssme>Joining Global Rankings… (trying again automatically: ${esc(joinErr)})</div>${gcb}` : `<div class=ssme>Couldn't join Global Rankings (${esc(joinErr)}).</div><button id=ssjr>Try again</button>${gcb}`) : `<div class=ssme>Joining Global Rankings…</div>${gcb}`; const jr = row.querySelector('#ssjr'); if (jr) jr.onclick = () => { jr.disabled = true; join(); }; }
+      else { row.innerHTML = `<div class=ssme>${gcWhy()} Your scores post ${IOS ? 'automatically' : 'once you\'re signed in to ' + PN}.</div>${retryBtn('ssgr')}`; wireRetry(row, 'ssgr'); }
       const g = row.querySelector('#ssgc'); if (g) g.onclick = () => { try { window.GCP.showLeaderboard({}); } catch (_) {} };
       const jn = row.querySelector('#ssjn'); if (jn) jn.onclick = () => { ls.del('ss_lb_off'); join(); refresh(); };
     }
-    pull(); if (!tok) join();
+    pull(); if (!tok) { join(); gcAsk(); }
     return r;
   };
   const baseRender = window.lbRender;
@@ -137,11 +154,13 @@
     const e = d.getElementById('setm'), dataBox = e && e.querySelector('.spd');
     if (!dataBox || viewOnly()) return r;
     const box = d.createElement('div'); box.className = 'spd ssacc';
-    if (off()) {
+    if (off() && IOS) {
+      box.innerHTML = `<b>Global Rankings</b><div class=ssme>You've been removed from Global Rankings. You'll join again automatically next time you open the game.</div>`;
+    } else if (off()) {
       box.innerHTML = `<b>Global Rankings</b><div class=ssme>You're not in Global Rankings.</div><div class=ssrow><button class=ssb2 id=ssjn2>Join Global Rankings</button></div>`;
       box.querySelector('#ssjn2').onclick = () => { ls.del('ss_lb_off'); join(); renderSet(); };
     } else if (tok && me) {
-      box.innerHTML = `<b>Global Rankings</b><div class=ssme>Playing as <b>${esc(me.nick || '')}</b> (your ${PN} name).</div><div class=ssrow><button class="ssb2 ssdel" id=ssrm>${delArm ? 'Tap again to remove' : 'Remove me from Global Rankings'}</button></div><small>Removes your name and scores from Global Rankings. Your progress in the game stays.</small>`;
+      box.innerHTML = `<b>Global Rankings</b><div class=ssme>Playing as <b>${esc(me.nick || '')}</b> (your ${PN} name).</div><div class=ssrow><button class="ssb2 ssdel" id=ssrm>${delArm ? 'Tap again to remove' : 'Remove me from Global Rankings'}</button></div><small>Removes your name and scores from Global Rankings. Your progress in the game stays.${IOS ? ' You\u2019ll join again automatically next time you open the game.' : ''}</small>`;
       box.querySelector('#ssrm').onclick = async () => {
         if (!delArm) { delArm = 1; renderSet(); setTimeout(() => { delArm = 0; }, 5000); return; }
         delArm = 0; let ok = false; try { ok = (await api('POST', '/me/delete', {})).s === 200; } catch (_) {}
@@ -149,8 +168,9 @@
         else toast("Couldn't remove right now. Check your connection and try again.");
       };
     } else {
-      box.innerHTML = `<b>Global Rankings</b><div class=ssme>${gcOn() ? (joinErr ? 'Couldn\u2019t join: ' + esc(joinErr) : 'Joining…') : gcWhy() + ' Your scores post to Global Rankings once you\u2019re signed in to ' + PN + '.'}</div>${gcOn() ? '' : '<div class=ssrow>' + retryBtn('ssgr2').replace('<button', '<button class=ssb2') + '</div>'}`;
+      box.innerHTML = `<b>Global Rankings</b><div class=ssme>${gcOn() ? (joinErr ? (IOS ? 'Joining… (trying again automatically)' : 'Couldn\u2019t join: ' + esc(joinErr)) : 'Joining…') : gcWhy() + ' Your scores post to Global Rankings ' + (IOS ? 'automatically.' : 'once you\u2019re signed in to ' + PN + '.')}</div>${gcOn() || IOS ? '' : '<div class=ssrow>' + retryBtn('ssgr2').replace('<button', '<button class=ssb2') + '</div>'}`;
       wireRetry(box, 'ssgr2');
+      gcAsk();
     }
     dataBox.parentNode.insertBefore(box, dataBox);
     return r;
@@ -178,4 +198,6 @@
 
   link();
   if (gcOn()) join();
+  // iPhone/iPad: if Game Center's launch sign-in didn't work, ask again by itself (and again on every return to the game)
+  if (IOS) { addEventListener('gc-state', () => setTimeout(gcAsk, 3000)); }
 })();
