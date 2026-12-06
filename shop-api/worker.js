@@ -190,9 +190,8 @@ async function account(req, env, h, path) {
     if (k) await hubCall(env, 'diag_note', { body: { k: 'app: ' + k } }).catch(() => {});
     return json({ ok: true }, 200, h);
   }
-  // Feedback from the game: stored, then emailed to the game's inbox through FormSubmit (formsubmit.co;
-  // the very first message triggers a one-time "activate" email to that inbox).
-  // Resends stored messages that were not emailed yet (e.g. before the FormSubmit inbox was activated)
+  // Feedback from the game: stored, then sent to the game's Google Form, which emails slingandslide@gmail.com.
+  // Resends stored messages that were not sent yet
   if (m === 'POST' && path === '/feedback/retry') {
     const r = await hubCall(env, 'fb_unsent');
     const out = [];
@@ -258,20 +257,24 @@ async function account(req, env, h, path) {
   const r = await hubCall(env, op, { tok, body });
   return json(r.body, r.status, h);
 }
-// Emails one stored feedback message via FormSubmit; records FormSubmit's answer (success or its reason) in /diag.
+// Sends one stored feedback message to the game's private Google Form (owned by slingandslide@gmail.com,
+// which has "email notifications for new responses" on); records the result in /diag.
+const FB_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSelUkbv-ANtDG80FkK6FWqfzUYAyesfY3G9eUTg8fYrwFii_Q/formResponse';
+const FB_ENTRY = 'entry.1693960435';
 async function fbEmail(env, rec) {
   let why = '';
   try {
     const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 8000);
-    const e = await fetch('https://formsubmit.co/ajax/' + (env.FEEDBACK_EMAIL || 'slingandslide@gmail.com'), {
-      method: 'POST', signal: ctl.signal,
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json', Origin: 'https://slingandslide.com', Referer: 'https://slingandslide.com/play/', 'User-Agent': 'Mozilla/5.0 (Sling & Slide feedback)' },
-      body: JSON.stringify({ _subject: 'Sling & Slide feedback (' + (rec.plat || 'app') + ' ' + (rec.ver || '') + ')', _template: 'box', _captcha: 'false', Platform: rec.plat || '-', Version: rec.ver || '-', 'Reply to': rec.contact || '(not given)', Message: rec.msg }),
+    const text = rec.msg + '\n\n---\nReply to: ' + (rec.contact || '(not given)') + '\nPlatform: ' + (rec.plat || '-') + '\nVersion: ' + (rec.ver || '-');
+    const e = await fetch(env.FEEDBACK_FORM || FB_FORM, {
+      method: 'POST', signal: ctl.signal, redirect: 'follow',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ [FB_ENTRY]: text }).toString(),
     });
     clearTimeout(tm);
-    const txt = await e.text(); let ej = {}; try { ej = JSON.parse(txt); } catch (_) {}
-    if (e.ok && String(ej.success) === 'true') { await hubCall(env, 'fb_sent', { body: { t: rec.t } }); why = 'sent'; }
-    else why = 'HTTP ' + e.status + ' ' + String(ej.message || txt).replace(/\s+/g, ' ').slice(0, 140);
+    const txt = await e.text();
+    if (e.ok && !/freebirdFormviewerViewItemsItemErrorMessage|is a required question/i.test(txt)) { await hubCall(env, 'fb_sent', { body: { t: rec.t } }); why = 'sent'; }
+    else why = 'HTTP ' + e.status + ' ' + txt.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').slice(0, 140);
   } catch (err) { why = 'error ' + String(err && err.message || err).slice(0, 80); }
   await hubCall(env, 'diag_note', { body: { k: 'feedback email: ' + why } }).catch(() => {});
   return why;
