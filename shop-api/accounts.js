@@ -227,7 +227,8 @@ export class Hub {
         mk TEXT, mb INTEGER, ms INTEGER, mh INTEGER, pk TEXT, pb INTEGER, ps INTEGER, ph INTEGER,
         uk INTEGER, ub INTEGER, us INTEGER, uh INTEGER, qk INTEGER, qb INTEGER, qs INTEGER, qh INTEGER, t INTEGER);
       CREATE INDEX IF NOT EXISTS lb_b ON lb(b);
-      CREATE TABLE IF NOT EXISTS diag (k TEXT NOT NULL, t INTEGER NOT NULL);`);
+      CREATE TABLE IF NOT EXISTS diag (k TEXT NOT NULL, t INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS feedback (t INTEGER NOT NULL, ip TEXT, plat TEXT, ver TEXT, msg TEXT NOT NULL, contact TEXT, sent INTEGER);`);
   }
 
   one(q, ...a) { const r = this.sql.exec(q, ...a).toArray(); return r[0] || null; }
@@ -239,6 +240,15 @@ export class Hub {
     // Anonymous sign-in health (counts only, no names or IDs): which platforms are joining, and why
     // Game Center / Play Games sign-ins get refused.
     if (op === 'diag_note') { this.sql.exec('INSERT INTO diag (k, t) VALUES (?, ?)', String(body && body.k || '').slice(0, 60), Date.now()); this.sql.exec('DELETE FROM diag WHERE t < ?', Date.now() - 30 * 864e5); return R({ ok: true }); }
+    // Player feedback (Settings › Send feedback): kept here as a backup of the email; at most 5 per sender per 10 minutes
+    if (op === 'fb_add') {
+      const b = body || {}, now = Date.now();
+      if ((this.one('SELECT COUNT(*) AS n FROM feedback WHERE ip = ? AND t > ?', b.ip || '', now - 6e5) || {}).n >= 5) return R({ error: 'too_many' }, 429);
+      this.sql.exec('INSERT INTO feedback (t, ip, plat, ver, msg, contact, sent) VALUES (?, ?, ?, ?, ?, ?, 0)', now, b.ip || '', b.plat || '', b.ver || '', b.msg, b.contact || '');
+      this.sql.exec('DELETE FROM feedback WHERE t < ?', now - 365 * 864e5);
+      return R({ ok: true, t: now });
+    }
+    if (op === 'fb_sent') { this.sql.exec('UPDATE feedback SET sent = 1 WHERE t = ?', body && body.t); return R({ ok: true }); }
     if (op === 'diag_get') {
       const n = (q, ...a) => (this.one(q, ...a) || {}).n || 0;
       const kinds = { gamecenter: 'gc:%', playgames: 'pg:%' };
@@ -249,6 +259,7 @@ export class Hub {
         o.onRankings[k] = n('SELECT COUNT(*) AS n FROM lb WHERE sub LIKE ?', like);
         o.lastJoin[k] = (this.one('SELECT MAX(exp) AS m FROM sessions WHERE sub LIKE ?', like) || {}).m ? new Date(this.one('SELECT MAX(exp) AS m FROM sessions WHERE sub LIKE ?', like).m - SESSION_DAYS * 864e5).toISOString() : null;
       }
+      o.feedback = { total: n('SELECT COUNT(*) AS n FROM feedback'), notEmailed: n('SELECT COUNT(*) AS n FROM feedback WHERE sent = 0') };
       o.players.google = n("SELECT COUNT(*) AS n FROM users WHERE sub NOT LIKE 'gc:%' AND sub NOT LIKE 'pg:%'");
       for (const r of this.sql.exec('SELECT k, COUNT(*) AS c, MAX(t) AS last FROM diag WHERE t > ? GROUP BY k', Date.now() - 7 * 864e5).toArray()) o.events7d[r.k] = { count: r.c, last: new Date(r.last).toISOString() };
       return R(o);

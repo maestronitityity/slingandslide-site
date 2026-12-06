@@ -190,6 +190,32 @@ async function account(req, env, h, path) {
     if (k) await hubCall(env, 'diag_note', { body: { k: 'app: ' + k } }).catch(() => {});
     return json({ ok: true }, 200, h);
   }
+  // Feedback from the game: stored, then emailed to the game's inbox through FormSubmit (formsubmit.co;
+  // the very first message triggers a one-time "activate" email to that inbox).
+  if (m === 'POST' && path === '/feedback') {
+    const b = await req.json().catch(() => ({}));
+    const msg = String(b.message || '').replace(/\r/g, '').trim().slice(0, 2000);
+    if (msg.length < 2) return json({ error: 'empty' }, 400, h);
+    const clean = (x, n) => String(x || '').replace(/[^\w .:@+()\-\/]/g, '').slice(0, n);
+    const contact = String(b.contact || '').trim().slice(0, 120);
+    const ipRaw = req.headers.get('CF-Connecting-IP') || '';
+    const ip = ipRaw ? hex8(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('fb:' + ipRaw))) : '';
+    const rec = { ip, plat: clean(b.platform, 20), ver: clean(b.version, 30), msg, contact };
+    const r = await hubCall(env, 'fb_add', { body: rec });
+    if (r.status !== 200) return json(r.body, r.status, h);
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 6000);
+      const e = await fetch('https://formsubmit.co/ajax/' + (env.FEEDBACK_EMAIL || 'slingandslide@gmail.com'), {
+        method: 'POST', signal: ctl.signal,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json', Origin: 'https://slingandslide.com', Referer: 'https://slingandslide.com/play/' },
+        body: JSON.stringify({ _subject: 'Sling & Slide feedback (' + (rec.plat || 'app') + ' ' + rec.ver + ')', _template: 'box', _captcha: 'false', Platform: rec.plat || '-', Version: rec.ver || '-', 'Reply to': contact || '(not given)', Message: msg }),
+      });
+      clearTimeout(tm);
+      const ej = await e.json().catch(() => ({}));
+      if (e.ok && String(ej.success) === 'true') await hubCall(env, 'fb_sent', { body: { t: r.body.t } });
+    } catch (_) {}
+    return json({ ok: true }, 200, h);
+  }
   if (m === 'POST' && path === '/auth/google') {
     if (!env.GOOGLE_CLIENT_ID) return json({ error: 'not_configured' }, 503, h);
     const b = await req.json().catch(() => ({}));
@@ -235,7 +261,8 @@ async function account(req, env, h, path) {
   const r = await hubCall(env, op, { tok, body });
   return json(r.body, r.status, h);
 }
-const ACCOUNT_PATHS = ['/lb', '/diag', '/auth/google', '/auth/google/redirect', '/auth/gamecenter', '/auth/playgames', '/me', '/me/nick', '/me/delete', '/signout', '/save'];
+const hex8 = (buf) => [...new Uint8Array(buf)].slice(0, 8).map((x) => x.toString(16).padStart(2, '0')).join('');
+const ACCOUNT_PATHS = ['/lb', '/diag', '/feedback', '/auth/google', '/auth/google/redirect', '/auth/gamecenter', '/auth/playgames', '/me', '/me/nick', '/me/delete', '/signout', '/save'];
 
 export default {
   async fetch(req, env) {
