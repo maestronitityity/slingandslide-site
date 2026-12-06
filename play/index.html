@@ -929,7 +929,7 @@ function skShow(){const b=skBq.shift(),e=$('skb');e.innerHTML=b.t+(b.s?'<small>'
 function skyFrame(dt){const t=clock.elapsedTime;
  skCl+=((sky?1:0)-skCl)*Math.min(1,dt*(sky?1.3:4));if(!sky&&skCl<.02)skCl=0;
  if(sky)skCy=skH(d)-26;
- skPl.visible=skCl>0&&!spc;spStars.visible=sky&&spc;if(spStars.visible){spStars.position.set(cam.position.x,cam.position.y-30,cam.position.z);spStars.rotation.y=-Pf(d).t;for(const m of spStars.userData.neb)m.lookAt(cam.position);spStars.userData.pl.rotation.y=t*.02}if(skPl.visible){skPl.material.opacity=Math.min(1,skCl*1.15);skPl.position.set(cam.position.x,skCy,cam.position.z);skPM.opacity=Math.min(1,skCl*1.15)}
+ skPl.visible=skCl>0&&!spc;spStars.visible=sky&&spc;if(spStars.visible){spStars.position.set(cam.position.x,cam.position.y-30,cam.position.z);spStars.rotation.y=-Pf(d).t;spStars.userData.pl.rotation.y=t*.02}if(skPl.visible){skPl.material.opacity=Math.min(1,skCl*1.15);skPl.position.set(cam.position.x,skCy,cam.position.z);skPM.opacity=Math.min(1,skCl*1.15)}
  for(const p of skPuff){if(!skPl.visible){p.g.visible=false;continue}p.g.visible=true;if(p.d<d-80||p.d>d+340){let bd=0,bx=0,bs=-1;for(let t=0;t<14;t++){const cd=d+50+Math.random()*280,cx=(Math.random()-.5)*360;let m=1e9;for(const q of skPuff){if(q!==p&&q.d>-9000)m=Math.min(m,Math.hypot(q.d-cd,q.x-cx))}if(m>bs){bs=m;bd=cd;bx=cx}if(m>70)break}p.d=bd;p.x=bx;p.sy=Math.random()*9}const pf=Pf(p.d);p.g.position.set(pf.x+Math.cos(pf.t)*p.x,skCy+p.sy,pf.z+Math.sin(pf.t)*p.x);p.g.rotation.y=-pf.t}
  if(sky){while(skLo<skS.length&&skS[skLo].b<d-45){const s=skS[skLo];if(s.m){S.remove(s.m);s.m.geometry.dispose();s.m=null}skLo++}
   for(let k=skLo;k<skS.length;k++){const s=skS[k];if(s.a>d+200)break;if(!s.m)skBuild(s)}
@@ -960,17 +960,17 @@ function exitSky(){if(!sky)return;spReset();roF=0;vx=Math.max(vx,22);vy=Math.min
 // A Space Launcher (violet pad at the end of every second cloud road) lifts you up; at 200 m you enter Space:
 // low gravity, thinner platforms, longer gaps, a starry sky and its own song. Falling off drops you back into the clouds.
 const SPACE_H=200,SPACE_G=.45,SPACE_PAD_EVERY=5,SPACE_SKY=0x010208,CLOUD_SKY=0x5fb4f7;let spc=0,spLift=0,spRoadN=0,spCloudN=0,spVis=0;
-/* Space sky: ~1,400 tiny stars (a few tinted), soft nebula glows and a ringed planet ahead. It travels with the camera and
+/* Space sky: ~1,400 tiny stars (a few tinted) and a ringed planet ahead. It travels with the camera and
    turns with the road, so the planet stays in front. Only materials the game already pre-compiles (no stutter). */
 const spStars=(()=>{const G=new THREE.Group(),D=THREE.DoubleSide,n=1400,V=6,pos=new Float32Array(n*V*3),col=new Float32Array(n*V*3),T=[[1,1,1],[1,1,1],[1,1,1],[.75,.85,1],[1,.85,.7],[.9,.75,1]];
  for(let i=0;i<n;i++){const u=Math.random()*1.9-.9,a=Math.random()*6.2832,r=Math.sqrt(1-u*u),R0=285,x=r*Math.cos(a)*R0,y=u*R0*.95+40,z=r*Math.sin(a)*R0,s=.3+Math.pow(Math.random(),3)*1.1,b=.45+Math.random()*.55,t=T[Math.random()*T.length|0];
   const ux=-Math.sin(a)*s,uz=Math.cos(a)*s,P=[[x,y+s,z],[x+ux,y,z+uz],[x,y-s,z],[x,y+s,z],[x,y-s,z],[x-ux,y,z-uz]];for(let j=0;j<V;j++){pos.set(P[j],(i*V+j)*3);col.set([b*t[0],b*t[1],b*t[2]],(i*V+j)*3)}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
  const st=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:D}));st.frustumCulled=false;G.add(st);
- /* nebulae: layered faint discs */const neb=[];[[-150,70,-210,0x5a2a9a],[170,30,-190,0x1f4f9a],[40,140,-250,0x8a2a6a],[-60,-20,-260,0x2a3a8a]].forEach(([x,y,z,c])=>{for(let k=0;k<4;k++){const m=new THREE.Mesh(new THREE.CircleGeometry(30+k*22,24),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.1,depthWrite:false,side:D}));m.position.set(x+(Math.random()-.5)*20,y+(Math.random()-.5)*14,z);m.frustumCulled=false;G.add(m);neb.push(m)}});
+
  /* planet with a ring */const pl=new THREE.Mesh(new THREE.SphereGeometry(20,24,16),new THREE.MeshLambertMaterial({color:0x6a4bc4,flatShading:true}));pl.position.set(-70,85,-265);pl.frustumCulled=false;G.add(pl);
  const rg=new THREE.Mesh(new THREE.RingGeometry(27,38,40),new THREE.MeshBasicMaterial({color:0xb9a2ff,transparent:true,opacity:.45,depthWrite:false,side:D}));rg.position.copy(pl.position);rg.rotation.set(1.25,.35,0);rg.frustumCulled=false;G.add(rg);
- G.userData={neb,pl,rg};G.visible=false;S.add(G);return G})();
+ G.userData={pl,rg};G.visible=false;S.add(G);return G})();
 function spReset(){try{spc=0;spLift=0;spRoadN=0;spCloudN=0;spVis=0;SKY_CH.s=CLOUD_SKY;spStars.visible=false}catch(e){}}
 function spRoadSwap(){skS.forEach(s=>{if(s.m){S.remove(s.m);s.m.geometry.dispose()}});skS.length=0;skEv.length=0;skLo=0;skI=0;skMod=0;
  for(let i=feats.length-1;i>=0;i--)if(feats[i].sk){freeObj(feats[i].m);feats.splice(i,1)}clearX();nextXd=nextDmD=nextRbD=nextDiD=1e12}
