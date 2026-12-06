@@ -186,10 +186,13 @@ const int = (v, max) => { v = Math.floor(Number(v)); return Number.isFinite(v) &
 const monthKey = (d = new Date()) => d.toISOString().slice(0, 7);
 const prevMonth = (k) => { const p = k.split('-').map(Number); return new Date(Date.UTC(p[0], p[1] - 2, 1)).toISOString().slice(0, 7); };
 const hourKey = () => Math.floor(Date.now() / 36e5);
+// From 1.0.6 the short board is daily (UTC day numbers ~20,000); older apps still post hour numbers (~490,000).
+// Both live in the same uk/qk columns and can never be confused.
+const dayKey = () => Math.floor(Date.now() / 864e5);
 
 export function cleanEntry(d, nick) {
   d = d && typeof d === 'object' ? d : {};
-  const K = monthKey(), P = prevMonth(K), H = hourKey();
+  const K = monthKey(), P = prevMonth(K), H = hourKey(), D = dayKey();
   const o = { n: nick };
   for (const c of ['b', 's', 'h']) o[c] = int(d[c], MAX[c]);
   o.c = /^[a-z0-9_]{1,24}$/i.test(d.c || '') ? d.c : 'chick';
@@ -203,8 +206,8 @@ export function cleanEntry(d, nick) {
   };
   blk('mk', 'm', [K]);
   blk('pk', 'p', [P]);
-  blk('uk', 'u', [H, H - 1]);
-  blk('qk', 'q', [H - 1, H - 2]);
+  blk('uk', 'u', [H, H - 1, D, D - 1]);
+  blk('qk', 'q', [H - 1, H - 2, D - 1, D - 2]);
   o.t = Date.now();
   return o;
 }
@@ -325,7 +328,7 @@ export class Hub {
   // month, this and last hour, for distance, score and height).
   lbDocs() {
     if (this.lbCache && Date.now() - this.lbCache.at < 5000) return this.lbCache.docs;
-    const K = monthKey(), P = prevMonth(K), H = hourKey(), seen = new Map();
+    const K = monthKey(), P = prevMonth(K), H = hourKey(), D = dayKey(), seen = new Map();
     const add = (q, ...a) => { for (const r of this.sql.exec(q, ...a).toArray()) if (!seen.has(r.pid)) seen.set(r.pid, r); };
     add('SELECT pid, doc FROM lb WHERE b > 0 ORDER BY b DESC LIMIT 300');
     for (const c of ['s', 'h']) add(`SELECT pid, doc FROM lb WHERE ${c} > 0 ORDER BY ${c} DESC LIMIT 100`);
@@ -336,6 +339,9 @@ export class Hub {
       add(`SELECT pid, doc FROM lb WHERE uk = ? AND u${c} > 0 ORDER BY u${c} DESC LIMIT 50`, H);
       add(`SELECT pid, doc FROM lb WHERE uk = ? AND u${c} > 0 ORDER BY u${c} DESC LIMIT 20`, H - 1);
       add(`SELECT pid, doc FROM lb WHERE qk = ? AND q${c} > 0 ORDER BY q${c} DESC LIMIT 20`, H - 1);
+      add(`SELECT pid, doc FROM lb WHERE uk = ? AND u${c} > 0 ORDER BY u${c} DESC LIMIT 50`, D);
+      add(`SELECT pid, doc FROM lb WHERE uk = ? AND u${c} > 0 ORDER BY u${c} DESC LIMIT 20`, D - 1);
+      add(`SELECT pid, doc FROM lb WHERE qk = ? AND q${c} > 0 ORDER BY q${c} DESC LIMIT 20`, D - 1);
     }
     const docs = [...seen.values()].map((r) => ({ ...JSON.parse(r.doc), id: r.pid }));
     this.lbCache = { at: Date.now(), docs };

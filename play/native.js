@@ -38,9 +38,9 @@
   const STARTER_ID = PRE + 'starter';
   const ALL_IDS = [...PACK_IDS, STARTER_ID];
   const LB_ALL_TIME = 'best_distance';
-  // every run posts its distance and its score to all-time, weekly, daily and hourly boards
-  const LB_DISTANCE = ['best_distance', 'weekly_distance', 'daily_distance', 'hourly_distance'];
-  const LB_SCORE = ['best_score', 'weekly_score', 'daily_score', 'hourly_score'];
+  // every run posts its distance and its score to all-time, weekly and daily boards (no hourly boards)
+  const LB_DISTANCE = ['best_distance', 'weekly_distance', 'daily_distance'];
+  const LB_SCORE = ['best_score', 'weekly_score', 'daily_score'];
 
   // ---- Helpers -------------------------------------------------------------
   const say = (msg) => {
