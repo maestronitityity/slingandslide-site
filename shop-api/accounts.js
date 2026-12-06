@@ -248,6 +248,7 @@ export class Hub {
       this.sql.exec('DELETE FROM feedback WHERE t < ?', now - 365 * 864e5);
       return R({ ok: true, t: now });
     }
+    if (op === 'fb_unsent') return R({ items: this.sql.exec('SELECT t, plat, ver, msg, contact FROM feedback WHERE sent = 0 ORDER BY t LIMIT 10').toArray() });
     if (op === 'fb_sent') { this.sql.exec('UPDATE feedback SET sent = 1 WHERE t = ?', body && body.t); return R({ ok: true }); }
     if (op === 'diag_get') {
       const n = (q, ...a) => (this.one(q, ...a) || {}).n || 0;
@@ -261,6 +262,7 @@ export class Hub {
       }
       o.feedback = { total: n('SELECT COUNT(*) AS n FROM feedback'), notEmailed: n('SELECT COUNT(*) AS n FROM feedback WHERE sent = 0') };
       o.players.google = n("SELECT COUNT(*) AS n FROM users WHERE sub NOT LIKE 'gc:%' AND sub NOT LIKE 'pg:%'");
+      { const le = this.one("SELECT k, t FROM diag WHERE k LIKE 'feedback email%' ORDER BY t DESC LIMIT 1"); if (le) o.feedback.lastEmail = { k: le.k, at: new Date(le.t).toISOString() }; }
       for (const r of this.sql.exec('SELECT k, COUNT(*) AS c, MAX(t) AS last FROM diag WHERE t > ? GROUP BY k', Date.now() - 7 * 864e5).toArray()) o.events7d[r.k] = { count: r.c, last: new Date(r.last).toISOString() };
       return R(o);
     }
