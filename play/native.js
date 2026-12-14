@@ -18,7 +18,7 @@
     const H = (C.PluginHeaders = C.PluginHeaders || []);
     if (!H.some((h) => h.name === 'GameCenter')) {
       H.push({ name: 'GameCenter', methods: [
-        ...['authenticate', 'status', 'submitScore', 'showLeaderboard', 'identity', 'removeListener'].map((name) => ({ name, rtype: 'promise' })),
+        ...['authenticate', 'status', 'submitScore', 'showLeaderboard', 'identity', 'requestReview', 'removeListener'].map((name) => ({ name, rtype: 'promise' })),
         { name: 'addListener', rtype: 'callback' },
       ] });
     }
@@ -28,9 +28,24 @@
   // Global Rankings. Described here too in case Capacitor doesn't list it for the page.
   if (platform === 'android') {
     const H = (C.PluginHeaders = C.PluginHeaders || []);
-    if (!H.some((h) => h.name === 'PlayGames')) H.push({ name: 'PlayGames', methods: ['authenticate', 'status', 'identity'].map((name) => ({ name, rtype: 'promise' })) });
+    if (!H.some((h) => h.name === 'PlayGames')) H.push({ name: 'PlayGames', methods: ['authenticate', 'status', 'identity', 'requestReview'].map((name) => ({ name, rtype: 'promise' })) });
   }
   const PGP = platform === 'android' ? C.registerPlugin('PlayGames') : null;
+
+  // ---- Store rating card ---------------------------------------------------
+  // Ratings push the game up in App Store / Google Play search. The game calls this after a
+  // personal best; we ask at most once every 60 days, and the OS adds its own limit on top.
+  window.askReview = () => {
+    try {
+      const P = platform === 'ios' ? GCP : PGP;
+      if (!P) return false;
+      const last = +localStorage.getItem('ss_rv') || 0;
+      if (Date.now() - last < 60 * 864e5) return false;
+      localStorage.setItem('ss_rv', String(Date.now()));
+      P.requestReview().catch(() => {});
+      return true;
+    } catch (e) { return false; }
+  };
 
   // ---- Product and leaderboard IDs (must match App Store Connect) ----------
   const PRE = 'com.slingandslide.game.';
