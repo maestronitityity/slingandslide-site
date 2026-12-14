@@ -13,8 +13,8 @@ from pathlib import Path
 
 WEB_ONLY = {'web.js', 'manifest.webmanifest'}
 HEAD_OLD = '<title>Sling &amp; Slide</title>'
-HEAD_NEW = ('<title>Play Sling &amp; Slide</title><meta name="description" content="Play Sling &amp; Slide in your browser: '
-            'launch your chick from a giant slingshot and slide as far as you can."><link rel="icon" href="../assets/favicon.png">'
+HEAD_NEW = ('<title>Play Sling &amp; Slide Free Online: Slingshot Launch Game</title><meta name="description" content="Play Sling &amp; Slide free in your browser, no download: '
+            'launch your chick from a giant slingshot, slide downhill, fly through the clouds and into space."><link rel="canonical" href="https://slingandslide.com/play/"><link rel="icon" href="../assets/favicon.png">'
             '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">'
             '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">'
             '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" '

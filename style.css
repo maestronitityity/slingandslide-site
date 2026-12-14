@@ -83,6 +83,11 @@ main { max-width: 960px; margin: 0 auto; padding: 48px 16px 24px; }
 .feature .emoji { font-size: 30px; line-height: 1; }
 .feature h3 { margin: 10px 0 6px; font-size: 18px; }
 .feature p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+.about { margin-top: 32px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+.about h2 { margin: 0 0 12px; font-size: 22px; }
+.about p { margin: 0 0 12px; color: var(--ink-soft); font-size: 16px; line-height: 1.55; }
+.about p:last-child { margin-bottom: 0; }
+.about a { color: var(--sky-top); font-weight: 700; }
 
 /* ---- Document pages (privacy, support) --------------------------------- */
 .doc-hero { padding-bottom: 36px; }
