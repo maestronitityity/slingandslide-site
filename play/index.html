@@ -1092,7 +1092,7 @@ const achNew=()=>ACH.filter(achCan).length;
 function achPay(a){if(achCl(a))return;save.ach[a.id+'c']=1;save.ach[a.id]=1;save.gems+=a.g;persist()}
 /* An award reached during a run is only marked complete; its diamonds are claimed in Awards between runs. */
 let achRun=0;
-function achDone(a){if(save.ach[a.id]||achCl(a))return;const had=achHave(a.id);save.ach[a.id]=1;persist();if(had)return;achRun++;
+function achDone(a){if(save.ach[a.id]||achCl(a))return;const had=achHave(a.id);save.ach[a.id]=1;persist();if(window.nativeAch)nativeAch(a.id);/* Game Center / Play Games achievement */if(had)return;achRun++;
  AU.sfx('ach');hap('success');confetti(a.k==='h'||a.k==='v'?70:120,'both');achBanner(a.k==='h'?'🚀 '+a.m+' m HIGH!':a.k==='v'?'💨 '+a.m+' KM/H!':'🏆 AWARD COMPLETE',a.n+' · claim 💎 '+a.g+' in Awards'+(HMSG[a.m]&&a.k==='h'?' · '+HMSG[a.m]:''),a.k==='h'?2.6:3.4)}
 let hrec=0;
 function achStep(){for(const a of ACH){if(save.ach[a.id]||achCl(a))continue;if(a.k==='d'&&dist>=a.m)achDone(a);else if(a.k==='h'&&maxH>=a.m)achDone(a);else if(a.k==='v'&&maxV>=a.m)achDone(a)}
@@ -1103,7 +1103,7 @@ function achShow(){lbOpen=1;const old=$('lbm'),sc0=old&&old.querySelector('.lbl'
  const row=a=>{const h=achHave(a.id),c=achCl(a),cur=a.k==='h'?Math.max(save.bh|0,0):a.k==='v'?Math.max(save.bv|0,0):a.k==='d'?Math.floor(save.best):0,pr=h?100:a.m?Math.min(99,cur/a.m*100):0;
   return `<div class="qr${c?' cl':''}"><div class=qt>${a.e} ${a.n}</div><div class=qb><i style="width:${pr}%"></i><span>${h?'Complete':(a.m?Math.floor(cur).toLocaleString()+' / '+a.m.toLocaleString()+(a.k==='v'?' km/h':' m'):(cloudsOpen()?'Not yet':'???'))}</span></div><div class=lbs style="grid-column:1;text-align:left;margin:0">${h||a.m||cloudsOpen()?a.t:'Keep launching higher...'}</div><button data-k="a${a.id}" class="qc${h&&!c?' go':''}" ${h&&!c?`onclick="achClaim('${a.id}')"`:'disabled'} style="grid-row:1/4">${c?'✓ Done':'💎 '+a.g+(h?'<small>CLAIM</small>':'')}</button></div>`};
  const sec=(t,k)=>`<div class=gh style="margin:8px 0 5px;font-weight:900;opacity:.85">${t}</div>`+ACH.filter(a=>k.includes(a.k)).map(row).join('');
- o.innerHTML=`<div class=lbbg onclick="lbHide()"></div><div class=lbp><div class=lbh><b>🏅 Achievements</b><button onclick="lbHide()">✕</button></div><div class=lbs>🚀 Best height ${(save.bh|0)} m · 💨 Top speed ${(save.bv|0)} km/h · 🏁 Best distance ${Math.floor(save.best).toLocaleString()} m</div><div class=lbl>`+sec('Height · fly higher for 💎','hs')+sec('Speed · go faster for 💎','v')+sec('Distance','d')+`</div></div>`;
+ o.innerHTML=`<div class=lbbg onclick="lbHide()"></div><div class=lbp><div class=lbh><b>🏅 Achievements</b><button onclick="lbHide()">✕</button></div><div class=lbs>🚀 Best height ${(save.bh|0)} m · 💨 Top speed ${(save.bv|0)} km/h · 🏁 Best distance ${Math.floor(save.best).toLocaleString()} m</div>${window.showNativeAch&&window.GC&&GC.ok?`<div class=lbn><button style="flex:1" onclick="showNativeAch()">🎮 ${window.nativeAchName} achievements</button></div>`:''}<div class=lbl>`+sec('Height · fly higher for 💎','hs')+sec('Speed · go faster for 💎','v')+sec('Distance','d')+`</div></div>`;
  document.body.appendChild(o);if(old&&achFx){o.querySelector('.lbp').style.animation='none';o.querySelector('.lbbg').style.animation='none';const l=o.querySelector('.lbl');if(l)l.scrollTop=sc0}
  if(achFx){const b=o.querySelector('[data-k="a'+achFx+'"]'),a=ACH.find(x=>x.id===achFx);if(b)claimFx(b,a?'+'+a.g+' 💎':'');achFx=''}}
 function achClaim(id){const a=ACH.find(x=>x.id===id);if(!a||!achHave(id)||achCl(a))return;achPay(a);AU.sfx('gem');achFx=id;achShow()}
@@ -1668,16 +1668,11 @@ function renderSet(){const e=$('setm');if(!e)return;if(!setOpen){e.style.display
  <div class=spl><a href="${SITE}terms.html" target=_blank rel=noopener>Terms of Service</a><a href="${SITE}privacy.html" target=_blank rel=noopener>Privacy Policy</a></div>
  <div class=spv>Sling &amp; Slide · Version ${window.APP_VER||'web preview'}</div></div>`}
 /* ---- What's new (Settings): only the latest update; earlier ones are in the store listings ---- */
-const PATCH={v:'1.0.6',n:[
- 'NEW: Space! Climb 200 m above the clouds for low gravity, thin platforms with huge gaps, a starry sky and its own music. Points in Space are worth 25% more than in the clouds. Fall off and you drop back into the clouds.',
- 'Shields: after blocking a hit you are protected for 2.5 seconds, so a wall of rocks only costs one shield.',
- 'Unpausing counts down 3-2-1, like after picking a power-up.',
- '? cubes in the clouds tell you what you got, with a sound for prizes.',
- 'Settings: turn the red ! bird warnings on or off.',
- 'Global Rankings: the hourly board is now daily. Score is the most prestigious title.',
- 'Gems are rarer (sky rings give 1 gem) and hard landings bounce much less, so Jump matters more.',
- 'New menu music and a tidier menu, plus a Feedback button: we read every message!',
- 'Better on tablets and large screens, and a tidier 2000 m power-up screen.']};
+const PATCH={v:'1.0.8',n:[
+ 'NEW: 24 achievements to earn on Game Center (iPhone and iPad) and Google Play Games (Android), matching every Award in the game. Awards you have already earned unlock straight away when you sign in.',
+ 'Open your achievements from the Awards screen.',
+ 'Space looks cleaner, with no more gates far below the platforms.',
+ 'Fixed a bar that could stay stuck at the top of the screen on some Android phones.']};
 /* ---- Feedback: a message (and an optional email for a reply) sent to the developer's inbox via the game server ---- */
 const FB_API='https://sling-shop.slingandslide.workers.dev';
 function fbOpen(){if($('fbm'))return;const o=document.createElement('div');o.id='fbm';

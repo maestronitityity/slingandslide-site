@@ -18,7 +18,7 @@
     const H = (C.PluginHeaders = C.PluginHeaders || []);
     if (!H.some((h) => h.name === 'GameCenter')) {
       H.push({ name: 'GameCenter', methods: [
-        ...['authenticate', 'status', 'submitScore', 'showLeaderboard', 'identity', 'requestReview', 'removeListener'].map((name) => ({ name, rtype: 'promise' })),
+        ...['authenticate', 'status', 'submitScore', 'showLeaderboard', 'identity', 'requestReview', 'reportAchievements', 'showAchievements', 'removeListener'].map((name) => ({ name, rtype: 'promise' })),
         { name: 'addListener', rtype: 'callback' },
       ] });
     }
@@ -28,7 +28,7 @@
   // Global Rankings. Described here too in case Capacitor doesn't list it for the page.
   if (platform === 'android') {
     const H = (C.PluginHeaders = C.PluginHeaders || []);
-    if (!H.some((h) => h.name === 'PlayGames')) H.push({ name: 'PlayGames', methods: ['authenticate', 'status', 'identity', 'requestReview'].map((name) => ({ name, rtype: 'promise' })) });
+    if (!H.some((h) => h.name === 'PlayGames')) H.push({ name: 'PlayGames', methods: ['authenticate', 'status', 'identity', 'requestReview', 'unlockAchievements', 'showAchievements'].map((name) => ({ name, rtype: 'promise' })) });
   }
   const PGP = platform === 'android' ? C.registerPlugin('PlayGames') : null;
 
@@ -327,5 +327,23 @@
         authed(r);
       })
       .catch(() => {});
+  }
+
+  // ---- Achievements (Game Center / Google Play Games) --------------------------
+  // The store achievements mirror the in-game Awards (ACH in index.html, store/achievements.json).
+  // Each is unlocked when earned, and everything already earned is re-sent whenever the player signs in.
+  // Play Games ids come from Play Console (scripts/play-achievements.mjs prints this map).
+  const PG_ACH = {'h20':'CgkI9Oaj5dAMEAIQEA','h40':'CgkI9Oaj5dAMEAIQFA','h60':'CgkI9Oaj5dAMEAIQAw','h80':'CgkI9Oaj5dAMEAIQFg','h100':'CgkI9Oaj5dAMEAIQBw','v50':'CgkI9Oaj5dAMEAIQDA','v60':'CgkI9Oaj5dAMEAIQCg','v70':'CgkI9Oaj5dAMEAIQFw','v80':'CgkI9Oaj5dAMEAIQBA','v90':'CgkI9Oaj5dAMEAIQCQ','v100':'CgkI9Oaj5dAMEAIQCw','v150':'CgkI9Oaj5dAMEAIQBQ','v200':'CgkI9Oaj5dAMEAIQFQ','v250':'CgkI9Oaj5dAMEAIQEw','v300':'CgkI9Oaj5dAMEAIQDQ','v350':'CgkI9Oaj5dAMEAIQEg','v400':'CgkI9Oaj5dAMEAIQAg','v500':'CgkI9Oaj5dAMEAIQGA','asky':'CgkI9Oaj5dAMEAIQDg','a5':'CgkI9Oaj5dAMEAIQBg','a10':'CgkI9Oaj5dAMEAIQCA','a20':'CgkI9Oaj5dAMEAIQEQ','a35':'CgkI9Oaj5dAMEAIQDw','a50':'CgkI9Oaj5dAMEAIQGQ'};
+  const sendAch = (ids) => {
+    if (!GC.ok || !ids || !ids.length) return;
+    if (GCP) GCP.reportAchievements({ ids: ids.map((id) => 'ss_ach_' + id) }).catch(() => {});
+    else if (PGP) { const pg = ids.map((id) => PG_ACH[id]).filter(Boolean); if (pg.length) PGP.unlockAchievements({ ids: pg }).catch(() => {}); }
+  };
+  const earned = () => { try { return ACH.filter((a) => achHave(a.id)).map((a) => a.id); } catch (_) { return []; } };
+  addEventListener('gc-auth', () => sendAch(earned()));
+  window.nativeAch = (id) => sendAch([id]);
+  if (GCP || PGP) {
+    window.nativeAchName = GCP ? 'Game Center' : 'Google Play Games';
+    window.showNativeAch = () => { const P = GCP || PGP; if (GC.ok) P.showAchievements().catch(() => {}); };
   }
 })();
