@@ -1662,14 +1662,14 @@ function renderSet(){const e=$('setm');if(!e)return;if(!setOpen){e.style.display
  ${SETS.map(a=>`<div class=spr><span>${a[1]} ${a[2]}</span><b id="sv_${a[0]}">${a[7](SET[a[0]])}</b></div><input type=range min=${a[4]} max=${a[5]} step=${a[6]} value=${SET[a[0]]} oninput="setV('${a[0]}',this.value)"><div class=sph2>${a[3]}</div>`).join('')}
  <button class=spb2 onclick="setDef()">Reset view to default</button>
  <div class=spg>${SETT.map(a=>`<button class="tg${SET[a[0]]?' on':''}" onclick="setT('${a[0]}')"><span>${a[1]}</span><b>${a[2]}</b><small>${SET[a[0]]?'On':'Off'}</small></button>`).join('')}</div>
- <div class="spd spwn"><b>What's new in ${PATCH.v}</b><div class=wn>${PATCH.n.map(x=>'<div>• '+x+'</div>').join('')}</div><small>Earlier updates are listed in the App Store / Google Play.</small></div>
+ <div class="spd spwn"><b>What's new in ${PATCH.v}</b><div class=wn>${PATCH.n.map(x=>'<div>• '+x.replace('{GAMES}',window.nativeAchName||'Game Center and Google Play Games (in the phone and tablet apps)')+'</div>').join('')}</div><small>Earlier updates are listed in the App Store / Google Play.</small></div>
  <div class="spd spfb"><b>Feedback</b><button class=sreset onclick="fbOpen()">💬 Send feedback</button><small>Ideas, bugs, anything: it goes straight to the developer.</small></div>
  <div class=spd><b>Data</b><button class=sreset onclick="resetSave()">${rs?'Tap again to confirm — this erases everything':'Reset data'}</button><small>Erases all progress, coins, gems and upgrades. Settings are kept.</small></div>
  <div class=spl><a href="${SITE}terms.html" target=_blank rel=noopener>Terms of Service</a><a href="${SITE}privacy.html" target=_blank rel=noopener>Privacy Policy</a></div>
  <div class=spv>Sling &amp; Slide · Version ${window.APP_VER||'web preview'}</div></div>`}
 /* ---- What's new (Settings): only the latest update; earlier ones are in the store listings ---- */
 const PATCH={v:'1.0.8',n:[
- 'NEW: 24 achievements to earn on Game Center (iPhone and iPad) and Google Play Games (Android), matching every Award in the game. Awards you have already earned unlock straight away when you sign in.',
+ 'NEW: 24 achievements to earn on {GAMES}, matching every Award in the game. Awards you have already earned unlock straight away when you sign in.',
  'Open your achievements from the Awards screen.',
  'Space looks cleaner, with no more gates far below the platforms.',
  'Fixed a bar that could stay stuck at the top of the screen on some Android phones.']};
