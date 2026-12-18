@@ -18,7 +18,7 @@
 html,body{margin:0;height:100%;background:#8fd3ff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;font-family:system-ui,sans-serif}
 canvas{display:block}
 #hud{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 0;display:flex;justify-content:space-between;align-items:flex-start;color:#fff;font-weight:800;font-size:15px;text-shadow:0 2px 0 rgba(0,0,0,.35);pointer-events:none}
-#jb{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);width:74px;height:74px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 35% 25%,#9fe0ff,#2f8cff 70%);color:#fff;font:800 11px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;box-shadow:0 5px 0 #1f5fb8,0 8px 14px rgba(0,0,0,.35);touch-action:none;z-index:4;transition:transform .08s,opacity .15s,filter .15s;-webkit-tap-highlight-color:transparent}#jb span{font-size:26px;line-height:26px}#jb i{font-style:normal;position:absolute;top:-6px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:#ff6a3d;border:2px solid #fff;font-size:12px;line-height:18px;text-align:center}#jb:active{transform:translateY(4px) scale(.93);box-shadow:0 1px 0 #1f5fb8}#jb.off{filter:grayscale(.9) brightness(.8);opacity:.7}
+#jb{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);width:74px;height:74px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 35% 25%,#9fe0ff,#2f8cff 70%);color:#fff;font:800 11px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;box-shadow:0 5px 0 #1f5fb8,0 8px 14px rgba(0,0,0,.35);touch-action:none;z-index:4;transition:transform .08s,opacity .15s,filter .15s;-webkit-tap-highlight-color:transparent}body.lh #jb{left:auto;right:14px}body.lh #rb{left:auto;right:96px}body.lh #spd{right:auto;left:12px}#jb span{font-size:26px;line-height:26px}#jb i{font-style:normal;position:absolute;top:-6px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:#ff6a3d;border:2px solid #fff;font-size:12px;line-height:18px;text-align:center}#jb:active{transform:translateY(4px) scale(.93);box-shadow:0 1px 0 #1f5fb8}#jb.off{filter:grayscale(.9) brightness(.8);opacity:.7}
 #rb{position:fixed;left:96px;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);width:74px;height:74px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 35% 25%,#ffd27a,#ff7a2f 70%);color:#fff;font:800 11px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 5px 0 #b3481a,0 8px 14px rgba(0,0,0,.35);touch-action:none;z-index:4;transition:transform .08s,opacity .15s,filter .15s;-webkit-tap-highlight-color:transparent}#rb span{font-size:26px;line-height:26px}#rb:active{transform:translateY(4px) scale(.93);box-shadow:0 1px 0 #b3481a}#rb.off{filter:grayscale(.9) brightness(.8);opacity:.7}#rb.off:not(.lock){filter:grayscale(.6) brightness(.85);opacity:.8}#rb{overflow:hidden;position:fixed}#rb span,#rb b{position:relative;z-index:2}#rb .fuel{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#ffe27a,#ffb02e);opacity:.9;z-index:1;display:none}#rb .fuel::before{content:'';position:absolute;left:-25%;top:-7px;width:150%;height:14px;border-radius:45%;background:#ffe27a;animation:slosh 1.3s ease-in-out infinite alternate}@keyframes slosh{from{transform:translateX(-9%) rotate(-3deg)}to{transform:translateX(9%) rotate(3deg)}}
 #pts{position:fixed;top:calc(env(safe-area-inset-top,0px) + 36px);left:0;right:0;text-align:center;color:#ffe9a6;font-weight:900;font-size:15px;text-shadow:0 2px 0 rgba(0,0,0,.45);pointer-events:none;display:none}#sp{position:fixed;top:calc(env(safe-area-inset-top,0px) + 92px);left:0;right:0;text-align:center;font-weight:900;font-size:18px;text-shadow:0 2px 0 rgba(0,0,0,.5);pointer-events:none;opacity:0}@keyframes spup{0%{opacity:0;transform:translateY(8px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.1)}30%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
 #lbm .lbcl{width:100%;margin:6px 0 2px;padding:9px 10px;border-radius:12px;background:linear-gradient(#ffd45a,#f0a020);box-shadow:0 3px 0 #b8741a;color:#3a2400;font-weight:900;font-size:12px;line-height:1.3;border:0}#lbm .lbcl b{display:block;font-size:15px}
@@ -310,6 +310,15 @@ canvas{display:block}
 #lbm .qr.bonus{background:rgba(180,92,240,.22)}
 body.inmenu #d,body.inmenu #c{visibility:hidden}
 #setm .wn{font-size:12px;line-height:1.4;margin:6px 0 4px;opacity:.95;text-align:left}#setm .wn div{margin:3px 0}
+#dlm{position:fixed;inset:0;z-index:95;background:rgba(8,18,32,.6);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+#dlm .dlp{width:min(100%,380px);background:linear-gradient(#2e4f74,#22405f);border-radius:20px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.4);padding:16px 14px;text-align:center}
+#dlm h3{margin:0 0 4px;font-size:21px}#dlm p{margin:0 0 12px;opacity:.88;font-size:13px;line-height:1.35}
+#dlm .dlg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+#dlm .dlt{background:rgba(255,255,255,.13);border-radius:12px;padding:7px 2px;font-weight:800;font-size:12px;line-height:1.3}
+#dlm .dlt b{display:block;font-size:16px}#dlm .dlt small{display:block;font-size:10px;opacity:.85;min-height:13px}
+#dlm .dlt.now{background:linear-gradient(#ffd86b,#f3a712);color:#5a3300;box-shadow:0 0 0 3px #fff}#dlm .dlt.got{opacity:.6}#dlm .dlt.got.now{opacity:1}
+#dlm .dlt.big{grid-column:span 2}
+#dlm .dls{border:0;border-radius:14px;padding:12px;width:100%;font:900 17px system-ui,-apple-system,sans-serif;color:#fff;background:linear-gradient(#5fd35f,#2f9e3f);box-shadow:0 4px 0 #1f6b2a}
 #fbm{position:fixed;inset:0;z-index:95;background:rgba(8,18,32,.55);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
 #fbm .fbp{width:min(100%,380px);background:linear-gradient(#2e4f74,#22405f);border-radius:20px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.4);overflow:hidden}
 #fbm .fbh{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 6px;font-size:17px}
@@ -415,7 +424,7 @@ try{Object.assign(save,JSON.parse(localStorage.getItem('vs')||'{}'))}catch(e){}
 const COIN_RATE=.5;
 /* Quests created before the change: halve their unclaimed coin rewards once (x.h marks a quest as already at the new rate). */
 try{for(const L of [save.q&&save.q.dl,save.q&&save.q.wk])if(Array.isArray(L))for(const x of L)if(x&&x.r&&x.r[0]==='c'&&!x.c&&!x.h){x.r[1]=Math.max(5,Math.round(x.r[1]*COIN_RATE/5)*5);x.h=1}}catch(e){}
-if(!save.sk)save.sk={};if(!save.own)save.own={};save.own.chick=save.own.chick||1;save.own.lid=save.own.lid||1;if(!save.char)save.char='chick';if(!save.dev)save.dev='lid';save.pity=save.pity|0;save.npity=save.npity|0;save.dg=save.dg||0;save.st1=!!save.st1;save.jmp=Math.min(2,save.jmp|0);if(save.jmp>(save.sk.d2|0))save.sk.d2=save.jmp;if(save.sk.b4){save.sk.dv=Math.max(save.sk.dv|0,save.sk.b4);delete save.sk.b4}if(!save.ach)save.ach={};save.set=Object.assign({hap:1,zoom:1.8,ch:1.4,sh:1,spd:1,pts:1,bdw:1,gfx:1,sfx:.8,mus:.2,trk:-1,ostm:1,mus3:1,mus2:1},save.set||{});const SET=save.set;if(!SET.zm2){if(SET.zoom===1)SET.zoom=1.25;SET.zm2=1}/* camera starts fully zoomed out (180%); players still on the old 125% default move too */if(!SET.zm3){if(SET.zoom===1.25)SET.zoom=1.8;SET.zm3=1}SET.trk=-1;SET.ostm=1;if(!SET.mus2){SET.mus=.2;SET.mus2=1;SET.mus3=1}
+if(!save.sk)save.sk={};if(!save.own)save.own={};save.own.chick=save.own.chick||1;save.own.lid=save.own.lid||1;if(!save.char)save.char='chick';if(!save.dev)save.dev='lid';save.pity=save.pity|0;save.npity=save.npity|0;save.dg=save.dg||0;save.st1=!!save.st1;save.jmp=Math.min(2,save.jmp|0);if(save.jmp>(save.sk.d2|0))save.sk.d2=save.jmp;if(save.sk.b4){save.sk.dv=Math.max(save.sk.dv|0,save.sk.b4);delete save.sk.b4}if(!save.ach)save.ach={};save.set=Object.assign({hap:1,zoom:1.8,ch:1.4,sh:1,spd:1,pts:1,bdw:1,lh:0,gfx:1,sfx:.8,mus:.2,trk:-1,ostm:1,mus3:1,mus2:1},save.set||{});const SET=save.set;if(!SET.zm2){if(SET.zoom===1)SET.zoom=1.25;SET.zm2=1}/* camera starts fully zoomed out (180%); players still on the old 125% default move too */if(!SET.zm3){if(SET.zoom===1.25)SET.zoom=1.8;SET.zm3=1}SET.trk=-1;SET.ostm=1;if(!SET.mus2){SET.mus=.2;SET.mus2=1;SET.mus3=1}
 /* ---- Haptics: taps and buzzes for key moments. In the app, native.js provides HAPTIC (the phone's haptic engine);
    in a browser navigator.vibrate is used where it exists (Android). Settings → Vibration turns it off.
    tick < light < medium < heavy; success / warning / error; buzz = 3 quick taps; rumble(n) = n heavy hits. */
@@ -967,7 +976,7 @@ function enterSky(){if(sky)return;try{AU.spLoad()}catch(e){}qAdd('cloud',1);clea
  if(!back){save.gems+=5;dmRun+=5;qAdd('dia',5);addXp(12+.5*need(save.lvl));addScore(2500);nudge(3);skBanner('☁ THE CLOUDS','+2,500 pts · +5 💎',2.8)}else skBanner('☁ BACK IN THE CLOUDS',skCont?'Resuming Road '+(skRoadR+1):'Welcome back',2.4);
  skVis=1;
  {const a=ACH.find(x=>x.id==='asky');if(a)achDone(a)}}
-function exitSky(){if(!sky)return;spReset();roF=0;vx=Math.max(vx,22);vy=Math.min(vy,-8);skCl=Math.min(skCl,.35);skFalls++;skRoadR=skRoadN>0?skRoadN-1:-1;skVis=1;fbT=skFalls===1?12:8;fbWarm=-fbT;if(skFalls===1)rkUsed=0;sky=0;skFall=1;skGm=1;skSt=1;SKY_CH.n='The Clouds';
+function exitSky(){if(!sky)return;spLeave();roF=0;vx=Math.max(vx,22);vy=Math.min(vy,-8);skCl=Math.min(skCl,.35);skFalls++;skRoadR=skRoadN>0?skRoadN-1:-1;skVis=1;fbT=skFalls===1?12:8;fbWarm=-fbT;if(skFalls===1)rkUsed=0;sky=0;skFall=1;skGm=1;skSt=1;SKY_CH.n='The Clouds';
  skS.forEach(s=>{if(s.m){S.remove(s.m);s.m.geometry.dispose();s.m=null}});skS.length=0;skLo=0;skI=0;
  for(let i=feats.length-1;i>=0;i--)if(feats[i].sk){freeObj(feats[i].m);feats.splice(i,1)}
  clearX();
@@ -988,6 +997,8 @@ const spStars=(()=>{const G=new THREE.Group(),D=THREE.DoubleSide,n=1400,V=6,pos=
 
  G.visible=false;S.add(G);return G})();
 function spReset(){try{spc=0;spLift=0;spRoadN=0;spCloudN=0;spVis=0;SKY_CH.s=CLOUD_SKY;spStars.visible=false}catch(e){}}
+// Leaving the sky keeps your Space road for the rest of the run, like the clouds keep theirs
+function spLeave(){try{if(spc){spRoadN=Math.max(0,skRoadN-1);skRoadN=spCloudN}spc=0;spLift=0;SKY_CH.s=CLOUD_SKY;spStars.visible=false}catch(e){}}
 function spRoadSwap(){skS.forEach(s=>{if(s.m){S.remove(s.m);s.m.geometry.dispose()}});skS.length=0;skEv.length=0;skLo=0;skI=0;skMod=0;
  for(let i=feats.length-1;i>=0;i--)if(feats[i].sk){freeObj(feats[i].m);feats.splice(i,1)}clearX();nextXd=nextDmD=nextRbD=nextDiD=1e12}
 function enterSpace(){if(!sky||spc)return;spc=1;spLift=0;spCloudN=skRoadN;spRoadSwap();skRoadN=spRoadN;skCont=0;skD0=d+4;skA=y-6;skEnd=skD0;skFall=0;
@@ -1579,7 +1590,7 @@ const SKT=[{n:'Power',i:'⚡',s:[
 {id:'sh',t:0,n:'Shield',i:'🛡️',d:'A bubble absorbs hits with no loss of speed · +1 hit per level · needs every skill below it maxed',m:3,c:5,cs:[5,5,5],r:'d2',all:1,f:()=>'+'+sk('sh')+' shield hit'+(sk('sh')===1?'':'s')}]}];
 const skCostOld=(k,l)=>k.cs?k.cs[l]||k.cs[k.cs.length-1]:Math.ceil(k.c*(1+.4*l)),skCost=(k,l)=>Math.max(1,Math.round(skCostOld(k,l)*.7)),brPts=b=>b.s.reduce((a,k)=>{let t=0;for(let i=0;i<sk(k.id);i++)t+=skCost(k,i);return a+t},0),brOf=id=>SKT.find(b=>b.s.some(k=>k.id===id)),skOf=id=>{for(const b of SKT)for(const k of b.s)if(k.id===id)return k};
 let _lt='',resToast='';
-function showMenu(msg){lastMsg=msg;const m=$('menu');const op=m.querySelector('.panel'),osc=op?op.scrollTop:0,same=_lt===tab;_lt=tab;m.style.display='flex';$('hint').style.display='none';
+function showMenu(msg){lastMsg=msg;dlCheck();const m=$('menu');const op=m.querySelector('.panel'),osc=op?op.scrollTop:0,same=_lt===tab;_lt=tab;m.style.display='flex';$('hint').style.display='none';
  const pips=l=>{const f=l?((l-1)%5)+1:0;return [0,1,2,3,4].map(j=>`<i class="${j<f?'on':''}"></i>`).join('')},g=tab==='garage',nd=need(save.lvl);
  const head=t=>`<div class=ph><div><b>${t}</b><small>Level ${save.lvl+1} · ${Math.floor(save.xp)}/${nd} XP</small></div><button class=pl onclick="play()">PLAY</button></div><div class=xpbar><i style="width:${save.xp/nd*100}%"></i></div>`;
  let body='';
@@ -1654,7 +1665,7 @@ function skDetail(){const k=skSelId&&skOf(skSelId);if(!k)return '<div class=skd>
 function skBuy(id){const k=skOf(id);if(!k)return;const lv=sk(id),c=skCost(k,lv);if(lv>=k.m||skPre(k)||brPts(brOf(id))<TR[k.t]||save.sp<c){fxBad=1;showMenu(lastMsg);return}fxOk=1;save.sp-=c;save.sk[id]=lv+1;persist();showMenu(lastMsg)}
 function toggleSet(){setOpen=!setOpen;rs=0;renderSet();showMenu(lastMsg)}
 const SETS=[['zoom','🔍','Zoom','Closer ◂ ▸ Further',.5,1.8,.02,v=>Math.round(v*100)+'%'],['ch','📷','Camera height','Low ◂ ▸ High',.5,1.8,.02,v=>Math.round(v*100)+'%'],['sh','💥','Screen shake','Off ◂ ▸ Strong',0,1.6,.1,v=>v<.05?'Off':Math.round(v*100)+'%'],['sfx','🔊','Sound effects','Off ◂ ▸ Loud',0,1,.05,v=>v<.03?'Off':Math.round(v*100)+'%'],['mus','🎵','Music','Off ◂ ▸ Loud',0,1,.05,v=>v<.03?'Off':Math.round(v*100)+'%']],
- SETT=[['hap','📳','Vibration'],['spd','⏱️','Speedometer'],['pts','⭐','Score display'],['bdw','❗','Bird warnings'],['gfx','✨','Sharp graphics','Turn off on slower phones']];
+ SETT=[['hap','📳','Vibration'],['spd','⏱️','Speedometer'],['pts','⭐','Score display'],['bdw','❗','Bird warnings'],['lh','✋','Left-handed','Jump and Rocket on the right'],['gfx','✨','Sharp graphics','Turn off on slower phones']];
 function renderSet(){const e=$('setm');if(!e)return;if(!setOpen){e.style.display='none';return}
  e.style.display='block';
  e.innerHTML=`<div class=sph><b>⚙️ Settings</b><button class=spx onclick="toggleSet()">✕</button></div><div class=spb>
@@ -1671,10 +1682,28 @@ function renderSet(){const e=$('setm');if(!e)return;if(!setOpen){e.style.display
 const PATCH={v:'1.0.8',n:[
  'NEW: 24 achievements to earn on {GAMES}, matching every Award in the game. Awards you have already earned unlock straight away when you sign in.',
  'Open your achievements from the Awards screen.',
+ 'NEW: Daily reward! Come back each day for gems: 1, 2, 3, 4, 5, 6, then 10 on day 7, and the loop starts again.',
+ 'NEW: Left-handed mode in Settings moves Jump and Rocket to the right side of the screen.',
+ 'Space now remembers your road: fall back down and climb up again later in the run, and you carry on where you left off.',
  'Space looks cleaner, with no more gates far below the platforms.',
  'Fixed a bar that could stay stuck at the top of the screen on some Android phones.']};
 /* ---- Feedback: a message (and an optional email for a reply) sent to the developer's inbox via the game server ---- */
 const FB_API='https://sling-shop.slingandslide.workers.dev';
+// ---- Daily reward: a 7-day loop (1, 2, 3, 4, 5, 6, then 10 gems), one claim per calendar day ----
+var DL_G=[1,2,3,4,5,6,10];
+function dayNo(){const t=new Date();return Math.floor((t.getTime()-t.getTimezoneOffset()*6e4)/864e5)}
+function dlDue(){return typeof save!=='undefined'&&(save.runs|0)>=1&&(save.dl||{}).d!==dayNo()}
+var dlT=0;
+function dlCheck(){if(window.__noDaily||typeof DL_G==='undefined'||dlT||$('dlm')||!dlDue())return;dlT=setTimeout(()=>{dlT=0;const busy=[...document.querySelectorAll('#lbm,#pick')].some(e=>e.style.display&&e.style.display!=='none');if(st==='menu'&&!setOpen&&!busy&&!$('fbm')&&!$('dlm')&&dlDue())dlOpen();else if(st==='menu'&&dlDue())dlCheck()},700)}
+function dlRender(done){const o=$('dlm');if(!o)return;const D=save.dl||{},i=done?((D.i|0)+6)%7:(D.i|0)%7;
+ o.innerHTML=`<div class=dlp><h3>🎁 Daily reward</h3><p>${done?'Come back tomorrow for Day '+((i+1)%7+1)+'!':'Play every day for bigger rewards. Day 7 pays 10 💎, then it starts again.'}</p><div class=dlg>${DL_G.map((g,j)=>`<div class="dlt${j===i?(done?' got now':' now'):j<i?' got':''}${j===6?' big':''}">Day ${j+1}<b>💎 ${g}</b><small>${j<i||(done&&j===i)?'✓ Claimed':j===i?'Today':''}</small></div>`).join('')}</div><button class=dls id=dls>${done?'Back to the game':'Claim +'+DL_G[i]+' 💎'}</button></div>`;
+ $('dls').onclick=done?dlClose:dlClaim}
+function dlOpen(){if($('dlm'))return;const o=document.createElement('div');o.id='dlm';
+ const eat=e=>e.stopPropagation();['pointerdown','pointermove','pointerup','touchstart','touchmove','touchend','keydown','keyup','wheel'].forEach(t=>o.addEventListener(t,eat));
+ document.body.appendChild(o);dlRender(0)}
+function dlClaim(){if(!dlDue()){dlRender(1);return}const i=((save.dl||{}).i|0)%7,g=DL_G[i];save.gems+=g;save.dl={d:dayNo(),i:(i+1)%7};persist();
+ try{AU.sfx('ring');hap('success');confetti(140,'both')}catch(e){}dlRender(1);showMenu(lastMsg)}
+function dlClose(){const o=$('dlm');if(o)o.remove()}
 function fbOpen(){if($('fbm'))return;const o=document.createElement('div');o.id='fbm';
  o.innerHTML=`<div class=fbp><div class=fbh><b>💬 Send feedback</b><button class=fbx aria-label=Close>✕</button></div><div class=fbb><textarea id=fbt maxlength=2000 placeholder="What do you love? What should change? Found a bug?"></textarea><input id=fbe type=email maxlength=120 placeholder="Your email (optional, if you'd like a reply)" autocomplete=email><div class=fbn id=fbn></div><button class=fbs id=fbs>Send</button></div></div>`;
  const eat=e=>e.stopPropagation();['pointerdown','pointermove','pointerup','touchstart','touchmove','touchend','keydown','keyup','wheel'].forEach(t=>o.addEventListener(t,eat));
@@ -1687,7 +1716,9 @@ async function fbSend(){const t=$('fbt'),b=$('fbs'),n=$('fbn');if(!t||!b)return;
  if(ok){hap('success');AU.sfx('ach');const p=$('fbm').querySelector('.fbb');p.innerHTML='<div class=fbty>🙏<b>Thank you!</b>Your feedback has been sent. It really helps make Sling &amp; Slide better.</div><button class=fbs onclick="fbClose()">Close</button>'}
  else{n.textContent='Couldn\u2019t send right now. Check your connection and try again.';b.disabled=false;b.textContent='Send'}}
 function setV(k,v){SET[k]=+v;const a=SETS.find(x=>x[0]===k),l=$('sv_'+k);if(l&&a)l.textContent=a[7](SET[k]);persist();AU.vol();if(k==='sfx')AU.sfx('star')}
-function setT(k){SET[k]=SET[k]?0:1;if(k==='hap'&&SET.hap)hap('medium');if(k==='gfx'){R.setPixelRatio(SET.gfx?Math.min(devicePixelRatio*(window.__uiS||1),2.6):1);R.setSize(innerWidth,innerHeight)}persist();renderSet()}
+function setT(k){SET[k]=SET[k]?0:1;if(k==='lh')applyLH();if(k==='hap'&&SET.hap)hap('medium');if(k==='gfx'){R.setPixelRatio(SET.gfx?Math.min(devicePixelRatio*(window.__uiS||1),2.6):1);R.setSize(innerWidth,innerHeight)}persist();renderSet()}
+function applyLH(){try{document.body.classList.toggle('lh',!!SET.lh)}catch(e){}}/* Settings › Left-handed: Jump and Rocket move to the right, the speedometer to the left */
+addEventListener('DOMContentLoaded',applyLH);applyLH();
 function setTrk(i){SET.trk=i;persist();AU.track(i);if((SET.mus??.5)<.05){SET.mus=.5;AU.vol()}renderSet()}
 function setDef(){Object.assign(SET,{zoom:1.8,ch:1.4,sh:1});persist();renderSet()}
 function resetSave(){if(!rs){rs=1;renderSet();return}save={coins:0,gems:0,sl:0,gl:0,inc:0,ck:0,ld:0,best:0,xp:0,lvl:0,sp:0,sk:{},runs:0,tot:0,char:'chick',dev:'lid',own:{chick:1,lid:1},pity:0,npity:0,ach:{},set:SET};persist();dress();rs=0;setOpen=0;renderSet();showMenu('Progress reset')}
