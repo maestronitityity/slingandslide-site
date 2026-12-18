@@ -1229,7 +1229,7 @@ let rkT=0,rkUsed=0,rkG=null,rkV=100,rkP=[],rkC=1,rkMax=3.2,rkLast=0;
 const rkLv=()=>sk('d1');
 function rbUpdate(){const b=$('rb');if(!b)return;const show=(st==='run'||st==='pick'||st==='count'),lk=rkLv()<1,now=performance.now(),dt=(tutPz||gPause)&&st==='run'?0:Math.min(.1,(now-rkLast)/1000);rkLast=now;
  if(!lk&&rkUsed&&rkT<=0&&st==='run'){rkC+=dt/66;if(rkC>=1){rkC=1;rkUsed=0;scorePop('🚀 ROCKET READY','#ffb347');AU.sfx('ready')}}
- b.style.display=show?'flex':'none';if(show){b.style.left='96px';b.classList.toggle('off',lk||!!rkUsed||st!=='run'||skFall);b.classList.toggle('lock',lk);
+ b.style.display=show?'flex':'none';if(show){b.style.left='';/* position comes from CSS (moves right in left-handed mode) */b.classList.toggle('off',lk||!!rkUsed||st!=='run'||skFall);b.classList.toggle('lock',lk);
   const fu=b.querySelector('.fuel'),lv=rkT>0?rkT/rkMax:rkUsed?rkC:0;if(fu){fu.style.height=(lv*100)+'%';fu.style.display=lv>0.001?'block':'none'}
   b.querySelector('b').textContent=lk?'ROCKET':rkT>0?'BURN':rkUsed?Math.floor(rkC*100)+'%':'ROCKET'}}
 function rkDetach(){if(rkG){rider.remove(rkG);rkG=null}}
