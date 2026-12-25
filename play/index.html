@@ -337,7 +337,7 @@ body.inmenu #menu .side{top:calc(env(safe-area-inset-top,0px) + 40px)!important}
 #menu .setp{top:calc(env(safe-area-inset-top,0px) + 56px)!important;right:88px}
 #menu .rtoast{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 54px);transform:translateX(-50%);max-width:calc(100% - 190px);padding:7px 14px;border-radius:14px;background:rgba(20,35,50,.78);color:#fff;font-weight:900;font-size:13px;line-height:1.25;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.35);pointer-events:none;animation:rtoast 4s ease-out forwards}
 @keyframes rtoast{0%{opacity:0;transform:translate(-50%,-10px) scale(.9)}8%{opacity:1;transform:translate(-50%,0) scale(1.04)}14%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-6px)}}
-#skf{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;background:radial-gradient(circle at 50% 55%,#fff 0,#e9f6ff 45%,rgba(190,225,255,.85) 100%)}#skb{position:fixed;left:50%;top:20%;translate:-50% 0;text-align:center;font-weight:900;font-size:min(30px,6.4vw);color:#fff;text-shadow:0 0 16px #6fc3ff,0 4px 0 rgba(0,0,0,.4);display:none;pointer-events:none;z-index:7;white-space:nowrap}#skb small{display:block;font-size:14px;color:#dff3ff;margin-top:2px}
+#hzw{position:fixed;inset:0;pointer-events:none;z-index:5}#hzw i{position:absolute;display:none;width:92px;height:52px;filter:drop-shadow(0 0 9px rgba(255,50,30,.95)) drop-shadow(0 3px 0 rgba(0,0,0,.4))}#hzw svg{display:block;width:100%;height:100%}#hzw .l{left:calc(env(safe-area-inset-left,0px) + 8px);top:64%}#hzw .r{right:calc(env(safe-area-inset-right,0px) + 8px);top:64%}#hzw .u{left:50%;margin-left:-26px;top:calc(env(safe-area-inset-top,0px) + 128px);width:52px;height:92px}#skf{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;background:radial-gradient(circle at 50% 55%,#fff 0,#e9f6ff 45%,rgba(190,225,255,.85) 100%)}#skb{position:fixed;left:50%;top:20%;translate:-50% 0;text-align:center;font-weight:900;font-size:min(30px,6.4vw);color:#fff;text-shadow:0 0 16px #6fc3ff,0 4px 0 rgba(0,0,0,.4);display:none;pointer-events:none;z-index:7;white-space:nowrap}#skb small{display:block;font-size:14px;color:#dff3ff;margin-top:2px}
 #setm{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100vw);max-height:62vh;display:none;z-index:14;background:rgba(24,40,58,.97);border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.35);color:#fff;font-family:inherit;pointer-events:auto;display:none;flex-direction:column}
 #setm .sph{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 6px;font-size:18px}#setm .spx{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:50%;width:34px;height:34px;font-size:16px;font-weight:900}
 #setm .spb{overflow-y:auto;padding:4px 16px calc(env(safe-area-inset-bottom,0px) + 16px);max-height:calc(62vh - 56px)}#setm .spn{font-size:12px;opacity:.7;margin-bottom:6px}#setm .spl{display:flex;justify-content:center;gap:22px;margin-top:18px}#setm .spl a{color:#9fd0ff;font-weight:800;font-size:13px;text-decoration:underline}#setm .spv{text-align:center;font-size:11px;opacity:.55;margin-top:8px}
@@ -500,6 +500,13 @@ const AU=(()=>{let C=null,M=null,SG=null,MG=null,NB=null,ok=false,mode='menu',st
    const hn=(w,du)=>[57,61,64].forEach((m,j)=>{tone(mtof(m)*(1+j*.003),du,{type:'sawtooth',vol:.07,lp:2600,when:w,a:.02});tone(mtof(m+12),du,{type:'square',vol:.025,lp:2200,when:w,a:.02})});
    hn(0,.22);hn(.32,.22);hn(.64,.22);hn(1.0,.9);break}
   case 'coins':arp([84,88,91,96,91,96,100],.06,{type:'triangle',vol:.09,dur:.12});break;
+  case 'warn':tone(1046,.09,{type:'square',vol:.07,lp:3200});tone(784,.12,{type:'square',vol:.07,lp:3200,when:.1});break;
+  case 'whoosh':nz(.45,{vol:.28,f:300,to:2600,type:'bandpass',q:.9,a:.12});break;
+  case 'smash':nz(.5,{vol:.42,f:1800,to:120});tone(140,.4,{type:'sawtooth',vol:.16,to:40,lp:700});break;
+  case 'ufo':for(let i=0;i<6;i++)tone(i%2?520:680,.16,{type:'sine',vol:.07,to:i%2?680:520,when:i*.15,a:.03});tone(110,1,{type:'triangle',vol:.06,a:.2});break;
+  case 'lock':for(let i=0;i<4;i++)tone(1568,.05,{type:'square',vol:.06,lp:4200,when:i*.13});break;
+  case 'laser':tone(2200,.28,{type:'sawtooth',vol:.11,to:180,lp:5200});tone(1100,.22,{type:'square',vol:.05,to:90,lp:3000,when:.02});nz(.18,{vol:.12,f:6000,type:'highpass'});break;
+  case 'zap':tone(900,.5,{type:'sawtooth',vol:.12,to:60,lp:2400});nz(.45,{vol:.3,f:3000,to:200});break;
   }}
  // ---- music: selectable tracks (procedural step sequencer) ----
  const TR=[
@@ -889,7 +896,7 @@ function genRoad(k){const SPC=spc,R=Math.random,WL=()=>R()<.2?465:17|(Math.floor
  const w=new Uint16Array(rows.length*7);rows.forEach((r,i)=>r.forEach((c,j)=>w[i*7+j]=c));els.push(0);return{n:rows.length,w,el:Float32Array.from(els),th:SPC?-1:th,f:0,e:rows.length,cx:0,cw:LHW}}
 function skRoad(){const a=skEnd,k=skRoadN++,Lv=genRoad(k),SP=spc;skSeg(a,a+30,0,0,LHW,LHW);skSeg(a+30,a+60,0,0,LHW,Lv.cw);skS[skS.length-1].fx=skS[skS.length-2].fx=1;let x=a+60;
  const sub=k===0?'Jump the gaps · weave the platforms':k<3?'Platforms are drifting apart...':k<6?'Springs, ramps & conveyors':k<10?'Launchpads & forks':k===15?'Throw boxes! Follow the arrows':k<15?'The gaps keep growing':'The gaps keep growing';
- skEv.push({d:a+8,f:()=>{SKY_CH.n=(SP?'Space':'The Clouds')+' · Road '+(k+1)}});
+ skEv.push({d:a+8,f:()=>{SKY_CH.n=(SP?'Space':'The Clouds')+' · Road '+(k+1);if(SP)spOn=k}});
  for(let r=Lv.f;r<Lv.e;r+=24){const r1=Math.min(Lv.e,r+24),len=(r1-r)*RL;skS.push({a:x,b:x+len,c0:0,c1:0,w0:LHW,w1:LHW,A:0,L:1,m:null,g:{L:Lv,r0:r,r1}});x+=len}
  skEv.push({d:x-8,f:()=>{if(!SP)save.rd=Math.max(save.rd|0,k+1);const gm=(k+1)%5===0?5:1;save.gems+=gm;dmRun+=gm;qAdd('dia',gm);addScore(1500);persist()}});
  {const Rn=Math.random;for(let r=Lv.f;r<Lv.e;r++){const dd=a+60+(r-Lv.f+.5)*RL;for(let ln=0;ln<7;ln++){const wv=Lv.w[r*7+ln];if((wv&15)!==1||(wv&16))continue;const q=Rn()*((wv&32)?.4:1),lx=(ln-3)*LW,by=skH(dd);
@@ -965,7 +972,7 @@ function skyFrame(dt){const t=clock.elapsedTime;
  if(bestG)bestG.visible=!sky&&bestBi-d<130&&d-bestBi<60;
  skFlash=Math.max(0,skFlash-dt*.8);$('skf').style.opacity=skFlash;
  if(skBT>0){skBT-=dt;const e=$('skb');if(skBT<=.32&&!e.dataset.out){e.dataset.out=1;e.style.animation=CEL_OUT}if(skBT<=0){e.style.display='none';if(skBq.length)skShow()}}else if(skBq.length)skShow();
- bg.visible=!sky;cld.visible=!(sky&&spc)}
+ bg.visible=!sky;cld.visible=!(sky&&spc);hzFrame(dt)}
 function skyReset(){spReset();skMy.clear();skS.forEach(s=>{if(s.m){S.remove(s.m);s.m.geometry.dispose()}});skS.length=0;skEv.length=0;skRoadN=0;skGm=1;skSt=1;SKY_CH.n='The Clouds';skVis=0;skFalls=0;skRoadR=-1;skCont=0;clearFb();sky=0;skFall=0;skCl=0;skFlash=0;skBq.length=0;skBT=0;skLo=0;skI=0;
  const f=$('skf'),b=$('skb');if(f)f.style.opacity=0;if(b)b.style.display='none';bg.visible=true;skPl.visible=false;skPuff.forEach(p=>p.g.visible=false);shd.visible=true;cols.forEach(c=>c.m.visible=true);Object.values(gates).forEach(g=>g.visible=true)}
 function enterSky(){if(sky)return;try{AU.spLoad()}catch(e){}qAdd('cloud',1);clearBirds();if(skVis)skReN++;sky=1;AU.sfx('sky');const back=skVis;skCont=skVis&&skRoadR>=0;skD0=d+4;skA=y-6;lv=0;px=Math.max(-7,Math.min(7,px));skS.length=0;skEv.length=0;skRoadN=skCont?skRoadR:0;clearFb();skGm=1;skSt=1;SKY_CH.n='The Clouds';skEnd=skD0;skMod=0;skI=0;skLo=0;skFall=0;if(y>skA+1)gr=false;
@@ -986,7 +993,8 @@ function exitSky(){if(!sky)return;spLeave();roF=0;vx=Math.max(vx,22);vy=Math.min
 // ================= SPACE: above the clouds from 200 m =================
 // A Space Launcher (violet pad at the end of every second cloud road) lifts you up; at 200 m you enter Space:
 // low gravity, thinner platforms, longer gaps, a starry sky and its own song. Falling off drops you back into the clouds.
-const SPACE_H=200,SPACE_G=.45,SPACE_PAD_EVERY=5,SPACE_SKY=0x010208,CLOUD_SKY=0x5fb4f7;let spc=0,spLift=0,spRoadN=0,spCloudN=0,spVis=0;
+// Gravity there is 55% of the clouds' (was 45%) and jumps are 10% weaker, so upgrades (Featherlight, Feather Wings, Rocket) matter.
+const SPACE_J=.9,SPACE_H=200,SPACE_G=.55,SPACE_PAD_EVERY=5,SPACE_SKY=0x010208,CLOUD_SKY=0x5fb4f7;let spc=0,spLift=0,spRoadN=0,spCloudN=0,spVis=0;
 /* Space sky: ~1,400 tiny stars (a few tinted). It travels with the camera. Only materials the game already pre-compiles (no stutter). */
 const spStars=(()=>{const G=new THREE.Group(),D=THREE.DoubleSide,n=1400,V=6,pos=new Float32Array(n*V*3),col=new Float32Array(n*V*3),T=[[1,1,1],[1,1,1],[1,1,1],[.75,.85,1],[1,.85,.7],[.9,.75,1]];
  for(let i=0;i<n;i++){const u=Math.random()*1.9-.9,a=Math.random()*6.2832,r=Math.sqrt(1-u*u),R0=285,x=r*Math.cos(a)*R0,y=u*R0*.95+40,z=r*Math.sin(a)*R0,s=.3+Math.pow(Math.random(),3)*1.1,b=.45+Math.random()*.55,t=T[Math.random()*T.length|0];
@@ -996,18 +1004,20 @@ const spStars=(()=>{const G=new THREE.Group(),D=THREE.DoubleSide,n=1400,V=6,pos=
 
 
  G.visible=false;S.add(G);return G})();
-function spReset(){try{spc=0;spLift=0;spRoadN=0;spCloudN=0;spVis=0;SKY_CH.s=CLOUD_SKY;spStars.visible=false}catch(e){}}
+function spReset(){try{spc=0;spLift=0;spRoadN=0;spCloudN=0;spVis=0;SKY_CH.s=CLOUD_SKY;spStars.visible=false;spOn=-1;hzSeen=0;hzClear(1)}catch(e){}}
 // Leaving the sky keeps your Space road for the rest of the run, like the clouds keep theirs
-function spLeave(){try{if(spc){spRoadN=Math.max(0,skRoadN-1);skRoadN=spCloudN}spc=0;spLift=0;SKY_CH.s=CLOUD_SKY;spStars.visible=false}catch(e){}}
+function spLeave(){try{if(spc){spRoadN=Math.max(0,skRoadN-1);skRoadN=spCloudN}spc=0;spLift=0;SKY_CH.s=CLOUD_SKY;spStars.visible=false;spOn=-1;hzClear(1)}catch(e){}}
 function spRoadSwap(){skS.forEach(s=>{if(s.m){S.remove(s.m);s.m.geometry.dispose()}});skS.length=0;skEv.length=0;skLo=0;skI=0;skMod=0;
  for(let i=feats.length-1;i>=0;i--)if(feats[i].sk){freeObj(feats[i].m);feats.splice(i,1)}clearX();nextXd=nextDmD=nextRbD=nextDiD=1e12}
-function enterSpace(){if(!sky||spc)return;spc=1;spLift=0;spCloudN=skRoadN;spRoadSwap();skRoadN=spRoadN;skCont=0;skD0=d+4;skA=y-6;skEnd=skD0;skFall=0;
+function enterSpace(){if(!sky||spc)return;spc=1;spLift=0;spOn=-1;hzClear(1);spCloudN=skRoadN;spRoadSwap();skRoadN=spRoadN;skCont=0;skD0=d+4;skA=y-6;skEnd=skD0;skFall=0;
  skGm=SPACE_G;skSt=1;SKY_CH.n='Space';SKY_CH.s=SPACE_SKY;gr=false;vy=Math.min(vy,6);lv=0;px=Math.max(-7,Math.min(7,px));skMore(d+270);
  skFlash=1;shake=Math.max(shake,.5);confetti(120,'both');AU.sfx('sky');hap('success');
  if(!spVis){spVis=1;addXp(20+.5*need(save.lvl));addScore(5000);nudge(3);skBanner('🌌 SPACE','+5,000 pts · low gravity · mind the gaps',3)}else skBanner('🌌 BACK IN SPACE',spRoadN?'Resuming Road '+(spRoadN+1):'Low gravity',2.4)}
-function spaceFall(){if(!spc)return;spRoadN=Math.max(0,skRoadN-1);spc=0;spLift=0;lv=0;px=Math.max(-7,Math.min(7,px));spRoadSwap();skRoadN=spCloudN;skCont=1;skD0=d-30;skA=y-45;skEnd=skD0;vx=Math.max(vx,30);/* the cloud road starts behind you, so you always land on it */
- skGm=1;skSt=1;SKY_CH.n='The Clouds';SKY_CH.s=CLOUD_SKY;skMore(d+270);skFlash=.6;shake=Math.max(shake,.3);AU.sfx('angered');hap('warning');
- skBanner('☁ FELL BACK TO THE CLOUDS','climb back up to 200 m',2.4)}
+/* why: the banner for a hit (asteroid, meteor, UFO); none for falling off */
+function spaceFall(why){if(!spc)return;spRoadN=Math.max(0,skRoadN-1);spc=0;spLift=0;lv=0;spOn=-1;hzClear();px=Math.max(-7,Math.min(7,px));spRoadSwap();skRoadN=spCloudN;skCont=1;skD0=d-30;skA=y-45;skEnd=skD0;vx=Math.max(vx,30);/* the cloud road starts behind you, so you always land on it */
+ {const L=Math.max(120,vx*2.2);skSeg(skEnd,skEnd+L,0,0,11,11);skS[skS.length-1].fx=1;skEnd+=L}/* ...on a wide landing deck, long enough at any speed */
+ skGm=1;skSt=1;SKY_CH.n='The Clouds';SKY_CH.s=CLOUD_SKY;skMore(d+270);skFlash=.6;shake=Math.max(shake,.3);if(!why)AU.sfx('angered');hap('warning');
+ skBanner(why||'☁ FELL BACK TO THE CLOUDS',why?'back to the clouds · climb to 200 m':'climb back up to 200 m',2.4)}
 // The lift: once a Space Launcher fires, you rise steadily until you reach Space
 function spaceStep(dt){if(spc||!sky)return;if(spLift>0){spLift+=dt;gr=false;airT=0;vy=Math.max(vy,48);if(spLift>6)spLift=0}
  if(!gr&&SPACE_CH_H()>=SPACE_H)enterSpace()}
@@ -1019,9 +1029,12 @@ function cloudCheck(){if(sky||gr)return;const hh=y-Ht(d);if(hh>=CLOUD_H&&!clouds
  if(skFall||!cloudsOpen())return;{const ez=(skFalls===1?28:0)-14*skReN;if(hh>=CLOUD_H-ez&&(Math.hypot(vx,vy)>=CLOUD_V*(ez>0?.75:1)||hh>=CLOUD_H-ez+10))enterSky()}}
 // ---- fireballs: once you've fallen out of The Clouds the snow world fights back ----
 let skVis=0,skRoadR=-1,skCont=0,fbs=[],fbT=3.5,fbWarm=0;
+/* Fireballs start above the highest you can fly without breaking back into The Clouds (that line rises 14 m every time
+   you go back up), and above you, so you can never sail over them. Higher starts fall a little longer. */
+const fbTop=()=>Math.max(95,CLOUD_H-((skFalls===1?28:0)-14*skReN)+26);
 const fbG=new THREE.IcosahedronGeometry(2.1,0),fbMc=new THREE.MeshBasicMaterial({color:0xff6a1a}),fbMg=new THREE.MeshBasicMaterial({color:0xff9a2a,transparent:true,opacity:.42}),fbMs=new THREE.MeshBasicMaterial({color:0xff2a10,transparent:true,opacity:.55,side:THREE.DoubleSide}),fbDisc=new THREE.CircleGeometry(1,20),fbTail=new THREE.ConeGeometry(2.2,10,7);
 function clearFb(){for(const f of fbs){S.remove(f.g);S.remove(f.sh)}fbs.length=0}
-function fbSpawn(){const R=Math.random,sp=Math.max(25,gr?v:vx),T=1.4+R()*1.2,pd=d+sp*T,LX=7*TWS,cl=z=>Math.max(-LX,Math.min(LX,z)),MS=6.5;
+function fbSpawn(){const R=Math.random,sp=Math.max(25,gr?v:vx),H0=Math.max(fbTop(),y-Hf(d)+22),T=(1.4+R()*1.2)*Math.sqrt(H0/95),pd=d+sp*T,LX=7*TWS,cl=z=>Math.max(-LX,Math.min(LX,z)),MS=6.5;
  const pick=()=>{const m=R();let a,l;
   if(m<.26){a=pd+(R()-.5)*8;l=px+(R()-.5)*7*TWS}
   else if(m<.48){a=pd+(R()-.5)*34;l=(R()*2-1)*LX}
@@ -1034,7 +1047,7 @@ function fbSpawn(){const R=Math.random,sp=Math.max(25,gr?v:vx),T=1.4+R()*1.2,pd=
  if(bg<MS*.8)return false;
  const dt=best[0],lx=best[1],pf=Pf(dt),wx=pf.x+Math.cos(pf.t)*lx,wz=pf.z+Math.sin(pf.t)*lx,gy=Hf(dt);
  const g=new THREE.Group(),a=new THREE.Mesh(fbG,fbMc),b=new THREE.Mesh(fbG,fbMg),c=new THREE.Mesh(fbTail,fbMg);b.scale.setScalar(1.7);c.position.y=6.5;g.add(a,b,c);S.add(g);
- const sh=new THREE.Mesh(fbDisc,fbMs);sh.rotation.x=-Math.PI/2;sh.position.set(wx,gy+.25,wz);S.add(sh);fbs.push({d:dt,lx,wx,wz,gy,t:0,T,g,sh,boom:0});return true}
+ const sh=new THREE.Mesh(fbDisc,fbMs);sh.rotation.x=-Math.PI/2;sh.position.set(wx,gy+.25,wz);S.add(sh);fbs.push({d:dt,lx,wx,wz,gy,t:0,T,H:Math.max(H0,y-gy+22),g,sh,boom:0});return true}
 // ---- fireball death: slow-mo blast + ragdoll, then back to the menu ----
 addEventListener('pointerdown',()=>{if(typeof st!=='undefined'&&st==='dying'&&dyT>.7)dyTap=1},{capture:true});
 let dyT=0,dy0=0,dvx=0,dvy=0,dlv=0,dsp=[0,0,0],drot=[0,0,0],dyObj=[],dyDeb=[],dyTap=0,dyBall=null,dyWhite=null,dyRing=null;
@@ -1065,11 +1078,127 @@ function fbStep(dt){const hot=skVis&&!sky&&!skFall,sh=false;if(hot&&st==='run')f
  if((hot||sh)&&st==='run'&&fbs.length<44){fbT-=dt;if(fbT<=0){if(sh){fbT=Math.max(1.7,4.4-.25*(skRoadN-6))*(.8+.4*Math.random());const n=1+(skRoadN>=12);for(let i=0;i<n;i++)fbSpawn()}
    else{/* Gentler: waves speed up half as fast with cloud-road level, extra meteors at roads 10/20 (was 5/10), severity doubles every 2 falls (was every fall), and each fall warms up from ~1/3 size over 20 s. */const lv=Math.max(1,skRoadR+1),warm=Math.min(1,.35+Math.max(0,fbWarm)/20);fbT=Math.max(.8,2.5-.1*lv)*(.55+.9*Math.random());const n=Math.max(1,Math.round(Math.min(14,(1+(lv>=10)+(lv>=20))*Math.pow(2,Math.max(0,skFalls-1)/2))*warm*(.7+.6*Math.random())));for(let i=0;i<n;i++)fbSpawn()}}}
  for(let i=fbs.length-1;i>=0;i--){const f=fbs[i];f.t+=dt;
-  if(!f.hit&&st==='run'&&!sky){const sp=Math.abs(gr?v:vx),dx=(d-f.d)/(4.1+.04*sp),dz=(px-f.lx)/4.3;if(dx*dx+dz*dz<1){let ok;if(!f.boom){const u=Math.min(1,f.t/f.T);ok=Math.abs(y+.7-(f.gy+.9+95*(1-u*u)))<3.9}else ok=f.boom<.85&&y<f.gy+14;
+  if(!f.hit&&st==='run'&&!sky){const sp=Math.abs(gr?v:vx),dx=(d-f.d)/(4.1+.04*sp),dz=(px-f.lx)/4.3;if(dx*dx+dz*dz<1){let ok;if(!f.boom){/* swept: hits if you're anywhere in the band it fell through since the last step */const u=Math.min(1,f.t/f.T),fy=f.gy+.9+f.H*(1-u*u),py=f.py==null?fy:f.py;ok=y+.7<py+3.9&&y+.7>fy-3.9}else ok=f.boom<.85&&y<f.gy+14;
    if(ok){f.hit=1;shake=Math.max(shake,.5);if(inv>0){}else if(shUse(.4)){}else{shake=.8;confetti(80,'both');scorePop('🔥 FIREBALL HIT','#ff9a5a');fbDie();return}}}}
-  if(!f.boom){const u=Math.min(1,f.t/f.T);f.g.position.set(f.wx,f.gy+.9+95*(1-u*u),f.wz);f.sh.scale.setScalar(.5+2.6*u);
+  if(!f.boom){const u=Math.min(1,f.t/f.T);f.py=f.gy+.9+f.H*(1-u*u);f.g.position.set(f.wx,f.py,f.wz);f.sh.scale.setScalar(.5+2.6*u);
    if(f.t>=f.T){f.boom=.001;f.g.position.set(f.wx,f.gy+1,f.wz);shake=Math.max(shake,.18)}}
   else{f.boom+=dt*2.4;f.g.scale.setScalar(1+f.boom*2.6);f.sh.scale.setScalar(3.1+f.boom*2);if(f.boom>1){S.remove(f.g);S.remove(f.sh);fbs.splice(i,1)}}}}
+// ================= SPACE HAZARDS: asteroids & meteors from Space Road 5, UFOs from Road 10 =================
+// A warning flashes 3 times on the side a rock will come from, then it flies in. Every hazard is placed relative to you
+// (distance ahead, lane, height above the platform), so it arrives just as you get there: jump, drop or steer out of the
+// way. A UFO's crosshair follows you for a bit, stops, then its green laser hits that spot. A hit knocks you out of
+// Space and back down to the clouds (a shield blocks it).
+const HZ_R=4,HZ_U=9,HZ_TW=1.2,HZ_AIM=1.9,HZ_LOCK=.65,HZ_GAP=1.8;/* Space Road 5 / Road 10 (0-based); warning time; crosshair follow and lock times; least time between two hazards reaching you */
+let spOn=-1,hzClk=0,hzT=-1,hzUT=-1,hzSeen=0,hzU=null,hzA=null,hzWs='';const hzR=[],hzX=[];
+const hzV=new THREE.Vector3(),hzV2=new THREE.Vector3(),hzUPv=new THREE.Vector3(0,1,0);
+/* shared shapes and materials (only kinds the game already pre-compiles, so nothing stutters), made on first use */
+function hzAssets(){if(hzA)return hzA;const D=THREE.DoubleSide,AD=THREE.AdditiveBlending,B=o=>new THREE.MeshBasicMaterial(o),L=o=>new THREE.MeshLambertMaterial(o);
+ const rock=new THREE.IcosahedronGeometry(1,1),p=rock.attributes.position,col=new Float32Array(p.count*3);
+ for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=.86+.08*Math.sin(x*4.1+1.3)+.07*Math.sin(y*5.3+.4)+.06*Math.sin(z*6.7+2.2)+.05*Math.sin((x+y-z)*7.9);p.setXYZ(i,x*k,y*k,z*k)}
+ for(let f=0;f<p.count/3;f++){const q=Math.abs(Math.sin(f*12.9898)*43758.5453)%1,b=q<.2?.55:.78+.22*q;for(let j=0;j<3;j++)col.set([.62*b,.55*b,.48*b],(f*3+j)*3)}
+ rock.setAttribute('color',new THREE.BufferAttribute(col,3));rock.computeVertexNormals();
+ const cv=document.createElement('canvas');cv.width=cv.height=256;const c=cv.getContext('2d'),ring=(w,s)=>{c.strokeStyle=s;c.lineWidth=w;for(let i=0;i<4;i++){c.beginPath();c.arc(128,128,92,i*Math.PI/2+.34,(i+1)*Math.PI/2-.34);c.stroke()}
+  for(const q of[[128,14,128,62],[128,194,128,242],[14,128,62,128],[194,128,242,128]]){c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[2],q[3]);c.stroke()}};
+ c.lineCap='round';ring(26,'rgba(0,0,0,.45)');ring(13,'#fff');c.fillStyle='rgba(0,0,0,.45)';c.beginPath();c.arc(128,128,17,0,6.2832);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(128,128,10,0,6.2832);c.fill();
+ const tex=new THREE.CanvasTexture(cv);try{R.initTexture(tex)}catch(e){}
+ hzA={rock,rockM:L({vertexColors:true,flatShading:true,side:D}),bitM:B({color:0x8d8378}),sparkM:B({color:0x8dff8a}),
+  hull:new THREE.SphereGeometry(1,22,10),hullM:L({color:0xc3cad8,flatShading:true}),rim:new THREE.TorusGeometry(3.2,.32,6,28),rimM:L({color:0x7b61ff,flatShading:true}),
+  dome:new THREE.SphereGeometry(1.5,16,8,0,Math.PI*2,0,Math.PI/2),domeM:B({color:0x9ff3ff,transparent:true,opacity:.5,depthWrite:false}),head:new THREE.SphereGeometry(.6,12,10),headM:B({color:0x7dff7a}),eye:new THREE.SphereGeometry(.15,8,6),eyeM:B({color:0x0c1018}),
+  lamp:new THREE.SphereGeometry(.25,8,6),lampA:B({color:0xffe14d}),lampB:B({color:0x5ff0ff}),disc:new THREE.CircleGeometry(1.7,22),glowM:B({color:0x39ff6a,transparent:true,opacity:0,side:D,depthWrite:false,blending:AD}),
+  beam:new THREE.CylinderGeometry(1,1,1,10,1,true),beamC:B({color:0xa8ffa8}),beamG:B({color:0x2bff52,transparent:true,opacity:.6,depthWrite:false}),
+  metC:B({color:0xffc04d}),metG:B({color:0xff6a1a,transparent:true,opacity:.5,depthWrite:false,blending:AD}),metT:B({color:0xff8a2a,transparent:true,opacity:.42,depthWrite:false,blending:AD}),
+  ball:new THREE.SphereGeometry(1,12,8),flashM:B({color:0xffffff,transparent:true,opacity:.9,depthWrite:false,blending:AD}),
+  chM:new THREE.SpriteMaterial({map:tex,color:0xffa21a,transparent:true,depthTest:false,depthWrite:false})};
+ return hzA}
+/* track position (distance dd, lane offset l, height h above the platform) to world, into o */
+function hzW(dd,l,h,o){const p=Pf(dd),x=p.x,z=p.z,t=p.t;return o.set(x+Math.cos(t)*l,skH(dd)+h,z+Math.sin(t)*l)}
+/* lane offset of the platform at dd nearest to x0: x0 itself if you're on that lane (or there's only a gap) */
+function hzLane(dd,x0){const k0=skI;let best=x0,bd=1e9;try{const s=skAt(dd);if(s&&s.g)for(let ln=0;ln<7;ln++){const lx=(ln-3)*LW;if(skTl(s,dd,lx)&15){const e=Math.abs(lx-x0);if(e<bd){bd=e;best=lx}}}}catch(e){}skI=k0;return bd<=LW*.5||bd>=1e9?x0:best}
+function hzDeck(dd,x){const k0=skI;let r=false;try{r=onDeck(dd,x)}catch(e){}skI=k0;return r}
+/* where a rock is at time tau (seconds after it reaches you): [distance ahead of you, lane offset, height above the platform] */
+function hzP(r,tau){return[-(r.vr+r.VD)*tau,r.lP+r.vl*tau,r.hP-r.VH*tau]}
+function hzRock(kk){const Rn=Math.random,rd=spOn,sp=Math.max(30,gr?v:vx),k=kk||(Rn()<.45?'m':'a'),TF=k==='m'?1.1:Math.max(.95,1.25-.015*(rd-HZ_R)),tc=hzClk+HZ_TW+TF;
+ for(const r of hzR)if(Math.abs(r.tc-tc)<HZ_GAP)return false;/* never two at once: time to land and jump again */
+ if(hzU&&hzU.fT&&Math.abs(hzU.fT-tc)<HZ_GAP)return false;/* ...or on top of a UFO shot */
+ const A=hzAssets(),g=new THREE.Group(),s=Rn()<.5?-1:1,lP=hzLane(d+sp*(HZ_TW+TF),px);let r;
+ if(k==='a'){/* asteroid: rolls across the platforms from the left or right, starting just off screen */const rr=1.35+Rn()*.4,TV=1.05,VL=Math.min(60,Math.max(14,((sp+10)*TV+9)*Math.tan(cam.fov*Math.PI/360)*cam.aspect/TV)),m=new THREE.Mesh(A.rock,A.rockM);m.scale.setScalar(rr);m.rotation.set(Rn()*6,Rn()*6,Rn()*6);g.add(m);
+  r={vl:-s*VL,VD:10,VH:1.6,hP:rr+.2,r:rr,m,ax:new THREE.Vector3(Rn()-.5,Rn()-.5,Rn()-.5).normalize(),sw:2.5+Rn()*3}}
+ else{/* meteor: streaks down from above, ahead of you, and smashes into the platform */const rr=1.1+Rn()*.3,core=new THREE.Mesh(fbG,A.metC),glow=new THREE.Mesh(fbG,A.metG),tail=new THREE.Mesh(fbTail,A.metT);core.scale.setScalar(rr/2.1*.9);glow.scale.setScalar(rr/2.1*1.55);tail.scale.set(.5,.95,.5);tail.position.y=4.4;g.add(core,glow,tail);
+  r={vl:-s*(2+Rn()*5),VD:26+Rn()*8,VH:38+Rn()*6,hP:.8,r:rr}}
+ Object.assign(r,{k,s,t0:hzClk,tc,TF,vr:sp,lP,g,fl:0,wh:0,hit:0,boom:0,gone:0});g.visible=false;S.add(g);hzR.push(r);return true}
+function hzUfo(){const A=hzAssets(),g=new THREE.Group(),sp=new THREE.Group(),Rn=Math.random;
+ const hull=new THREE.Mesh(A.hull,A.hullM);hull.scale.set(3.3,.85,3.3);const rim=new THREE.Mesh(A.rim,A.rimM);rim.rotation.x=Math.PI/2;sp.add(hull,rim);
+ for(let i=0;i<10;i++){const a=i/10*Math.PI*2,m=new THREE.Mesh(A.lamp,i%2?A.lampB:A.lampA);m.position.set(Math.cos(a)*3.2,-.1,Math.sin(a)*3.2);sp.add(m)}
+ const dome=new THREE.Mesh(A.dome,A.domeM);dome.position.y=.5;const head=new THREE.Mesh(A.head,A.headM);head.position.y=.95;const e1=new THREE.Mesh(A.eye,A.eyeM),e2=new THREE.Mesh(A.eye,A.eyeM);e1.position.set(-.22,1.05,.5);e2.position.set(.22,1.05,.5);
+ const gm=A.glowM.clone(),gl=new THREE.Mesh(A.disc,gm);gl.rotation.x=Math.PI/2;gl.position.y=-.8;g.add(sp,dome,head,e1,e2,gl);
+ const bm=A.beamG.clone(),beam=new THREE.Group(),bc=new THREE.Mesh(A.beam,A.beamC),bg=new THREE.Mesh(A.beam,bm);beam.add(bc,bg);beam.visible=false;
+ const ch=new THREE.Sprite(A.chM.clone());ch.visible=false;ch.renderOrder=20;S.add(g,beam,ch);
+ hzU={ph:'in',t:0,n:1+(spOn>=HZ_U+3)+(spOn>=HZ_U+7),s:Rn()<.5?-1:1,g,sp,gm,beam,bc,bg,bm,ch,uL:px,cx:px,ch2:0,fT:0,hit:0};AU.sfx('ufo');hap('warning')}
+function hzDrop(r){S.remove(r.g)}
+function hzUDrop(u){S.remove(u.g);S.remove(u.beam);S.remove(u.ch);u.gm.dispose();u.bm.dispose();u.ch.material.dispose()}
+function hzXDrop(p){S.remove(p.m);if(p.fm)p.fm.dispose()}
+/* fx: also remove the sparks (left alone when you're knocked out, so the hit can be seen) */
+function hzClear(fx){for(const r of hzR)hzDrop(r);hzR.length=0;if(hzU){hzUDrop(hzU);hzU=null}if(fx){for(const p of hzX)hzXDrop(p);hzX.length=0}hzT=-1;hzUT=-1;try{hzWarn(0,0,0)}catch(e){}}
+/* sparks and a flash: kind 0 rock, 1 fire, 2 laser */
+function hzBurst(x,y,z,kind,n,big){const A=hzAssets(),Rn=Math.random;
+ for(let i=0;i<n;i++){const m=new THREE.Mesh(dyDG,kind===2?A.sparkM:kind===1?dyDM[i%2]:i%3?A.bitM:dyDM[2]),a=Rn()*6.28,e=Rn()*1.2-.2,s=(6+Rn()*12)*big/2.5;m.position.set(x,y,z);m.scale.setScalar(.6+Rn()*.8);S.add(m);hzX.push({m,vx:Math.cos(a)*Math.cos(e)*s,vy:Math.sin(e)*s+3,vz:Math.sin(a)*Math.cos(e)*s,l:.7+Rn()*.4,L:1.1})}
+ const fm=A.flashM.clone();fm.color.setHex(kind===2?0x7dff8a:kind===1?0xffa040:0xffe2b0);const f=new THREE.Mesh(A.ball,fm);f.position.set(x,y,z);S.add(f);hzX.push({m:f,fm,big,l:.35,L:.35})}
+/* 0: nothing (invincible), 1: blocked by a shield, 2: knocked out of Space */
+function hzHit(k,wx,wy,wz){if(inv>0)return 0;if(shUse(.5)){hzBurst(wx,wy,wz,k==='u'?2:0,10,1.8);return 1}
+ hzBurst(wx,wy,wz,k==='u'?2:k==='m'?1:0,22,3.2);shake=Math.max(shake,1.1);hap('error');AU.sfx(k==='u'?'zap':'crash');
+ gr=false;airT=0;roF=0;spaceFall(k==='u'?'👽 ZAPPED BY A UFO!':k==='m'?'☄️ METEOR HIT!':'💥 ASTEROID HIT!');vy=Math.min(vy,-5);lv=(Math.random()<.5?-1:1)*5;return 2}
+function hzStep(dt){if(!(sky&&spc)||st!=='run')return;hzClk+=dt;const rd=spOn,hp=y-skH(d);
+ if(rd>=HZ_R&&hzT<0){hzT=3;if(!(hzSeen&1)){hzSeen|=1;skBanner('☄️ ASTEROID FIELD','watch for warnings · jump to dodge',2.6)}}
+ if(rd>=HZ_U&&hzUT<0){hzUT=4.5;if(!(hzSeen&2)){hzSeen|=2;skBanner('👽 UFO ATTACK!','jump or steer out of the crosshair',2.6)}}
+ if(rd>=HZ_R&&hzT>=0){hzT-=dt;if(hzT<=0)hzT=hzRock()?Math.max(2.6,6.4-.22*(rd-HZ_R))*(hzU?1.4:1)*(.8+.4*Math.random()):.35}
+ if(rd>=HZ_U&&!hzU&&hzUT>=0){hzUT-=dt;if(hzUT<=0)hzUfo()}
+ for(let i=hzR.length-1;i>=0;i--){const r=hzR[i],tau=hzClk-r.tc;
+  {const q=(hzClk-r.t0)/HZ_TW*3,f=Math.floor(q);if(q>=0&&f<3&&f>=r.fl){r.fl=f+1;AU.sfx('warn');hap('tick')}}
+  if(tau<-r.TF)continue;
+  if(r.boom||r.gone){if(hzClk-(r.boom||r.gone)>.6){hzDrop(r);hzR.splice(i,1)}continue}
+  const P=hzP(r,tau);
+  if(!r.wh&&tau>-.32&&Math.abs(P[1]-px)<12){r.wh=1;AU.sfx('whoosh')}
+  if(r.k==='m'&&P[2]<=r.r*.5&&hzDeck(d+P[0],P[1])){r.boom=hzClk;hzW(d+P[0],P[1],.4,hzV);hzBurst(hzV.x,hzV.y,hzV.z,1,14,2.6);AU.sfx('smash');shake=Math.max(shake,.35);
+   if(!r.hit&&Math.hypot(P[0],P[1]-px,.4-(hp+.8))<2.6){r.hit=1;if(hzHit('m',hzV.x,hzV.y,hzV.z)===2)return}continue}
+  if(!r.hit){const R2=r.r*.85+.75,e2=P[0]*P[0]+(P[1]-px)*(P[1]-px)+(P[2]-hp-.8)*(P[2]-hp-.8);if(e2<R2*R2){r.hit=1;hzW(d+P[0],P[1],P[2],hzV);const h=hzHit(r.k,hzV.x,hzV.y,hzV.z);if(h===2)return;if(h===1)r.gone=hzClk}}
+  if(tau>(r.k==='m'?.8:1.3)){hzDrop(r);hzR.splice(i,1)}}
+ if(hzU)hzUStep(dt,hp)}
+function hzUStep(dt,hp){const u=hzU;u.t+=dt;
+ if(u.ph==='in'){if(u.t>=1.3){u.ph='wait';u.t=.3}}
+ else if(u.ph==='wait'){if(u.t>=.9){if(u.n<=0){u.ph='out';u.t=0}else{const fT=hzClk+HZ_AIM+HZ_LOCK;if(hzR.some(r=>Math.abs(r.tc-fT)<HZ_GAP))u.t=.65;else{u.ph='aim';u.t=0;u.fT=fT;u.cx=px;u.ch2=Math.max(0,hp)}}}}
+ else if(u.ph==='aim'){const k=Math.min(1,dt*7);u.cx+=(px-u.cx)*k;u.ch2+=(Math.max(0,hp)-u.ch2)*k;if(u.t>=HZ_AIM){u.ph='lock';u.t=0;AU.sfx('lock');hap('warning')}}
+ else if(u.ph==='lock'){if(u.t>=HZ_LOCK){u.ph='fire';u.t=0;u.hit=0;AU.sfx('laser');shake=Math.max(shake,.25);hzW(d,u.cx,u.ch2+.8,hzV);hzBurst(hzV.x,hzV.y,hzV.z,2,10,1.6)}}
+ else if(u.ph==='fire'){if(!u.hit&&u.t<=.12&&Math.abs(px-u.cx)<1.5&&Math.abs(hp-u.ch2)<1.6){u.hit=1;hzW(d,px,hp+.8,hzV);if(hzHit('u',hzV.x,hzV.y,hzV.z)===2)return}if(u.t>=.32){u.ph='wait';u.t=0;u.n--;u.fT=0}}
+ else if(u.ph==='out'&&u.t>=1.2){hzUDrop(u);hzU=null;hzUT=Math.max(7,14-.5*(spOn-HZ_U))*(.85+.3*Math.random())}}
+/* on-screen warnings: a flashing sign on the side a rock comes from (left, right, or above) */
+function hzWarnEl(){let e=$('hzw');if(e)return e;e=document.createElement('div');e.id='hzw';
+ const tri=(x,y)=>`<path d="M${x} ${y} l21 40 h-42 z" fill="#ff3b30" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><rect x="${x-2.6}" y="${y+12}" width="5.2" height="15" rx="2.6" fill="#fff"/><circle cx="${x}" cy="${y+33}" r="3.2" fill="#fff"/>`,
+  chev=d=>`<path d="${d}" fill="none" stroke="#ffd23d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+ e.innerHTML=`<i class=l><svg viewBox="0 0 92 52">${tri(23,5)}${chev('M53 12 L66 26 L53 40 M68 12 L81 26 L68 40')}</svg></i><i class=r><svg viewBox="0 0 92 52">${tri(69,5)}${chev('M39 12 L26 26 L39 40 M24 12 L11 26 L24 40')}</svg></i><i class=u><svg viewBox="0 0 52 92">${tri(26,5)}${chev('M12 54 L26 67 L40 54 M12 69 L26 82 L40 69')}</svg></i>`;
+ document.body.appendChild(e);return e}
+function hzWarn(l,r,u){const k=''+l+r+u;if(k===hzWs)return;hzWs=k;const c=hzWarnEl().children;c[0].style.display=l?'block':'none';c[1].style.display=r?'block':'none';c[2].style.display=u?'block':'none'}
+function hzFrame(dt){const live=sky&&spc&&(st==='run'||st==='count');let wl=0,wr=0,wu=0;
+ if(live)for(const r of hzR){const q=(hzClk-r.t0)/HZ_TW*3;if(q>=0&&q<3&&q-Math.floor(q)<.62){if(r.k==='m')wu=1;else if(r.s<0)wl=1;else wr=1}}
+ if(hzWs!==''+wl+wr+wu)hzWarn(wl,wr,wu);
+ if(!hzR.length&&!hzU&&!hzX.length)return;
+ for(const r of hzR){const tau=hzClk-r.tc;if(r.boom||r.gone||tau<-r.TF){r.g.visible=false;continue}const P=hzP(r,tau);hzW(d+P[0],P[1],P[2],hzV);r.g.position.copy(hzV);r.g.visible=true;r.g.scale.setScalar(Math.min(1,.25+(tau+r.TF)/.2));
+  if(r.k==='a')r.m.rotateOnAxis(r.ax,r.sw*dt);
+  else{const Q=hzP(r,tau-.05);hzW(d+Q[0],Q[1],Q[2],hzV2).sub(hzV);if(hzV2.lengthSq()>1e-6)r.g.quaternion.setFromUnitVectors(hzUPv,hzV2.normalize())}}
+ if(hzU)hzUFrame(dt);
+ for(let i=hzX.length-1;i>=0;i--){const p=hzX[i];p.l-=dt;if(p.l<=0){hzXDrop(p);hzX.splice(i,1);continue}
+  if(p.fm){const u=1-p.l/p.L;p.m.scale.setScalar(.5+p.big*u);p.fm.opacity=.9*(1-u)}
+  else{p.m.position.x+=p.vx*dt;p.m.position.y+=p.vy*dt;p.m.position.z+=p.vz*dt;p.vy-=14*dt;p.m.rotation.x+=7*dt;p.m.rotation.z+=5*dt;p.m.scale.multiplyScalar(Math.pow(.25,dt))}}}
+function hzUFrame(dt){const u=hzU,A=hzAssets(),T=hzClk;let dd=30+3*Math.sin(T*1.1),h=13+1.2*Math.sin(T*1.7);
+ if(u.ph==='in'){const e=1-Math.pow(1-Math.min(1,u.t/1.3),3);dd=150+(dd-150)*e;h=55+(h-55)*e}
+ else if(u.ph==='out'){const e=Math.pow(Math.min(1,u.t/1.2),2);dd+=(160-dd)*e;h+=(65-h)*e}
+ u.uL+=((px+u.s*5)-u.uL)*Math.min(1,dt*1.5);
+ const th=Pf(d).t;hzW(d+dd,u.uL,h,hzV);u.g.position.copy(hzV);u.g.rotation.set(.12*Math.sin(T*2.3),-th,.1*Math.sin(T*1.9)+(u.ph==='in'?.35*(1-Math.min(1,u.t/1.3))*u.s:0));u.sp.rotation.y+=dt*2.2;
+ {const on=Math.floor(T*4)%2;A.lampA.color.setHex(on?0xffe14d:0x5ff0ff);A.lampB.color.setHex(on?0x5ff0ff:0xffe14d)}
+ u.gm.opacity=u.ph==='lock'?(.25+.6*u.t/HZ_LOCK)*(.75+.25*Math.sin(T*40)):u.ph==='fire'?.95:0;
+ const show=u.ph==='aim'||u.ph==='lock'||(u.ph==='fire'&&u.t<.2),m=u.ch.material;u.ch.visible=show&&(u.ph!=='lock'||Math.floor(u.t*12)%2===0);
+ if(show){hzW(d,u.cx,u.ch2+.85,hzV2);u.ch.position.copy(hzV2);let s=3;if(u.ph==='aim'){m.color.setHex(0xffa21a);m.rotation+=dt*1.6;s=3+.15*Math.sin(T*8)}else if(u.ph==='lock'){m.color.setHex(0xff2626);s=3-.7*Math.min(1,u.t/HZ_LOCK)}else{m.color.setHex(0xb8ffb0);s=2.6}u.ch.scale.set(s,s,1)}
+ u.beam.visible=u.ph==='fire';
+ if(u.beam.visible){hzV.y-=.8;hzW(d,u.cx,u.ch2+.85,hzV2);const len=hzV.distanceTo(hzV2),k=1-u.t/.32*.6;u.beam.position.copy(hzV).add(hzV2).multiplyScalar(.5);hzV2.sub(hzV).normalize();u.beam.quaternion.setFromUnitVectors(hzUPv,hzV2);u.bc.scale.set(.13*k,len,.13*k);u.bg.scale.set(.5*k,len,.5*k);u.bm.opacity=.6*k}}
 // ---- achievements (unlock the shop's Jump and Double Jump) ----
 const ACH=[
  {id:'h20',k:'h',n:'Treetops',m:20,e:'🌲',g:2,t:'Fly 20 m above the ground'},
@@ -1255,7 +1384,7 @@ $('pzb').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation
 /* Jump: upward boost from the ground (g) and in the air (a). For wt seconds after a jump (or until you land) you weigh
    heavy x more, so jumps peak lower and don't float; slingshot flights are unaffected. (Was 15.5 / 13, no extra weight.) */
 const JMP={g:14.5,a:12.2,heavy:1.12,wt:1.4};let jWt=0;
-function doJump(){if(st!=='run'||jl<=0||jcd>0||jmpN()<1)return;AU.sfx('jump',jl<jmpN()?1:0);qAdd('jump',1);jl--;jcd=.18;jWt=JMP.wt;if(gr){const s=slope(d),n=Math.hypot(1,s);vx=v/n;vy=v*s/n+JMP.g;gr=false;airT=0}else{vy=Math.max(vy,0)+JMP.a;airT=0}sq=.5;shake=Math.max(shake,.12);if(!wingG)wingG=mkWings();if(chickG&&wingG.parent!==chickG)chickG.add(wingG);wingT=1;if(typeof padBlob==='function'&&gFx)padBlob(rider.position.x,Hf(d)+.1,rider.position.z,0,0,1.2,.4,rider.rotation)}
+function doJump(){if(st!=='run'||jl<=0||jcd>0||jmpN()<1)return;AU.sfx('jump',jl<jmpN()?1:0);qAdd('jump',1);jl--;jcd=.18;jWt=JMP.wt;{const jk=spc?SPACE_J:1;if(gr){const s=slope(d),n=Math.hypot(1,s);vx=v/n;vy=v*s/n+JMP.g*jk;gr=false;airT=0}else{vy=Math.max(vy,0)+JMP.a*jk;airT=0}}sq=.5;shake=Math.max(shake,.12);if(!wingG)wingG=mkWings();if(chickG&&wingG.parent!==chickG)chickG.add(wingG);wingT=1;if(typeof padBlob==='function'&&gFx)padBlob(rider.position.x,Hf(d)+.1,rider.position.z,0,0,1.2,.4,rider.rotation)}
 function launch(){AU.sfx('launch');hap('heavy');if(pull>=.98)qAdd('maxl',1);jl=jmpN();jcd=0;jWt=0;const s=pwr()*(.4+.6*pull),a=.16;vx=Math.cos(a)*s;vy=Math.sin(a)*s;lv=aim*s*.3;gr=false;airT=0;st='run';d-=pull*4;pull=0;$('hint').style.display='none';if(!(save.tut&&save.tut.rocks))setTimeout(()=>{if(st==='run')tutShow('rocks')},900)}
 // ---- menu / upgrades ----
 // ---- roguelike power-ups: every MILE metres the run pauses and you pick 1 of 3 ----
@@ -1679,14 +1808,12 @@ function renderSet(){const e=$('setm');if(!e)return;if(!setOpen){e.style.display
  <div class=spl><a href="${SITE}terms.html" target=_blank rel=noopener>Terms of Service</a><a href="${SITE}privacy.html" target=_blank rel=noopener>Privacy Policy</a></div>
  <div class=spv>Sling &amp; Slide · Version ${window.APP_VER||'web preview'}</div></div>`}
 /* ---- What's new (Settings): only the latest update; earlier ones are in the store listings ---- */
-const PATCH={v:'1.0.8',n:[
- 'NEW: 24 achievements to earn on {GAMES}, matching every Award in the game. Awards you have already earned unlock straight away when you sign in.',
- 'Open your achievements from the Awards screen.',
- 'NEW: Daily reward! Come back each day for gems: 1, 2, 3, 4, 5, 6, then 10 on day 7, and the loop starts again.',
- 'NEW: Left-handed mode in Settings moves Jump and Rocket to the right side of the screen.',
- 'Space now remembers your road: fall back down and climb up again later in the run, and you carry on where you left off.',
- 'Space looks cleaner, with no more gates far below the platforms.',
- 'Fixed a bar that could stay stuck at the top of the screen on some Android phones.']};
+const PATCH={v:'1.0.9',n:[
+ 'NEW in Space: asteroids and meteors from Road 5. A warning flashes on the side they will come from, so jump or steer out of the way.',
+ 'NEW in Space: UFOs from Road 10. Their crosshair follows you, stops, then fires a green laser at that spot. Move!',
+ 'Get hit in Space and you drop back down to the clouds. A shield blocks the hit.',
+ 'Space has more gravity and slightly lower jumps, so your upgrades matter more up there.',
+ 'Fireballs below the clouds now always start above you, however high the climb back to the clouds gets.']};
 /* ---- Feedback: a message (and an optional email for a reply) sent to the developer's inbox via the game server ---- */
 const FB_API='https://sling-shop.slingandslide.workers.dev';
 // ---- Daily reward: a 7-day loop (1, 2, 3, 4, 5, 6, then 10 gems), one claim per calendar day ----
@@ -1758,7 +1885,7 @@ function cfStep(dt){if(!fnCoins.length&&!cfLeft&&!cfGLeft&&!cfWave2)return;
   if(m.position.y<fl&&c.vy<0){m.position.y=fl;c.vy=-c.vy*.36;c.vx*=.55;c.vz*=.55;c.sx*=.5;c.sz*=.5}
   const f=c.L-c.t;if(f<.35)m.scale.setScalar(Math.max(.01,f/.35));if(f<=0){S.remove(m);fnCoins.splice(i,1)}}}
 function cfClear(){for(const c of fnCoins)S.remove(c.m);fnCoins.length=0;cfLeft=cfGLeft=0;cfWave2=0}
-function end(){const pb0=save.best;gameResume(1);tutHide('run');st='over';AU.sfx('over');const nb=save.best>=60&&dist>save.best,nbv=(save.bv|0)>0&&maxV>(save.bv|0),bw=!!window.__blown;window.__blown=0;const base=liveCoin(),mc=Math.min(cost('sl'),cost('ld'),cost('inc')),earn=Math.max(base,3,Math.min(mc-save.coins,Math.ceil(mc*COIN_RATE)));save.coins+=earn;save.best=Math.max(save.best,dist);const fs=Math.floor(score),fh=Math.floor(maxH),nbs=fs>(save.bs|0)&&(save.bs|0)>=300,nbh=fh>(save.bh|0)&&(save.bh|0)>=10;save.bs=Math.max(save.bs|0,fs);save.bh=Math.max(save.bh|0,fh);save.bv=Math.max(save.bv|0,Math.floor(maxV));hourRoll();save.hr.d=Math.max(save.hr.d,Math.floor(dist));save.hr.s=Math.max(save.hr.s,fs);save.hr.h=Math.max(save.hr.h,fh);monthRoll();save.mo.d=Math.max(save.mo.d,Math.floor(dist));save.mo.s=Math.max(save.mo.s,fs);save.mo.h=Math.max(save.mo.h,fh);save.runs++;save.tot+=dist;qCheck();qAdd('run',1);qAdd('tot',dist);qAdd('far',dist,1);qAdd('coin',earn);qAdd('high',fh);qAdd('fast',Math.floor(maxV));qAdd('score',fs);qAdd('air',Math.floor(airRun));if(!runHits)qAdd('clean',Math.floor(dist));const qd=qNew,ad=achRun;qNew=0;persist();lbPost();if((nb||nbs)&&save.runs>=8&&window.askReview)setTimeout(()=>{if(st!=='run'&&st!=='count')window.askReview()},2600);/* store rating card after a personal best (native apps only; native.js limits how often) */if(nb)setTimeout(()=>confetti(180,'both'),350);else if(nbs||nbh)setTimeout(()=>confetti(100,'both'),350);resToast=`${nb?'🏆 NEW BEST! ':''}${Math.floor(dist)} m · +${earn} 🪙`+(xpRun?` · +${Math.round(xpRun)} ⭐`:'')+(dmRun?` · +${dmRun} 💎`:'')+(qd?` · 📜 ${qd} quest${qd>1?'s':''} done!`:'')+`<br>⭐ ${fs.toLocaleString()} pts${nbs?' 🏆':''} · 🚀 ${fh} m${nbh?' 🏆':''}`;const sd={nb,nbs,nbh,nbv,earn,fs,fh,qd,ad,bw,dist:Math.floor(dist),mv:Math.floor(maxV),xp:Math.round(xpRun),dm:dmRun,pu:got.length,area:chAt(dist).n,cl:!!(sky||skVis)};resToast='';
+function end(){const pb0=save.best;try{hzClear(1)}catch(e){}gameResume(1);tutHide('run');st='over';AU.sfx('over');const nb=save.best>=60&&dist>save.best,nbv=(save.bv|0)>0&&maxV>(save.bv|0),bw=!!window.__blown;window.__blown=0;const base=liveCoin(),mc=Math.min(cost('sl'),cost('ld'),cost('inc')),earn=Math.max(base,3,Math.min(mc-save.coins,Math.ceil(mc*COIN_RATE)));save.coins+=earn;save.best=Math.max(save.best,dist);const fs=Math.floor(score),fh=Math.floor(maxH),nbs=fs>(save.bs|0)&&(save.bs|0)>=300,nbh=fh>(save.bh|0)&&(save.bh|0)>=10;save.bs=Math.max(save.bs|0,fs);save.bh=Math.max(save.bh|0,fh);save.bv=Math.max(save.bv|0,Math.floor(maxV));hourRoll();save.hr.d=Math.max(save.hr.d,Math.floor(dist));save.hr.s=Math.max(save.hr.s,fs);save.hr.h=Math.max(save.hr.h,fh);monthRoll();save.mo.d=Math.max(save.mo.d,Math.floor(dist));save.mo.s=Math.max(save.mo.s,fs);save.mo.h=Math.max(save.mo.h,fh);save.runs++;save.tot+=dist;qCheck();qAdd('run',1);qAdd('tot',dist);qAdd('far',dist,1);qAdd('coin',earn);qAdd('high',fh);qAdd('fast',Math.floor(maxV));qAdd('score',fs);qAdd('air',Math.floor(airRun));if(!runHits)qAdd('clean',Math.floor(dist));const qd=qNew,ad=achRun;qNew=0;persist();lbPost();if((nb||nbs)&&save.runs>=8&&window.askReview)setTimeout(()=>{if(st!=='run'&&st!=='count')window.askReview()},2600);/* store rating card after a personal best (native apps only; native.js limits how often) */if(nb)setTimeout(()=>confetti(180,'both'),350);else if(nbs||nbh)setTimeout(()=>confetti(100,'both'),350);resToast=`${nb?'🏆 NEW BEST! ':''}${Math.floor(dist)} m · +${earn} 🪙`+(xpRun?` · +${Math.round(xpRun)} ⭐`:'')+(dmRun?` · +${dmRun} 💎`:'')+(qd?` · 📜 ${qd} quest${qd>1?'s':''} done!`:'')+`<br>⭐ ${fs.toLocaleString()} pts${nbs?' 🏆':''} · 🚀 ${fh} m${nbh?' 🏆':''}`;const sd={nb,nbs,nbh,nbv,earn,fs,fh,qd,ad,bw,dist:Math.floor(dist),mv:Math.floor(maxV),xp:Math.round(xpRun),dm:dmRun,pu:got.length,area:chAt(dist).n,cl:!!(sky||skVis)};resToast='';
  /* the coins (and diamonds) you earned burst out of your ride; the summary follows (tap to skip) */
  endFin=()=>{endFin=null;clearTimeout(endTm);cfClear();enterMenu('');runSummary(sd)};hap('buzz');
  if(window.__instantEnd||document.hidden){endFin();return}
@@ -1941,7 +2068,7 @@ function step1(dt){if(++pruneT>=20){pruneT=0;pruneFeats()}if(rkT>0&&gr){const sl
  for(const f of feats){if(f.u||(!f.sk)===!!sky||Math.abs(d-f.d)>(f.t==='boost'?.9*PAD_HB:f.rs?.5+.4*f.rs:.9)||Math.abs(px-f.lx)>(f.t==='rock'?1.3*(f.rs||1):1.5*PAD_HB))continue;const gy=Hf(f.d);
   if(f.t==='rock'&&y<gy+.9*(f.rs||1)){f.u=1;f.m.visible=false;if(inv>0)continue;if(shUse(.2))continue;shake=.4;scoreHit();{const hm0=Math.max(.3,Math.min(.95,.55+.02*eL('a3')+M.hm-.1*((f.rs||1)-1))),hm=Math.max(.2,1-(1-hm0)*1.1);if(gr)v*=hm;else{vx*=hm;vy*=hm}}}
   else if(f.t==='boost'&&y<gy+.7){f.u=1;qAdd('pad',1);padHit(f.m);addScore(SC.pad);const pb=8*.85*(1+.1*(pw.pad|0)+.01*eL('a2'))*(1+.01*sk('a6'))*(1+.01*en('a8'))*M.pad;if(gr)v+=pb;else vx+=pb}}
- dist=Math.max(0,d-2);{const dd=dist-lastD;if(dd>0){score+=dd*SC.d*scMul();lastD=dist}const hh=sky?(spc?SPACE_H:CLOUD_H)+Math.max(0,y-skH(d)):y-Hf(d);if(!gr&&!skFall&&hh>maxH)maxH=hh;{const sp9=2*(gr?v:Math.hypot(vx,vy));if(st==='run'&&sp9>maxV)maxV=sp9}}achStep();if(sky){skMore(d+270);skTileFx(dt);spaceStep(dt);xpStep();dmStep();fbStep(dt);if(!gr&&y<skH(d)-9){if(spc)spaceFall();else exitSky()}}else{boul(dt);birdStep(dt);xpStep();dmStep();rgStep();cloudCheck();fbStep(dt)}
+ dist=Math.max(0,d-2);{const dd=dist-lastD;if(dd>0){score+=dd*SC.d*scMul();lastD=dist}const hh=sky?(spc?SPACE_H:CLOUD_H)+Math.max(0,y-skH(d)):y-Hf(d);if(!gr&&!skFall&&hh>maxH)maxH=hh;{const sp9=2*(gr?v:Math.hypot(vx,vy));if(st==='run'&&sp9>maxV)maxV=sp9}}achStep();if(sky){skMore(d+270);skTileFx(dt);spaceStep(dt);xpStep();dmStep();fbStep(dt);hzStep(dt);if(!gr&&y<skH(d)-9){if(spc)spaceFall();else exitSky()}}else{boul(dt);birdStep(dt);xpStep();dmStep();rgStep();cloudCheck();fbStep(dt)}
  if(gr&&v<1.2&&inv<=0){slow+=dt;if(slow>.7)end()}else slow=0;
 }
 // ---- loop ----
