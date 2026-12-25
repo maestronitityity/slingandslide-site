@@ -310,6 +310,12 @@ canvas{display:block}
 #lbm .qr.bonus{background:rgba(180,92,240,.22)}
 body.inmenu #d,body.inmenu #c{visibility:hidden}
 #setm .wn{font-size:12px;line-height:1.4;margin:6px 0 4px;opacity:.95;text-align:left}#setm .wn div{margin:3px 0}
+#udm{position:fixed;inset:0;z-index:98;background:rgba(8,18,32,.78);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+#udm .udp{width:min(100%,360px);background:linear-gradient(#2e4f74,#22405f);border-radius:22px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:20px 18px;text-align:center;box-sizing:border-box}
+#udm .udi{font-size:44px;line-height:1}#udm h3{margin:8px 0 6px;font-size:22px}#udm p{margin:0 0 16px;opacity:.9;font-size:14px;line-height:1.4}
+#udm button{display:block;width:100%;border:0;border-radius:16px;font:800 18px system-ui,sans-serif;touch-action:manipulation}
+#udm .udb{padding:15px;background:linear-gradient(#7ee06a,#37b24d);color:#fff;box-shadow:0 4px 0 #22803a;margin-bottom:14px;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+#udm .udo{padding:11px;background:rgba(255,255,255,.14);color:#fff;font-size:15px}#udm .udo small{display:block;font-size:12px;font-weight:600;opacity:.85;margin-top:2px}
 #dlm{position:fixed;inset:0;z-index:95;background:rgba(8,18,32,.6);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
 #dlm .dlp{width:min(100%,380px);background:linear-gradient(#2e4f74,#22405f);border-radius:20px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.4);padding:16px 14px;text-align:center}
 #dlm h3{margin:0 0 4px;font-size:21px}#dlm p{margin:0 0 12px;opacity:.88;font-size:13px;line-height:1.35}
@@ -1066,7 +1072,7 @@ function fbDie(){if(st==='dying')return;rkT=0;rkDetach();const sp=gr?v:vx,pf=Pf(
  shake=1.2;
  let el=$('dy');if(!el){el=document.createElement('div');el.id='dy';el.style.cssText='position:fixed;left:0;right:0;top:15%;z-index:8;text-align:center;color:#fff;font-family:system-ui,sans-serif;pointer-events:auto;opacity:0;transition:opacity .35s;text-shadow:0 2px 0 rgba(0,0,0,.45)';el.addEventListener('pointerdown',e=>{e.stopPropagation();if(dyT>.7)dyTap=1});document.body.appendChild(el)}
  const L=(a,n,b)=>`<div style="font:800 18px system-ui;margin:4px 0;display:flex;gap:10px;justify-content:space-between;align-items:center;min-width:220px"><span>${a} ${n}</span><b style="color:#ffe27a">${b}</b></div>`;
- const pbD=save.best>=60&&dist>save.best,rec=[];if(pbD)rec.push('📏 Distance');if((save.bs|0)>0&&score>(save.bs|0))rec.push('⭐ Score');if((save.bh|0)>0&&maxH>(save.bh|0))rec.push('🚀 Height');if((save.bv|0)>0&&maxV>(save.bv|0))rec.push('💨 Top speed');
+ const pbD=!offPlay&&save.best>=60&&dist>save.best,rec=[];if(pbD)rec.push('📏 Distance');if(!offPlay&&(save.bs|0)>0&&score>(save.bs|0))rec.push('⭐ Score');if(!offPlay&&(save.bh|0)>0&&maxH>(save.bh|0))rec.push('🚀 Height');if(!offPlay&&(save.bv|0)>0&&maxV>(save.bv|0))rec.push('💨 Top speed');
  el.innerHTML=`<div style="font:900 40px system-ui;color:#ffb347;text-shadow:0 3px 0 #7a1d00;animation:pop .5s ease-out">💥 BLOWN UP!</div><div style="margin-top:10px;font:700 13px system-ui;opacity:.8">tap to continue</div>`;el.style.display='block';el.style.opacity='0'}
 function dyClean(){for(const o of[dyBall,dyWhite,dyRing])if(o){S.remove(o)}dyBall=dyWhite=dyRing=null;dyDeb.forEach(q=>S.remove(q.m));dyDeb.length=0;const el=$('dy');if(el)el.style.display='none'}
 function dyEnd(){dyClean();window.__blown=1;end()}
@@ -1255,7 +1261,7 @@ function achDone(a){if(save.ach[a.id]||achCl(a))return;const had=achHave(a.id);s
  AU.sfx('ach');hap('success');confetti(a.k==='h'||a.k==='v'?70:120,'both');achBanner(a.k==='h'?'🚀 '+a.m+' m HIGH!':a.k==='v'?'💨 '+a.m+' KM/H!':'🏆 AWARD COMPLETE',a.n+' · claim 💎 '+a.g+' in Awards'+(HMSG[a.m]&&a.k==='h'?' · '+HMSG[a.m]:''),a.k==='h'?2.6:3.4)}
 let hrec=0;
 function achStep(){for(const a of ACH){if(save.ach[a.id]||achCl(a))continue;if(a.k==='d'&&dist>=a.m)achDone(a);else if(a.k==='h'&&maxH>=a.m)achDone(a);else if(a.k==='v'&&maxV>=a.m)achDone(a)}
- if(!hrec&&maxH>(save.bh|0)&&(save.bh|0)>=20&&maxH>=30){hrec=1;skBanner('📈 NEW HEIGHT RECORD','Previous best '+(save.bh|0)+' m · go higher!',2.4)}
+ if(!hrec&&!offPlay&&maxH>(save.bh|0)&&(save.bh|0)>=20&&maxH>=30){hrec=1;skBanner('📈 NEW HEIGHT RECORD','Previous best '+(save.bh|0)+' m · go higher!',2.4)}
  if(!save.ach.cu&&cloudsOpen()){save.ach.cu=1;persist();achBanner('☁ THE CLOUDS UNLOCKED','Fly high to enter',3.6)}}
 let achFx='';
 function achShow(){lbOpen=1;const old=$('lbm'),sc0=old&&old.querySelector('.lbl')?old.querySelector('.lbl').scrollTop:0;if(old)old.remove();const o=document.createElement('div');o.id='lbm';
@@ -1303,7 +1309,7 @@ function animBest(t){{const dz=Math.abs(d-bestBi),k=Math.min(1,Math.max(.08,(dz-
 function bestStep(){if(save.best<60)return;const bi=Math.floor(save.best)+2;
  if(!bestG&&H.length>bi+3){bestG=makeBest(bi);bestBi=bi;S.add(bestG)}
  if(bestG&&Math.abs(d-bi)<300)animBest(clock.elapsedTime);
- if(st==='run'&&!pbHit&&dist>=save.best){pbHit=1;nbT=2.8;confetti(170,'both');AU.sfx('cheer');const e=$('nb');e.innerHTML='🏆 NEW PERSONAL BEST!<small>Keep going!</small>';e.style.display='block';e.style.animation='none';e.offsetWidth;e.style.animation='pop .5s ease-out'}
+ if(st==='run'&&!pbHit&&!offPlay&&dist>=save.best){pbHit=1;nbT=2.8;confetti(170,'both');AU.sfx('cheer');const e=$('nb');e.innerHTML='🏆 NEW PERSONAL BEST!<small>Keep going!</small>';e.style.display='block';e.style.animation='none';e.offsetWidth;e.style.animation='pop .5s ease-out'}
  if(nbT>0){nbT-=1/60;if(nbT<=0)$('nb').style.display='none'}}
 function clearBest(){if(bestG){freeObj(bestG);bestG=null}bestFl=[];bestLine=null;pbHit=0;nbT=0;const e=$('nb');if(e)e.style.display='none'}
 
@@ -1741,7 +1747,7 @@ const SKT=[{n:'Power',i:'⚡',s:[
 {id:'sh',t:0,n:'Shield',i:'🛡️',d:'A bubble absorbs hits with no loss of speed · +1 hit per level · needs every skill below it maxed',m:3,c:5,cs:[5,5,5],r:'d2',all:1,f:()=>'+'+sk('sh')+' shield hit'+(sk('sh')===1?'':'s')}]}];
 const skCostOld=(k,l)=>k.cs?k.cs[l]||k.cs[k.cs.length-1]:Math.ceil(k.c*(1+.4*l)),skCost=(k,l)=>Math.max(1,Math.round(skCostOld(k,l)*.7)),brPts=b=>b.s.reduce((a,k)=>{let t=0;for(let i=0;i<sk(k.id);i++)t+=skCost(k,i);return a+t},0),brOf=id=>SKT.find(b=>b.s.some(k=>k.id===id)),skOf=id=>{for(const b of SKT)for(const k of b.s)if(k.id===id)return k};
 let _lt='',resToast='';
-function showMenu(msg){lastMsg=msg;dlCheck();const m=$('menu');const op=m.querySelector('.panel'),osc=op?op.scrollTop:0,same=_lt===tab;_lt=tab;m.style.display='flex';$('hint').style.display='none';
+function showMenu(msg){lastMsg=msg;updCheck();dlCheck();const m=$('menu');const op=m.querySelector('.panel'),osc=op?op.scrollTop:0,same=_lt===tab;_lt=tab;m.style.display='flex';$('hint').style.display='none';
  const pips=l=>{const f=l?((l-1)%5)+1:0;return [0,1,2,3,4].map(j=>`<i class="${j<f?'on':''}"></i>`).join('')},g=tab==='garage',nd=need(save.lvl);
  const head=t=>`<div class=ph><div><b>${t}</b><small>Level ${save.lvl+1} · ${Math.floor(save.xp)}/${nd} XP</small></div><button class=pl onclick="play()">PLAY</button></div><div class=xpbar><i style="width:${save.xp/nd*100}%"></i></div>`;
  let body='';
@@ -1838,6 +1844,7 @@ const PATCH={v:'1.0.9',n:[
  'Jump and Rocket buttons are bigger and sit higher, closer to your thumb.',
  'Throw boxes now start on Road 10 in the clouds, and the Up boxes are much stronger: jump again while you are still flying up and you can reach Space.',
  'Pink jump pads give you your jumps back.',
+ 'The game now tells you when a new version is out, so everyone competes on the same one.',
  'Space has more gravity and slightly lower jumps, so your upgrades matter more up there.',
  'Fireballs below the clouds now always start above you, and near misses are fairer.']};
 /* ---- Feedback: a message (and an optional email for a reply) sent to the developer's inbox via the game server ---- */
@@ -1847,7 +1854,7 @@ var DL_G=[1,2,3,4,5,6,10];
 function dayNo(){const t=new Date();return Math.floor((t.getTime()-t.getTimezoneOffset()*6e4)/864e5)}
 function dlDue(){return typeof save!=='undefined'&&(save.runs|0)>=1&&(save.dl||{}).d!==dayNo()}
 var dlT=0;
-function dlCheck(){if(window.__noDaily||typeof DL_G==='undefined'||dlT||$('dlm')||!dlDue())return;dlT=setTimeout(()=>{dlT=0;const busy=[...document.querySelectorAll('#lbm,#pick')].some(e=>e.style.display&&e.style.display!=='none');if(st==='menu'&&!setOpen&&!busy&&!$('fbm')&&!$('dlm')&&dlDue())dlOpen();else if(st==='menu'&&dlDue())dlCheck()},700)}
+function dlCheck(){if(window.__noDaily||typeof DL_G==='undefined'||dlT||$('dlm')||!dlDue())return;dlT=setTimeout(()=>{dlT=0;const busy=$('udm')||[...document.querySelectorAll('#lbm,#pick')].some(e=>e.style.display&&e.style.display!=='none');if(st==='menu'&&!setOpen&&!busy&&!$('fbm')&&!$('dlm')&&dlDue())dlOpen();else if(st==='menu'&&dlDue())dlCheck()},700)}
 function dlRender(done){const o=$('dlm');if(!o)return;const D=save.dl||{},i=done?((D.i|0)+6)%7:(D.i|0)%7;
  o.innerHTML=`<div class=dlp><h3>🎁 Daily reward</h3><p>${done?'Come back tomorrow for Day '+((i+1)%7+1)+'!':'Play every day for bigger rewards. Day 7 pays 10 💎, then it starts again.'}</p><div class=dlg>${DL_G.map((g,j)=>`<div class="dlt${j===i?(done?' got now':' now'):j<i?' got':''}${j===6?' big':''}">Day ${j+1}<b>💎 ${g}</b><small>${j<i||(done&&j===i)?'✓ Claimed':j===i?'Today':''}</small></div>`).join('')}</div><button class=dls id=dls>${done?'Back to the game':'Claim +'+DL_G[i]+' 💎'}</button></div>`;
  $('dls').onclick=done?dlClose:dlClaim}
@@ -1857,6 +1864,17 @@ function dlOpen(){if($('dlm'))return;const o=document.createElement('div');o.id=
 function dlClaim(){if(!dlDue()){dlRender(1);return}const i=((save.dl||{}).i|0)%7,g=DL_G[i];save.gems+=g;save.dl={d:dayNo(),i:(i+1)%7};persist();
  try{AU.sfx('ring');hap('success');confetti(140,'both')}catch(e){}dlRender(1);showMenu(lastMsg)}
 function dlClose(){const o=$('dlm');if(o)o.remove()}
+/* New version popup. native.js calls updSet({v,go}) when the store has a newer version than this app (go opens the store page);
+   it stays over the menu until the player updates or picks Play offline. Offline play: coins, diamonds, XP, quests and awards
+   count, but nothing is saved as a personal best or sent to any ranking (until the app is updated or reopened). */
+var updI=null,offPlay=0;/* var: the menu can be drawn before this line runs */
+function updSet(u){updI=u;if(!u){const o=$('udm');if(o)o.remove()}else updCheck()}
+function updCheck(){if(updI&&!offPlay&&!$('udm')&&(st==='menu'||st==='idle'))updOpen()}
+function updOpen(){const o=document.createElement('div');o.id='udm';
+ o.innerHTML=`<div class=udp><div class=udi>🚀</div><h3>New version available!</h3><p>${updI.v?'Version '+String(updI.v).replace(/[^0-9.]/g,'')+' is out. ':''}Update to get the latest features and fixes, and to keep your scores in the rankings.</p><button class=udb id=udu>Update now</button><button class=udo id=udf>Play offline<small>(highscores not counted)</small></button></div>`;
+ const eat=e=>e.stopPropagation();['pointerdown','pointermove','pointerup','touchstart','touchmove','touchend','keydown','keyup','wheel'].forEach(t=>o.addEventListener(t,eat));
+ hold=false;steer=0;if(dragging){dragging=false;pull=0;px=0;aim=0;$('pbar').style.display=$('pbl').style.display='none'}
+ document.body.appendChild(o);$('udu').onclick=()=>{AU.sfx('select');if(updI&&updI.go)updI.go()};$('udf').onclick=()=>{AU.sfx('click');offPlay=1;o.remove();if(st==='menu')showMenu(lastMsg)}}
 function fbOpen(){if($('fbm'))return;const o=document.createElement('div');o.id='fbm';
  o.innerHTML=`<div class=fbp><div class=fbh><b>💬 Send feedback</b><button class=fbx aria-label=Close>✕</button></div><div class=fbb><textarea id=fbt maxlength=2000 placeholder="What do you love? What should change? Found a bug?"></textarea><input id=fbe type=email maxlength=120 placeholder="Your email (optional, if you'd like a reply)" autocomplete=email><div class=fbn id=fbn></div><button class=fbs id=fbs>Send</button></div></div>`;
  const eat=e=>e.stopPropagation();['pointerdown','pointermove','pointerup','touchstart','touchmove','touchend','keydown','keyup','wheel'].forEach(t=>o.addEventListener(t,eat));
@@ -1911,7 +1929,7 @@ function cfStep(dt){if(!fnCoins.length&&!cfLeft&&!cfGLeft&&!cfWave2)return;
   if(m.position.y<fl&&c.vy<0){m.position.y=fl;c.vy=-c.vy*.36;c.vx*=.55;c.vz*=.55;c.sx*=.5;c.sz*=.5}
   const f=c.L-c.t;if(f<.35)m.scale.setScalar(Math.max(.01,f/.35));if(f<=0){S.remove(m);fnCoins.splice(i,1)}}}
 function cfClear(){for(const c of fnCoins)S.remove(c.m);fnCoins.length=0;cfLeft=cfGLeft=0;cfWave2=0}
-function end(){const pb0=save.best;try{hzClear(1)}catch(e){}gameResume(1);tutHide('run');st='over';AU.sfx('over');const nb=save.best>=60&&dist>save.best,nbv=(save.bv|0)>0&&maxV>(save.bv|0),bw=!!window.__blown;window.__blown=0;const base=liveCoin(),mc=Math.min(cost('sl'),cost('ld'),cost('inc')),earn=Math.max(base,3,Math.min(mc-save.coins,Math.ceil(mc*COIN_RATE)));save.coins+=earn;save.best=Math.max(save.best,dist);const fs=Math.floor(score),fh=Math.floor(maxH),nbs=fs>(save.bs|0)&&(save.bs|0)>=300,nbh=fh>(save.bh|0)&&(save.bh|0)>=10;save.bs=Math.max(save.bs|0,fs);save.bh=Math.max(save.bh|0,fh);save.bv=Math.max(save.bv|0,Math.floor(maxV));hourRoll();save.hr.d=Math.max(save.hr.d,Math.floor(dist));save.hr.s=Math.max(save.hr.s,fs);save.hr.h=Math.max(save.hr.h,fh);monthRoll();save.mo.d=Math.max(save.mo.d,Math.floor(dist));save.mo.s=Math.max(save.mo.s,fs);save.mo.h=Math.max(save.mo.h,fh);save.runs++;save.tot+=dist;qCheck();qAdd('run',1);qAdd('tot',dist);qAdd('far',dist,1);qAdd('coin',earn);qAdd('high',fh);qAdd('fast',Math.floor(maxV));qAdd('score',fs);qAdd('air',Math.floor(airRun));if(!runHits)qAdd('clean',Math.floor(dist));const qd=qNew,ad=achRun;qNew=0;persist();lbPost();if((nb||nbs)&&save.runs>=8&&window.askReview)setTimeout(()=>{if(st!=='run'&&st!=='count')window.askReview()},2600);/* store rating card after a personal best (native apps only; native.js limits how often) */if(nb)setTimeout(()=>confetti(180,'both'),350);else if(nbs||nbh)setTimeout(()=>confetti(100,'both'),350);resToast=`${nb?'🏆 NEW BEST! ':''}${Math.floor(dist)} m · +${earn} 🪙`+(xpRun?` · +${Math.round(xpRun)} ⭐`:'')+(dmRun?` · +${dmRun} 💎`:'')+(qd?` · 📜 ${qd} quest${qd>1?'s':''} done!`:'')+`<br>⭐ ${fs.toLocaleString()} pts${nbs?' 🏆':''} · 🚀 ${fh} m${nbh?' 🏆':''}`;const sd={nb,nbs,nbh,nbv,earn,fs,fh,qd,ad,bw,dist:Math.floor(dist),mv:Math.floor(maxV),xp:Math.round(xpRun),dm:dmRun,pu:got.length,area:chAt(dist).n,cl:!!(sky||skVis)};resToast='';
+function end(){const pb0=save.best;try{hzClear(1)}catch(e){}gameResume(1);tutHide('run');st='over';AU.sfx('over');const off=offPlay,nb=!off&&save.best>=60&&dist>save.best,nbv=!off&&(save.bv|0)>0&&maxV>(save.bv|0),bw=!!window.__blown;window.__blown=0;const base=liveCoin(),mc=Math.min(cost('sl'),cost('ld'),cost('inc')),earn=Math.max(base,3,Math.min(mc-save.coins,Math.ceil(mc*COIN_RATE)));save.coins+=earn;if(!off)save.best=Math.max(save.best,dist);const fs=Math.floor(score),fh=Math.floor(maxH),nbs=!off&&fs>(save.bs|0)&&(save.bs|0)>=300,nbh=!off&&fh>(save.bh|0)&&(save.bh|0)>=10;if(!off){save.bs=Math.max(save.bs|0,fs);save.bh=Math.max(save.bh|0,fh);save.bv=Math.max(save.bv|0,Math.floor(maxV));hourRoll();save.hr.d=Math.max(save.hr.d,Math.floor(dist));save.hr.s=Math.max(save.hr.s,fs);save.hr.h=Math.max(save.hr.h,fh);monthRoll();save.mo.d=Math.max(save.mo.d,Math.floor(dist));save.mo.s=Math.max(save.mo.s,fs);save.mo.h=Math.max(save.mo.h,fh)}save.runs++;save.tot+=dist;qCheck();qAdd('run',1);qAdd('tot',dist);qAdd('far',dist,1);qAdd('coin',earn);qAdd('high',fh);qAdd('fast',Math.floor(maxV));qAdd('score',fs);qAdd('air',Math.floor(airRun));if(!runHits)qAdd('clean',Math.floor(dist));const qd=qNew,ad=achRun;qNew=0;persist();if(!off)lbPost();if((nb||nbs)&&save.runs>=8&&window.askReview)setTimeout(()=>{if(st!=='run'&&st!=='count')window.askReview()},2600);/* store rating card after a personal best (native apps only; native.js limits how often) */if(nb)setTimeout(()=>confetti(180,'both'),350);else if(nbs||nbh)setTimeout(()=>confetti(100,'both'),350);resToast=`${nb?'🏆 NEW BEST! ':''}${Math.floor(dist)} m · +${earn} 🪙`+(xpRun?` · +${Math.round(xpRun)} ⭐`:'')+(dmRun?` · +${dmRun} 💎`:'')+(qd?` · 📜 ${qd} quest${qd>1?'s':''} done!`:'')+`<br>⭐ ${fs.toLocaleString()} pts${nbs?' 🏆':''} · 🚀 ${fh} m${nbh?' 🏆':''}`;const sd={off,nb,nbs,nbh,nbv,earn,fs,fh,qd,ad,bw,dist:Math.floor(dist),mv:Math.floor(maxV),xp:Math.round(xpRun),dm:dmRun,pu:got.length,area:chAt(dist).n,cl:!!(sky||skVis)};resToast='';
  /* the coins (and diamonds) you earned burst out of your ride; the summary follows (tap to skip) */
  endFin=()=>{endFin=null;clearTimeout(endTm);cfClear();enterMenu('');runSummary(sd)};hap('buzz');
  if(window.__instantEnd||document.hidden){endFin();return}
@@ -1921,7 +1939,7 @@ function runSummary(o){let el=$('rsum');if(el)el.remove();el=document.createElem
  const L=(a,n,b,hl)=>`<div class=rsr${hl?' hl':''}><span>${a} ${n}</span><b>${b}${hl?' 🏆':''}</b></div>`,rec=[];
  if(o.nb)rec.push('📏 Distance');if(o.nbs)rec.push('⭐ Score');if(o.nbh)rec.push('🚀 Height');if(o.nbv)rec.push('💨 Top speed');
  el.innerHTML=`<div class=rsbox>${o.nb?'<div class=rspb>🏆 NEW PERSONAL BEST!</div>':''}<div class=rst>${o.bw?'💥 BLOWN UP!':'🏁 RUN COMPLETE'}</div><div class=rsarea>${o.area}${o.cl?' · ☁ visited The Clouds':''}</div>
-  <div class=rsl>`+L('📏','Distance',o.dist.toLocaleString()+' m',o.nb)+L('⭐','Score',o.fs.toLocaleString()+' pts',o.nbs)+(o.fh>=1?L('🚀','Height',o.fh+' m',o.nbh):'')+L('💨','Top speed',o.mv+' km/h',o.nbv)+L('🪙','Coins earned','+'+o.earn.toLocaleString())+(o.xp?L('✨','XP gained','+'+o.xp):'')+(o.dm?L('💎','Diamonds','+'+o.dm):'')+(o.pu?L('🎁','Power-ups',o.pu):'')+`</div>
+  <div class=rsl>`+L('📏','Distance',o.dist.toLocaleString()+' m',o.nb)+L('⭐','Score',o.fs.toLocaleString()+' pts',o.nbs)+(o.fh>=1?L('🚀','Height',o.fh+' m',o.nbh):'')+L('💨','Top speed',o.mv+' km/h',o.nbv)+L('🪙','Coins earned','+'+o.earn.toLocaleString())+(o.xp?L('✨','XP gained','+'+o.xp):'')+(o.dm?L('💎','Diamonds','+'+o.dm):'')+(o.pu?L('🎁','Power-ups',o.pu):'')+`</div>${o.off?'<div class=rsq>📴 Offline play: highscores not counted</div>':''}
   ${rec.length?`<div class=rsrec><b>📈 Records broken</b><div>${rec.map(x=>`<span>${x}</span>`).join('')}</div></div>`:''}${o.qd?`<div class=rsq>📜 ${o.qd} quest${o.qd>1?'s':''} completed!</div>`:''}${o.ad?`<div class=rsq>🏅 ${o.ad} award${o.ad>1?'s':''} to claim in Awards!</div>`:''}<div class=rsgo><button class="rsg p" data-go="gacha"><span>🎁</span><b>Prizes</b><small>💎 ${save.gems.toLocaleString()} to spend</small></button><button class="rsg s" data-go="skills"><span>🌟</span><b>Upgrade skills</b><small>⭐ ${save.sp} point${save.sp===1?'':'s'}</small></button></div><div class=rstap>Tap anywhere else to continue</div></div>`;
  document.body.appendChild(el);if(o.nb)setTimeout(()=>hap('success'),420);const t0=performance.now();const blk=e=>{e.stopPropagation();e.preventDefault()};['pointerup','click','touchend','mousedown','mouseup'].forEach(ev=>el.addEventListener(ev,blk));el.addEventListener('pointerdown',e=>{blk(e);if(performance.now()-t0<700||el.classList.contains('out'))return;hap('light');el.classList.add('out');setTimeout(()=>el.remove(),300)});
  el.querySelectorAll('.rsg').forEach(b=>b.addEventListener('pointerdown',e=>{blk(e);if(performance.now()-t0<700||el.classList.contains('out'))return;el.classList.add('out');setTimeout(()=>el.remove(),300);AU.sfx('select');setTab(b.dataset.go)}));

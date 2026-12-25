@@ -18,7 +18,7 @@
     const H = (C.PluginHeaders = C.PluginHeaders || []);
     if (!H.some((h) => h.name === 'GameCenter')) {
       H.push({ name: 'GameCenter', methods: [
-        ...['authenticate', 'status', 'submitScore', 'showLeaderboard', 'identity', 'requestReview', 'reportAchievements', 'showAchievements', 'removeListener'].map((name) => ({ name, rtype: 'promise' })),
+        ...['authenticate', 'status', 'submitScore', 'showLeaderboard', 'identity', 'requestReview', 'reportAchievements', 'showAchievements', 'storeVersion', 'openStore', 'removeListener'].map((name) => ({ name, rtype: 'promise' })),
         { name: 'addListener', rtype: 'callback' },
       ] });
     }
@@ -28,7 +28,7 @@
   // Global Rankings. Described here too in case Capacitor doesn't list it for the page.
   if (platform === 'android') {
     const H = (C.PluginHeaders = C.PluginHeaders || []);
-    if (!H.some((h) => h.name === 'PlayGames')) H.push({ name: 'PlayGames', methods: ['authenticate', 'status', 'identity', 'requestReview', 'unlockAchievements', 'showAchievements'].map((name) => ({ name, rtype: 'promise' })) });
+    if (!H.some((h) => h.name === 'PlayGames')) H.push({ name: 'PlayGames', methods: ['authenticate', 'status', 'identity', 'requestReview', 'unlockAchievements', 'showAchievements', 'storeVersion', 'openStore'].map((name) => ({ name, rtype: 'promise' })) });
   }
   const PGP = platform === 'android' ? C.registerPlugin('PlayGames') : null;
 
@@ -177,6 +177,7 @@
     window.onBack = () => {
       try {
         const rs = $('rsum');
+        if ($('udm')) { AppP.minimizeApp().catch(() => AppP.exitApp()); return; }
         if (rs) { if (!rs.classList.contains('out')) { rs.classList.add('out'); setTimeout(() => rs.remove(), 300); } return; }
         if ($('gm')) { gmClose(); return; }
         if ($('lbm')) { lbHide(); return; }
@@ -271,6 +272,8 @@
   window.testBuy = (i) => IAP.buy(PACK_IDS[i]);
   window.buyStarter = () => { if (!save.st1) IAP.buy(STARTER_ID); };
 
+  const offline = () => { try { return !!offPlay; } catch (_) { return false; } };
+
   // ---- Game Center leaderboards (iOS) --------------------------------------
   const GC = (window.GC = { ok: false });
   if (GCP) {
@@ -307,6 +310,7 @@
       let runDist = 0, runScore = 0;
       try { runDist = dist; runScore = score; } catch (_) {} // read first: end() resets dist for the next run
       const r = origEnd.apply(this, arguments);
+      if (offline()) return r; // outdated app, player chose Play offline: highscores not counted
       submit(runDist, LB_DISTANCE);
       submit(runScore, LB_SCORE);
       return r;
@@ -327,6 +331,37 @@
         authed(r);
       })
       .catch(() => {});
+  }
+
+  // ---- New version popup ---------------------------------------------------
+  // Asks the store which version players can get now: iPhone reads the App Store's public listing, Android
+  // asks Google Play itself. A newer one shows the update popup (updSet in index.html). It is remembered, so
+  // the popup also shows with no internet; the game then offers Play offline (highscores not counted).
+  {
+    const P = GCP || PGP, KEY = 'ss_upd', AppV = C.registerPlugin('App');
+    const cmp = (a, b) => { const x = String(a).split('.'), y = String(b).split('.'); for (let i = 0; i < 4; i++) { const n = (parseInt(x[i], 10) || 0) - (parseInt(y[i], 10) || 0); if (n) return n; } return 0; };
+    const SETTLE = 3 * 36e5; // a new App Store version takes a while to reach every phone: wait 3 h before asking for it
+    let me = null, last = 0;
+    const newer = (u) => !!u && !!me && (platform === 'ios' ? !!u.v && cmp(u.v, me.version) > 0 : u.code > (parseInt(me.build, 10) || 0));
+    const put = (u) => { try { if (u) localStorage.setItem(KEY, JSON.stringify(u)); else localStorage.removeItem(KEY); } catch (_) {} };
+    const tell = (u) => { try { updSet(newer(u) ? { v: u.v || '', go: () => P.openStore().catch(() => {}) } : null); } catch (_) {} };
+    const ask = async () => {
+      last = Date.now();
+      let r = null;
+      try { r = await P.storeVersion(); } catch (_) { return; } // no internet: keep what we knew
+      let u;
+      if (platform === 'ios') { if (!r || !r.version) return; u = Date.now() - (+r.released || 0) < SETTLE ? null : { v: r.version }; }
+      else { if (!r || typeof r.available !== 'boolean') return; u = r.available ? { code: +r.code || 0 } : null; }
+      if (!newer(u)) u = null;
+      put(u); tell(u);
+    };
+    AppV.getInfo().then((i) => {
+      me = i;
+      let u = null; try { u = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) {}
+      if (newer(u)) tell(u); else put(null);
+      ask();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - last > 18e5) ask(); });
+    }).catch(() => {});
   }
 
   // ---- Achievements (Game Center / Google Play Games) --------------------------
