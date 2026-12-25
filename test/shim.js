@@ -1,0 +1,12 @@
+// Test page only: everything is saved under its own names, starting from a copy of your real save, so nothing here changes the real game
+(() => {
+  'use strict';
+  try {
+    const L = window.localStorage, P = Storage.prototype, G = P.getItem, W = P.setItem, D = P.removeItem, X = 'looktest:';
+    if (G.call(L, X + 'vs') == null && G.call(L, 'vs') != null) W.call(L, X + 'vs', G.call(L, 'vs'));
+    P.getItem = function (k) { return G.call(this, this === L ? X + k : k); };
+    P.setItem = function (k, v) { return W.call(this, this === L ? X + k : k, v); };
+    P.removeItem = function (k) { return D.call(this, this === L ? X + k : k); };
+  } catch (_) {}
+  window.__look = 1; window.__noDaily = 1; window.__lookTest = 1;
+})();
