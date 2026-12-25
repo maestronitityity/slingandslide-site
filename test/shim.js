@@ -10,4 +10,5 @@
     P.removeItem = function (k) { return D.call(this, this === L ? X + k : k); };
   } catch (_) {}
   window.__look = 1; window.__noDaily = 1; window.__lookTest = 1;
+  try { if (sessionStorage.getItem('looktest-speed')) window.__noAA = 1; } catch (_) {} // second part of the speed test: no edge smoothing
 })();

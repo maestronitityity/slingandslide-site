@@ -9,6 +9,10 @@
   const h1 = (a, b) => { let h = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
   const LK = window.LOOK = { on: 0, ok: !!R.capabilities.isWebGL2, ready: 0, lvl: 0, opt: { floor: 'lush', shadow: 1, glow: 1, weather: 1, sides: 1, rays: 1 }, info: {} };
   if (!LK.ok) { LK.set = () => {}; return; }
+  /* how strong the graphics chip is, by its name: 0 current or unknown (iPhones don't tell), 1 a few years old, 2 older. It only decides where to
+     start (sharpness) and a few savings nobody can see; the measured speed decides the rest */
+  const CHIP = (() => { try { const g = R.getContext(), e = g.getExtension('WEBGL_debug_renderer_info'); return String(e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER)); } catch (_) { return ''; } })();
+  const CLS = LK.cls = /Adreno[^0-9]*([2-5]\d\d|6[01]\d)\b|Mali-(4\d\d|T\d+|G3\d|G5[0-7]|G6\d|G7[1-6])\b|PowerVR|Vivante|Tegra/i.test(CHIP) ? 2 : /Adreno[^0-9]*6\d\d\b|Mali-(G68|G7[78]|G610|G615)\b/i.test(CHIP) ? 1 : 0; LK.chip = CHIP;
 
   // smooth 1-D and 2-D noise for placing things (0..1)
   const n1 = (x, s) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return mix(h1(i, s), h1(i + 1, s), u); };
@@ -32,8 +36,8 @@
     { n: 'Aurora Tundra', sun: [-.70, .62, -.20], sc: 0xd0e0ff, si: .78, hs: 0x9cd4dc, hg: 0x90b0d0, hi: .84, top: 0x0c1a44, hor: 0x4a86b8, gl: 0x9ffff0, sd: null, fog: [52, 140, .80], ex: 1.10, wall: 0x7c94b0, g: [0xd2e2ee, 0xbad0e4, 0xe6f0f8, 0xa2bed8, 0xf4faff], dust: 0xe4f4ff, star: .9, aur: 1 },
     { n: 'Sunset Mesa', sun: [-.90, .30, .22], sc: 0xffb67c, si: 1.14, hs: 0xa8a6ea, hg: 0x9a6e74, hi: .80, top: 0x4a4a9e, hor: 0xffa468, gl: 0xffcf70, sd: [-.20, .055], fog: [54, 142, .82], ex: 1.03, wall: 0xb06c58, g: [0xc99474, 0xb07a5e, 0xdcac8a, 0x96624c, 0xecc8a4], dust: 0xe8ac84, st: 1, ray: .5 },
     { n: 'Obsidian Wastes', sun: [.70, .56, -.36], sc: 0xd0b8ff, si: .74, hs: 0x9a90d0, hg: 0x5a4888, hi: .90, top: 0x120c2a, hor: 0x6a4a9a, gl: 0xe0b0ff, sd: null, fog: [46, 136, .84], ex: 1.18, wall: 0x4c4660, g: [0x5a5468, 0x464054, 0x6c667c, 0x342e42, 0x807896], dust: 0x8878a4, em: 1.1, star: .4 },
-    { n: 'Starfall Summit', sun: [-.72, .60, -.24], sc: 0xdce0ff, si: .78, hs: 0x98a4ec, hg: 0x6474b8, hi: .80, top: 0x070b28, hor: 0x3a4a9c, gl: 0xfff0b0, sd: null, fog: [54, 142, .80], ex: .98, wall: 0x6670a4, g: [0x566496, 0x445080, 0x6a78ac, 0x343e68, 0x8896c4], dust: 0xb8c4f4, em: .9, star: 1, fld: [0x8f7ce8, 0x4fb0e0] }];
-  const CLOUD = { sun: [-.70, .74, -.20], sc: 0xfff0cc, si: .92, hs: 0xd0e8ff, hg: 0xdcecff, hi: .86, top: 0x2a7fe8, hor: 0xc8e8ff, gl: 0xfff2cc, sd: [-.24, .20], fog: [110, 300, .85], ex: 1, dust: 0xffffff };
+    { n: 'Starfall Summit', sun: [-.72, .60, -.24], sc: 0xdce0ff, si: .78, hs: 0x98a4ec, hg: 0x6474b8, hi: .80, top: 0x070b28, hor: 0x3a4a9c, gl: 0xfff0b0, sd: null, fog: [54, 142, .80], ex: .98, wall: 0x6670a4, g: [0x566496, 0x445080, 0x6a78ac, 0x343e68, 0x8896c4], dust: 0xb8c4f4, em: 0, star: 1, shoot: 1, fld: [0x8f7ce8, 0x4fb0e0] }];
+  const CLOUD = { sun: [-.70, .74, -.20], sc: 0xfff0cc, si: .92, hs: 0xd0e8ff, hg: 0xdcecff, hi: .86, top: 0x1f78e6, hor: 0xbfe4ff, bot: 0x57a6f1, gl: 0xfff2cc, sd: [-.24, .20], fog: [110, 300, .85], ex: 1, dust: 0xffffff };
   const SPACE = { sun: [-.60, .74, -.30], sc: 0xe8dcff, si: .74, hs: 0xa090ff, hg: 0x6a50d0, hi: .92, top: 0x05061a, hor: 0x120c34, gl: 0xffffff, sd: null, fog: [9e4, 1e5, 0], ex: 1.05, dust: 0xb8a8ff, star: 0 };
   const areaI = (i) => { let k = 0; for (let j = 0; j < CH.length; j++) if (i >= CH[j].d) k = j; return k; };
 
@@ -103,7 +107,7 @@
     (p, g) => { KIND[3](p, g); const V = cells(512, 4, 63, .9); drawCells(p, V, (d, i, o) => { const ice = h1(i, 4) < .55 ? 1 : 0, e = d < .022 ? 1 : 0, b = sstep(.0, .12, d); o[0] = e ? 236 : 150 - 24 * b; o[1] = e ? 250 : 202 - 14 * b; o[2] = e ? 255 : 236; o[3] = ice ? (e ? 230 : 165 * b) : 0; }); },
     (p, g) => { KIND[2](p, g); const { r, S, K } = p; for (let i = 0; i < 60; i++) { const X = r() * S, Y = r() * S; for (let j = 0; j < 5; j++) p.blade(X, Y, (16 + r() * 18) * K, 2.2 * K, (j / 5 - .4) * 1.5, 0, jitC(r, 0xd8b060, .9)); } },
     (p, g) => { const V = cells(512, 6, 91, .95), A = rgb(g[0]); drawCells(p, V, (d, i, o) => { const l = h1(i, 5) * 40 - 20, e = 1 - sstep(.012, .06, d), b = sstep(.06, .3, d), hot = h1(i, 9) < .5 ? e : 0; o[0] = A[0] * (.62 + .38 * b) + l + hot * 150; o[1] = A[1] * (.60 + .40 * b) + l * .9 + hot * 30; o[2] = A[2] * (.66 + .34 * b) + l + hot * 190; o[3] = 255; }); const { r, S, K, blob, any } = p; for (let i = 0; i < 120; i++) blob(r() * S, r() * S, (10 + r() * 34) * K, any([g[2], g[4], g[3]]), .16); },
-    (p, g) => { grass(p, g); const { r, S, K, blob } = p; for (let i = 0; i < 44; i++) { const X = r() * S, Y = r() * S, L = (3 + r() * 8) * K, c = p.any([0xfff2b0, 0xffe07a, 0xa8d4ff]); blob(X, Y, L * 3.2, c, .34); p.at(X, Y, L * 2, (x) => { x.fillStyle = css(c); x.beginPath(); for (let j = 0; j < 8; j++) { const q = j % 2 ? L * .32 : L * 1.25, a = j * TAU / 8; x.lineTo(Math.cos(a) * q, Math.sin(a) * q); } x.fill(); }); } }];
+    (p, g) => grass(p, g)];
   const STYLE = {
     paint: (p, k, g) => KIND[k](p, g),
     lush: (p, k, g) => KIND[k](p, g),
@@ -131,7 +135,7 @@ onmessage=(e)=>{const q=e.data;try{const p=K.painter(q.S,q.k*97+11);(K.STYLE[q.s
       wk.onmessage = (e) => { const { key, b } = e.data; wantd.delete(key); if (!b || texes.has(key)) return; const t = new T.Texture(b); t.flipY = false; keepTex(key, t); LK.info.bg = (LK.info.bg | 0) + 1; };
     }
   } catch (_) { wk = null; }
-  function keepTex(key, t) { t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = Math.min(4, R.capabilities.getMaxAnisotropy()); t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.needsUpdate = true; try { R.initTexture(t); } catch (_) {} texes.set(key, t); while (texes.size > 4) { const [k0, t1] = texes.entries().next().value; t1.dispose(); texes.delete(k0); } return t; }
+  function keepTex(key, t) { t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = Math.min(CLS > 1 ? 2 : 4, R.capabilities.getMaxAnisotropy()); t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.needsUpdate = true; try { R.initTexture(t); } catch (_) {} texes.set(key, t); while (texes.size > 4) { const [k0, t1] = texes.entries().next().value; t1.dispose(); texes.delete(k0); } return t; }
   const hasTex = (k, style) => texes.has(k + style);
   function wantTex(k, style) { const key = k + style; if (texes.has(key) || wantd.has(key)) return; if (!wk) return groundTex(k, style); wantd.add(key); wk.postMessage({ key, k, style, S: texS, g: AREA[k].g }); }
   function groundTex(k, style) {
@@ -153,7 +157,7 @@ onmessage=(e)=>{const q=e.data;try{const p=K.painter(q.S,q.k*97+11);(K.STYLE[q.s
      The sun stays put in each area, so shadows lie still on the ground. That also means the shadows of hills, trees and houses only need
      drawing again every few metres (a slice per frame, never all at once). The rider has a small shadow picture of its own, drawn every frame. */
   const V2 = T.Vector2, V4 = T.Vector4, M4 = T.Matrix4;
-  const sunN = new V3(0, 1, 0), sunT = new V3(), U = { uS: { value: sunN }, uSc: { value: new C3() }, uHs: { value: new C3() }, uHg: { value: new C3() }, uHz: { value: new C3() }, uFg: { value: new V4(60, 146, 1, 0) }, UT: { value: 0 }, uFl: { value: 1 }, uSM: { value: new M4() }, uShT: { value: null }, uShC: { value: new V4(0, 0, 20, 30) }, uRM: { value: new M4() }, uRS: { value: null }, uRk: { value: 0 }, uTrk: { value: 1 }, uShP: { value: new V2(.9 / 2048, 0) } };
+  const sunN = new V3(0, 1, 0), sunT = new V3(), U = { uS: { value: sunN }, uSc: { value: new C3() }, uHs: { value: new C3() }, uHg: { value: new C3() }, uHz: { value: new C3() }, uFg: { value: new V4(60, 146, 1, 0) }, UT: { value: 0 }, uFl: { value: 1 }, uSM: { value: new M4() }, uShT: { value: null }, uShC: { value: new V4(0, 0, 20, 30) }, uRM: { value: new M4() }, uRS: { value: null }, uRk: { value: 0 }, uTrk: { value: 1 }, uShP: { value: new V2(CLS > 1 ? .9 / 1536 : .9 / 2048, 0) } };
   const G_LIGHT = `uniform vec3 uS,uSc,uHs,uHg,uHz;uniform vec4 uFg;
 mediump vec3 lkTone(mediump vec3 c){mediump float ex=uFg.z;${TONE}}
 float lkFog(float z){float f=smoothstep(uFg.x,uFg.y,z);return f*f*.84;}`;
@@ -177,7 +181,7 @@ vec3 lkRc(vec3 w){vec3 q=(uRM*vec4(w,1.)).xyz;q.z=min(q.z,.9995);return q;}`;
     sR.set(0, 1, 0).cross(L); if (sR.lengthSq() < 1e-6) sR.set(1, 0, 0); sR.normalize(); sU.crossVectors(L, sR); const g = 2 * E / sz, a = Math.round(C.dot(sR) / g) * g, b = Math.round(C.dot(sU) / g) * g, e = C.dot(L) + Z;
     sB.makeBasis(sR, sU, L); c.matrix.copy(sB); c.matrix.setPosition(sR.x * a + sU.x * b + L.x * e, sR.y * a + sU.y * b + L.y * e, sR.z * a + sU.z * b + L.z * e); c.matrixWorld.copy(c.matrix); c.matrixWorldInverse.copy(c.matrixWorld).invert(); c.left = c.bottom = -E; c.right = c.top = E; c.near = 0; c.far = Z * 2; c.updateProjectionMatrix(); M.copy(BIAS).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse);
   }
-  let shA = null, shB = null, rsT = null, shK = 0, shSz = 2048, sunStill = 1; const shDir = new V3(0, 0, 0), rsCam = depthCam(), RS_E = 3.3;
+  let shA = null, shB = null, rsT = null, shK = 0, shSz = CLS > 1 ? 1536 : 2048, sunStill = 1; const shDir = new V3(0, 0, 0), rsCam = depthCam(), RS_E = 3.3;
   const mkSh = () => ({ rt: mkShadowRT(shSz), cam: depthCam(), M: new M4(), C: new V3(), E: 0, ok: 0 });
   const bq = []; let bN = 0, shWait = 0; const shC = new V3(), glInv = [];
   function shadowDraw(sc, c, rt, clear) { // draw a caster scene into a shadow picture
@@ -197,8 +201,8 @@ vec3 lkRc(vec3 w){vec3 q=(uRM*vec4(w,1.)).xyz;q.z=min(q.z,.9995);return q;}`;
     if (!bN && near | turn && (force || !shA.ok || shA.E !== E || shA.C.distanceToSquared(shC) > 49)) { // start a new picture, centred a little ahead
       const f1 = f0 + (st === 'menu' ? 0 : 3.5 + sp * .07), p1 = Pf(f1); shB.C.set(p1.x, shC.y, p1.z); if (st === 'menu') shB.C.copy(shC); shB.E = E; aim_(shB.cam, shDir, shB.C, E, 125, shSz, shB.M); bq.length = 0; for (const m of SS.children) if (m.lkP ? m.lkP.shown > 0 && !m.lkP.D.sky : 1) bq.push(m); bN = 1;
     }
-    if (bN) { // draw a slice of it
-      const n = force ? bq.length : Math.max(1, Math.ceil(bq.length / (6 - Math.min(5, bN)))); for (const m of SS.children) m.visible = false; let k = 0; while (k < n && bq.length) { bq.pop().visible = true; k++; } shadowDraw(SS, shB.cam, shB.rt, bN === 1); bN++;
+    if (bN) { // all in one go: phone chips draw a picture in small tiles, and every extra visit means loading and storing all of it again
+      const n = bq.length; for (const m of SS.children) m.visible = false; let k = 0; while (k < n && bq.length) { bq.pop().visible = true; k++; } shadowDraw(SS, shB.cam, shB.rt, bN === 1); bN++;
       if (!bq.length) { compareOn(shB.rt); const t = shA; shA = shB; shB = t; shA.ok = 1; bN = 0; U.uShT.value = shA.rt.depthTexture; U.uSM.value.copy(shA.M); if (force) shK = U.uFg.value.w = 1; }
     }
   }
@@ -293,12 +297,12 @@ gl_FragColor=vec4(mix(lkTone(D*(vI+vL*s)+E),uHz,vF),1.);}`;
   }
 
   /* ================= SKY: gradient, sun with a soft glow, drifting high cloud, aurora and stars for the night areas ================= */
-  let dome = null, clouds = null, stars = null, hemi = null; const skyU = { top: { value: new C3() }, hor: { value: new C3() }, gl: { value: new C3() }, sd: { value: new V3(0, .2, -1) }, sk: { value: 0 }, uN: { value: null }, UT: { value: 0 }, wisp: { value: .5 }, aur: { value: 0 }, neb: { value: 0 } };
+  let dome = null, clouds = null, stars = null, hemi = null; const skyU = { top: { value: new C3() }, hor: { value: new C3() }, bot: { value: new C3() }, gl: { value: new C3() }, sd: { value: new V3(0, .2, -1) }, sk: { value: 0 }, uN: { value: null }, UT: { value: 0 }, wisp: { value: .5 }, aur: { value: 0 }, neb: { value: 0 } };
   function mkSky() {
     skyU.uN.value = tU.uN.value;
     dome = new T.Mesh(new T.SphereGeometry(300, 40, 24), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, toneMapped: false, uniforms: skyU, vertexShader: 'uniform vec3 sd;varying vec3 d;varying vec4 cq,sq;varying float asp;void main(){d=position;cq=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=cq.xyww*vec4(1.,1.,.999999,1.);sq=projectionMatrix*modelViewMatrix*vec4(normalize(sd)*300.,1.);asp=projectionMatrix[1][1]/projectionMatrix[0][0];}',
-      fragmentShader: `uniform vec3 top,hor,gl,sd;uniform float sk,UT,wisp,aur,neb;uniform sampler2D uN;varying vec3 d;varying vec4 cq,sq;varying float asp;
-void main(){vec3 n=normalize(d);float h=clamp(n.y,-.2,1.);vec3 c=mix(hor,top,pow(clamp(h*1.5+.015,0.,1.),.60));float s=max(dot(n,normalize(sd)),0.);
+      fragmentShader: `uniform vec3 top,hor,bot,gl,sd;uniform float sk,UT,wisp,aur,neb;uniform sampler2D uN;varying vec3 d;varying vec4 cq,sq;varying float asp;
+void main(){vec3 n=normalize(d);float h=clamp(n.y,-.2,1.);vec3 c=mix(hor,top,pow(clamp(h*1.5+.015,0.,1.),.60));c=mix(c,bot,smoothstep(.0,1.10,-n.y));float s=max(dot(n,normalize(sd)),0.);
  float gw=sk*(.10*pow(s,5.)+.26*pow(s,26.)+.42*pow(s,190.));c=mix(c,mix(gl,vec3(1.,.985,.93),.35*pow(s,60.)),min(gw*1.15,.92));c+=gl*(1.-sk)*.07*pow(s,3.);float dr=length((cq.xy/cq.w-sq.xy/sq.w)*vec2(asp,1.));c=mix(c,vec3(1.,1.,.985),sk*step(0.,sq.w)*(1.-smoothstep(.050,.056,dr)));
  if(n.y>.0){vec2 q=n.xz/(n.y+.16);float w=texture2D(uN,q*.055+vec2(UT*.0009,0.)).r*.62+texture2D(uN,q*.17-vec2(UT*.0016,.3)).g*.38;w=smoothstep(.50,.78,w)*smoothstep(.015,.16,n.y)*wisp;c=mix(c,mix(vec3(1.),gl,.35),w*.55);}
  if(aur>.01){float az=atan(n.x,-n.z),k=0.;for(int i=0;i<2;i++){float o=float(i)*2.1,y0=.20+.10*float(i)+.07*sin(az*2.+UT*.10+o)+.035*sin(az*6.-UT*.17+o);float e=(n.y-y0),r=texture2D(uN,vec2(az*1.75070+o+UT*.004,.1)).g;k+=smoothstep(0.,.012,e)*exp(-e*(5.2+3.*r))*(.35+.9*smoothstep(.25,.75,texture2D(uN,vec2(az*4.29718-o-UT*.012,.6)).b))*(1.-.35*float(i));}vec3 a=mix(vec3(.25,1.,.62),vec3(.62,.35,1.),clamp((n.y-.24)*2.6,0.,1.));c+=a*k*aur*.62;}
@@ -308,12 +312,20 @@ void main(){vec3 n=normalize(d);float h=clamp(n.y,-.2,1.);vec3 c=mix(hor,top,pow
     // chunky soft clouds: one shape for all of them, drifting on the graphics chip
     { const r = rng(12), P = [], C = [], O = []; for (let k = 0; k < 11; k++) { const b = kit(), n = 6 + (r() * 5 | 0); for (let i = 0; i < n; i++) { const f = n > 1 ? i / (n - 1) * 2 - 1 : 0, w = 6 + r() * 6, h = (3.6 + r() * 3.4) * (1.2 - f * f * .85); b.box(w, h, 5, f * 16 + r() * 2, h * .5 + r() * .7, r() * 3, 0xffffff, { lo: .86, hi: 1, ch: 1.4 }); } const g = b.geo(), p = g.attributes.position.array, c = g.attributes.color.array, x0 = -190 + k * 38 + r() * 16, y0 = 30 + r() * 52, v0 = .5 + r() * .8; for (let i = 0; i < p.length; i += 3) { P.push(p[i], p[i + 1] + y0, p[i + 2] + 10); const q = 1 - c[i]; C.push(1 - q * 2.1, 1 - q * 1.25, 1 - q * .35); O.push(x0, v0); } g.dispose(); }
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('aCo', new T.Float32BufferAttribute(C, 3)); g.setAttribute('ofs', new T.Float32BufferAttribute(O, 2)); clouds = new T.Mesh(g, new T.ShaderMaterial({ depthWrite: false, fog: false, toneMapped: false, uniforms: { UT: skyU.UT, co: { value: new C3() } }, vertexShader: 'attribute vec3 aCo;attribute vec2 ofs;uniform float UT;uniform vec3 co;varying vec3 k;void main(){k=aCo*co;vec4 p=projectionMatrix*modelViewMatrix*vec4(position+vec3(mod(ofs.x+215.+UT*ofs.y,430.)-215.,0.,0.),1.);gl_Position=vec4(p.xy,p.w*.999999,p.w);}', fragmentShader: 'varying mediump vec3 k;void main(){gl_FragColor=vec4(k,1.);}' })); clouds.renderOrder = 33; clouds.frustumCulled = false; }
+    mkShoot();
     // stars for the night areas (the Space ones are the game's own)
     { stars = new T.Mesh(spStars.children[0].geometry, new T.ShaderMaterial({ side: T.DoubleSide, fog: false, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false, uniforms: { op: { value: 0 } }, vertexShader: 'attribute vec3 color;varying vec3 k;void main(){k=color;vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=vec4(p.xy,p.w*.999999,p.w);}', fragmentShader: 'uniform float op;varying vec3 k;void main(){gl_FragColor=vec4(k,op);}' })); stars.frustumCulled = false; stars.renderOrder = 31; stars.visible = false; }
   }
+  // Starfall Summit: now and then a shooting star, up in the sky only
+  let shoot = null; function mkShoot() {
+    const g = new T.BufferGeometry(), P = [], I = []; for (let i = 0; i < 4; i++) { P.push(0, -1, i, 0, 1, i, 1, 1, i, 1, -1, i); I.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3); } g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setIndex(I);
+    shoot = new T.Mesh(g, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, depthWrite: false, fog: false, toneMapped: false, blending: T.AdditiveBlending, uniforms: { UT: skyU.UT, az: { value: 0 }, op: { value: 0 } }, vertexShader: `uniform float UT,az;varying float a,e;float h(float n){return fract(sin(n*12.9898)*43758.5453);}
+void main(){float i=position.z,T=4.7+i*2.3,q=UT/T+i*.37,c=floor(q),u=fract(q)*T/1.15,A=az+(h(c+i*17.)-.5)*1.9,y=.42+.34*h(c*3.1+i),s=h(c*7.7+i)<.5?-1.:1.;vec3 d=normalize(vec3(sin(A),y,-cos(A))),r=normalize(cross(d,vec3(0.,1.,0.))),m=normalize(r*s-vec3(0.,.55,0.)),w=normalize(cross(d,m));
+ vec3 p=d*280.+m*(u*92.-position.x*30.)+w*position.y*.75*(1.-position.x);a=u<1.?(1.-position.x)*sin(u*3.14159):0.;e=position.y;vec4 g=projectionMatrix*viewMatrix*vec4(cameraPosition+p,1.);gl_Position=a>.001||u<1.?vec4(g.xy,g.w*.999999,g.w):vec4(2.,2.,2.,1.);}`, fragmentShader: 'uniform float op;varying float a,e;void main(){gl_FragColor=vec4(vec3(1.,.96,.84)*a*a*(1.-abs(e))*op*1.5,1.);}' })); shoot.frustumCulled = false; shoot.renderOrder = 32; shoot.visible = false;
+  }
   // the light of the moment: blends smoothly from one area's look to the next
-  const cur = { sun: new V3(-.8, .66, -.2), sc: new C3(), si: 1, hs: new C3(), hg: new C3(), hi: .8, top: new C3(), hor: new C3(), gl: new C3(), sdx: -.24, sdy: .19, sk: 1, f0: 60, f1: 146, ex: 1, star: 0, aur: 0, dust: new C3(), th: 0, sx: 0 };
-  const tC = new C3(); function lookTo(L, t) { const c = (a, h) => a.lerp(tC.set(h), t), n = (k, v) => { cur[k] += (v - cur[k]) * t; }; cur.sun.lerp(vA.fromArray(L.sun), t); c(cur.sc, L.sc); n('si', L.si); c(cur.hs, L.hs); c(cur.hg, L.hg); n('hi', L.hi); c(cur.top, L.top); c(cur.hor, L.hor); c(cur.gl, L.gl); n('sk', L.sd ? 1 : 0); if (L.sd) { n('sdx', L.sd[0]); n('sdy', L.sd[1]); } n('f0', L.fog[0]); n('f1', L.fog[1]); n('ex', L.ex); n('star', L.star || 0); n('aur', L.aur || 0); c(cur.dust, L.dust); }
+  const cur = { sun: new V3(-.8, .66, -.2), sc: new C3(), si: 1, hs: new C3(), hg: new C3(), hi: .8, top: new C3(), hor: new C3(), bot: new C3(), gl: new C3(), shoot: 0, sdx: -.24, sdy: .19, sk: 1, f0: 60, f1: 146, ex: 1, star: 0, aur: 0, dust: new C3(), th: 0, sx: 0 };
+  const tC = new C3(); function lookTo(L, t) { const c = (a, h) => a.lerp(tC.set(h), t), n = (k, v) => { cur[k] += (v - cur[k]) * t; }; cur.sun.lerp(vA.fromArray(L.sun), t); c(cur.sc, L.sc); n('si', L.si); c(cur.hs, L.hs); c(cur.hg, L.hg); n('hi', L.hi); c(cur.top, L.top); c(cur.hor, L.hor); c(cur.bot, L.bot == null ? L.hor : L.bot); c(cur.gl, L.gl); n('shoot', L.shoot || 0); n('sk', L.sd ? 1 : 0); if (L.sd) { n('sdx', L.sd[0]); n('sdy', L.sd[1]); } n('f0', L.fog[0]); n('f1', L.fog[1]); n('ex', L.ex); n('star', L.star || 0); n('aur', L.aur || 0); c(cur.dust, L.dust); }
 
   /* ================= MODEL KIT: small soft-edged block models (trees, houses, fences...), built from a few shapes and merged ================= */
   function chamfer(w, h, d, ch) { // box with its edges cut off, so they catch the light
@@ -385,7 +397,7 @@ vec4 p=viewMatrix*vec4(w,1.);vLo=mix(lkTone(D*(mix(uHg,uHs,n.y*.5+.5)+uSc*(max(d
   }
   let poolN = 0;
   function pool(n) {
-    let p = pools[n]; if (p) return p; const D = M[n], b = D.f(), g = b.pack(), A = new Float32Array(D.cap * 8), ib = new T.InstancedInterleavedBuffer(A, 8, 1); ib.setUsage(T.DynamicDrawUsage); g.setAttribute('iA', new T.InterleavedBufferAttribute(ib, 4, 0)); g.setAttribute('iB', new T.InterleavedBufferAttribute(ib, 4, 4)); g.instanceCount = 0;
+    let p = pools[n]; if (p) return p; const D = M[n], b = D.geo ? { n: 0 } : D.f(), g = D.geo ? D.geo() : b.pack(), A = new Float32Array(D.cap * 8), ib = new T.InstancedInterleavedBuffer(A, 8, 1); ib.setUsage(T.DynamicDrawUsage); g.setAttribute('iA', new T.InterleavedBufferAttribute(ib, 4, 0)); g.setAttribute('iB', new T.InterleavedBufferAttribute(ib, 4, 4)); g.instanceCount = 0;
     const m = still(new T.Mesh(g, D.mat ? D.mat() : D.dbl ? (D.trk ? carpM : grassM) : propM)); m.name = 'lk-' + n; m.renderOrder = D.dbl ? 5 : 0; m.visible = false; p = pools[n] = { n, m, D, A, ib, own: [], c: 0, shown: 0, dirty: 0, k: poolN++, tris: b.n / 3 }; if (LK.on) S.add(m);
     if (D.em) { p.g = still(new T.Mesh(g, propG)); p.g.visible = false; GS.add(p.g); } if (D.sh) { p.s = still(new T.Mesh(g, propD)); p.s.lkP = p; SS.add(p.s); }
     return p;
@@ -523,7 +535,7 @@ vLo=mix(lkTone(D*I+iE.rgb),uHz,f);vHi=mix(lkTone(D*(I+L*s)+iE.rgb),uHz,f);vRc=lk
   def('flags', { cap: 40, r: 1.4 }, () => { const b = kit(), C2 = [0x4a90d8, 0xffffff, 0xe04a40, 0x4fb86a, 0xffd24a]; b.box(.12, 3.6, .12, 0, 1.7, 0, DWOOD, { ch: 0 }); for (let i = 0; i < 6; i++) { b.box(.04, .42, .42, 0, 3.24 - Math.sin((i + .5) / 6 * Math.PI) * .42, -.4 - i * .62, C2[i % 5], { sw: .10, ch: 0, lo: .9 }); } b.box(.12, 3.6, .12, 0, 1.7, -4.2, DWOOD, { ch: 0 }); b.box(.02, .02, 4.2, 0, 3.4, -2.1, 0x5a4a3a, { ch: 0 }); return b; });
   def('dome', { cap: 10, r: 5, em: 1 }, () => { const b = kit(); b.cyl(2.7, 2.6, 5.4, 12, 0, .2, 0, 0xe4e8f4, { lo: .8 }); b.cyl(2.75, 2.75, .3, 12, 0, 2.8, 0, 0xffd24a); [[2.55, 2.35, .8, 3.3], [2.35, 1.75, .8, 4.1], [1.75, .85, .7, 4.8], [.85, .05, .4, 5.35]].forEach((q, i) => b.cyl(q[0], q[1], q[2], 12, 0, q[3], 0, i % 2 ? 0x4f64b0 : 0x5a70c0, { lo: .9 })); b.cyl(.42, .5, 3.0, 8, .3, 5.3, 1.2, 0x8a94b4, { rx: .8 }); b.cyl(.44, .44, .1, 8, .3, 6.36, 2.29, 0xa8e4ff, { rx: .8, em: 1.0, lo: 1 }); b.box(1.0, 1.7, .2, 0, .9, 2.62, 0x4a3a7a, { ch: .05 }); for (const x of [-1.5, 1.5]) b.box(.5, .7, .3, x, 1.5, 2.2, 0xffdc8a, { em: .9, ch: 0, ry: x * .4, lo: 1 }); return b; });
   def('star', { cap: 90, em: 1 }, () => { const b = kit(); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + Math.PI / 2; b.box(.42, 1.0, .3, Math.cos(a) * .5, 1.0 + Math.sin(a) * .5, 0, 0xffe07a, { rz: a - Math.PI / 2, em: .9, tp: .75, ch: .06, lo: 1 }); } b.box(.62, .62, .36, 0, 1.0, 0, 0xffeaa0, { em: .9, ch: .1, rz: .4 }); b.ball(.7, 0, .05, 0, 0x3a4684, { sy: .5 }); return b; });
-  def('startree', { cap: 160, em: 1 }, () => { const b = kit(), r = rng(5); b.cyl(.32, .2, 2.4, 6, 0, 1.1, 0, 0x5a4a8a); leafy(b, 0x4f5fb4, .85, { y: 2.6 }); for (let i = 0; i < 13; i++) { const a = r() * TAU, q = 1.0 + r() * .6; b.box(.16, .16, .16, Math.cos(a) * q, 2.4 + r() * 2.1, Math.sin(a) * q, i % 3 ? 0xffe89a : 0xa8d8ff, { em: 1.1, ch: 0, rz: .7, sw: .06, lo: 1 }); } return b; });
+  def('startree', { cap: 160, em: 1 }, () => { const b = kit(), r = rng(5); b.cyl(.32, .2, 2.4, 6, 0, 1.1, 0, 0x5a4a8a); leafy(b, 0x4f5fb4, .85, { y: 2.6 }); for (let i = 0; i < 6; i++) { const a = i * 2.4 + r(), q = 1.0 + r() * .6; b.box(.17, .17, .17, Math.cos(a) * q, 2.4 + r() * 2.1, Math.sin(a) * q, 0xffd88a, { em: 1.1, ch: 0, rz: .7, sw: .06, lo: 1 }); } return b; });
   // a 2 x 1 m patch of short grass blades, for the "real grass" floor
   const lawnP = (N, W, seed) => () => { const b = kit(), r = rng(seed); for (let i = 0; i < N; i++) { const x = (r() - .5) * 2.1, z = (r() - .5) * 1.15, h = .20 + r() * .20, a = r() * 3.1, w = (.045 + r() * .02) * W, c = Math.cos(a) * w, s = Math.sin(a) * w; b.tri([x - c, 0, z - s, x + c, 0, z + s, x + (r() - .5) * .22, h, z + (r() - .5) * .22], 0, 0, 0, 0xffffff, { lo: .88, hi: 1.34, sw: .05 }); } b.up = 1; return b; };
   def('carpet', { cap: 900, sh: 0, tint: 1, dbl: 1, trk: 1 }, lawnP(34, 1, 33)); def('carpetF', { cap: 1300, sh: 0, tint: 1, dbl: 1, trk: 1 }, lawnP(13, 2.4, 34));
@@ -617,8 +629,8 @@ vLo=mix(lkTone(D*I+iE.rgb),uHz,f);vHi=mix(lkTone(D*(I+L*s)+iE.rgb),uHz,f);vRc=lk
       ed: [['acacia', .10, 12, 27, .8, 1.35], ['acacia', .07, 28, 52, 1.3, 1.9], ['hoodoo', .06, 13, 28, .9, 1.7], ['hoodoo', .09, 28, 58, 1.8, 3.2], ['cactus', .06, 10.8, 25, .7, 1.2], ['rock', .12, 10.4, 26, .6, 1.5, [0xc07048, 0xa85c3e, 0xd08a5c]], ['bush', .11, 10.6, 24, .5, 1.0, [0xc8a040, 0xb88838, 0xd8b850]], ['camel', .010, 13, 20, .9, 1.1], ['fire', .008, 12, 15, .9, 1]] },
     { big: [['vein', 3], ['spire', 2]], bp: .74, line: null, post: null, tuft: [.18, [0x6a5890, 0x8a6cc0]], bigS: 1.7,
       ed: [['spire', .12, 11.4, 27, .7, 1.4, [0x4a4258, 0x3c3648, 0x5a5068]], ['spire', .13, 28, 58, 1.6, 3.4, [0x3c3648, 0x4a4258]], ['vein', .10, 11.4, 26, .7, 1.3], ['vein', .05, 28, 50, 1.6, 2.6], ['crystalS', .20, 10.3, 20, .8, 1.5, [0xc44cff, 0x8c4cff, 0xff4cc8]], ['dead', .06, 11.4, 26, .8, 1.3], ['rock', .12, 10.4, 24, .6, 1.4, [0x4e465c, 0x40394c]]] },
-    { big: [['dome', 2], ['star', 2.4], ['startree', 1.6]], bp: .72, line: ['wall', .18], post: ['lantern', .55], tuft: [.8, [0x5f74c8, 0x7f94e8, 0x4a5cb0]], bigS: 1.5,
-      ed: [['startree', .16, 11.8, 27, .8, 1.4], ['startree', .12, 28, 54, 1.3, 2.1], ['star', .055, 10.8, 20, .6, 1.0], ['pine', .09, 14, 30, .8, 1.4, [0x3a4a98, 0x4658ac]], ['pine', .13, 30, 58, 1.4, 2.3, [0x2f3c80, 0x3a4a98]], ['crystalS', .09, 10.3, 18, .8, 1.3, [0xffd868, 0x7cbcff]], ['flowers', .18, 10.3, 19, .8, 1.2, [0xfff0a8, 0xa8d8ff, 0xe0b8ff]], ['rock', .07, 10.4, 24, .5, 1.2, [0x5866a4, 0x4a5690]]] }];
+    { big: [['dome', 3], ['crystal', 2], ['startree', 1.6]], bp: .72, line: ['wall', .18], post: ['lantern', .55], tuft: [.8, [0x5f74c8, 0x7f94e8, 0x4a5cb0]], bigS: 1.5,
+      ed: [['startree', .16, 11.8, 27, .8, 1.4], ['startree', .12, 28, 54, 1.3, 2.1], ['pine', .09, 14, 30, .8, 1.4, [0x3a4a98, 0x4658ac]], ['pine', .13, 30, 58, 1.4, 2.3, [0x2f3c80, 0x3a4a98]], ['crystalS', .07, 10.3, 18, .8, 1.3, [0x8c8cff, 0x5fa8ff]], ['flowers', .12, 10.3, 19, .8, 1.2, [0x8fa8ff, 0xb08cf0]], ['rock', .07, 10.4, 24, .5, 1.2, [0x5866a4, 0x4a5690]]] }];
   const recs = []; // one list per terrain slot: what stands on that strip
   // the landmark of 26 m block b on side sd (or null)
   const BGC = new Map(); function bigAt(b, sd) { const key = b * 2 + (sd > 0 ? 1 : 0); let v = BGC.get(key); if (v !== undefined) return v; v = null; const r = b * 26 + 7 + Math.floor(h1(b, 41 + sd) * 12), k = areaI(Math.max(0, r)), A = SCN[k]; if (r > 26 && k === areaI(r + 9) && k === areaI(Math.max(0, r - 9)) && Math.abs(r - CH[k].d) > 14 && h1(b, 43 + sd) < A.bp && !streamNear(r, sd, 7)) { let w = A.big.reduce((a, q) => a + q[1], 0) * h1(b, 47 + sd), t = A.big[0][0]; for (const q of A.big) { w -= q[1]; if (w <= 0) { t = q[0]; break; } } v = { r, t, x: sd * (14.4 + h1(b, 53 + sd) * 1.6), k, s: (M[t].r > 3 ? 1 : A.bigS || 1.15) * (.92 + h1(b, 59 + sd) * .2), R: Math.max(3, M[t].r) }; } if (BGC.size > 400) BGC.clear(); BGC.set(key, v); return v; }
@@ -654,18 +666,77 @@ vLo=mix(lkTone(D*I+iE.rgb),uHz,f);vHi=mix(lkTone(D*(I+L*s)+iE.rgb),uHz,f);vRc=lk
     const m = pools.mill; if (m || millN) { const p = dyn('millR'); if (m) for (const r of m.own) if (r.spin) { const q = r.spin, a = q.ry / 2, b = (t * .9 + q.ph) / 2; mQ.set(Math.sin(a) * Math.sin(b), Math.sin(a) * Math.cos(b), Math.cos(a) * Math.sin(b), Math.cos(a) * Math.cos(b)); mv(p, q.x, q.y, q.z, mQ, q.s); } millN = p.c; }
   }
 
-  /* ================= THE CLOUDS AND SPACE: a sea of clouds, softly lit road tiles with cloud tufts, glowing edges in Space ================= */
-  let sea = null, roadM = null, roadG = null, cloudG = [], cloudM = null; const rdU = Object.assign({ uSp: { value: 0 }, uF: { value: new T.Vector2(90, 330) }, uN: { value: null } }, U);
+  /* ================= THE CLOUDS AND SPACE =================
+     In the Clouds you ride among big soft clouds: they stand beside the road, near and far, lower down and high above you, and go past as you ride.
+     None is ever under the road, and the blue sky is all round you. In Space the road tiles have glowing edges. */
+  let roadM = null, roadG = null, cluM = null, cluR = null; const rdU = Object.assign({ uSp: { value: 0 }, uF: { value: new T.Vector2(90, 330) }, uN: { value: null } }, U), cluU = Object.assign({ top: skyU.top, hor: skyU.hor, bot: skyU.bot, gl: skyU.gl, uIn: { value: 1 } }, U);
+  // one cloud: overlapping round puffs with a flat base. The parts of a puff hidden inside its neighbours are left out
+  function cumulus(seed, W, H, D, det, fluff, lite) {
+    const r = rng(seed), B = []; let fd = det; const add = (x, y, z, q) => B.push([x, y, z, q, fd]);
+    // a row of puffs that always overlap, a second row on their shoulders, one or two crowns, then small ones all over for the fluffy edge
+    { let q = [], X = 0, w = 0; const n = Math.max(4, Math.round(W / H * 2.6)); for (let i = 0; i < n; i++) { const e = Math.sin(Math.PI * (i + .6) / (n + .2)), z = H * (.17 + .27 * e) * (.88 + .24 * r()); if (i) X += (q[i - 1][1] + z) * (.56 + .10 * r()); q.push([X, z, e]); } w = X; q = q.map((o) => [(o[0] / w * 2 - 1) * (W - o[1] * .6), o[1], o[2]]); q.forEach((o) => add(o[0], o[1] * .42, (r() - .5) * D * .55 * o[2], o[1]));
+      for (let i = 1; i < n; i++) { const e = (q[i][2] + q[i - 1][2]) / 2; if (e < .55 || lite && i % 2) continue; add((q[i][0] + q[i - 1][0]) / 2, H * (.24 + .24 * e), (r() - .5) * D * .7 * e, H * (.18 + .24 * e) * (.85 + .3 * r())); if (r() < .8 && !lite) add((q[i][0] + q[i - 1][0]) / 2 + (r() - .5) * H * .4, H * .24 * e, (r() < .5 ? -1 : 1) * D * (.34 + .14 * r()) * e, H * (.18 + .17 * e)); }
+      for (let i = 0, t = W > H * 1.7 ? 2 : 1; i < t; i++) add((t > 1 ? (i - .5) * W * .56 : 0) + (r() - .5) * W * .26, H * (.60 + .10 * r()), (r() - .5) * D * .3, H * (.27 + .11 * r())); }
+    fd = 0; for (let i = 0, N0 = B.length; i < fluff; i++) { const b = B[(i * 7 + (r() * 3 | 0)) % N0], a = r() * TAU, e = .1 + r() * 1.2, q = b[3] * (.36 + .20 * r()); add(b[0] + Math.cos(a) * Math.cos(e) * b[3] * .80, Math.max(q * .4, b[1] + Math.sin(e) * b[3] * .80), b[2] + Math.sin(a) * Math.cos(e) * b[3] * .80, q); }
+    const icos = [0, 1, 2].map((k) => new T.IcosahedronGeometry(1, k).attributes.position.array), P = [], N = [], A = [], ix = [], key = new Map();
+    B.forEach((b, bi) => { key.clear(); const id = [], ico = icos[b[4]]; for (let i = 0; i < ico.length; i += 3) { const X = ico[i], Y = ico[i + 1], Z = ico[i + 2], k = Math.round(X * 500) + ',' + Math.round(Y * 500) + ',' + Math.round(Z * 500); let v = key.get(k); if (!v) { const w = 1 + .05 * Math.sin(X * 5 + bi) * Math.cos(Z * 6 + bi * 2); let x = b[0] + X * b[3] * w, y = b[1] + Y * b[3] * w, z = b[2] + Z * b[3] * w, cr = 1, hid = 0; for (let j = 0; j < B.length; j++) if (j !== bi) { const c = B[j], q = Math.hypot(x - c[0], y - c[1], z - c[2]) / c[3]; if (q < .95) hid = 1; cr = Math.min(cr, (q - .97) / .34); } if (y < 0) y *= .34; let gx = x / W, gy = (y - H * .30) / H, gz = z / D; const l = Math.hypot(gx, gy, gz) || 1, nx = X + gx / l * .75, ny = Y + gy / l * .75, nz = Z + gz / l * .75, L = Math.hypot(nx, ny, nz) || 1; v = { p: [x, y, z], n: [nx / L, ny / L, nz / L], a: [clamp(cr, 0, 1), clamp(y / H + .08, 0, 1)], hid, i: -1 }; key.set(k, v); } id.push(v); }
+      for (let i = 0; i < id.length; i += 3) { const q = [id[i], id[i + 1], id[i + 2]]; if (q[0].hid && q[1].hid && q[2].hid) continue; for (const v of q) { if (v.i < 0) { v.i = P.length / 3; P.push(...v.p); N.push(Math.round(v.n[0] * 127), Math.round(v.n[1] * 127), Math.round(v.n[2] * 127), 0); A.push(Math.round(v.a[0] * 255), Math.round(v.a[1] * 255)); } ix.push(v.i); } } });
+    const g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(P), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(N), 4, true)); g.setAttribute('aT', new T.BufferAttribute(new Uint8Array(A), 2, true)); g.setIndex(ix); return g;
+  }
+  const cluMat = (far) => new T.ShaderMaterial({ uniforms: cluU, defines: far ? { FAR: 1 } : {}, fog: false, toneMapped: false, depthWrite: !far, vertexShader: `attribute vec4 iA,iB;attribute vec2 aT;uniform vec3 uS,top,hor,bot,gl;uniform float UT,uIn;varying mediump vec3 vC,vSk,vN,vV;varying mediump vec2 vF;
+vec3 lkRot(vec4 q,vec3 v){return v*(q.w*q.w-dot(q.xyz,q.xyz))+q.xyz*(2.*dot(q.xyz,v))+cross(q.xyz,v)*(2.*q.w);}
+vec3 sky(vec3 n){vec3 c=mix(hor,top,pow(clamp(n.y*1.5+.015,0.,1.),.6));return mix(c,bot,smoothstep(.0,1.10,-n.y));}
+void main(){vec3 o=iA.xyz;
+#ifdef FAR
+o+=cameraPosition;float gw=1.;
+#else
+o.y+=sin(UT*.22+iA.x*.7)*.8;float gw=uIn*(1.-smoothstep(248.,300.,distance(cameraPosition.xz,o.xz)));
+#endif
+vec3 w=o+lkRot(iB,position)*gw,n=normalize(lkRot(iB,normal)),V=cameraPosition-w;float D=length(V);V/=D;
+ float s=dot(n,uS)*.5+.5,k=clamp(s*s*.62+(n.y*.5+.5)*.52-.05,0.,1.)*mix(.60,1.,aT.x);k*=mix(.50,1.,smoothstep(.0,.55,aT.y));
+ vec3 c=mix(vec3(.64,.80,.99),vec3(.88,.95,1.),smoothstep(.0,.34,k));c=mix(c,vec3(1.,.998,.985),smoothstep(.24,.58,k));
+ vSk=sky(-V);vC=c;vN=n;vV=V;
+#ifdef FAR
+ vF=vec2(mix(.34,.80,1.-smoothstep(0.,.45,aT.y)),0.);
+#else
+ vF=vec2(smoothstep(70.,310.,D)*.62,pow(max(dot(-V,uS),0.),5.));
+#endif
+ vec4 p=projectionMatrix*viewMatrix*vec4(w,1.);
+#ifdef FAR
+ p.z=p.w*.999998;
+#endif
+ gl_Position=p;}`, fragmentShader: 'uniform mediump vec3 gl;varying mediump vec3 vC,vSk,vN,vV;varying mediump vec2 vF;void main(){mediump float e=1.-abs(dot(normalize(vN),normalize(vV)));e*=e;mediump vec3 c=mix(vC,vSk,max(vF.x,e*e*e*.60));c+=gl*(e*vF.y*.5);gl_FragColor=vec4(min(c,vec3(1.)),1.);}' });
+  def('cluA', { cap: 90, sh: 0, sky: 1, mat: () => cluM, geo: () => cumulus(3, 19, 9, 10, 1, 26) }); def('cluB', { cap: 90, sh: 0, sky: 1, mat: () => cluM, geo: () => cumulus(8, 15, 10.5, 10, 1, 26) }); def('cluC', { cap: 60, sh: 0, sky: 1, mat: () => cluM, geo: () => cumulus(21, 16, 7, 8, 1, 12, 1) });
+  /* where they stand: for each stretch of road and each side, one place per ring (small ones close by, big ones further out). A cloud that would
+     come too near the road, or stand between you and the road ahead, is pushed outwards or left out */
+  const CLR = [ // every so many metres, from / to beside the road, below / above the road, size, chance, models
+    { m: 24, x: [20, 27], y: [-10, 9], s: [.20, .34], p: .55, k: ['cluC'], u: 7 }, { m: 34, x: [31, 42], y: [-24, 24], s: [.50, .82], p: .80, k: ['cluA', 'cluB'], u: 13 }, { m: 40, x: [54, 92], y: [-46, 46], s: [.95, 1.6], p: .88, k: ['cluA', 'cluB'], u: 29 }, { m: 62, x: [110, 175], y: [-70, 70], s: [1.8, 2.9], p: .9, k: ['cluA', 'cluB'], u: 47 }];
+  const cluds = new Map(); let cluD = -1e9, cluQ = 0; const cluN = ['cluA', 'cluB', 'cluC'];
+  function cloudsGone() { if (cluQ) { for (const n of cluN) if (pools[n]) dyn(n); cluQ = 0; } cluds.clear(); cluD = -1e9; }
+  // is a ball (centre x, y, z from the camera; radius R) in the picture?
+  const inView = (x, y, z, R) => { const e = cam.matrixWorld.elements, P = cam.projectionMatrix.elements, D = -(e[8] * x + e[9] * y + e[10] * z); if (D < -R) return false; const a = Math.abs(e[0] * x + e[1] * y + e[2] * z), b = e[4] * x + e[5] * y + e[6] * z, kx = 1 / P[0], ky = 1 / P[5]; return a < D * kx * (1 + Math.abs(P[8])) + R * Math.sqrt(1 + kx * kx) && Math.abs(b) < D * ky * (1 + Math.abs(P[9])) + R * Math.sqrt(1 + ky * ky); };
+  function cloudField(on, all) {
+    if (!on) return cloudsGone(); if (cluD > -1e8 && (d < cluD - 40 || d > cluD + 400)) cloudsGone(); cluD = d; cloudsAdd(all);
+    // only the clouds you can see are drawn
+    const C = cam.position, G = []; for (const n of cluN) G.push(dyn(n)); cluQ = 1; for (const c of cluds.values()) if (c && inView(c.x - C.x, c.y - C.y, c.z - C.z, c.R)) { mQ.set(0, c.a, 0, c.b); mv(G[c.n], c.x, c.y, c.z, mQ, c.s); }
+    { const P = cluR.geometry.attributes.iA.data.array, A = cluR.userData.A; let n = 0; for (let i = 0; i < A.length; i += 8) if (inView(A[i], A[i + 1], A[i + 2], A[i + 3])) { for (let j = 0; j < 8; j++) P[n * 8 + j] = A[i + j]; n++; } cluR.geometry.instanceCount = n; cluR.geometry.attributes.iA.data.needsUpdate = true; cluR.visible = n > 0; }
+  }
+  function cloudsAdd(all) {
+    let made = 0;
+    for (let t = 0; t < CLR.length; t++) {
+      const L = CLR[t], b0 = Math.floor((d - 34) / L.m), b1 = Math.floor((d + 300) / L.m); for (let b = b1; b >= b0; b--) for (const sd of [-1, 1]) {
+        const key = (b * 8 + t) * 2 + (sd > 0 ? 1 : 0); if (cluds.has(key)) continue; if (made >= (all ? 1e9 : 2)) return; const h = (n) => h1(b * 3 + (sd > 0 ? 1 : 0), L.u * 31 + n); if (h(1) > L.p) { cluds.set(key, null); continue; } made++;
+        const dd = (b + .15 + .7 * h(2)) * L.m, s = mix(L.s[0], L.s[1], h(3)), R0 = 17 * s, p = Pf(Math.max(1, dd)), C = Math.cos(p.t), Z = Math.sin(p.t); let X = mix(L.x[0], L.x[1], h(4)), q = h(5), Y = skH(dd) + (q < .5 ? mix(L.y[0], -4 - R0 * .3, q * 2) : mix(2, L.y[1], q * 2 - 1)), ok = 0, x, z;
+        for (let j = 0; j < 4 && !ok; j++) { x = p.x + C * sd * X; z = p.z + Z * sd * X; ok = 1; for (let e = -140; e <= 220; e += 20) { const g = dd + e; if (g < 1) continue; const f = Pf(g); if (Math.hypot(f.x - x, f.z - z) < R0 * .9 + 17) { ok = 0; X += R0 * .8 + 9; break; } } }
+        const ry = h(7) * Math.PI; cluds.set(key, ok ? { n: cluN.indexOf(L.k[h(6) * L.k.length | 0]), x, y: Y, z, a: Math.sin(ry), b: Math.cos(ry), s, R: 21 * s } : null);
+      }
+    }
+    for (const k of cluds.keys()) { const q = k >> 1; if ((Math.floor(q / 8) + 1) * CLR[q % 8].m < d - 40) cluds.delete(k); }
+  }
   function mkHeights() {
-    rdU.uN.value = skyU.uN.value;
-    sea = new T.Mesh(new T.PlaneGeometry(1900, 1900, 1, 1), new T.ShaderMaterial({ transparent: true, fog: false, uniforms: { uN: skyU.uN, UT: rdU.UT, uS: rdU.uS, hor: skyU.hor, gl: skyU.gl, op: { value: 1 }, uC: { value: new V3() } }, vertexShader: 'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
-      fragmentShader: `uniform sampler2D uN;uniform float UT,op;uniform vec3 uS,hor,gl,uC;varying vec3 w;
-float H(vec2 p){vec2 a=p*.0022+vec2(UT*.0011,0.),b=p*.0061-vec2(UT*.0017,UT*.0006),c=p*.019+vec2(0.,UT*.003);return texture2D(uN,a).r*.64+texture2D(uN,b).g*.28+texture2D(uN,c).b*.08;}
-void main(){vec2 p=w.xz;float d=length(w-uC),h=H(p),k=smoothstep(.36,.70,h);float s=(h-H(p-normalize(uS.xz)*11.))*7.;float li=clamp(.62+s*1.5+k*.22,0.,1.15);
- vec3 lo=vec3(.27,.55,.93),mid=vec3(.44,.70,.97),hi=vec3(.80,.90,1.);vec3 c=mix(lo,mid,smoothstep(.0,.42,k));c=mix(c,hi,smoothstep(.30,.95,k)*li);c+=gl*.10*k*max(0.,s*2.);
- c=mix(c,hor,smoothstep(130.,620.,d));gl_FragColor=vec4(c,op);}` })); sea.rotation.x = -Math.PI / 2; sea.frustumCulled = false; sea.visible = false; sea.renderOrder = -5;
-    // cloud shapes for the drifting puffs
-    { const r = rng(31); cloudM = new T.MeshLambertMaterial({ vertexColors: true, transparent: true, emissive: 0x8fa8c4, emissiveIntensity: .42 }); for (let q = 0; q < 3; q++) { const b = kit(); for (let i = 0; i < 9; i++) { const f = i / 8 * 2 - 1, w = 9 + r() * 8; b.box(w, (5 + r() * 5) * (1.15 - f * f * .7), 9 + r() * 6, f * 16 + r() * 3, r() * 3 - f * f, r() * 7 - 3.5, 0xffffff, { lo: .84, hi: 1.02, ch: 2 }); } cloudG.push(b.geo()); } }
+    rdU.uN.value = skyU.uN.value; cluM = cluMat(0);
+    // far away, all round the horizon: tall banks of cloud, always at the same distance
+    { const g = cumulus(14, 20, 11, 9, 1, 18), r = rng(52), A = []; for (let i = 0; i < 30; i++) { const a = (i + r() * .7) / 30 * TAU, up = i % 3 === 0, y = up ? 34 + r() * 60 : -58 + r() * 40, s = up ? .8 + r() * .9 : 1.7 + r() * 1.7, k = Math.sqrt(s), h = -a + (r() - .5) * .5; A.push(Math.sin(a) * 285, y, -Math.cos(a) * 285, 24 * s, 0, Math.sin(h / 2) * k, 0, Math.cos(h / 2) * k); } const ib = new T.InstancedInterleavedBuffer(new Float32Array(A), 8, 1); ib.setUsage(T.DynamicDrawUsage); g.setAttribute('iA', new T.InterleavedBufferAttribute(ib, 4, 0)); g.setAttribute('iB', new T.InterleavedBufferAttribute(ib, 4, 4)); g.instanceCount = 30; cluR = still(new T.Mesh(g, cluMat(1))); cluR.renderOrder = 31; cluR.visible = false; cluR.userData.A = new Float32Array(A); }
     // road tiles: the game's colours, plus sunlight, soft bevelled edges and (in Space) edges that glow
     const vs = 'attribute vec3 color;attribute vec4 rq;varying vec3 vC,vW,vRc;varying vec4 vQ;varying float vD;uniform mat4 uRM;void main(){vC=color;vQ=rq;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vRc=(uRM*w).xyz;vec4 p=viewMatrix*w;vD=-p.z;gl_Position=projectionMatrix*p;}';
     const edge = 'vec4 e4=vec4(vQ.x,vQ.z-vQ.x,vQ.y,vQ.w-vQ.y);float e=min(min(e4.x,e4.y),min(e4.z,e4.w));float top=step(.6,n.y);';
@@ -684,24 +755,20 @@ void main(){vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));if(dot(n,cameraPosition-v
   function roadAdd(m) {
     const g = m.geometry, P = g.attributes.position.array, n = P.length / 3; let old = null;
     if (!g.attributes.rq) { const a = new Float32Array(n * 4); if (n % 4 === 0 && !g.attributes.normal) for (let i = 0; i < n; i += 4) { const D2 = (p, q) => Math.hypot(P[p * 3] - P[q * 3], P[p * 3 + 1] - P[q * 3 + 1], P[p * 3 + 2] - P[q * 3 + 2]), w = Math.max(.01, D2(i, i + 1)), l = Math.max(.01, D2(i, i + 3)); a.set([0, 0, w, l, w, 0, w, l, w, l, w, l, 0, l, w, l], i * 4); } else if (n % 6 === 0) for (let i = 0; i < n; i++) { const o = i % 6, q = i - o, w = Math.hypot(P[(q + 3) * 3] - P[q * 3], P[(q + 3) * 3 + 2] - P[q * 3 + 2]); a.set([o === 0 ? 0 : o === 1 ? .45 : o === 2 ? w - .45 : o === 3 ? w : .25, 50, w, 100], i * 4); } else for (let i = 0; i < n; i++) a.set([1, 1, 1, 1], i * 4); g.setAttribute('rq', new T.BufferAttribute(a, 4)); }
-    const r = { mat: m.material, rec: [], g: still(new T.Mesh(g, roadG)) }; GS.add(r.g); m.material = roadM; m.matrixAutoUpdate = false;
-    // tufts of cloud under the tiles (they stay below the surface, so the edges stay easy to read)
-    if (!spc && !g.attributes.normal) { const A = g.attributes.rq.array; for (let i = 0; i < n; i += 4) { if (A[i * 4 + 2] < 3 || A[i * 4 + 3] < 4) continue; const ax = P[i * 3], ay = P[i * 3 + 1], az = P[i * 3 + 2], cx = P[(i + 2) * 3], cy = P[(i + 2) * 3 + 1], cz = P[(i + 2) * 3 + 2]; if (Math.abs(P[(i + 1) * 3 + 1] - ay) > .05) continue; const hq = Math.round((ax * 13.1 + az * 7.7) * 10) | 0; for (let j = 0; j < 2; j++) { const u = h1(hq, 3 + j), x = mix(ax, cx, .25 + j * .5), z = mix(az, cz, .2 + u * .6), y = mix(ay, cy, .5) - 1.55 - h1(hq, 9 + j) * .5; put('tuftC', x, y, z, u * 6, .92 + h1(hq, 15 + j) * .42, null, r.rec); } } }
+    const r = { mat: m.material, g: still(new T.Mesh(g, roadG)) }; GS.add(r.g); m.material = roadM; m.matrixAutoUpdate = false;
     roads.set(m, r);
   }
-  function roadDrop(m) { const r = roads.get(m); roads.delete(m); m.material = r.mat; GS.remove(r.g); for (const q of r.rec) drop(q); }
+  function roadDrop(m) { const r = roads.get(m); roads.delete(m); m.material = r.mat; GS.remove(r.g); }
   function heights(inSp, t) {
     rdU.uSp.value = inSp ? 1 : 0; rdU.uF.value.set(inSp ? 150 : 90, inSp ? 420 : 340);
     for (const m of roads.keys()) if (m.parent !== S) roadDrop(m); for (const s of skS) if (s.m && !roads.has(s.m)) roadAdd(s.m);
-    sea.visible = skPl.visible; if (sea.visible) { sea.position.copy(skPl.position); sea.material.uniforms.op.value = skPl.material.opacity; sea.material.uniforms.uC.value.copy(cam.position); }
-    skPuff.forEach((p, i) => { let m = p.g.userData.lk; if (!m) { m = p.g.userData.lk = new T.Mesh(cloudG[i % 3], cloudM); m.rotation.y = i * 1.7; m.scale.setScalar(.8 + (i % 5) * .16); p.g.add(m); } }); cloudM.opacity = skPM.opacity;
+    const inC = !!sky && !inSp; if (!inC) cluR.visible = false; cloudField(inC, force); cluU.uIn.value = inC ? clamp(skCl * 1.6, force ? 1 : 0, 1) : 0;
   }
-  def('tuftC', { cap: 1400, sh: 0, sky: 1 }, () => { const b = kit(); [[3.6, 1.7, 4.4, 0, 0, 0], [2.4, 1.5, 2.8, 1.35, -.35, .9], [2.2, 1.4, 2.6, -1.35, -.3, -1.0], [1.9, 1.3, 2.0, .3, -.9, .2]].forEach((q, i) => b.box(...q, 0xffffff, { lo: .80, hi: 1.02, ch: .55, em: 0, ry: i * .35 })); return b; });
 
   /* ================= WHAT FLOATS IN THE AIR of each area: leaves, petals, snow, embers, fireflies, spores... moved by the graphics chip only ================= */
   // k: 0 soft dot, 1 leaf, 2 petal, 3 glowing dot, 4 four-pointed sparkle; v: drift [x, y, z] m/s; s: size; n: share shown; c: two colours
-  const AIR = [{ k: 0, v: [.5, .10, 0], s: .055, n: .42, c: [0xffffff, 0xfff0b8] }, { k: 1, v: [1.4, -1.05, .3], s: .21, n: .25, c: [0xe8702c, 0xf2b03c] }, { k: 0, v: [1.6, .05, .4], s: .06, n: .35, c: [0xffd8b0, 0xe8a878] }, { k: 0, v: [.9, -1.5, .3], s: .115, n: 1, c: [0xffffff, 0xe8f4ff] }, { k: 2, v: [1.2, -.85, .2], s: .155, n: .4, c: [0xffc0d8, 0xffeaf2] }, { k: 0, v: [2.6, .05, .5], s: .06, n: .45, c: [0xffe8b8, 0xf0d090] }, { k: 3, v: [.2, .22, .1], s: .17, n: .55, c: [0x9dffb0, 0xffe88a] }, { k: 3, v: [.8, 1.7, .2], s: .15, n: .9, c: [0xffb04c, 0xff6a24] }, { k: 4, v: [.1, .16, 0], s: .16, n: .5, c: [0x9ff4ff, 0xff9df0] }, { k: 2, v: [.9, -.6, .2], s: .09, n: .2, c: [0xd8f0a0, 0xffffff] }, { k: 0, v: [1.6, -1.2, .4], s: .105, n: 1, c: [0xffffff, 0xb8e4ff] }, { k: 0, v: [1.8, .10, .4], s: .06, n: .45, c: [0xffc890, 0xffe0b0] }, { k: 3, v: [.3, .8, .1], s: .15, n: .55, c: [0xc060ff, 0xff70e0] }, { k: 4, v: [.1, -.35, 0], s: .17, n: .6, c: [0xfff0a8, 0xa8d8ff] }];
-  const AIRC = { k: 0, v: [1.6, .1, .3], s: .10, n: .35, c: [0xffffff, 0xd8ecff] }, AIRS = { k: 4, v: [.2, .1, 0], s: .13, n: .35, c: [0xc8b0ff, 0x9fe8ff] };
+  const AIR = [{ k: 0, v: [.5, .10, 0], s: .055, n: .42, c: [0xffffff, 0xfff0b8] }, { k: 1, v: [1.4, -1.05, .3], s: .21, n: .25, c: [0xe8702c, 0xf2b03c] }, { k: 0, v: [1.6, .05, .4], s: .06, n: .35, c: [0xffd8b0, 0xe8a878] }, { k: 0, v: [.9, -1.5, .3], s: .115, n: 1, c: [0xffffff, 0xe8f4ff] }, { k: 2, v: [1.2, -.85, .2], s: .155, n: .4, c: [0xffc0d8, 0xffeaf2] }, { k: 0, v: [2.6, .05, .5], s: .06, n: .45, c: [0xffe8b8, 0xf0d090] }, { k: 3, v: [.2, .22, .1], s: .17, n: .55, c: [0x9dffb0, 0xffe88a] }, { k: 3, v: [.8, 1.7, .2], s: .15, n: .9, c: [0xffb04c, 0xff6a24] }, { k: 4, v: [.1, .16, 0], s: .16, n: .5, c: [0x9ff4ff, 0xff9df0] }, { k: 2, v: [.9, -.6, .2], s: .09, n: .2, c: [0xd8f0a0, 0xffffff] }, { k: 0, v: [1.6, -1.2, .4], s: .105, n: 1, c: [0xffffff, 0xb8e4ff] }, { k: 0, v: [1.8, .10, .4], s: .06, n: .45, c: [0xffc890, 0xffe0b0] }, { k: 3, v: [.3, .8, .1], s: .15, n: .55, c: [0xc060ff, 0xff70e0] }, { k: 0, v: [.4, .06, 0], s: .05, n: 0, c: [0xa8b8f0, 0xa8b8f0] /* stars stay in the sky here */ }];
+  const AIRC = { k: 0, v: [1.6, .1, .3], s: .09, n: .22, c: [0xffffff, 0xffffff] }, AIRS = { k: 4, v: [.2, .1, 0], s: .13, n: .35, c: [0xc8b0ff, 0x9fe8ff] };
   let air = null, airL = null, airA = 0; const airU = { UT: { value: 0 }, uV: { value: new V3() }, uC: { value: new V3() }, uK: { value: 0 }, uSz: { value: .1 }, uNn: { value: .5 }, uA: { value: 0 }, c0: { value: new C3() }, c1: { value: new C3() }, uGl: { value: 0 }, uR: { value: new V3() }, uU: { value: new V3() } };
   function mkAir() {
     const N = 520, r = rng(77), P = [], Q = [], I = []; for (let i = 0; i < N; i++) { const s = [r(), r(), r(), r()]; for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(a, b, i / N); Q.push(...s); } const o = i * 4; I.push(o, o + 1, o + 2, o, o + 2, o + 3); }
@@ -720,7 +787,7 @@ void main(){vec3 B=vec3(46.,24.,46.);vec3 p=sd.xyz*B+uV*UT*(.7+.6*sd.w);p.x+=sin
   function airStep(dt, t, inSp) {
     const L = sky ? (inSp ? AIRS : AIRC) : AIR[areaI(Math.max(0, dist + 6))], U = airU, on = LK.opt.weather && LK.lvl < 5 ? 1 : 0;
     if (airL !== L) { airA = Math.max(0, airA - dt * 2.2); if (airA <= 0 || LK.snapAir) { airL = L; LK.snapAir = 0; airA = LK.snapA ? 1 : 0; U.uK.value = L.k; U.uSz.value = L.s; U.uNn.value = L.n; U.c0.value.set(L.c[0]); U.c1.value.set(L.c[1]); U.uV.value.fromArray(L.v); U.uGl.value = L.k > 2.5 ? 1 : 0; } } else airA = Math.min(1, airA + dt * 1.2);
-    const sp = st === 'run' ? (gr ? v : Math.hypot(vx, vy)) : 0; U.uA.value = airA * on * (1 - .6 * sstep(35, 90, sp)); U.UT.value = t % 2000; U.uC.value.copy(cam.position); cam.updateMatrixWorld(); const e = cam.matrixWorld.elements; U.uR.value.set(e[0], e[1], e[2]); U.uU.value.set(e[4], e[5], e[6]); air.visible = U.uA.value > .01;
+    const sp = st === 'run' ? (gr ? v : Math.hypot(vx, vy)) : 0; U.uA.value = airA * on * (1 - .6 * sstep(35, 90, sp)); U.UT.value = t % 2000; U.uC.value.copy(cam.position); cam.updateMatrixWorld(); const e = cam.matrixWorld.elements; U.uR.value.set(e[0], e[1], e[2]); U.uU.value.set(e[4], e[5], e[6]); air.visible = U.uA.value > .01 && L.n > 0;
   }
 
   /* ================= DUST PUFFS, FLYING CHUNKS, SMOKE and the squash and stretch of the rider ================= */
@@ -754,7 +821,7 @@ void main(){vec3 B=vec3(46.,24.,46.);vec3 p=sd.xyz*B+uV*UT*(.7+.6*sd.w);p.x+=sin
     // smoke from chimneys nearby
     if (!sky && LK.opt.sides && (smT -= dt) < 0) { smT = .32; if (!smN) smN = Object.keys(M).filter((k) => M[k].smoke); for (const nm of smN) if (pools[nm]) for (const r of pools[nm].own) if (r.smoke && Math.hypot(r.smoke[0] - cam.position.x, r.smoke[2] - cam.position.z) < 95) { puff(r.smoke[0], r.smoke[1], r.smoke[2], .5, 1.5, .2, .30, 3.0, 0xf4f0ec, .42, 2.6); puffs[puffs.length - 1].up = .4; } }
     pfM.visible = n > 0; pfM.geometry.instanceCount = n; if (n) for (const k in A) if (k !== 'position') { A[k].updateRange.count = n * A[k].itemSize; A[k].needsUpdate = true; }
-    const e = cam.matrixWorld.elements; pfU.uR.value.set(e[0], e[1], e[2]); pfU.uU.value.set(e[4], e[5], e[6]); pfU.uL.value.copy(cur.sc).multiplyScalar(cur.si * .62); pfU.uA.value.copy(cur.hs).multiplyScalar(cur.hi * .62); pfU.uF.value.set(cur.f0, cur.f1);
+    const e = cam.matrixWorld.elements; pfU.uR.value.set(e[0], e[1], e[2]); pfU.uU.value.set(e[4], e[5], e[6]); const wh = sky && !spc ? 1.32 : 1; /* whiter puffs in the Clouds */ pfU.uL.value.copy(cur.sc).multiplyScalar(cur.si * .62 * wh); pfU.uA.value.copy(cur.hs).multiplyScalar(cur.hi * .62 * wh); pfU.uF.value.set(cur.f0, cur.f1);
     const dp = debs.length || dbN ? dyn('chunk') : null; dbN = debs.length; for (let i = debs.length - 1; i >= 0; i--) { const p = debs[i]; p.l -= dt; if (p.l <= 0) { debs.splice(i, 1); continue; } p.vy -= 22 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.rx += p.wx * dt; p.ry += p.wy * dt; if (!sky && p.vy < 0 && p.b < 2) { const gy = Hf(Math.max(0, d)) + .1; if (p.y < gy) { p.y = gy; p.vy *= -.35; p.vx *= .6; p.vz *= .6; p.wx *= .5; p.b++; } } mE.set(p.rx, p.ry, 0); mv(dp, p.x, p.y, p.z, mQ.setFromEuler(mE), p.s * Math.min(1, p.l * 3), p.col); }
   }
   // squash and stretch: only while drawing, so nothing in the game itself changes size
@@ -855,7 +922,7 @@ a*=1.-f*.7;gl_FragColor=vec4(c*a,a);}`, Object.assign({ side: T.DoubleSide, poly
     const X = rider.position; if (!run) trN = 0; else { if (trN && Math.hypot(trP[0] - X.x, trP[1] - X.y, trP[2] - X.z) > 30) trN = 0; trP.copyWithin(3, 0, 39 * 3); trP[0] = X.x; trP[1] = X.y + .22; trP[2] = X.z; if (trN < 40) trN++; }
     trail.visible = trailG.visible = trU.uA.value > .02 && trN > 4; if (trail.visible) { const P = trail.geometry.attributes.position.array, n = trail.userData.n; for (let i = 0; i < n; i++) { const a = Math.min(i, trN - 1) * 3, b = Math.min(i + 1, trN - 1) * 3, c = Math.max(0, a - 3), x = trP[a], y = trP[a + 1], z = trP[a + 2]; vA.set(trP[c] - trP[b], trP[c + 1] - trP[b + 1], trP[c + 2] - trP[b + 2]); vN.set(cam.position.x - x, cam.position.y - y, cam.position.z - z); vA.cross(vN).normalize().multiplyScalar(.62 * (1 - .75 * i / n)); P[i * 6] = x + vA.x; P[i * 6 + 1] = y + vA.y; P[i * 6 + 2] = z + vA.z; P[i * 6 + 3] = x - vA.x; P[i * 6 + 4] = y - vA.y; P[i * 6 + 5] = z - vA.z; } trail.geometry.attributes.position.needsUpdate = true; }
     // sun rays
-    const k = areaI(Math.max(0, dist + 20)), A = AREA[k], wantS = !sky && LK.opt.rays !== 0 && glowOK() ? A.ray || 0 : 0; rayU.uA.value += (wantS - rayU.uA.value) * Math.min(1, LK.snapS ? 1 : dt); shaft.visible = rayU.uA.value > .01; if (shaft.visible) { rayU.uL.value.copy(sunN); rayU.uC.value.copy(cur.sc).multiplyScalar(.17); rayU.UT.value = t % 2000; const a = shaft.geometry.attributes.iP, P = a.array; let n = 0; const b0 = Math.floor((d - 10) / 9); for (let b = b0; b < b0 + 16 && n < 40; b++) for (const sd of [-1, 1]) { if (h1(b, 811 + sd) > .42) continue; const i = b * 9 + Math.floor(h1(b, 821 + sd) * 8); if (i < 6) continue; const x = sd * (5 + h1(b, 823 + sd) * 13), w = rowAt(i); P[n * 4] = w.x + w.c * x; P[n * 4 + 1] = w.y + bankH(i, x); P[n * 4 + 2] = w.z + w.s * x; P[n * 4 + 3] = .8 + h1(b, 827 + sd) * 1.9; n++; } a.needsUpdate = true; shaft.geometry.instanceCount = n; }
+    const k = areaI(Math.max(0, dist + 20)), A = AREA[k], wantS = !sky && LK.opt.rays !== 0 && glowOK() ? A.ray || 0 : 0; rayU.uA.value += (wantS - rayU.uA.value) * Math.min(1, LK.snapS || sky ? 1 : dt); shaft.visible = rayU.uA.value > .01; if (shaft.visible) { rayU.uL.value.copy(sunN); rayU.uC.value.copy(cur.sc).multiplyScalar(.17); rayU.UT.value = t % 2000; const a = shaft.geometry.attributes.iP, P = a.array; let n = 0; const b0 = Math.floor((d - 10) / 9); for (let b = b0; b < b0 + 16 && n < 40; b++) for (const sd of [-1, 1]) { if (h1(b, 811 + sd) > .42) continue; const i = b * 9 + Math.floor(h1(b, 821 + sd) * 8); if (i < 6) continue; const x = sd * (5 + h1(b, 823 + sd) * 13), w = rowAt(i); P[n * 4] = w.x + w.c * x; P[n * 4 + 1] = w.y + bankH(i, x); P[n * 4 + 2] = w.z + w.s * x; P[n * 4 + 3] = .8 + h1(b, 827 + sd) * 1.9; n++; } a.needsUpdate = true; shaft.geometry.instanceCount = n; }
   }
 
   /* ================= GLOW, only for things that shine. The shining things are drawn on their own at quarter size (hills and houses stay
@@ -868,7 +935,7 @@ a*=1.-f*.7;gl_FragColor=vec4(c*a,a);}`, Object.assign({ side: T.DoubleSide, poly
     cp = M0('uniform sampler2D a,b;uniform float k;varying vec2 u;void main(){mediump vec3 c=texture2D(a,u).rgb*.62+texture2D(b,u).rgb*.85;gl_FragColor=vec4(c*k,1.);}', { a: { value: null }, b: { value: null }, k: { value: 1 } }, { blending: T.CustomBlending, blendEquation: T.AddEquation, blendSrc: T.OneMinusDstColorFactor, blendDst: T.OneFactor, transparent: true });
     fsS = shScene(); fsC = new T.Camera(); fsM = still(new T.Mesh(g, bl)); fsS.add(fsM); sun.layers.enable(GL); hemi.layers.enable(GL); gcam.matrixAutoUpdate = false;
   }
-  const pass = (m, to) => { fsM.material = m; R.setRenderTarget(to); draw0(fsS, fsC); };
+  const pass = (m, to) => { fsM.material = m; R.setRenderTarget(to); if (to) R.clear(true, false, false); /* nothing old to load */ draw0(fsS, fsC); };
   const blur = (from, mid, to) => { bl.uniforms.t.value = from.texture; bl.uniforms.d.value.set(1 / mid.width, 0); pass(bl, mid); bl.uniforms.t.value = mid.texture; bl.uniforms.d.value.set(0, 1 / to.height); pass(bl, to); };
   const glowOK = () => LK.opt.glow && LK.lvl < 5, soften = () => { blur(gT, gA, gB); blur(gB, gC, gD); };
   // the few shining things that are still the game's own objects (sky rings, rocket fire, explosions): only looked for when one is there
@@ -881,6 +948,135 @@ a*=1.-f*.7;gl_FragColor=vec4(c*a,a);}`, Object.assign({ side: T.DoubleSide, poly
   }
   function glowPost() { const ac = R.autoClear; R.autoClear = false; cp.uniforms.a.value = gB.texture; cp.uniforms.b.value = gD.texture; cp.uniforms.k.value = sky && spc ? 1.15 : .95; pass(cp, null); R.autoClear = ac; }
 
+  /* ================= THE DISPLAY WHILE YOU RIDE =================
+     Distance, points, coins, the bar, the speed dial, Jump and Rocket, messages and confetti are drawn as part of the picture, in one go, from
+     one sheet of letters and icons made at the start. So the page itself has nothing to redraw during a run (that is what slowed older phones
+     down most). Jump, Rocket and Pause are still page buttons, only invisible: HUD draws what you see, exactly where they are. */
+  const HUD = window.HUD = { on: 0, n: 0 }, hS = shScene(), hC = new T.Camera(), HMAX = 640, HA = new Float32Array(HMAX * 20), EM = 56, AW = 1024; let hN = 0, hM = null, hIB = null, hTx = null, hCv = null, hX = null, hReady = 0;
+  const hU = { tA: { value: null }, uW: { value: new V2(390, 844) }, uPx: { value: 2 } }, hG = [], hI = new Map(), hSafe = { t: 0, b: 0 }, hex = (h) => [(h >> 16 & 255) / 255, (h >> 8 & 255) / 255, (h & 255) / 255];
+  const K = { w: hex(0xffffff), ink: hex(0x1c2947), sun: hex(0xffd84a), gold: hex(0xffe9a6), cy: hex(0x6fefff), cy2: hex(0x25b4ee), sky1: hex(0x8bd8ff), sky2: hex(0x2f8cff), sky3: hex(0x1b5fbd), or1: hex(0xffc65c), or2: hex(0xff7626), or3: hex(0xb4430f), cor: hex(0xff5a45), grn: hex(0x7dff8a), gr1: hex(0xb9c2d2), gr2: hex(0x77839b), gr3: hex(0x4c576f), fu: hex(0xffe27a), red: hex(0xff5a45) };
+  // ---- the sheet: every letter (white shape + outline) and the icons
+  function hSheet() {
+    if (hCv) return; hCv = document.createElement('canvas'); hCv.width = hCv.height = AW; hX = hCv.getContext('2d'); hLetters();
+    hTx = new T.CanvasTexture(hCv); hTx.flipY = false; hTx.premultiplyAlpha = true; hTx.generateMipmaps = true; hTx.minFilter = T.LinearMipmapLinearFilter; hTx.anisotropy = 1; hU.tA.value = hTx;
+    let i = 0; const cell = (k) => { const n = i++, x = (n % 10) * 102 + 2, y = 470 + (n / 10 | 0) * 102; hI.set(k, { x, y, u0: (x + 1) / AW, v0: (y + 1) / AW, u1: (x + 97) / AW, v1: (y + 97) / AW, src: '' }); return hI.get(k); };
+    { const c = cell('warn'); hX.save(); hX.translate(c.x + 49, c.y + 50); hX.scale(1.86, 1.86); hX.lineJoin = 'round'; hX.fillStyle = '#ff3b30'; hX.strokeStyle = '#fff'; hX.lineWidth = 4.4; hX.beginPath(); hX.moveTo(0, -20); hX.lineTo(20.5, 18); hX.lineTo(-20.5, 18); hX.closePath(); hX.fill(); hX.stroke(); hX.fillStyle = '#fff'; hX.fillRect(-2.7, -9, 5.4, 14); hX.beginPath(); hX.arc(0, 11, 3.3, 0, 7); hX.fill(); hX.restore(); }
+    { const c = cell('arr'); hX.save(); hX.translate(c.x + 49, c.y + 49); hX.lineCap = hX.lineJoin = 'round'; for (const [w, col] of [[25, '#1c2947'], [14, '#ffd84a']]) { hX.lineWidth = w; hX.strokeStyle = col; hX.beginPath(); hX.moveTo(-24, -26); hX.lineTo(2, 0); hX.lineTo(-24, 26); hX.moveTo(6, -26); hX.lineTo(32, 0); hX.lineTo(6, 26); hX.stroke(); } hX.restore(); }
+    for (const e of ['🎁', '⭐', '🪙', '💎', '🪽', '🚀', '🔒', 'me', ...POOL.map((p) => p[1])]) if (!hI.has(e)) cell(e);
+    for (const e of hI.keys()) if (e !== 'warn' && e !== 'arr' && e !== 'me') hIcon(e, e);
+  }
+  function hIcon(k, e) { const c = hI.get(k), f = window.ICO && (ICO[e] || ICO[e + '\uFE0F']); if (!c || c.src === e) return; c.src = e; const put = (d) => { if (c.src !== e) return; hX.clearRect(c.x - 1, c.y - 1, 100, 100); d(); hTx.needsUpdate = true; }; if (!f) return put(() => { hX.font = '76px system-ui,sans-serif'; hX.textAlign = 'center'; hX.textBaseline = 'middle'; hX.fillStyle = '#fff'; hX.fillText(e, c.x + 49, c.y + 53); }); const im = new Image(); im.onload = () => put(() => hX.drawImage(im, c.x + 1, c.y + 1, 96, 96)); im.src = '../play/icons/' + f + '.webp'; }
+  function hLetters() { // red: the letter, green: letter and outline
+    const x = hX, F = EM + 'px "Lilita One",system-ui,sans-serif', M0 = 9, RH = 88; x.save(); x.globalCompositeOperation = 'source-over'; x.fillStyle = '#000'; x.fillRect(0, 0, AW, 464); x.font = F; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round'; x.lineWidth = 11; const cap = x.measureText('H').actualBoundingBoxAscent || EM * .7; let X = 0, Y = 0; x.globalCompositeOperation = 'lighter';
+    const S0 = ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]_abcdefghijklmnopqrstuvwxyz|×·▲←→'; for (const ch of S0) { const w = ch === '▲' ? 40 : x.measureText(ch).width, W = Math.ceil(w + M0 * 2); if (X + W > AW) { X = 0; Y += RH; } const bx = X + M0, by = Y + 62; if (ch === '▲') { x.beginPath(); x.moveTo(bx + w / 2, by - cap); x.lineTo(bx + w - 1, by); x.lineTo(bx + 1, by); x.closePath(); x.strokeStyle = '#0f0'; x.stroke(); x.fillStyle = '#ff0'; x.fill(); } else if (ch !== ' ') { x.strokeStyle = '#0f0'; x.strokeText(ch, bx, by); x.fillStyle = '#ff0'; x.fillText(ch, bx, by); }
+      hG[ch.charCodeAt(0)] = { w, hw: W / 2, hh: RH / 2 - 2, cx: w / 2, dy: Y + RH / 2 - (by - cap / 2), u0: X / AW, v0: (Y + 2) / AW, u1: (X + W) / AW, v1: (Y + RH - 2) / AW }; X += W; }
+    x.restore(); hReady = 1;
+  }
+  // ---- drawing: one shape is 20 numbers. ty 0: rounded box, 1: letter, 2: icon, 3: arc
+  function q0(x, y, hw, hh, a, b, c, d, A, aa, B, ba, ty, ro, e, f) { if (hN >= HMAX) return; const o = hN++ * 20; HA[o] = x; HA[o + 1] = y; HA[o + 2] = hw; HA[o + 3] = hh; HA[o + 4] = a; HA[o + 5] = b; HA[o + 6] = c; HA[o + 7] = d; HA[o + 8] = A[0]; HA[o + 9] = A[1]; HA[o + 10] = A[2]; HA[o + 11] = aa; HA[o + 12] = B[0]; HA[o + 13] = B[1]; HA[o + 14] = B[2]; HA[o + 15] = ba; HA[o + 16] = ty; HA[o + 17] = ro; HA[o + 18] = e; HA[o + 19] = f; }
+  const box = (x, y, hw, hh, r, A, a, B, cut) => q0(x, y, hw, hh, r, cut == null ? -1e4 : cut, 0, 0, A, a, B || A, a, 0, 0, 0, 0), arc = (x, y, R0, w, an, ap, A, a) => q0(x, y, R0 + w, R0 + w, R0, w, an, ap, A, a, A, a, 3, 0, 0, 0), icon = (k, x, y, h, a, grey, ro) => { const c = hI.get(k); if (c) q0(x, y, h, h, c.u0, c.v0, c.u1, c.v1, K.w, a == null ? 1 : a, K.w, 1, 2, ro || 0, grey || 0, 0); };
+  const tw = (s, z) => { let w = 0; for (let i = 0; i < s.length; i++) { const g = hG[s.charCodeAt(i)]; w += g ? g.w : 14; } return w * z / EM; };
+  function txt(s, x, y, z, A, al, a, B, ba) { const k = z / EM; if (al) x -= tw(s, z) * al * .5; a = a == null ? 1 : a; for (let i = 0; i < s.length; i++) { const g = hG[s.charCodeAt(i)]; if (!g) { x += 14 * k; continue; } if (s[i] !== ' ') q0(x + g.cx * k, y + g.dy * k, g.hw * k, g.hh * k, g.u0, g.v0, g.u1, g.v1, A, a, B || K.ink, (ba == null ? .92 : ba) * a, 1, 0, 0, 0); x += g.w * k; } return x; }
+  const cma = (n) => { n = Math.max(0, Math.round(n)); let s = '' + n; if (n < 1000) return s; let o = ''; while (s.length > 3) { o = ',' + s.slice(-3) + o; s = s.slice(0, -3); } return s + o; };
+  function mkHud() {
+    const g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); hIB = new T.InstancedInterleavedBuffer(HA, 20, 1); hIB.setUsage(T.DynamicDrawUsage); for (let i = 0; i < 5; i++) g.setAttribute('a' + i, new T.InterleavedBufferAttribute(hIB, 4, i * 4)); g.instanceCount = 0;
+    const blend = { transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false, side: T.DoubleSide, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor };
+    hM = still(new T.Mesh(g, new T.ShaderMaterial(Object.assign({ uniforms: hU, vertexShader: `attribute vec4 a0,a1,a2,a3,a4;uniform vec2 uW;varying vec2 q,u;flat varying vec4 p,A,B,h;
+void main(){float sh=a4.x<.5||a4.x>2.5?1.:0.;vec2 l=position.xy*(a0.zw+sh);q=l;u=mix(a1.xy,a1.zw,position.xy*.5+.5);p=a1;A=a2;B=a3;h=vec4(a0.zw,a4.x,a4.z);float s=sin(a4.y),k=cos(a4.y);vec2 P=(a0.xy+vec2(l.x*k-l.y*s,l.x*s+l.y*k))/uW;gl_Position=vec4(P.x*2.-1.,1.-P.y*2.,0.,1.);}`,
+      fragmentShader: `uniform sampler2D tA;uniform float uPx;varying vec2 q,u;flat varying vec4 p,A,B,h;
+void main(){vec4 c;float a;
+if(h.z<.5){vec2 e=abs(q)-h.xy+p.x;float d=length(max(e,0.))+min(max(e.x,e.y),0.)-p.x;a=clamp(.5-d*uPx,0.,1.)*clamp((q.y-p.y)*uPx+.5,0.,1.);c=mix(A,B,clamp(q.y/h.y*.5+.5,0.,1.));}
+else if(h.z<1.5){vec2 t=texture2D(tA,u).rg;float f=t.r*A.a,o=t.g*B.a;c=vec4(mix(B.rgb,A.rgb,t.r),max(f,o));a=1.;}
+else if(h.z<2.5){vec4 t=texture2D(tA,u);t.rgb=mix(t.rgb,vec3(dot(t.rgb,vec3(.3,.59,.11))),h.w);gl_FragColor=t*A.a;return;}
+else{vec2 v=vec2(cos(p.z),sin(p.z)),s=vec2(sin(p.w),cos(p.w)),m=vec2(abs(q.y*v.x-q.x*v.y),dot(q,v));float d=(s.y*m.x>s.x*m.y?length(m-s*p.x):abs(length(m)-p.x))-p.y;a=clamp(.5-d*uPx,0.,1.);c=A;}
+c.a*=a;gl_FragColor=vec4(c.rgb*c.a,c.a);}` }, blend)))); hS.add(hM);
+    HUD.lab = (tx) => { const m = still(new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial(Object.assign({ uniforms: { t: { value: tx }, r: { value: new V4() }, uW: hU.uW, a: { value: 1 } }, vertexShader: 'uniform vec4 r;uniform vec2 uW;varying vec2 u;void main(){u=uv;vec2 P=(r.xy+position.xy*vec2(1.,-1.)*r.zw)/uW;gl_Position=vec4(P.x*2.-1.,1.-P.y*2.,0.,1.);}', fragmentShader: 'uniform sampler2D t;uniform float a;varying vec2 u;void main(){gl_FragColor=texture2D(t,u)*a;}' }, blend)))); m.visible = false; m.renderOrder = 5; hS.add(m); return m; };
+    const pr = document.createElement('div'); pr.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)'; document.body.appendChild(pr); const safe = () => { const c = getComputedStyle(pr); hSafe.t = parseFloat(c.paddingTop) || 0; hSafe.b = parseFloat(c.paddingBottom) || 0; }; safe(); addEventListener('resize', () => { safe(); setTimeout(safe, 400); });
+    // letters are drawn once the font is there (and at the latest after a moment, in the phone's own font)
+    const go = () => { if (!hCv) hSheet(); else { hLetters(); hTx.needsUpdate = true; } }; let done = 0; try { document.fonts.load(EM + 'px "Lilita One"', 'A1').then(() => { done = 1; go(); }, go); } catch (_) {} setTimeout(() => { if (!done && !hCv) go(); }, 900);
+    setTimeout(() => { for (const e of '⭐💎🪙🏆🚀💨☁📈🎁🔒🛡🏅✨💥🔥🪽') if (ICO[e] || ICO[e + '\uFE0F']) imgOf(e); }, 700);
+    for (const [id, k] of [['jb', 'j'], ['rb', 'r'], ['pzb', 'p']]) $(id).addEventListener('pointerdown', () => { hP[k] = performance.now(); }, true);
+  }
+  const hP = { j: -1e9, r: -1e9, p: -1e9 };
+  // ---- messages: each is drawn once onto a small picture of its own when it appears, then only moved and scaled
+  const LBS = { sp: [22, 13], dp: [28, 0], ab: [27, 15], sk: [32, 16], nb: [33, 16], lv: [40, 18], cd: [150, 0] }, hL = {}, hImg = new Map();
+  const imgOf = (e) => { let i = hImg.get(e); if (!i) { i = new Image(); i.src = '../play/icons/' + (ICO[e] || ICO[e + '\uFE0F']) + '.webp'; hImg.set(e, i); } return i; };
+  const runs = (s) => { const o = []; let b = ''; s = String(s).replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'); for (const ch of s.replace(/\uFE0F/g, '')) { if (window.ICO && ch.codePointAt(0) > 0x2000 && (ICO[ch] || ICO[ch + '\uFE0F'])) { if (b) o.push(b); b = ''; o.push([ch]); } else b += ch; } if (b) o.push(b); return o; };
+  HUD.say = (id, t, s, c, secs, again) => {
+    const D = LBS[id]; if (!D || !hM) return; const col = /color:\s*(#[0-9a-f]{3,8})/i.exec(String(t)), key = t + '|' + s + '|' + c; let L = hL[id]; if (!L) { const cv = document.createElement('canvas'); cv.width = cv.height = 8; const tx = new T.CanvasTexture(cv); tx.flipY = true; tx.premultiplyAlpha = true; tx.generateMipmaps = false; tx.minFilter = T.LinearFilter; L = hL[id] = { cv, x: cv.getContext('2d'), tx, m: HUD.lab(tx) }; }
+    // an icon that hasn't arrived yet: draw the message again as soon as it has
+    if (!again) for (const r of runs(t).concat(s ? runs(s) : [])) if (typeof r !== 'string') { const i = imgOf(r[0]); if (!i.complete) i.addEventListener('load', () => { if (L.key === key && L.t < L.d) { const o = L.t; L.key = ''; HUD.say(id, t, s, c, secs, 1); L.t = o; } }, { once: true }); }
+    L.t = 0; L.d = secs || 1; L.id = id; if (L.key === key && L.w === innerWidth) return; L.key = key; L.w = innerWidth;
+    const x = L.x, Q = Math.min(2.4, Math.max(1.5, hU.uPx.value)), R1 = runs(t), R2 = s ? runs(s) : [], F = (z) => z + 'px "Lilita One",system-ui,sans-serif', wid = (R, z) => { x.font = F(z); return R.reduce((a, r) => a + (typeof r === 'string' ? x.measureText(r).width : z * 1.22), 0); }; let z1 = D[0], z2 = D[1]; const mx = (innerWidth - 22) / 1.12; { const w = wid(R1, z1); if (w > mx) z1 *= mx / w; const w2 = R2.length ? wid(R2, z2) : 0; if (w2 > mx) z2 *= mx / w2; }
+    const w1 = wid(R1, z1), w2 = R2.length ? wid(R2, z2) : 0, W = Math.ceil(Math.max(w1, w2) + z1 * .5 + 6), H1 = Math.ceil(z1 * 1.36 + (R2.length ? z2 * 1.36 : 0) + 6), cw = Math.ceil(W * Q), ch = Math.ceil(H1 * Q); if (L.cv.width !== cw || L.cv.height !== ch) { L.tx.dispose(); L.cv.width = cw; L.cv.height = ch; } else x.clearRect(0, 0, cw, ch); x.setTransform(Q, 0, 0, Q, 0, 0); x.lineJoin = 'round'; x.textBaseline = 'middle';
+    const line = (R, z, w, y, fill) => { let X = (W - w) / 2; for (const r of R) { if (typeof r === 'string') { x.font = F(z); x.lineWidth = z * .24; x.strokeStyle = x.fillStyle = '#1c2947'; x.strokeText(r, X, y + z * .07); x.strokeText(r, X, y); x.fillStyle = fill; x.fillText(r, X, y); X += x.measureText(r).width; } else { const i = imgOf(r[0]); if (i.complete && i.naturalWidth) x.drawImage(i, X + z * .04, y - z * .60, z * 1.14, z * 1.14); X += z * 1.22; } } };
+    line(R1, z1, w1, z1 * .68 + 2, col ? col[1] : c || '#fff'); if (R2.length) line(R2, z2, w2, z1 * 1.36 + z2 * .62, '#fff'); L.tx.needsUpdate = true; L.hw = W / 2; L.hh = H1 / 2;
+  };
+  HUD.clear = () => { for (const k in hL) hL[k].d = 0; };
+  const cel = (t) => t < .2 ? mix(.25, 1.22, t / .2) : t < .31 ? mix(1.22, .93, (t - .2) / .11) : t < .40 ? mix(.93, 1.04, (t - .31) / .09) : t < .5 ? mix(1.04, 1, (t - .40) / .1) : 1;
+  function labels(dt, W, H, live) {
+    const top = hSafe.t, up = (k) => { const L = hL[k]; return L && L.t < L.d; }; let yB = top + 100; // big messages stack downwards, so two at once never cover each other
+    for (const id of ['ab', 'nb', 'sk', 'lv', 'sp', 'dp', 'cd']) {
+      const L = hL[id]; if (!L) continue; const vis = live && L.t < L.d; L.m.visible = vis; if (!vis) { if (L.t < L.d && st !== 'pick') L.t += dt; /* while you choose a power-up, messages wait */ continue; }
+      L.t += dt; const t = L.t, r = L.d - t; let s = 1, a = 1, y = 0;
+      if (id === 'sp') { s = t < .16 ? mix(.8, 1.1, t / .16) : t < .33 ? mix(1.1, 1, (t - .16) / .17) : 1; a = Math.min(1, t / .14, r / .22); y = (yB > top + 101 ? yB + 14 : top + 106) + (t < .16 ? 8 * (1 - t / .16) : r < .22 ? -14 * (1 - r / .22) : 0); }
+      else if (id === 'dp') { const u = t / L.d; s = mix(.75, 1.15, u); a = 1 - u * u; y = H * .385 - 46 * u; }
+      else if (id === 'cd') { s = t < .24 ? mix(1.7, 1, sstep(0, 1, t / .24)) : 1; a = Math.min(1, t / .16, r / .12); y = H * .5; }
+      else { s = cel(t); if (r < .32) { const u = 1 - r / .32; s = u < .35 ? mix(1, 1.1, u / .35) : mix(1.1, .3, (u - .35) / .65); a = 1 - sstep(.35, 1, u); } else a = Math.min(1, t / .16); y = Math.max(H * (id === 'ab' ? .158 : id === 'nb' ? .19 : id === 'sk' ? .29 : .40), yB + L.hh + 3); yB = y + L.hh; }
+      const u = L.m.material.uniforms; u.r.value.set(W / 2, y, L.hw * s, L.hh * s); u.a.value = clamp(a, 0, 1);
+    }
+  }
+  // ---- everything you see during a run
+  const RUNC = new Map(), cfc = (c) => { let v = RUNC.get(c); if (!v) RUNC.set(c, v = hex(parseInt(c.slice(1), 16))); return v; }; let tkK = '', tks = [], hMe = '', hShow = 0;
+  function pill(x, y, w, h, a) { box(x, y, w / 2, h / 2, h / 2, K.ink, a == null ? .52 : a); }
+  function disc(x, y, R0, c1, c2, c3, pr, off) { const a = off ? .82 : 1; if (!pr) box(x, y + R0 * .115, R0, R0, R0, c3, a); box(x, y, R0, R0, R0, K.w, a); box(x, y, R0 - 3.4, R0 - 3.4, R0 - 3.4, c1, a, c2); box(x, y - R0 * .55, R0 * .56, R0 * .25, R0 * .25, K.w, off ? .12 : .26); }
+  function hudStep(dt, now) {
+    const W = innerWidth, H = innerHeight, run = st === 'run' || st === 'count' || st === 'pick', r3 = run || st === 'dying', idle = st === 'idle', top = hSafe.t, bot = hSafe.b; hN = 0; { const m = ITM[save.char], me = m && m.e || '🐥'; if (me !== hMe) { hMe = me; hIcon('me', me); } } hU.uW.value.set(W, H); hU.uPx.value = R.domElement.width / W;
+    if (skFlash > .004) box(W / 2, H / 2, W / 2 + 2, H / 2 + 2, 0, K.w, Math.min(1, skFlash));
+    if (r3 || idle || st === 'over') {
+      const small = W < 350, px8 = 14;
+      // left: distance and area. In the clouds and Space the distance below waits for you: two bars show that it is paused
+      const paused = !!sky, pts = SET.pts && r3 ? cma(scD) : '', pw0 = pts ? Math.max(74, tw(pts, 18) + 46) : 0, D = cma(Math.floor(dist)) + ' m'; let z = 33; { const room = W / 2 - pw0 / 2 - px8 - (paused ? 32 : 8), w = tw(D, z); if (pts && w > room) z = Math.max(19, z * room / w); }
+      const xe = txt(D, px8, top + 25, z, K.w); if (paused) { const a = .75 + .25 * Math.sin(now * .004); box(xe + 15, top + 25, 11, 11, 11, K.ink, .72); for (const q of [11.4, 18.6]) box(xe + q, top + 25, 2.3, 5.8, 1.4, K.sun, a); }
+      // middle: points, and how high you are
+      if (pts) { pill(W / 2, top + 24, pw0, 28); icon('⭐', W / 2 - pw0 / 2 + 13, top + 23, 14.5); txt(pts, W / 2 + 11, top + 24, 18, K.gold, 1); }
+      let hw = 0; if (hudH > 0) { const rec = hudH > (save.bh | 0) && (save.bh | 0) >= 20, s = '▲ ' + cma(hudH) + ' m' + (rec ? ' · RECORD' : ''), w = tw(s, 15) + 24; hw = w / 2; box(W / 2, top + 57.5, w / 2, 12.5, 12.5, K.ink, .30); box(W / 2, top + 56, w / 2, 12.5, 12.5, rec ? K.fu : K.cy, 1, rec ? K.sun : K.cy2); txt(s, W / 2, top + 56, 15, K.ink, 1, 1, K.ink, 0); }
+      { const s = (sky ? SKY_CH.n : chAt(Math.max(0, dist)).n).toUpperCase(), room = (hw ? W / 2 - hw : W * .62) - px8 - 7, w = tw(s, 13); txt(s, px8 + 1, top + 49, w > room ? Math.max(9, 13 * room / w) : 13, K.w); }
+      // right: coins and diamonds
+      { const row = (e, s, y) => { const w = tw(s, 17) + 38; pill(W - 12 - w / 2, y, w, 25); icon(e, W - 12 - w + 11, y - .5, 14); txt(s, W - 21, y, 17, K.w, 2); }; row('🪙', cma(save.coins + coinD), top + 23); row('💎', cma(save.gems), top + 52); }
+      if (run && xpT > 0) { const a = Math.min(1, xpT / .4), bw = Math.min(150, W * .36), y = top + 84, L = 'Lv ' + (save.lvl + 1), lw = tw(L, 14) + 8, x0 = W / 2 - (bw + lw) / 2 + lw; txt(L, x0 - 8, y, 14, K.w, 2, a); box(x0 + bw / 2, y, bw / 2 + 2, 8, 8, K.ink, .62 * a); const f = clamp(save.xp / need(save.lvl), 0, 1); if (f > .02) box(x0 + 1 + f * (bw - 2) / 2, y, Math.max(5, f * (bw - 2) / 2), 5.4, 5.4, K.cy, a, K.cy2); }
+      if (st === 'run' && !tutPz && !gPause) { const pr = now - hP.p < 140, k = pr ? .92 : 1, x = 35, y = top + 58 + 21; box(x, y, 21 * k, 21 * k, 13 * k, K.ink, .55); for (const q of [-5.5, 5.5]) box(x + q * k, y, 3 * k, 8.5 * k, 1.8, K.w, 1); }
+      // power-ups you picked
+      if (r3 && got.length) { const rows = Math.max(3, Math.floor((H - 404) / 30)); for (let i = Math.max(0, got.length - rows); i < got.length; i++) { const y = top + 126 + 30 * (i % rows); box(28, y, 14.5, 14.5, 9, K.ink, .42); icon(got[i], 28, y, 11.5); } }
+    }
+    if (run) {
+      // the way to the next power-up
+      { const x = W - 27, y0 = H * .17 + 34, y1 = H * .63 - 20, lo = nextPick - MILE, of = Math.round(trip - dist), f = clamp((trip - lo) / MILE, 0, 1), y = mix(y1, y0, f), hh = (y1 - y0) / 2, key = lo + '|' + Math.floor(save.best) + '|' + (sky ? 's' : of);
+        if (key !== tkK) { tkK = key; tks = []; if (!sky) { CH.forEach((c, k) => { const q = c.d + of; if (k && q > lo && q < nextPick) tks.push([(q - lo) / MILE, c.n, 0]); }); const b = save.best + of; if (b > lo && b < nextPick) tks.push([(b - lo) / MILE, 'BEST', 1]); } }
+        box(x, y0 + hh, 9, hh + 9, 9, K.ink, .55); box(x, y0 + hh, 6, hh + 6, 6, K.w, .16); if (f > .002) box(x, (y + y1) / 2, 6, (y1 - y) / 2 + 6, 6, K.cy, 1, K.grn);
+        for (const t of tks) { const ty = mix(y1, y0, t[0]), c = t[2] ? K.sun : K.w; box(x - 14, ty, 4.5, 1.6, 1.6, c, .95); txt(t[1], x - 22, ty, 12, c, 2); }
+        icon('🎁', x, y0 - 24, 16); box(x, y + 1.5, 15, 15, 15, K.ink, .35); box(x, y, 14.5, 14.5, 14.5, K.w, 1); icon('me', x, y, 11.5); txt(cma(Math.floor(trip)) + ' / ' + cma(nextPick) + ' m', W - 10, y1 + 24, 12.5, K.w, 2); }
+      const lh = SET.lh ? 1 : 0, cy = H - bot - 145;
+      // speed dial
+      if (SET.spd) { const x = lh ? 68 : W - 68, y = H - bot - 70, f = 1 - Math.exp(-spS / 60), c = f < .4 ? K.cy : f < .7 ? K.sun : K.or2, h = Math.PI * .75; box(x, y, 55, 55, 55, K.ink, .52); arc(x, y, 45, 5, -Math.PI / 2, h, K.w, .20); if (f > .004) arc(x, y, 45, 5, -Math.PI / 2 - h + h * f, Math.max(.001, h * f), c, 1); const s = '' + Math.round(spS * 2); txt(s, x, y - 4, s.length > 3 ? 27 : 33, K.w, 1); txt('KM/H', x, y + 22, 12, K.w, 1, .9); }
+      // Jump: large, with how many are left. Rocket: smaller, fills up again after use
+      { const lk = jmpN() < 1, off = lk || jl <= 0 || st === 'pick', pr = now - hP.j < 130 && !off, k = pr ? .93 : 1, x = lh ? W - 61 : 61, y = cy + (pr ? 4 : 0), R0 = 49 * k; disc(x, y, R0, off ? K.gr1 : K.sky1, off ? K.gr2 : K.sky2, off ? K.gr3 : K.sky3, pr, off); icon('🪽', x, y - 9 * k, 22 * k, off ? .75 : 1, off ? .8 : 0); txt('JUMP', x, y + 25 * k, 17 * k, K.w, 1, off ? .85 : 1, off ? K.gr3 : K.sky3, 1); const bx = x + 35 * k * (lh ? -1 : 1), by = y - 35 * k; box(bx, by, 15, 15, 15, K.w, 1); box(bx, by, 12.4, 12.4, 12.4, off ? K.gr3 : K.cor, 1); if (lk) icon('🔒', bx, by, 8.5); else txt('' + jl, bx, by, 16, K.w, 1, 1, K.ink, .35); }
+      { const lk = rkLv() < 1, burn = rkT > 0, off = lk || !!rkUsed || st !== 'run' || skFall, pr = now - hP.r < 130 && !lk, k = pr ? .93 : 1, x = lh ? W - 154 : 154, y = cy + (pr ? 3 : 0), R0 = 35 * k; disc(x, y, R0, off && !burn ? K.gr1 : K.or1, off && !burn ? K.gr2 : K.or2, off && !burn ? K.gr3 : K.or3, pr, off && !burn); const f = burn ? rkT / rkMax : rkUsed ? rkC : 0; if (f > .001) box(x, y, R0 - 3.4, R0 - 3.4, R0 - 3.4, K.fu, .92, K.or2, (R0 - 3.4) * (1 - 2 * f)); icon('🚀', x, y - 6.5 * k, 15 * k, lk ? .6 : 1, lk ? .9 : off && !burn ? .5 : 0); txt(burn ? 'BURN' : rkUsed ? Math.floor(rkC * 100) + '%' : 'ROCKET', x, y + 17.5 * k, rkUsed ? 13 : 11.5, K.w, 1, 1, off && !burn ? K.gr3 : K.or3, 1); if (lk) { const bx = x + 25 * (lh ? -1 : 1), by = y - 25; box(bx, by, 11, 11, 11, K.w, 1); box(bx, by, 9, 9, 9, K.gr3, 1); icon('🔒', bx, by, 6.5); } }
+    }
+    if (idle) { // the hint comes from the page (the website changes it for keyboard players); a long one takes two lines
+      const s = $('hint').textContent.trim(), w1 = tw(s, 1), i = s.indexOf(' · '), Z = W > 700 ? 20 : 17; if (!dragging) { if (w1 * 14.5 > W - 28 && i > 0) { const a = s.slice(0, i), b = s.slice(i + 3), z = Math.min(Z, (W - 28) / Math.max(tw(a, 1), tw(b, 1))); txt(a, W / 2, H - bot - 34 - z * 1.35, z, K.w, 1); txt(b, W / 2, H - bot - 34, z, K.w, 1); } else txt(s, W / 2, H - bot - 34, Math.min(Z, (W - 28) / w1), K.w, 1); } else { const x = W - 34, y0 = H * .26, y1 = H * .64, hh = (y1 - y0) / 2, y = mix(y1, y0, pull), mxd = pull >= .98, b = mxd ? 1 + .12 * Math.sin(now * .025) : 1; box(x, y0 + hh, 13, hh + 4, 13, K.ink, .55); if (pull > .01) box(x, (y + y1) / 2, 9.5, (y1 - y) / 2, 9.5, mxd ? K.red : pull > .66 ? K.sun : K.cy, 1, K.grn); if (mxd) txt('MAX', x, y0 - 18, 20 * b, K.sun, 1); } }
+    if (hudHz && run) { const k = 1 + .10 * Math.sin(now * .02); icon('warn', hudHz.x, hudHz.y, 27 * k); icon('arr', hudHz.x + Math.cos(hudHz.a) * 45, hudHz.y + Math.sin(hudHz.a) * 45, 20 * k, 1, 0, hudHz.a); }
+    // confetti
+    if (cfP.length && !cfOn) { const e = Math.min(.05, dt); let n = 0; for (let i = 0; i < cfP.length; i++) { const p = cfP[i]; p.l += e; p.vy += 900 * e; p.vx *= 1 - 1.1 * e; p.vy *= 1 - .9 * e; p.x += p.vx * e; p.y += p.vy * e; p.r += p.vr * e; p.ph += 9 * e; if (p.l > p.life || p.y > H + 30) continue; cfP[n++] = p; q0(p.x, p.y, p.w / 2, Math.max(.5, p.h / 2 * Math.abs(Math.cos(p.ph))), .6, -1e4, 0, 0, cfc(p.c), Math.min(1, (p.life - p.l) / .6), cfc(p.c), Math.min(1, (p.life - p.l) / .6), 0, p.r, 0, 0); } cfP.length = n; }
+    labels(dt, W, H, (r3 || idle || st === 'over') && st !== 'pick');
+    HUD.n = hN; hM.visible = hN > 0; hM.geometry.instanceCount = hN; if (hN) { hIB.updateRange.offset = 0; hIB.updateRange.count = hN * 20; hIB.needsUpdate = true; }
+  }
+  function hudDraw(dt, now) { if (!HUD.on || !hReady) return; hudStep(dt, now); hShow = hN > 0 || Object.values(hL).some((l) => l.m.visible); if (!hShow) return; const ac = R.autoClear; R.autoClear = false; R.setRenderTarget(null); draw0(hS, hC); R.autoClear = ac; }
+  // switched together with the look: Classic keeps the page display and menus exactly as they were
+  function hudOn(on) {
+    HUD.on = on ? 1 : 0; cvHud = on ? 1 : 0; document.documentElement.classList.toggle('nu', !!on); if (on) { if (!hM) mkHud(); $('skf').style.opacity = 0; if ($('hzw')) $('hzw').firstChild.style.display = 'none'; } else { hudHz = null; HUD.clear(); cfP.length = 0; pgK = ''; window.__mh = window.__pt = null; }
+  }
+
   /* ================= SWITCHING AND DRAWING ================= */
   let inited = 0, saved = null, lastK = -1, lastSky = -1, lastT = 0; const first = (a) => (SCN[1].ed.some((e) => e[0] === a) || SCN[0].ed.some((e) => e[0] === a) ? 1 : 0), todo = Object.keys(M).sort((a, b) => first(a) - first(b));
   function init() {
@@ -888,7 +1084,7 @@ a*=1.-f*.7;gl_FragColor=vec4(c*a,a);}`, Object.assign({ side: T.DoubleSide, poly
     saved = { hs: hemi.color.clone(), hg: hemi.groundColor.clone(), hi: hemi.intensity, sc: sun.color.clone(), si: sun.intensity, sp: sun.position.clone() };
     mkMats(); mkTerrain(); mkSky(); mkHeights(); mkAir(); mkFx(); mkGlow(); mkExtras(); mkActors(); mkRig(); shadowsInit();
   }
-  const ours = () => [terr, dome, stars, clouds, sea, air, pfM, trail, shaft];
+  const ours = () => [terr, dome, stars, shoot, clouds, cluR, air, pfM, trail, shaft];
   // every kind of drawing we do is prepared while the menu shows, so nothing has to be made ready in the middle of a run
   function warmUp() {
     if (LK.warm) return; const q = new T.PlaneGeometry(1, 1), W = LK.warm = [[S, [terM[0], terM[1], propM, birdM, grassM, carpM, roadM]], [GS, [terGm[0], terGm[1], terGm[2], propG, roadG]], [SS, [propD]], [RSc, [rigD, boxD]]];
@@ -901,14 +1097,14 @@ a*=1.-f*.7;gl_FragColor=vec4(c*a,a);}`, Object.assign({ side: T.DoubleSide, poly
       R.toneMapping = T.CustomToneMapping; S.fog = new T.Fog(0xffffff, 60, 146); for (const m of [bgM, bgM2, snowM]) m.needsUpdate = true;
       S.add(...ours()); for (const c of cols) S.remove(c.m, c.tr, c.lf, c.bd); S.remove(bg, cld); actorsOn(); for (const n in pools) S.add(pools[n].m); for (const p of rigPools.values()) S.add(p.m);
       lastK = lastSky = -1; gk = ''; RC.clear(); lastE = -1e9; partKey = ''; LK.snapAir = LK.snap = 1; BGC.clear(); cols.forEach(strip); cols.forEach(rowX); warmUp();
-      if (!allRun()) { LK.ok = false; LK.err = 'shader'; console.error('look: this device cannot run it, classic look stays'); LK.set(0); }
+      hudOn(1); if (!allRun()) { LK.ok = false; LK.err = 'shader'; console.error('look: this device cannot run it, classic look stays'); LK.set(0); }
     } else {
-      R.toneMapping = T.NoToneMapping; R.toneMappingExposure = 1; S.fog = null; for (const m of [bgM, bgM2, snowM]) m.needsUpdate = true;
+      hudOn(0); R.toneMapping = T.NoToneMapping; R.toneMappingExposure = 1; S.fog = null; for (const m of [bgM, bgM2, snowM]) m.needsUpdate = true;
       S.remove(...ours()); for (const m of [...roads.keys()]) roadDrop(m); offPuffs(); actorsOff(); rigOff(); for (const c of cols) S.add(c.m, c.tr, c.lf, c.bd); S.add(bg, cld); for (const n in pools) S.remove(pools[n].m);
       hemi.color.copy(saved.hs); hemi.groundColor.copy(saved.hg); hemi.intensity = saved.hi; sun.color.copy(saved.sc); sun.intensity = saved.si; sun.position.copy(saved.sp);
     }
   };
-  const offPuffs = () => { for (const p of skPuff) for (const m of p.g.children) m.visible = m !== p.g.userData.lk; };
+  const offPuffs = () => { for (const p of skPuff) for (const m of p.g.children) m.visible = true; cloudsGone(); };
   const place0 = place; window.place = (c) => { place0(c); if (LK.on) { strip(c); rowX(c); } };
   let force = false;
   function frame(dt) {
@@ -921,9 +1117,9 @@ a*=1.-f*.7;gl_FragColor=vec4(c*a,a);}`, Object.assign({ side: T.DoubleSide, poly
     U.uSc.value.copy(cur.sc).multiplyScalar(cur.si); U.uHs.value.copy(cur.hs).multiplyScalar(cur.hi); U.uHg.value.copy(cur.hg).multiplyScalar(cur.hi); U.uHz.value.copy(cur.hor); { const f = U.uFg.value; f.x = cur.f0; f.y = cur.f1; f.z = cur.ex; } const sp = st === 'run' ? (gr ? v : Math.hypot(vx, vy)) : 0; U.uTrk.value += (1 - .38 * sstep(28, 70, sp) - U.uTrk.value) * Math.min(1, jump ? 1 : dt * 3);
     // the same light for the few things three.js still draws by itself (rings, the shield, clouds drifting by)
     sun.position.copy(sunN).multiplyScalar(60); sun.color.copy(cur.sc); sun.intensity = cur.si; hemi.color.copy(cur.hs); hemi.groundColor.copy(cur.hg); hemi.intensity = cur.hi; R.toneMappingExposure = cur.ex; S.fog.color.copy(cur.hor); S.fog.near = cur.f0; S.fog.far = cur.f1;
-    skyU.top.value.copy(cur.top); skyU.hor.value.copy(cur.hor); skyU.gl.value.copy(cur.gl); skyU.sk.value = cur.sk; skyU.wisp.value = inSp ? 0 : cur.star > .3 ? .15 : .75; skyU.aur.value = cur.aur; skyU.neb.value = inSp ? 1 : 0; skyU.sd.value.set(c * cur.sdx + s, cur.sdy, s * cur.sdx - c);
-    dome.position.copy(cam.position); clouds.visible = !inSp && cur.star < .5; clouds.position.copy(cld.position); clouds.rotation.copy(cld.rotation); clouds.material.uniforms.co.value.setRGB(1, 1, 1).lerp(cur.hor, .10).lerp(cur.gl, .05);
-    stars.visible = cur.star > .02 && !inSp; stars.material.uniforms.op.value = cur.star; if (stars.visible) stars.position.set(cam.position.x, cam.position.y - 60, cam.position.z);
+    skyU.top.value.copy(cur.top); skyU.hor.value.copy(cur.hor); skyU.bot.value.copy(cur.bot); skyU.gl.value.copy(cur.gl); skyU.sk.value = cur.sk; skyU.wisp.value = inSp ? 0 : cur.star > .3 ? .15 : .75; skyU.aur.value = cur.aur; skyU.neb.value = inSp ? 1 : 0; skyU.sd.value.set(c * cur.sdx + s, cur.sdy, s * cur.sdx - c);
+    dome.position.copy(cam.position); clouds.visible = !sky && cur.star < .5; clouds.position.copy(cld.position); clouds.rotation.copy(cld.rotation); clouds.material.uniforms.co.value.setRGB(1, 1, 1).lerp(cur.hor, .10).lerp(cur.gl, .05);
+    stars.visible = cur.star > .02 && !inSp; stars.material.uniforms.op.value = cur.star; if (stars.visible) stars.position.set(cam.position.x, cam.position.y - 60, cam.position.z); shoot.visible = cur.shoot > .02 && !sky; if (shoot.visible) { shoot.material.uniforms.op.value = cur.shoot; shoot.material.uniforms.az.value = cur.th; }
     terr.visible = !sky; rowsStep(t); flush(); if (st === 'menu') { if (todo.length) pool(todo.pop()); else if (!hasTex(1, LK.opt.floor) && hasTex(0, LK.opt.floor)) wantTex(1, LK.opt.floor); }
     actors(dt, t, inSp); heights(inSp, t); airStep(dt, t, inSp); fxStep(dt, t); extras(dt, t, inSp); sendAll(); poolStep(force); LK.snapS = 0;
   }
@@ -936,19 +1132,29 @@ a*=1.-f*.7;gl_FragColor=vec4(c*a,a);}`, Object.assign({ side: T.DoubleSide, poly
   function setLvl(n) { LK.lvl = n; try { const pr = ratio(n); if (Math.abs(R.getPixelRatio() - pr) > .01) { R.setPixelRatio(pr); R.setSize(innerWidth, innerHeight); } } catch (_) {} }
   addEventListener('uifit', () => { if (LK.on) setLvl(LK.lvl); });
   LK.setLvl = setLvl; LK.refresh = () => { if (!LK.on) return; gk = ''; RC.clear(); BGC.clear(); setLvl(LK.lvl); LK.snapS = 1; lastE = -1e9; cols.forEach(strip); cols.forEach(rowX); };
-  const keepLvl = (n) => { try { localStorage.setItem('ss_lk', String(n)); } catch (_) {} }; try { LK.lvl = clamp((+localStorage.getItem('ss_lk') || 0) - 1, 0, 5); } catch (_) {}
+  const keepLvl = (n) => { try { localStorage.setItem('ss_lk2', String(n)); } catch (_) {} }; try { const s = localStorage.getItem('ss_lk2'); LK.lvl = s == null ? CLS : clamp((+s || 0) - 1, 0, 5); } catch (_) {}
   function quality(now) {
     const dt = (now - qLast) / 1000; qLast = now; if (st !== 'run' || gPause || document.hidden || dt > .25 || LK.noAuto) return;
     qT += dt; qN++; if (qT < 1.5) return; const f = qT / qN; qT = qN = 0; LK.info.ms = +(f * 1000).toFixed(1); if (qHold > 0) { qHold--; return; } if (qCap) return;
     if (f > (LK.lvl < 4 ? 1 / 52 : 1 / 45)) { if (!qB) qB = f; if (LK.lvl < 6) { let n = LK.lvl + (f > 1 / 34 && LK.lvl < 3 ? 2 : 1); while (n < 4 && Math.abs(ratio(n) - ratio(LK.lvl)) < .02) n++; setLvl(n); keepLvl(n); qHold = 1; } else { if (f > qB * .85) { setLvl(0); keepLvl(0); } qCap = 1; } } else if (f < 1 / 57) qB = 0;
   }
+  /* Menus. While a window covers the picture (or the run is paused) the picture stands still, so the phone can give everything to the window.
+     Behind a sheet only the part you can see is drawn. Older chips draw the menu's picture 30 times a second instead of 60. */
+  let calmN = 0, calmT = 0, calmK = -1, shN = -1, shH = 0, shTop = 0, mfr = 0; const wake = () => { calmN = 0; shN = -1; }; for (const e of ['resize', 'orientationchange', 'uifit', 'pageshow', 'focus']) addEventListener(e, wake); document.addEventListener('visibilitychange', wake); R.domElement.addEventListener('webglcontextrestored', wake);
+  const winOpen = () => !!($('lbm') || $('gm') || $('rsum') || $('fbm') || $('dlm') || $('udm') || $('cfm') || $('gcp') || gPause && $('pzm'));
+  const calm = (now) => { const k = window.__mnN * 2 + (setOpen ? 1 : 0); if (k !== calmK) { calmK = k; calmN = 0; } /* the menu behind changed: draw it afresh first */ if (!winOpen()) { calmN = 0; return false; } if (calmN < 3 || now - calmT > 3000) { calmN++; calmT = now; return false; } return true; };
+  const sheet = () => { if (st !== 'menu') return 0; const k = window.__mnN * 2 + (setOpen ? 1 : 0); if (k !== shN || shH !== innerHeight) { shN = k; shH = innerHeight; const e = setOpen ? $('setm') : tab === 'garage' ? null : document.querySelector('#menu .panel'); const b = e && e.getBoundingClientRect(); shTop = b && b.left < 1 && b.right > innerWidth - 1 ? Math.min(innerHeight, b.top + 36) : 0; /* on tablets and computers a sheet is narrower than the screen: then everything is drawn */ } return shTop; };
+  let bad = 0, bad0 = 0;
   R.render = (sc, c) => {
-    if (sc !== S || !LK.on) return draw0(sc, c); const now = performance.now(), dt = Math.min(.05, (now - lastT) / 1000 || .016); lastT = now; quality(now); c.updateMatrixWorld();
+    if (sc !== S || !LK.on) return draw0(sc, c); const now = performance.now(); if (!LK.noCalm && (calm(now) || st === 'menu' && CLS > 1 && (mfr ^= 1))) return; const dt = Math.min(.05, (now - lastT) / 1000 || .016); lastT = now; quality(now); c.updateMatrixWorld();
     try { frame(dt); } catch (e) { LK.err = String(e && e.stack || e).slice(0, 600); console.error('look', LK.err); LK.set(0); return draw0(sc, c); }
-    const pl = skPl.visible, ar = R.info.autoReset; skPl.visible = false; for (const p of skPuff) if (p.g.visible) for (const m of p.g.children) { const own = m === p.g.userData.lk; if (m.visible !== own) m.visible = own; }
+    const pl = skPl.visible, ar = R.info.autoReset; skPl.visible = false; for (const p of skPuff) if (p.g.visible) for (const m of p.g.children) if (m.visible) m.visible = false; // the look has clouds of its own
     shd.position.y += liftG; // your round shadow lies on top of the grass
     squash(); R.info.autoReset = false; R.info.reset();
-    try { rigStep(); shadowStep(dt, force); riderShadow(); R.setRenderTarget(null); const gl = glowOK(); if (gl) glowPre(c); draw0(sc, c); if (gl) glowPost(); } finally { R.info.autoReset = ar; rider.scale.copy(rs0); shd.position.y -= liftG; skPl.visible = pl; R.setRenderTarget(null); }
+    try { rigStep(); shadowStep(dt, force); riderShadow(); const gl = glowOK(), cut = sheet(); if (gl) glowPre(c); if (cut) { R.setScissor(0, innerHeight - cut, innerWidth, cut); R.setScissorTest(true); } R.setRenderTarget(null); draw0(sc, c); if (gl) glowPost(); if (cut) R.setScissorTest(false); hudDraw(dt, now); }
+    catch (e) { LK.err = String(e && e.stack || e).slice(0, 600); console.error('look', LK.err); bad++; } // never hide a fault: after three in a row the classic look takes over
+    finally { R.info.autoReset = ar; rider.scale.copy(rs0); shd.position.y -= liftG; skPl.visible = pl; R.setRenderTarget(null); R.setScissorTest(false); }
+    if (bad !== bad0) { bad0 = bad; if (bad > 2) { bad = bad0 = 0; LK.set(0); } } else if (bad) bad = bad0 = 0;
   };
   const QSoff = /[?&]look=0/.test(location.search);
   LK.ready = 1; LK.pools = pools; if (window.__look && SET.look) LK.set(1);
