@@ -936,15 +936,16 @@ function skBuildG(s){const g=s.g,L=g.L,pos=[],col=[],ix=[],n=g.r1-g.r0,F=[],T=L.
 const SHG=2.5;let shG=0;
 function shUse(sk){if(shG>0)return true;if(shield<=0)return false;shield--;shG=SHG;AU.sfx('shield');shake=Math.max(shake,sk||.3);scorePop('🛡️ BLOCKED','#9fe8ff');return true}
 function skHurt(sev){if(inv>0)return;if(shUse(.3))return;shake=.55;scoreHit();const hm=Math.min(.95,(sev||.75)+.015*eL('a3')+M.hm);if(gr)v*=hm;else{vx*=hm;vy*=hm}}
-/* Up boxes in the clouds: thrown ~UPB m above the road whatever your speed (gravity grows with speed). The box floats, so you
-   jump into it, and jump + box carries you up to Space (100 m up) with no upgrades and no Space Launcher. */
-const UPB=96;
-function upBoxV(){return Math.sqrt(2*UPB*26.5*1.2*(1+Math.min(.5,Math.max(0,(gr?v:vx)-52)*.008))*1.06)}
+/* Up boxes in the clouds: always lift you to UPB m above the road, whatever your speed, upgrades or the hills ahead, so the box
+   alone never reaches Space (100 m up). Jumping while you're still rising fast adds the rest; near the top it adds too little. */
+const UPB=83;let upFly=0;/* 1 from an Up box launch until you land or change world: jumps then keep your momentum (no extra jump weight) */
+function upBoxV(){const vh=gr?v:vx,g=26.5*1.2*Math.max(.62,Math.pow(.88,pw.wings|0)*Math.pow(.97,eL('b2'))*M.fl)*(1+Math.min(.5,Math.max(0,vh-52)*.008));let V=Math.sqrt(2*g*UPB);
+ for(let i=0;i<5;i++){const H=skH(d+vh*V/g)+UPB-y;V=Math.sqrt(2*g*Math.max(UPB*.7,Math.min(UPB*1.2,H)))}return V}
 function skTileFx(dt){skCdB-=dt;skCs-=dt;skSt=1;skIce=0;{const tg=36+Math.min(44,skRoadN*1.6),cp=tg+12,sp=gr?v:vx;if(sp<tg){const a=(tg-sp)*.55*dt;if(gr)v+=a;else vx+=a}else if(sp>cp&&rkT<=0){const a=(sp-cp)*1.5*dt;if(gr)v-=a;else vx-=a}}
  const s=skAt(d);if(!s||!s.g)return;const raw=skTl(s,d,px),c=raw&15,fl=y-skH(d);skCdW-=dt;skCdM-=dt;if(raw&16){const fr=((d-s.a)/RL)%1;if(fr>.1&&fr<.9&&fl>1.9&&fl<6.6&&skCdW<=0){skCdW=.8;AU.sfx('thump');let dr=(raw>>6)&7,big=dr===2&&!spc;shake=Math.max(shake,.55);
  if(dr===7){/* ? cube: a prize the first time (with the sky-ring sound), and always a random push; both are announced */const key=(s.a|0)+':'+Math.floor((d-s.a)/RL)+':'+Math.floor((px+LHW)/LW);let n=0;if(!skMy.has(key)){skMy.add(key);n=1+Math.floor(Math.random()*10);save.gems+=n;dmRun+=n;qAdd('dia',n);persist();confetti(40,'both');AU.sfx('ring');hap('medium');dmPing('+'+n+' 💎')}dr=Math.floor(Math.random()*4);
   const ef=['⬅️ SHOVED LEFT','➡️ SHOVED RIGHT','⬆️ BOUNCED UP!','⬇️ SLAMMED DOWN'][dr];scorePop(n?'❓ PRIZE: +'+n+' 💎 · '+ef:'❓ '+ef,n||dr===2?'#ffd23d':'#ff9a5a')}
- if(dr===0)lv=-27;else if(dr===1)lv=27;else if(dr===2){vy=Math.max(vy,0)+(big?upBoxV():28);gr=false;airT=0;if(big){dvOff=1;AU.sfx('spring');hap('heavy');scorePop('⬆️ BIG LAUNCH!','#8dffa0')}}else vy=Math.min(vy,-30)}}if(!c||fl>1)return;
+ if(dr===0)lv=-27;else if(dr===1)lv=27;else if(dr===2){vy=big?upBoxV():Math.max(vy,0)+28;gr=false;airT=0;if(big){dvOff=1;jWt=0;upFly=1;jl=Math.max(jl,1);/* always one jump for the timing, even with the single Jump */AU.sfx('spring');hap('heavy');scorePop('⬆️ JUMP NOW!','#8dffa0')}}else vy=Math.min(vy,-30)}}if(!c||fl>1)return;
  if(c===13){jl=jmpN();/* pink pads always give your jumps back */if(skCs<=0){skCs=.5;AU.sfx('spring');shake=Math.max(shake,.2);if(gr){const sl=slope(d),n=Math.hypot(1,sl);vx=v/n;vy=v*sl/n+24;gr=false;airT=0}else vy=Math.max(vy,0)+14}}else if(c===3){px-=34*dt;lv=Math.max(-14,lv-70*dt)}else if(c===4){px+=34*dt;lv=Math.min(14,lv+70*dt)}else if(c===10){if(gr)v+=55*dt;else vx+=55*dt;boostT=.2;AU.sfx('boost')}else if(c===12&&skCdB<=0){skCdB=1.2;skHurt(.7);scorePop('🔥 SCORCHED','#ff9a5a')}else if(c===2){if(gr)v*=1-1.4*dt;else vx*=1-1.4*dt;if(skCdM<=0){skCdM=1.6;scorePop('🐌 STICKY','#e0b878')}}else if(c===8){skSt=0;skIce=1;}else if(c===14&&!spc&&!spLift){spLift=.001;AU.sfx('rocket',2.5);hap('heavy');shake=Math.max(shake,.45);scorePop('🚀 SPACE LAUNCHER!','#c9a6ff')}else if(c===9){const r=Math.floor((d-s.a)/RL)+s.g.r0*1e4;if(r!==skSr){skSr=r;addScore(30)}}}
 // deck mesh: glowing rails, striped tiles, dark underside; built only while near the player
 const skMat=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true,side:THREE.DoubleSide}),skCol=[[.2,.9,1],[.82,.91,1],[.62,.78,.96],[.36,.5,.74]],skColSp=[[.62,.38,1],[.5,.47,.85],[.4,.37,.75],[.16,.13,.34]];
@@ -978,7 +979,7 @@ function skyFrame(dt){const t=clock.elapsedTime;
  skFlash=Math.max(0,skFlash-dt*.8);$('skf').style.opacity=skFlash;
  if(skBT>0){skBT-=dt;const e=$('skb');if(skBT<=.32&&!e.dataset.out){e.dataset.out=1;e.style.animation=CEL_OUT}if(skBT<=0){e.style.display='none';if(skBq.length)skShow()}}else if(skBq.length)skShow();
  bg.visible=!sky;cld.visible=!(sky&&spc);hzFrame(dt)}
-function skyReset(){spReset();skMy.clear();skS.forEach(s=>{if(s.m){S.remove(s.m);s.m.geometry.dispose()}});skS.length=0;skEv.length=0;skRoadN=0;skGm=1;skSt=1;SKY_CH.n='The Clouds';skVis=0;skFalls=0;skRoadR=-1;skCont=0;clearFb();sky=0;skFall=0;skCl=0;skFlash=0;skBq.length=0;skBT=0;skLo=0;skI=0;
+function skyReset(){upFly=0;spReset();skMy.clear();skS.forEach(s=>{if(s.m){S.remove(s.m);s.m.geometry.dispose()}});skS.length=0;skEv.length=0;skRoadN=0;skGm=1;skSt=1;SKY_CH.n='The Clouds';skVis=0;skFalls=0;skRoadR=-1;skCont=0;clearFb();sky=0;skFall=0;skCl=0;skFlash=0;skBq.length=0;skBT=0;skLo=0;skI=0;
  const f=$('skf'),b=$('skb');if(f)f.style.opacity=0;if(b)b.style.display='none';bg.visible=true;skPl.visible=false;skPuff.forEach(p=>p.g.visible=false);shd.visible=true;cols.forEach(c=>c.m.visible=true);Object.values(gates).forEach(g=>g.visible=true)}
 function enterSky(){if(sky)return;try{AU.spLoad()}catch(e){}qAdd('cloud',1);clearBirds();if(skVis)skReN++;sky=1;AU.sfx('sky');const back=skVis;skCont=skVis&&skRoadR>=0;skD0=d+4;skA=y-6;lv=0;px=Math.max(-7,Math.min(7,px));skS.length=0;skEv.length=0;skRoadN=skCont?skRoadR:0;clearFb();skGm=1;skSt=1;SKY_CH.n='The Clouds';skEnd=skD0;skMod=0;skI=0;skLo=0;skFall=0;if(y>skA+1)gr=false;
  vy=Math.min(vy,4);vx=Math.min(56,Math.max(vx,42));
@@ -1014,7 +1015,7 @@ function spReset(){try{spc=0;spLift=0;spRoadN=0;spCloudN=0;spVis=0;SKY_CH.s=CLOU
 function spLeave(){try{if(spc){spRoadN=Math.max(0,skRoadN-1);skRoadN=spCloudN}spc=0;spLift=0;SKY_CH.s=CLOUD_SKY;spStars.visible=false;spOn=-1;hzClear(1)}catch(e){}}
 function spRoadSwap(){skS.forEach(s=>{if(s.m){S.remove(s.m);s.m.geometry.dispose()}});skS.length=0;skEv.length=0;skLo=0;skI=0;skMod=0;
  for(let i=feats.length-1;i>=0;i--)if(feats[i].sk){freeObj(feats[i].m);feats.splice(i,1)}clearX();nextXd=nextDmD=nextRbD=nextDiD=1e12}
-function enterSpace(){if(!sky||spc)return;spc=1;spLift=0;spOn=-1;hzClear(1);spCloudN=skRoadN;spRoadSwap();skRoadN=spRoadN;skCont=0;skD0=d+4;skA=y-6;skEnd=skD0;skFall=0;
+function enterSpace(){if(!sky||spc)return;spc=1;upFly=0;spLift=0;spOn=-1;hzClear(1);spCloudN=skRoadN;spRoadSwap();skRoadN=spRoadN;skCont=0;skD0=d+4;skA=y-6;skEnd=skD0;skFall=0;
  skGm=SPACE_G;skSt=1;SKY_CH.n='Space';SKY_CH.s=SPACE_SKY;gr=false;vy=Math.min(vy,6);lv=0;px=Math.max(-7,Math.min(7,px));skMore(d+270);
  skFlash=1;shake=Math.max(shake,.5);confetti(120,'both');AU.sfx('sky');hap('success');
  if(!spVis){spVis=1;addXp(20+.5*need(save.lvl));addScore(5000);nudge(3);skBanner('🌌 SPACE','+5,000 pts · low gravity · mind the gaps',3)}else skBanner('🌌 BACK IN SPACE',spRoadN?'Resuming Road '+(spRoadN+1):'Low gravity',2.4)}
@@ -1405,7 +1406,7 @@ $('pzb').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation
 /* Jump: upward boost from the ground (g) and in the air (a). For wt seconds after a jump (or until you land) you weigh
    heavy x more, so jumps peak lower and don't float; slingshot flights are unaffected. (Was 15.5 / 13, no extra weight.) */
 const JMP={g:14.5,a:12.2,heavy:1.12,wt:1.4};let jWt=0;
-function doJump(){if(st!=='run'||jl<=0||jcd>0||jmpN()<1)return;AU.sfx('jump',jl<jmpN()?1:0);qAdd('jump',1);jl--;jcd=.18;jWt=JMP.wt;if(hold)dvOff=1;{const jk=spc?SPACE_J:1;if(gr){const s=slope(d),n=Math.hypot(1,s);vx=v/n;vy=v*s/n+JMP.g*jk;gr=false;airT=0}else{vy=Math.max(vy,0)+JMP.a*jk;airT=0}}sq=.5;shake=Math.max(shake,.12);if(!wingG)wingG=mkWings();if(chickG&&wingG.parent!==chickG)chickG.add(wingG);wingT=1;if(typeof padBlob==='function'&&gFx)padBlob(rider.position.x,Hf(d)+.1,rider.position.z,0,0,1.2,.4,rider.rotation)}
+function doJump(){if(st!=='run'||jl<=0||jcd>0||jmpN()<1)return;AU.sfx('jump',jl<jmpN()?1:0);qAdd('jump',1);jl--;jcd=.18;jWt=upFly&&sky&&!spc?0:JMP.wt;if(hold)dvOff=1;{const jk=spc?SPACE_J:1;if(gr){const s=slope(d),n=Math.hypot(1,s);vx=v/n;vy=v*s/n+JMP.g*jk;gr=false;airT=0}else{vy=Math.max(vy,0)+JMP.a*jk;airT=0}}sq=.5;shake=Math.max(shake,.12);if(!wingG)wingG=mkWings();if(chickG&&wingG.parent!==chickG)chickG.add(wingG);wingT=1;if(typeof padBlob==='function'&&gFx)padBlob(rider.position.x,Hf(d)+.1,rider.position.z,0,0,1.2,.4,rider.rotation)}
 function launch(){AU.sfx('launch');hap('heavy');if(pull>=.98)qAdd('maxl',1);jl=jmpN();jcd=0;jWt=0;const s=pwr()*(.4+.6*pull),a=.16;vx=Math.cos(a)*s;vy=Math.sin(a)*s;lv=aim*s*.3;gr=false;airT=0;st='run';d-=pull*4;pull=0;$('hint').style.display='none';if(!(save.tut&&save.tut.rocks))setTimeout(()=>{if(st==='run')tutShow('rocks')},900)}
 // ---- menu / upgrades ----
 // ---- roguelike power-ups: every MILE metres the run pauses and you pick 1 of 3 ----
@@ -1835,7 +1836,7 @@ const PATCH={v:'1.0.9',n:[
  'Get hit in Space and you drop back down to the clouds. A shield blocks the hit.',
  'Steer and jump at the same time: keep steering with one finger while you tap Jump or Rocket with another.',
  'Jump and Rocket buttons are bigger and sit higher, closer to your thumb.',
- 'Throw boxes now start on Road 10 in the clouds, and the Up boxes are much stronger: jump into one to reach Space.',
+ 'Throw boxes now start on Road 10 in the clouds, and the Up boxes are much stronger: jump again while you are still flying up and you can reach Space.',
  'Pink jump pads give you your jumps back.',
  'Space has more gravity and slightly lower jumps, so your upgrades matter more up there.',
  'Fireballs below the clouds now always start above you, and near misses are fairer.']};
@@ -2086,7 +2087,7 @@ function step1(dt){if(++pruneT>=20){pruneT=0;pruneFeats()}if(rkT>0&&gr){const sl
  }else{airT+=dt;airRun+=dt;if(jWt>0)jWt=Math.max(0,jWt-dt);vy-=(hold&&!dvOff&&rkT<=0&&sk('dv')>=1?55*(1+.03*eL('dv')):(rkT>0?.08:1)*(jWt>0?JMP.heavy:1)*26.5*Math.max(.62,Math.pow(.88,pw.wings|0)*Math.pow(.97,eL('b2'))*M.fl)*skGm*(1+Math.min(.5,Math.max(0,vx-52)*.008))*(sky?1.2:1))*dt;if(rkT>0)rkStep(dt);if(skFall&&vy<-42)vy=-42;if(skFall)roF=0;const yP=y;if(roF){if(vy>roV+3||rkT>0||jcd>.1)roF=0;else if(d-roD>roCap())vx*=Math.exp(-14*dt)}d+=vx*dt;y+=vy*dt;{const ex=vx-vcap();if(ex>0)vx-=(ex*1.2+ex*ex*.04)*dt}const gy=sky?((onDeck(d,px)&&yP>=skH(d)-SK_F)?skH(d):-1e9):Hf(d);
   if(y<=gy){const s=slope(d),n=Math.hypot(1,s),tx=1/n,ty=s/n;let vt=vx*tx+vy*ty;const imp=Math.abs(-vx*ty+vy*tx);
    y=gy;skFall=0;jWt=0;sq=Math.min(1,imp/10);if(imp>4&&airT>.25){AU.sfx('land',imp);if(imp>22)hap('medium');else if(imp>13)hap('light')}/* only real thuds, softer than before */if(imp>13)shake=.4;
-   const nb=imp*(hold&&sk('dv')>=1?.1:.18);/* bounce off hard landings: much smaller than before (.48/.3) so Jump matters */jl=jmpN();dvOff=0;
+   const nb=imp*(hold&&sk('dv')>=1?.1:.18);/* bounce off hard landings: much smaller than before (.48/.3) so Jump matters */jl=jmpN();dvOff=0;upFly=0;
    if(imp>30&&-vx*ty+vy*tx<0){const vx0=vx;vx=Math.max(vt*tx-nb*ty,vx0);vy=vt*ty+nb*tx;y=gy+.03;airT=0;shake=Math.max(shake,Math.min(.5,imp/90));bnN++}
    else{if(imp<=13&&airT>.45){vt+=2.5;if(!sky)qAdd('land',1)}v=Math.max(vt,vx*n);gr=true;bnN=0}}}
  {const sp=gr?v:vx;px+=steer*11.5*(1+.25*(pw.steer|0)+.06*eL('b3'))*(1+.03*Math.max(0,sp-30))*M.st*skSt*dt+lv*dt;if(sky&&skIce){lv+=steer*10*(1+.03*Math.max(0,sp-30))*M.st*dt;lv=Math.max(-16,Math.min(16,lv))}}lv*=Math.max(0,1-(sky&&skIce?.1:1.4)*dt);{const i=Math.floor(d);if(i>=0){gen(i+2);const sp=gr?v:vx;px-=(sky?.12:1)*(1-Math.min(.15,Math.max(0,sp-40)*.005))*(TH[i+1]-TH[i])*sp*Math.min(sp,30+Math.max(0,sp-30)*.17)*.5*Math.max(.1,1-.04*eL('b5'))*dt}}if(sky&&Math.abs(px)>34)px=Math.sign(px)*34;if(!sky){const B0=7.5*TWS,tg=B0+(gr?0:Math.min(30,Math.max(0,y-Hf(d)-3)*.8));wl=Math.max(tg,wl-(gr?24:12)*dt);const ex=Math.abs(px)-wl;if(ex>0){if(inv<=0&&shield>0){shield=0;shake=Math.max(shake,.3);scorePop('🛡️ SHIELD BROKEN','#9fe8ff');AU.sfx('shield')}if(!wlT&&inv<=0){const sp1=gr?v:vx,im=Math.min(.6,2*(.04+ex*.1)*Math.min(1.4,Math.max(.4,sp1/60))*(gr?1.5:1));if(gr)v*=1-im;else{vx*=1-im;vy*=1-im*.5}AU.sfx('thud');shake=Math.max(shake,.25)}wlT=.15;px=Math.sign(px)*wl;{const sp0=gr?v:vx,f=inv>0?1:Math.max(0,1-1.5*1.1*(gr?2:1)*(.7+Math.max(0,sp0)/80)*Math.max(.1,1-.06*eL('b6'))*dt);if(gr)v*=f;else vx*=f}}else wlT=Math.max(0,wlT-dt)}
