@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="apple-itunes-app" content="app-id=6823469130">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6823469130">
 <title>Sling &amp; Slide: Slingshot Launch Game · Play Free</title>
 <meta name="description" content="Sling &amp; Slide is a free slingshot launch game: fling your chick, slide downhill, fly through the clouds and into space. Play in your browser or get it on iPhone, iPad and Android.">
 <link rel="canonical" href="https://slingandslide.com/">
-<meta name="theme-color" content="#5fb4f7">
+<meta name="theme-color" content="#7db4ec">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sling &amp; Slide">
 <meta property="og:url" content="https://slingandslide.com/">
@@ -53,51 +53,185 @@
   ]
 }
 </script>
-<link rel="icon" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/home/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/home/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Lilita One";src:url(/assets/home/lilita-one.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Fredoka;src:url(/assets/home/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{--cream:#f3e8d3;--panel:#faf2e3;--edge:#cdb287;--ink:#3d2c1c;--soft:#6d5539;--navy:#17204a;--night:#0b1033;--head:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--cream);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--cream);color:var(--ink);font:500 18px/1.45 Fredoka,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}h2,h3{font-family:var(--head);font-weight:400;text-wrap:balance}p{text-wrap:pretty}
+img{display:block}a{color:inherit}
+:focus-visible{outline:4px solid var(--navy);outline-offset:3px;border-radius:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px)}
+.go{height:66px;padding:0 36px;border-radius:20px;background:#6fd957;box-shadow:0 6px 0 #2f8f3c;color:#0f3216;font:400 29px var(--head)}
+.st{height:66px;padding:0 24px;border-radius:20px;background:#ead9b8;box-shadow:0 6px 0 var(--edge);color:var(--ink);font-size:20px;font-weight:600}
+.top{--h:100vh;position:relative;height:var(--h);overflow:hidden;background:#8ec3f2;isolation:isolate}
+@supports (height:100svh){.top{--h:max(26rem,100svh)}}
+@media (max-height:480px) and (min-aspect-ratio:1/1){@supports (height:100svh){.top{--h:max(300px,100svh)}}}
+.stage{--a:2.133333;--hs:max(100vw / var(--a),var(--h));position:absolute;left:50%;top:calc((var(--h) - var(--hs)) * .3);width:calc(var(--hs) * var(--a));height:var(--hs);margin-left:calc(var(--hs) * var(--a) / -2)}
+.stage picture,.stage picture img{position:absolute;inset:0;width:100%;height:100%}
+.stage picture{transition:opacity .7s ease}.stage picture.in{opacity:0}
+.front{z-index:3;pointer-events:none}.front canvas{position:absolute;display:none}
+.grab{position:absolute;width:0;height:0;padding:0;border:0;border-radius:50%;background:none;pointer-events:auto;cursor:grab;touch-action:none;touch-action:pan-down;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.grab:active{cursor:grabbing}.grab:focus-visible{outline-color:#fff;box-shadow:0 0 0 9px var(--navy)}
+.hint{position:absolute;padding:9px 15px 10px;border-radius:17px;background:var(--panel);box-shadow:0 4px 0 var(--edge),0 10px 22px rgba(10,34,14,.3);font:400 19px/1.05 var(--head);white-space:nowrap;opacity:0;transition:opacity .35s;animation:nudge 1.5s ease-in-out infinite}
+.hint br{display:none}.hint.on{opacity:1}.hint svg{position:absolute;left:-19px;top:50%;margin-top:-12px}
+@keyframes nudge{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
+.bar{position:absolute;z-index:2;left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));bottom:34px;width:fit-content;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:16px 44px;padding:20px 20px 22px 38px;border-radius:30px;background:var(--panel);box-shadow:0 7px 0 var(--edge),0 26px 60px rgba(10,34,14,.42)}
+.bar .say{font:400 34px/1.1 var(--head)}.bar .sub{margin-top:4px;font-size:20px;line-height:1.3;color:var(--soft)}
+.bar .btns{display:flex;align-items:center;gap:12px}
+.times{position:absolute;z-index:4;top:28px;right:32px;display:flex;gap:4px;padding:5px;border-radius:30px;background:var(--panel);box-shadow:0 4px 0 var(--edge),0 12px 28px rgba(16,26,40,.28)}
+.times button{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border:0;border-radius:22px;background:none;color:var(--ink);font:600 17px Fredoka,system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.times button:hover{background:#e5d6b8}.times button[aria-pressed=true]{background:var(--navy);color:#fff7e6}
+.times button:focus-visible{border-radius:22px}
+.intro{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:18px;padding:clamp(54px,6.4vw,150px) 24px 0;margin-bottom:calc(-1 * clamp(0px,(100vw - 600px) * .2,400px));text-align:center}
+.intro h2 span{display:inline-block}.intro h2{max-width:15.4em;font-size:clamp(40px,4.75vw,112px);line-height:1.04}
+.intro p{max-width:27em;text-wrap:balance;font-size:clamp(19px,1.55vw,34px);line-height:1.5;color:var(--soft)}
+.hill{position:relative;overflow:hidden;background:linear-gradient(var(--cream) 30%,var(--night) 70%)}
+@supports (overflow-x:clip){.hill{overflow:visible;overflow-x:clip}} 
+.road{position:relative;left:50%;width:max(100%,900px);margin-left:calc(max(100%,900px) / -2);aspect-ratio:2880/14232}
+.art{position:absolute;inset:0}.art img{position:absolute;left:0;width:100%}.art.p{display:none}
+.bird{position:absolute;z-index:2;left:0;top:0;width:8.05%;margin:-4.6% 0 0 -4.025%;will-change:transform}
+.bird .tilt{display:block;transform-origin:50% 57%}.bird img{width:100%;height:auto}
+.bird .sh{position:absolute;left:12%;top:50%;width:80%;height:44%;border-radius:50%;background:rgba(10,30,20,.34)}
+.tag{position:absolute;left:50%;bottom:calc(100% + 4px);padding:7px 15px 8px;border-radius:15px;background:var(--panel);box-shadow:0 4px 0 var(--edge),0 8px 18px rgba(10,16,40,.3);color:var(--ink);font:400 clamp(17.5px,.95vw + 7.3px,32px)/1.1 var(--head);white-space:nowrap;transform:translate(calc(-50% + var(--in,0px)),var(--up,0))}
+.tag.new{animation:pop .42s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:translate(calc(-50% + var(--in,0px)),var(--up,0)) scale(.72)}}
+.puff{position:absolute;z-index:1;left:0;top:0;width:26px;height:26px;margin:-13px;border-radius:50%;background:#fffaf0;opacity:0;pointer-events:none}
+.card{position:absolute;z-index:3;top:calc(var(--d) * 1%);width:clamp(280px,22vw + 96px,640px);padding:clamp(22px,1.8vw,42px) clamp(24px,2.08vw,48px) clamp(24px,1.95vw,46px);border-radius:clamp(26px,1.95vw,42px);background:var(--panel);box-shadow:0 7px 0 var(--edge),0 22px 44px rgba(10,16,40,.38)}
+.card.l{left:max(5.5%,(100% - 100vw) / 2 + 24px)}.card.r{right:max(5.5%,(100% - 100vw) / 2 + 24px)}
+.card h3{font-size:clamp(28px,1.95vw + 9px,58px);line-height:1.06}.card p{margin-top:.4em;font-size:clamp(17.5px,.95vw + 6.3px,30px);color:var(--soft)}
+.card.pic{width:clamp(280px,23vw + 109px,680px);padding:14px 14px clamp(22px,1.8vw,42px)}.card.pic img{width:100%;height:auto;aspect-ratio:412/262;object-fit:cover;border-radius:clamp(16px,1.25vw,28px)}.card.pic div{padding:clamp(16px,1.4vw,30px) clamp(12px,1.1vw,28px) 0}
+.card .row{position:absolute;left:0;right:0;bottom:calc(100% - 9px);width:100%;height:auto}
+.end{position:relative;background:var(--night);color:#fff;text-align:center;padding:clamp(40px,6vw,90px) 24px 34px}
+.hill::before,.end::before{content:"";position:absolute;left:0;right:0;background:url(/assets/home/stars.webp) center top/1440px 900px}
+.hill::before{bottom:0;height:min(900px,60vw)}.end::before{top:0;height:min(900px,100%);-webkit-mask-image:linear-gradient(#000 240px,transparent 620px);mask-image:linear-gradient(#000 240px,transparent 620px)}
+.end>*{position:relative}.end h2{font-size:clamp(66px,8.2vw,170px);line-height:1}.end .say{margin:16px auto 28px;max-width:30em;font-size:clamp(20px,1.8vw,36px);line-height:1.35}
+.end .btns{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px}
+.end .go{height:76px;padding:0 48px;border-radius:24px;font-size:34px}.end .badge{display:block;border-radius:10px;transition:transform .15s}.end .badge:hover{transform:translateY(-2px)}.end .badge img{height:60px;width:auto}
+.end a:focus-visible{outline-color:#fff}
+.again{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 10px;border:0;background:none;color:#cfd8ff;font:600 19px Fredoka,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.about{max-width:1000px;margin:clamp(56px,7vw,96px) auto 0;padding-top:clamp(36px,4vw,52px);border-top:2px solid rgba(207,216,255,.18);color:#c3ccf2;text-align:left}
+.about h3{color:#fff;font-size:30px;line-height:1.1;text-align:center}.about div{columns:2;column-gap:52px;margin-top:22px;font-size:18px;line-height:1.55}.about p+p{margin-top:.8em}.about a{color:#fff}
+.foot{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:44px;color:#aab5e2;font-size:15px}.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 34px;font-size:19px}.foot nav a{display:flex;align-items:center;min-height:44px;color:#cfd8ff}
+.float{position:fixed;z-index:20;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 40px));transition:transform .35s cubic-bezier(.2,.9,.3,1.1),visibility 0s .35s;visibility:hidden}
+.float.on{transform:translate(-50%,0);visibility:visible;transition:transform .35s cubic-bezier(.2,.9,.3,1.1)}
+.float .btn{height:58px;padding:0 28px;border-radius:19px;font-size:25px;box-shadow:0 6px 0 #2f8f3c,0 16px 34px rgba(8,16,50,.4)}
+@media (max-width:1099px),(max-height:560px){
+ .times{top:calc(16px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));padding:0;background:none;box-shadow:none}.times button{display:none;width:48px;height:48px;padding:0;justify-content:center}.times button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .times button[aria-pressed=true],.times button[aria-pressed=true]:hover{display:flex;background:var(--panel);color:var(--ink);box-shadow:0 4px 0 var(--edge),0 10px 22px rgba(16,26,40,.28)}.times button[aria-pressed=true]:focus-visible{border-radius:24px}
+}
+@media (max-width:639px){.times{top:calc(12px + env(safe-area-inset-top));right:12px}}
+@media (min-width:2200px) and (min-height:1050px){.bar{bottom:48px;gap:16px 56px;padding:26px 26px 30px 50px;border-radius:38px;box-shadow:0 9px 0 var(--edge),0 30px 70px rgba(10,34,14,.42)}.bar .say{font-size:44px}.bar .sub{font-size:25px}.bar .btns{gap:16px}.bar .btn{height:84px;border-radius:26px;box-shadow:0 8px 0 var(--edge)}.bar .go{padding:0 48px;font-size:37px;box-shadow:0 8px 0 #2f8f3c}.bar .st{padding:0 32px;font-size:25px}.hint{font-size:24px;padding:12px 20px 13px;border-radius:22px}.times{zoom:1.2}}
+@media (min-width:1800px){.end .go{height:92px;padding:0 60px;border-radius:29px;font-size:42px}.end .badge img{height:72px}.again{font-size:22px}.about{max-width:1180px}.about h3{font-size:36px}.about div{font-size:20px}}
+@media (max-width:719px){.end .btns{max-width:430px;margin:0 auto}.end .go{flex:1 0 100%}}
+@media (max-width:1039px){.bar{flex-direction:column;padding:18px 24px 24px;text-align:center}}
+@media (max-height:779px){.bar{bottom:22px;padding:15px 16px 18px 30px;border-radius:26px}.bar .say{font-size:29px}.bar .sub{font-size:18px;margin-top:2px}.bar .btn{height:56px;border-radius:17px}.bar .go{font-size:26px;padding:0 30px}.bar .st{font-size:18px;padding:0 20px}.times{top:18px;right:22px}}
+@media (max-height:779px) and (max-width:1039px){.bar{padding:14px 20px 20px;gap:10px}}
+@media (max-height:560px){.bar{padding:12px 14px 17px;bottom:14px}.bar .words{display:none}}
+@media (max-height:480px) and (min-aspect-ratio:1/1){
+ .bar{left:auto;right:max(16px,env(safe-area-inset-right));bottom:14px;margin:0;padding:12px 12px 17px;border-radius:22px}.bar .btns{flex-direction:column;align-items:stretch;gap:12px}.bar .btn{height:46px;padding:0 20px;border-radius:14px}.bar .go{font-size:24px}.bar .st{font-size:17px}
+}
+@media (max-aspect-ratio:1/1){.stage{--a:.769231;top:max(var(--h) - var(--hs),var(--hs) * -.1914 + 14px)}}
+@media (max-width:639px) and (max-aspect-ratio:1/1),(max-aspect-ratio:2/3){.stage{--a:.462366;top:max(var(--h) - var(--hs),var(--hs) * -.2194 + 12px)}}
+@media (max-width:639px){
+ .bar{left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));width:auto;align-items:stretch;gap:12px;padding:15px 16px 19px;border-radius:26px;box-shadow:0 6px 0 var(--edge),0 20px 44px rgba(10,34,14,.42)}
+ .bar .say{font-size:25px}.bar .sub{display:none}.bar .btns{flex-wrap:wrap;gap:13px 10px}.bar .btn{flex:1 1 0;padding:0 8px}
+ .bar .go{flex:1 0 100%;height:58px;border-radius:18px;font-size:28px;box-shadow:0 5px 0 #2f8f3c}.bar .st{height:47px;border-radius:15px;font-size:18px;box-shadow:0 5px 0 var(--edge)}
+ .hint{padding:8px 12px 9px;border-radius:15px;font-size:17px}.hint br{display:inline}
+}
+@media (max-width:639px) and (max-height:600px){.bar .words{display:none}.bar .go{height:54px}.bar .st{height:44px}}
+@media (max-width:599px){
+ .intro{gap:14px;padding:54px 22px 18px;margin-bottom:0}
+ .road{width:100%;left:0;margin-left:0;aspect-ratio:1170/14847}.art.d{display:none}.art.p{display:block}
+ .bird{width:22.6%;margin:-12.8% 0 0 -11.3%}.tag{font-size:17.5px;padding:6px 12px 7px;border-radius:13px}
+ .card,.card.pic{top:calc(var(--p) * 1%);left:18px !important;right:18px !important;width:auto;padding:16px 20px 18px;border-radius:22px;box-shadow:0 5px 0 var(--edge),0 14px 28px rgba(10,16,40,.38)}
+ .card h3{font-size:25px}.card p{margin-top:5px;font-size:17px;line-height:1.4}
+ .card.pic{display:flex;align-items:center;gap:15px;padding:11px 16px 11px 11px}.card.pic img{flex:none;width:104px;height:112px;aspect-ratio:auto;border-radius:15px}.card.pic div{padding:0}
+ .card .row{left:10px;right:10px;width:calc(100% - 20px)}
+ .end{padding:34px 18px 26px}.end .go{height:64px;font-size:30px;border-radius:20px}.end .btns{gap:18px 16px}.end .badge img{height:52px}
+ .about div{columns:1;font-size:17px}.about h3{font-size:27px}
+ .float{bottom:calc(16px + env(safe-area-inset-bottom))}.float .btn{height:54px;padding:0 24px;font-size:23px}
+}
+@media (max-width:374px){.end .badge img{height:44px}.bar .st{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
 </head>
 <body>
-<header class="hero">
-  <nav class="nav">
-    <a class="brand" href="./"><img src="assets/icon.png" alt="">Sling &amp; Slide</a>
-    <div class="nav-links"><a href="support.html">Support</a><a href="privacy.html">Privacy</a></div>
-  </nav>
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <img class="app-icon" src="assets/icon.png" alt="Sling &amp; Slide app icon">
-      <h1>Sling &amp; Slide</h1>
-      <p class="tagline">Pull back, let go, and slide your chick as far as it can go. A free slingshot launch game for iPhone, iPad, Android and your browser.</p>
-      <div class="ctas"><a class="play-btn" href="play/">▶ Play now<small>free in your browser</small></a><a class="badge" href="https://apps.apple.com/app/id6823469130" target="_blank" rel="noopener"><span>🍎</span><span><small>Download on the</small>App Store</span></a><a class="badge" href="https://play.google.com/store/apps/details?id=com.slingandslide.game" target="_blank" rel="noopener"><span>▶</span><span><small>Get it on</small>Google Play</span></a></div>
-    </div>
-    <div class="phones">
-      <div class="phone"><img src="assets/shot-menu.webp" alt="The Sling &amp; Slide menu: the chick with sunglasses on its lid, with upgrades for slingshot, ride and income" width="640" height="1385"></div>
-      <div class="phone tilt"><img src="assets/shot-run.webp" alt="The chick jumping with its wings out over a meadow with a windmill, wheat fields and a waterfall" width="640" height="1385"></div>
-    </div>
-  </div>
+<header class="top" id="top">
+<div class="stage" id="stage"></div>
+<script>
+// the big picture, in the light of your own time of day: day, evening or night
+(function (w) {
+  var h = new Date().getHours() + new Date().getMinutes() / 60, t = (location.hash.match(/^#(day|evening|night)$/) || [])[1] || (h >= 6 && h < 17 ? 'day' : h >= 17 && h < 20.5 ? 'evening' : 'night');
+  var A = '/assets/home/', tall = '(max-width:639px) and (max-aspect-ratio:1/1),(max-aspect-ratio:2/3)', mid = '(max-aspect-ratio:1/1)';
+  function set(f, k, e) { return k.map(function (n) { return A + f + '-' + n + '.' + e + ' ' + n + 'w'; }).join(','); }
+  function src(m, f, k, e, z) { return '<source' + (m ? ' media="' + m + '"' : '') + ' type="image/' + e + '" srcset="' + set(f, k, e) + '" sizes="max(100vw,' + z + 'vh)">'; }
+  if (!(w.CSS && CSS.supports && CSS.supports('height', '100svh'))) document.getElementById('top').style.setProperty('--h', Math.max(w.innerHeight < 480 && w.innerWidth > w.innerHeight ? 300 : 416, w.innerHeight) + 'px'); // older browsers count the address bar in
+  w.SCENE = { time: t, tall: tall, mid: mid, picture: function (t, first) {
+    var a = 'top-tall-' + t, b = 'top-mid-' + t, c = 'top-wide-' + t, p = document.createElement('picture');
+    p.innerHTML = src(tall, a, [860, 1290], 'avif', 46.3) + src(mid, b, [1000, 1700], 'avif', 77) + src('', c, [1600, 2400, 3600], 'avif', 213.4) + src(tall, a, [860], 'webp', 46.3) + src(mid, b, [1000], 'webp', 77) + '<img src="' + A + c + '-2400.webp" srcset="' + set(c, [1600, 2400], 'webp') + '" sizes="max(100vw,213.4vh)" alt="' + (first ? 'A wooden start gate with the words Sling &amp; Slide stands over a green valley, with animals sitting on it and a slingshot below.' : '') + '" fetchpriority="high">';
+    return p;
+  } };
+  document.getElementById('stage').appendChild(w.SCENE.picture(t, 1));
+})(window);
+</script>
+<noscript><style>#stage picture{display:block}.times,.front,.float{display:none}.bird{visibility:visible}</style><div class="stage"><picture><source media="(max-width:639px) and (max-aspect-ratio:1/1),(max-aspect-ratio:2/3)" srcset="/assets/home/top-tall-day-860.webp"><source media="(max-aspect-ratio:1/1)" srcset="/assets/home/top-mid-day-1000.webp"><img src="/assets/home/top-wide-day-1600.webp" alt="A wooden start gate with the words Sling &amp; Slide stands over a green valley"></picture></div></noscript>
+<h1 class="vh">Sling &amp; Slide</h1>
+<div class="bar">
+<div class="words"><p class="say">Pull back. Let go. Hold on.</p><p class="sub">One chick, one bin lid, one very long hill.</p></div>
+<div class="btns"><a class="btn go" href="/play/">Play now</a><a class="btn st" href="https://apps.apple.com/app/id6823469130">App Store</a><a class="btn st" href="https://play.google.com/store/apps/details?id=com.slingandslide.game">Google Play</a></div>
+</div>
+<div class="stage front" id="front"><canvas id="sling" aria-hidden="true"></canvas><p class="hint" id="hint" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="#faf2e3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 12H5M10 6l-6 6 6 6"/></svg>Pull me <br>back</p><button class="grab" id="grab" type="button" aria-label="Pull the chick back in the slingshot and let go"></button></div>
+<div class="times" id="times" role="group" aria-label="Time of day">
+<button type="button" data-t="day"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg><span>Day</span></button>
+<button type="button" data-t="evening"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 16a5 5 0 0 1 10 0M2.5 20h19M12 4.5v3M3.6 12.4l2.3 1.2M20.4 12.4l-2.3 1.2"/></svg><span>Evening</span></button>
+<button type="button" data-t="night"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg><span>Night</span></button>
+</div>
 </header>
-
 <main>
-  <section class="features" aria-label="Features">
-    <div class="feature"><div class="emoji">🏹</div><h3>One-finger launches</h3><p>Pull back the slingshot, let go, then drag left and right to steer down the slopes.</p></div>
-    <div class="feature"><div class="emoji">⬆️</div><h3>Go further every run</h3><p>Earn coins to upgrade your launch power, your ride and your income, and unlock new skills.</p></div>
-    <div class="feature"><div class="emoji">🏆</div><h3>Beat your friends</h3><p>Climb the daily, weekly and all-time rankings on Game Center and Google Play Games.</p></div>
-    <div class="feature"><div class="emoji">🎒</div><h3>Collect and customise</h3><p>Find new characters and rides, complete daily quests and win awards.</p></div>
-    <div class="feature"><div class="emoji">🚀</div><h3>Jump and rocket</h3><p>Hop over obstacles and fire a rocket boost to squeeze out extra metres.</p></div>
-    <div class="feature"><div class="emoji">📴</div><h3>Plays offline</h3><p>No account and no internet needed. Your progress is saved on your device.</p></div>
-  </section>
-  <section class="about" aria-labelledby="about-h">
-    <h2 id="about-h">A slingshot game that goes all the way to space</h2>
-    <p>Sling &amp; Slide is a bright, bouncy launch game you play with one finger. Pull back a giant slingshot, fling your chick down the hill and steer it as far as it can go. Hit boost pads, dodge rocks, jump gaps and fire your rocket to squeeze out every last metre.</p>
-    <p>Slide through 14 wild lands, from sunny meadows and frozen peaks to desert dunes and volcanoes. Launch high enough and you reach the clouds, a sky world of floating roads. Climb 200 m above them and you're in space, with low gravity, tiny platforms, huge gaps and bonus points.</p>
-    <p>Every run earns coins to upgrade your slingshot, your ride and your skills, so you always go further. Win 46 characters and rides, finish daily quests and chase your best distance and score.</p>
-    <p><a href="play/">Play Sling &amp; Slide free in your browser</a>, or download it on the <a href="https://apps.apple.com/app/id6823469130">App Store</a> or <a href="https://play.google.com/store/apps/details?id=com.slingandslide.game">Google Play</a>. No ads, and it plays offline.</p>
-  </section>
+<section class="intro" id="hill">
+<h2><span>Fourteen lands downhill.</span> <span>Clouds above, Space above that.</span></h2>
+<p>Every land has its own light, its own weather and its own things to bump into. Jump high enough and you leave the hill altogether.</p>
+</section>
+<section class="hill" aria-label="Down the hill">
+<div class="road" id="road">
+<div class="art d" role="img" aria-label="One long slide seen from above: a green meadow, then autumn hills, a red canyon, snow, cherry trees, desert, giant mushrooms, a volcano, purple crystals, bamboo, ice, mesas, black glass and a dark blue summit, with animals sliding down it on their rides"><picture><source type="image/avif" srcset="/assets/home/hill-d0-1440.avif 1440w, /assets/home/hill-d0-2160.avif 2160w, /assets/home/hill-d0-2880.avif 2880w" sizes="max(100vw,900px)"><img src="/assets/home/hill-d0-2160.webp" alt="" width="2880" height="2034" loading="lazy" decoding="async" style="top:0.0000%;height:calc(14.2917% + .6px)"></picture><picture><source type="image/avif" srcset="/assets/home/hill-d1-1440.avif 1440w, /assets/home/hill-d1-2160.avif 2160w, /assets/home/hill-d1-2880.avif 2880w" sizes="max(100vw,900px)"><img src="/assets/home/hill-d1-2160.webp" alt="" width="2880" height="2034" loading="lazy" decoding="async" style="top:14.2917%;height:calc(14.2917% + .6px)"></picture><picture><source type="image/avif" srcset="/assets/home/hill-d2-1440.avif 1440w, /assets/home/hill-d2-2160.avif 2160w, /assets/home/hill-d2-2880.avif 2880w" sizes="max(100vw,900px)"><img src="/assets/home/hill-d2-2160.webp" alt="" width="2880" height="2034" loading="lazy" decoding="async" style="top:28.5835%;height:calc(14.2917% + .6px)"></picture><picture><source type="image/avif" srcset="/assets/home/hill-d3-1440.avif 1440w, /assets/home/hill-d3-2160.avif 2160w, /assets/home/hill-d3-2880.avif 2880w" sizes="max(100vw,900px)"><img src="/assets/home/hill-d3-2160.webp" alt="" width="2880" height="2034" loading="lazy" decoding="async" style="top:42.8752%;height:calc(14.2917% + .6px)"></picture><picture><source type="image/avif" srcset="/assets/home/hill-d4-1440.avif 1440w, /assets/home/hill-d4-2160.avif 2160w, /assets/home/hill-d4-2880.avif 2880w" sizes="max(100vw,900px)"><img src="/assets/home/hill-d4-2160.webp" alt="" width="2880" height="2034" loading="lazy" decoding="async" style="top:57.1669%;height:calc(14.2917% + .6px)"></picture><picture><source type="image/avif" srcset="/assets/home/hill-d5-1440.avif 1440w, /assets/home/hill-d5-2160.avif 2160w, /assets/home/hill-d5-2880.avif 2880w" sizes="max(100vw,900px)"><img src="/assets/home/hill-d5-2160.webp" alt="" width="2880" height="2034" loading="lazy" decoding="async" style="top:71.4587%;height:calc(14.2917% + .6px)"></picture><picture><source type="image/avif" srcset="/assets/home/hill-d6-1440.avif 1440w, /assets/home/hill-d6-2160.avif 2160w, /assets/home/hill-d6-2880.avif 2880w" sizes="max(100vw,900px)"><img src="/assets/home/hill-d6-2160.webp" alt="" width="2880" height="2028" loading="lazy" decoding="async" style="top:85.7504%;height:calc(14.2496% + 0px)"></picture></div>
+<div class="art p" role="img" aria-label="One long slide seen from above, from a green meadow through autumn, snow, desert, volcano and ice down to a dark blue summit, with animals sliding down it on their rides"><picture><source type="image/avif" srcset="/assets/home/hill-p0-780.avif 780w, /assets/home/hill-p0-1170.avif 1170w" sizes="100vw"><img src="/assets/home/hill-p0-780.webp" alt="" width="1170" height="2478" loading="lazy" decoding="async" style="top:0.0000%;height:calc(16.6902% + .6px)"></picture><picture><source type="image/avif" srcset="/assets/home/hill-p1-780.avif 780w, /assets/home/hill-p1-1170.avif 1170w" sizes="100vw"><img src="/assets/home/hill-p1-780.webp" alt="" width="1170" height="2478" loading="lazy" decoding="async" style="top:16.6902%;height:calc(16.6902% + .6px)"></picture><picture><source type="image/avif" srcset="/assets/home/hill-p2-780.avif 780w, /assets/home/hill-p2-1170.avif 1170w" sizes="100vw"><img src="/assets/home/hill-p2-780.webp" alt="" width="1170" height="2478" loading="lazy" decoding="async" style="top:33.3805%;height:calc(16.6902% + .6px)"></picture><picture><source type="image/avif" srcset="/assets/home/hill-p3-780.avif 780w, /assets/home/hill-p3-1170.avif 1170w" sizes="100vw"><img src="/assets/home/hill-p3-780.webp" alt="" width="1170" height="2478" loading="lazy" decoding="async" style="top:50.0707%;height:calc(16.6902% + .6px)"></picture><picture><source type="image/avif" srcset="/assets/home/hill-p4-780.avif 780w, /assets/home/hill-p4-1170.avif 1170w" sizes="100vw"><img src="/assets/home/hill-p4-780.webp" alt="" width="1170" height="2478" loading="lazy" decoding="async" style="top:66.7610%;height:calc(16.6902% + .6px)"></picture><picture><source type="image/avif" srcset="/assets/home/hill-p5-780.avif 780w, /assets/home/hill-p5-1170.avif 1170w" sizes="100vw"><img src="/assets/home/hill-p5-780.webp" alt="" width="1170" height="2457" loading="lazy" decoding="async" style="top:83.4512%;height:calc(16.5488% + 0px)"></picture></div>
+<div class="bird" id="bird" aria-hidden="true"><span class="tag" id="tag">Meadow</span><span class="tilt" id="tilt"><span class="sh"></span><img src="/assets/home/chick-top.webp" alt="" width="380" height="290" style="position:relative"></span></div>
+<div class="card r" style="--d:10.6;--p:15.4"><h3>Unlock skills like jump and rocket</h3><p>Pull back, let go, steer, jump. Use rocket when you run into trouble or want to go higher.</p></div>
+<div class="card l" style="--d:22.4;--p:29.9"><h3>Go further every run</h3><p>Spend your coins on a stronger slingshot, a slipperier ride and a bigger income.</p></div>
+<div class="card r" style="--d:33;--p:43.3"><img class="row" src="/assets/home/row.webp" alt="" width="880" height="159" loading="lazy" decoding="async"><h3>Forty-six characters and rides</h3><p>Win a knight, a wizard toad or a golden bathtub to sit in.</p></div>
+<div class="card l" style="--d:43.9;--p:52.5"><h3>Pick a power on the way</h3><p>Feather Wings, Iron Beak or Rocket Start? You choose one at every milestone.</p></div>
+<div class="card pic r" style="--d:54.3;--p:58.2"><picture><source type="image/avif" srcset="/assets/home/card-clouds.avif"><img src="/assets/home/card-clouds.webp" alt="A unicorn on a cloud with a rainbow, above a floating road between white clouds" width="880" height="1173" loading="lazy" decoding="async" style="object-position:50% 36%"></picture><div><h3>Tired of the ground?</h3><p>Jump high enough and you land in the clouds.</p></div></div>
+<div class="card pic l" style="--d:65;--p:70.9"><picture><source type="image/avif" srcset="/assets/home/card-space.avif"><img src="/assets/home/card-space.webp" alt="A ninja cat on a comet, on a road through Space with a UFO ahead" width="880" height="1173" loading="lazy" decoding="async" style="object-position:50% 41%"></picture><div><h3>Then it gets dark</h3><p>Space starts where the clouds stop. Mind the UFOs.</p></div></div>
+<div class="card r" style="--d:77.2;--p:79.9"><h3>Beat somebody</h3><p>Daily, monthly and all-time rankings against players worldwide.</p></div>
+<div class="card l" style="--d:88;--p:85.3"><h3>Free to play</h3><p>No ads, no account, and it works without internet.</p></div>
+</div>
+</section>
 </main>
-
-<footer>
-  <span>© 2026 Sling &amp; Slide</span>
-  <nav><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a></nav>
+<footer class="end" id="end">
+<h2>Your turn</h2>
+<p class="say">The hill goes on for ever. The chick is waiting at the top.</p>
+<div class="btns" id="last"><a class="btn go" href="/play/">Play now</a><a class="badge" href="https://apps.apple.com/app/id6823469130"><img src="/assets/home/app-store.svg" alt="Download on the App Store" width="179" height="60" loading="lazy"></a><a class="badge" href="https://play.google.com/store/apps/details?id=com.slingandslide.game"><img src="/assets/home/google-play.png" alt="Get it on Google Play" width="202" height="60" loading="lazy"></a></div>
+<button class="again" id="again" type="button">Back up to the slingshot</button>
+<section class="about">
+<h3>A slingshot game that goes all the way to space</h3>
+<div><p>Sling &amp; Slide is a bright, bouncy launch game you play with one finger. Pull back a giant slingshot, fling your chick down the hill and steer it as far as it can go. Hit boost pads, dodge rocks, jump gaps and fire your rocket to squeeze out every last metre.</p>
+<p>Slide through 14 wild lands, from sunny meadows and frozen peaks to desert dunes and volcanoes. Launch high enough and you reach the clouds, a sky world of floating roads. Above them is space, with low gravity, tiny platforms, huge gaps and bonus points.</p>
+<p>Every run earns coins to upgrade your slingshot and your ride, and XP to unlock new skills, so you always go further. Win 46 characters and rides, finish daily quests and chase your best distance and score.</p>
+<p><a href="/play/">Play Sling &amp; Slide free in your browser</a>, or download it on the <a href="https://apps.apple.com/app/id6823469130">App Store</a> or <a href="https://play.google.com/store/apps/details?id=com.slingandslide.game">Google Play</a>. No ads, and it plays offline.</p></div>
+</section>
+<div class="foot"><nav aria-label="Help and legal"><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav><p>© 2026 Sling &amp; Slide</p><p>App Store is a trademark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p></div>
 </footer>
+<div class="float" id="float"><a class="btn go" href="/play/">Play now</a></div>
+<script src="/assets/home/home.js?v=ff0106f7" defer></script>
 </body>
 </html>
