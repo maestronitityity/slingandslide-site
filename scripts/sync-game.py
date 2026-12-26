@@ -5,10 +5,11 @@
 
 Copies the game's files into play/ (keeping the website-only files web.js and
 manifest.webmanifest), then adds the website's page header and the web.js script
-to play/index.html. Stops without changing anything if the game's index.html
-doesn't look as expected.
+to play/index.html, and a short code of each script's contents to its address
+(look.js?v=1a2b3c4d), so a browser never mixes an old file with a new page. Stops
+without changing anything if the game's index.html doesn't look as expected.
 """
-import shutil, sys
+import hashlib, re, shutil, sys
 from pathlib import Path
 
 WEB_ONLY = {'web.js', 'manifest.webmanifest'}
@@ -35,5 +36,8 @@ for p in dst.iterdir():
     shutil.rmtree(p) if p.is_dir() else p.unlink()
 for p in src.iterdir():
     (shutil.copytree if p.is_dir() else shutil.copy2)(p, dst / p.name)
+
+code = lambda name: hashlib.sha256((dst / name).read_bytes()).hexdigest()[:8]
+html, n = re.subn(r'(<script src="|<link rel=stylesheet href=")([\w./-]+\.(?:js|css))(")', lambda m: f'{m[1]}{m[2]}?v={code(m[2])}{m[3]}', html)
 (dst / 'index.html').write_text(html, encoding='utf-8')
-print(f'play/ refreshed from {src}')
+print(f'play/ refreshed from {src} ({n} files with a version code)')

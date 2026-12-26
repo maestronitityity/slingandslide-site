@@ -308,7 +308,7 @@
     const origEnd = window.end;
     window.end = function () {
       let runDist = 0, runScore = 0;
-      try { runDist = dist; runScore = score; } catch (_) {} // read first: end() resets dist for the next run
+      try { runDist = trip; runScore = score; } catch (_) {} // every metre of the run (road, clouds, Space); read first: end() resets it for the next run
       const r = origEnd.apply(this, arguments);
       if (offline()) return r; // outdated app, player chose Play offline: highscores not counted
       submit(runDist, LB_DISTANCE);
