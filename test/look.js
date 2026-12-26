@@ -1035,9 +1035,9 @@ c.a*=a;gl_FragColor=vec4(c.rgb*c.a,c.a);}` }, blend)))); hS.add(hM);
     if (skFlash > .004) box(W / 2, H / 2, W / 2 + 2, H / 2 + 2, 0, K.w, Math.min(1, skFlash));
     if (r3 || idle || st === 'over') {
       const small = W < 350, px8 = 14;
-      // left: distance and area. In the clouds and Space the distance below waits for you: two bars show that it is paused
-      const paused = !!sky, pts = SET.pts && r3 ? cma(scD) : '', pw0 = pts ? Math.max(74, tw(pts, 18) + 46) : 0, D = cma(Math.floor(dist)) + ' m'; let z = 33; { const room = W / 2 - pw0 / 2 - px8 - (paused ? 32 : 8), w = tw(D, z); if (pts && w > room) z = Math.max(19, z * room / w); }
-      const xe = txt(D, px8, top + 25, z, K.w); if (paused) { const a = .75 + .25 * Math.sin(now * .004); box(xe + 15, top + 25, 11, 11, 11, K.ink, .72); for (const q of [11.4, 18.6]) box(xe + q, top + 25, 2.3, 5.8, 1.4, K.sun, a); }
+      // left: every metre of the run, and the area
+      const pts = SET.pts && r3 ? cma(scD) : '', pw0 = pts ? Math.max(74, tw(pts, 18) + 46) : 0, D = cma(Math.floor(trip)) + ' m'; let z = 33; { const room = W / 2 - pw0 / 2 - px8 - 8, w = tw(D, z); if (pts && w > room) z = Math.max(19, z * room / w); }
+      txt(D, px8, top + 25, z, K.w); HUD.d = D;
       // middle: points, and how high you are
       if (pts) { pill(W / 2, top + 24, pw0, 28); icon('⭐', W / 2 - pw0 / 2 + 13, top + 23, 14.5); txt(pts, W / 2 + 11, top + 24, 18, K.gold, 1); }
       let hw = 0; if (hudH > 0) { const rec = hudH > (save.bh | 0) && (save.bh | 0) >= 20, s = '▲ ' + cma(hudH) + ' m' + (rec ? ' · RECORD' : ''), w = tw(s, 15) + 24; hw = w / 2; box(W / 2, top + 57.5, w / 2, 12.5, 12.5, K.ink, .30); box(W / 2, top + 56, w / 2, 12.5, 12.5, rec ? K.fu : K.cy, 1, rec ? K.sun : K.cy2); txt(s, W / 2, top + 56, 15, K.ink, 1, 1, K.ink, 0); }
@@ -1052,7 +1052,7 @@ c.a*=a;gl_FragColor=vec4(c.rgb*c.a,c.a);}` }, blend)))); hS.add(hM);
     if (run) {
       // the way to the next power-up
       { const x = W - 27, y0 = H * .17 + 34, y1 = H * .63 - 20, lo = nextPick - MILE, of = Math.round(trip - dist), f = clamp((trip - lo) / MILE, 0, 1), y = mix(y1, y0, f), hh = (y1 - y0) / 2, key = lo + '|' + Math.floor(save.best) + '|' + (sky ? 's' : of);
-        if (key !== tkK) { tkK = key; tks = []; if (!sky) { CH.forEach((c, k) => { const q = c.d + of; if (k && q > lo && q < nextPick) tks.push([(q - lo) / MILE, c.n, 0]); }); const b = save.best + of; if (b > lo && b < nextPick) tks.push([(b - lo) / MILE, 'BEST', 1]); } }
+        if (key !== tkK) { tkK = key; tks = []; if (!sky) { CH.forEach((c, k) => { const q = c.d + of; if (k && q > lo && q < nextPick) tks.push([(q - lo) / MILE, c.n, 0]); }); } const b = save.best; if (b > lo && b < nextPick) tks.push([(b - lo) / MILE, 'BEST', 1]); }
         box(x, y0 + hh, 9, hh + 9, 9, K.ink, .55); box(x, y0 + hh, 6, hh + 6, 6, K.w, .16); if (f > .002) box(x, (y + y1) / 2, 6, (y1 - y) / 2 + 6, 6, K.cy, 1, K.grn);
         for (const t of tks) { const ty = mix(y1, y0, t[0]), c = t[2] ? K.sun : K.w; box(x - 14, ty, 4.5, 1.6, 1.6, c, .95); txt(t[1], x - 22, ty, 12, c, 2); }
         icon('🎁', x, y0 - 24, 16); box(x, y + 1.5, 15, 15, 15, K.ink, .35); box(x, y, 14.5, 14.5, 14.5, K.w, 1); icon('me', x, y, 11.5); txt(cma(Math.floor(trip)) + ' / ' + cma(nextPick) + ' m', W - 10, y1 + 24, 12.5, K.w, 2); }
@@ -1123,20 +1123,25 @@ c.a*=a;gl_FragColor=vec4(c.rgb*c.a,c.a);}` }, blend)))); hS.add(hM);
     terr.visible = !sky; rowsStep(t); flush(); if (st === 'menu') { if (todo.length) pool(todo.pop()); else if (!hasTex(1, LK.opt.floor) && hasTex(0, LK.opt.floor)) wantTex(1, LK.opt.floor); }
     actors(dt, t, inSp); heights(inSp, t); airStep(dt, t, inSp); fxStep(dt, t); extras(dt, t, inSp); sendAll(); poolStep(force); LK.snapS = 0;
   }
-  /* keeps it smooth on slower phones. If the picture stays below about 52 a second, it is drawn a little less finely, one small step at a
-     time (hard to see on a phone's dense screen). Only if that isn't enough do glow, rays, grass blades and floating particles go, then
-     shadows. If none of it helps, the phone itself is holding the speed down (battery saver), so everything comes back. The step that
-     worked is remembered, and the next start begins one step better than that */
-  const LV = [1, .885, .77, .67, .58, .58, .52]; let qT = 0, qN = 0, qHold = 1, qB = 0, qCap = 0, qLast = 0;
+  /* keeps it smooth on slower phones, and as sharp as each phone can take. If the picture stays below about 52 a second, it is drawn a little
+     less finely, one small step at a time (hard to see on a phone's dense screen). Only if that isn't enough do glow, rays, grass blades and
+     floating particles go, then shadows. If none of it helps, the phone itself is holding the speed down (battery saver), so everything comes
+     back. After 12 smooth seconds in a row the next ride starts one step finer; if that is too much it goes back, and stays there for a day.
+     Older chips begin at the step that suits them. The step in use is remembered */
+  const LV = [1, .885, .77, .67, .58, .58, .52]; let qT = 0, qN = 0, qHold = 1, qB = 0, qCap = 0, qLast = 0, qOK = 0, qSum = 0, qF = 0, qTry = 0, qW = 0;
   const ratio = (n) => { const m = Math.min(devicePixelRatio * (window.__uiS || 1), 2.6); return !SET.gfx ? 1 : LK.on ? Math.max(Math.min(1, m), m * LV[n]) : m; };
   function setLvl(n) { LK.lvl = n; try { const pr = ratio(n); if (Math.abs(R.getPixelRatio() - pr) > .01) { R.setPixelRatio(pr); R.setSize(innerWidth, innerHeight); } } catch (_) {} }
   addEventListener('uifit', () => { if (LK.on) setLvl(LK.lvl); });
   LK.setLvl = setLvl; LK.refresh = () => { if (!LK.on) return; gk = ''; RC.clear(); BGC.clear(); setLvl(LK.lvl); LK.snapS = 1; lastE = -1e9; cols.forEach(strip); cols.forEach(rowX); };
-  const keepLvl = (n) => { try { localStorage.setItem('ss_lk2', String(n)); } catch (_) {} }; try { const s = localStorage.getItem('ss_lk2'); LK.lvl = s == null ? CLS : clamp((+s || 0) - 1, 0, 5); } catch (_) {}
+  let qS = { l: CLS, f: -1, t: 0 }; /* the step in use, the finest one that was too much, and when that was */ try { const s = JSON.parse(localStorage.getItem('ss_lk3')); if (s && s.l >= 0 && s.l < 7) qS = { l: s.l | 0, f: s.f == null ? -1 : s.f | 0, t: +s.t || 0 }; } catch (_) {} LK.lvl = Math.min(qS.l, 5);
+  const keepLvl = (n, fail) => { qS.l = n; if (fail != null) { qS.f = fail; qS.t = Date.now(); } try { localStorage.setItem('ss_lk3', JSON.stringify(qS)); } catch (_) {} };
+  const finer = () => { let n = LK.lvl - 1; if (n < 0) return -1; while (n > 0 && LK.lvl < 4 && Math.abs(ratio(n) - ratio(LK.lvl)) < .02) n--; return n <= qS.f && Date.now() - qS.t < 864e5 ? -1 : n; };
   function quality(now) {
-    const dt = (now - qLast) / 1000; qLast = now; if (st !== 'run' || gPause || document.hidden || dt > .25 || LK.noAuto) return;
+    const dt = (now - qLast) / 1000; qLast = now; if (st === 'idle' && qOK >= 8 && !LK.noAuto) { const n = finer(); qF = qSum / qOK; qOK = qSum = 0; if (n >= 0) { qTry = LK.lvl; qW = 4; setLvl(n); qT = qN = 0; qHold = 1; } }
+    if (st !== 'run' || gPause || document.hidden || dt > .25 || LK.noAuto) return;
     qT += dt; qN++; if (qT < 1.5) return; const f = qT / qN; qT = qN = 0; LK.info.ms = +(f * 1000).toFixed(1); if (qHold > 0) { qHold--; return; } if (qCap) return;
-    if (f > (LK.lvl < 4 ? 1 / 52 : 1 / 45)) { if (!qB) qB = f; if (LK.lvl < 6) { let n = LK.lvl + (f > 1 / 34 && LK.lvl < 3 ? 2 : 1); while (n < 4 && Math.abs(ratio(n) - ratio(LK.lvl)) < .02) n++; setLvl(n); keepLvl(n); qHold = 1; } else { if (f > qB * .85) { setLvl(0); keepLvl(0); } qCap = 1; } } else if (f < 1 / 57) qB = 0;
+    if (qTry) { if (f > qF * 1.15) { const n = LK.lvl; setLvl(qTry); keepLvl(qTry, n); qTry = 0; qHold = 1; return; } if (--qW <= 0) { qTry = 0; keepLvl(LK.lvl); } } // a finer step on trial: about six seconds decide
+    if (f > (LK.lvl < 4 ? 1 / 52 : 1 / 45)) { if (!qB) qB = f; if (LK.lvl < 6) { let n = LK.lvl + (f > 1 / 34 && LK.lvl < 3 ? 2 : 1); while (n < 4 && Math.abs(ratio(n) - ratio(LK.lvl)) < .02) n++; const was = LK.lvl; setLvl(n); keepLvl(n, was); qHold = 1; qTry = qOK = qSum = 0; } else { if (f > qB * .85) { setLvl(0); qS.f = -1; keepLvl(0); } qCap = 1; } } else if (f < 1 / 57) { qB = 0; qOK++; qSum += f; } else qOK = qSum = 0;
   }
   /* Menus. While a window covers the picture (or the run is paused) the picture stands still, so the phone can give everything to the window.
      Behind a sheet only the part you can see is drawn. Older chips draw the menu's picture 30 times a second instead of 60. */

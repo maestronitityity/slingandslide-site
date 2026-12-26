@@ -422,11 +422,11 @@ html.nu #jb,html.nu #rb,html.nu #pzb{background:none!important;border-color:tran
 html.nu #jb>*,html.nu #rb>*,html.nu #pzb>*{display:none!important}
 html.nu body:not(.inmenu) #hud,html.nu #ht,html.nu #pts,html.nu #hint,html.nu #xpb,html.nu #lvup,html.nu #nb,html.nu #dp,html.nu #skf,html.nu #skb,html.nu #ab,html.nu #prog,html.nu #spd,html.nu #pbar,html.nu #pbl,html.nu #sp,html.nu #cd,html.nu #hzw{display:none!important}
 html.nu #pw{visibility:hidden}
-</style><link rel=stylesheet href="ui.css?1798220747"></head><body>
+</style><link rel=stylesheet href="ui.css?1798246699"></head><body>
 <div id="hud"><div class="hl"><span id="d">0 m</span><span id="c">Meadow</span></div><span id="m"></span></div><div id="ht"></div><button id="pzb" aria-label="Pause"><i></i><i></i></button>
 <div id="hint">Pull back &amp; release · then drag left/right to steer</div>
 <div id="menu"></div><div id="pick"></div><div id="up"></div><div id="xpb"><b id="xpl">Lv 1</b><div class="tr"><i id="xpf"></i></div></div><div id="lvup"></div><div id="nb"></div><div id="dp">+1 💎</div><div id="setm"></div><div id="skf"></div><div id="skb"></div><div id="ab"></div><div id="prog"><div class=ic>🎁</div><div id="tks"></div><div class="trk"><i id="pgf"></i></div><div class="hd" id="pgh"></div><div class="lb" id="pgl"></div></div><div id="spd"><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="40" stroke-dasharray="188.5 251.3"/><circle class="fl" id="spf" cx="50" cy="50" r="40" stroke="#5ff0ff" stroke-dasharray="0 251.3"/></svg><div class="num"><b id="spn">0</b><small>KM/H</small></div></div><div id="pbar"><i></i></div><div id="pbl">MAX</div><button id="jb" aria-label="Jump" style="display:none"><span>🪽</span><b>JUMP</b><i></i></button><button id="rb" aria-label="Rocket" style="display:none"><div class="fuel"></div><span>🚀</span><b>ROCKET</b></button><div id="pts"></div><div id="sp"></div><div id="cd"></div><div id="pw"></div>
-<script src="shim.js?1798220747"></script><script src="../play/vendor/capacitor.js"></script><script src="../play/vendor/three.min.js"></script>
+<script src="shim.js?1798246699"></script><script src="../play/vendor/capacitor.js"></script><script src="../play/vendor/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 let save={q:null,coins:0,gems:0,sl:0,gl:0,inc:0,ck:0,ld:0,best:0,xp:0,lvl:0,sp:0,sk:{},runs:0,tot:0,char:'chick',dev:'lid',own:{chick:1,lid:1},pity:0,npity:0};
@@ -600,6 +600,8 @@ function dayLeft(){const m=Math.max(1,Math.ceil((864e5-Date.now()%864e5)/6e4));r
 function hourRoll(){const k=hKey();if(!save.hr||save.hr.k!==k){if(save.hr&&(save.hr.d||save.hr.s||save.hr.h))save.phr=save.hr;save.hr={k,d:0,s:0,h:0}}}
 function monthRoll(){const k=mKey();if(!save.mo||save.mo.k!==k){if(save.mo&&(save.mo.d||save.mo.s||save.mo.h))save.pmo=save.mo;save.mo={k,d:0,s:0,h:0}}}
 monthRoll();
+/* furthest you got on the road itself (rb); saves from before 1.1.0 only have the total */
+const roadBest=()=>save.rb!=null?save.rb:save.best;
 const persist=()=>{try{localStorage.setItem('vs',JSON.stringify(save))}catch(e){}};
 
 // ---- daily & weekly quests ----
@@ -624,7 +626,7 @@ const QT={run:['Play {n} runs',(w,sc)=>w?[18,24][sc%2]:[3,4,5][sc%3]],
  cloud:['Reach The Clouds {n} times',(w,sc)=>w?[6,8][sc%2]:[1,2][sc%2],'Reach The Clouds'],
  bird:['Dodge {n} birds',(w,sc)=>w?[30,40][sc%2]:[5,8][sc%2]]};
 /* quests that need something unlocked first */
-const QA={high:()=>(save.bh|0)>=10,air:()=>(save.bh|0)>=10,land:()=>(save.bh|0)>=10,jump:()=>sk('d2')>=1,rocket:()=>sk('d1')>=1,ring:()=>(save.bh|0)>=40,cloud:()=>cloudsOpen(),bird:()=>save.best>=6000};
+const QA={high:()=>(save.bh|0)>=10,air:()=>(save.bh|0)>=10,land:()=>(save.bh|0)>=10,jump:()=>sk('d2')>=1,rocket:()=>sk('d1')>=1,ring:()=>(save.bh|0)>=40,cloud:()=>cloudsOpen(),bird:()=>roadBest()>=6000};
 const QN=6,QMAX={far:1,high:1,fast:1,score:1,clean:1},qGem=(w,sc)=>w?[5,7][sc%2]:2,QBON=[2,6];/* 6 daily + 6 weekly; every reward is diamonds, half the old amounts */
 const dkey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const wkey=()=>{const d=new Date(),t=new Date(d.getFullYear(),d.getMonth(),d.getDate());t.setDate(t.getDate()-((t.getDay()+6)%7));return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()};
@@ -742,17 +744,25 @@ function mkPad(){const g=new THREE.Group(),mt=(c,o)=>new THREE.MeshBasicMaterial
  [-.7,.6].forEach(z0=>[-1,1].forEach(sx=>{[[1.15,.3,0x66f0ff,1],[1.4,.62,0x2f7dff,.35]].forEach(([w,t,c,o])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,.05,t),mt(c,o));m.position.set(sx*.4,o<1?.08:.1,z0+.4);m.rotation.y=-sx*Math.PI/4;g.add(m)})}));return g}
 function jit(r,sy){const g=new THREE.DodecahedronGeometry(r,1),p=g.attributes.position;for(let j=0;j<p.count;j++){const x=p.getX(j),y=p.getY(j),z=p.getZ(j),k=1+.2*Math.sin(x*9.1+y*6.3+z*4.7);p.setXYZ(j,x*k,y*k*sy,z*k)}g.computeVertexNormals();return g}
 function mkRock(){const g=new THREE.Group();for(let k=0;k<3;k++){const r=k?.28+Math.random()*.25:.7,m=new THREE.Mesh(jit(r,.75),new THREE.MeshLambertMaterial({color:new THREE.Color().setHSL(.08,.06,.32+Math.random()*.2),flatShading:true}));m.position.set(k?(Math.random()-.5)*1.5:0,r*.5,k?Math.random()-.5:0);m.rotation.y=Math.random()*6;g.add(m)}return g}
-function addF(i,t,lx0){const m=t==='rock'?mkRock():mkPad();S.add(m);
- const lx=lx0!=null?lx0:(Math.random()-.5)*(t==='boost'&&i<600?6:10)*TWS;Q(i);m.position.set(qx+Math.cos(qt)*lx,H[i]+(t==='rock'?0:.06),qz+Math.sin(qt)*lx);let rs=1;if(t==='rock'){rs=.55+1.25*Math.pow(Math.random(),1.6);m.scale.setScalar(rs);m.rotation.y=Math.random()*3}else{m.rotation.order='YXZ';m.rotation.set(Math.atan(sc),-qt,0)}feats.push({d:i+.5,lx,t,m,u:0,rs});}
+function addF(i,t,lx0){const m=t==='rock'?mkRock():mkPad(),rs=t==='rock'?.55+1.25*Math.pow(Math.random(),1.6):1,rl=()=>(Math.random()-.5)*(t==='boost'&&i<600?6:10)*TWS;S.add(m);
+ let lx=lx0!=null?lx0:rl();if(lx0==null&&t==='rock')for(let n=0;n<8&&padQ.some(p=>rockOn(p[0],p[1],i+.5,lx,rs));n++)lx=rl();Q(i);m.position.set(qx+Math.cos(qt)*lx,H[i]+(t==='rock'?0:.06),qz+Math.sin(qt)*lx);if(t==='rock'){m.scale.setScalar(rs);m.rotation.y=Math.random()*3}else{m.rotation.order='YXZ';m.rotation.set(Math.atan(sc),-qt,0)}feats.push({d:i+.5,lx,t,m,u:0,rs});if(t==='rock')padOff(feats[feats.length-1])}
 function gen(n){while(H.length<=n){const i=H.length;if(cur.l<=0){if(!q.length)pick(i);cur=q.shift();}
  sc+=(cur.s-sc)*.3;H.push(H[i-1]+sc+(i>8?(-i*(.05+.06*Math.max(0,1-i/800))-H[i-1])*.015:0)+(i>8?.09*Math.sin(i*.45+ph)+.07*Math.sin(i*.13+ph*2)+.14*Math.sin(i*.04+ph*3):0));cur.l--;TH.push(Th(i));PX.push(PX[i-1]+Math.sin(TH[i-1]));PZ.push(PZ[i-1]-Math.cos(TH[i-1]));
- if(sky)continue;if(i>30&&cur.s<=0&&Math.random()<.035+.045*chAt(i).r){addF(i,'rock');if(Math.random()<.25){const f=feats[feats.length-1],lx2=Math.max(-5,Math.min(5,f.lx+(Math.random()<.5?-1:1)*(2+Math.random()*2)));addRockAt(i,lx2)}}else if(i>30&&Math.random()<padP(i))addBoost(i);}}
+ if(sky)continue;if(i>30&&cur.s<=0&&Math.random()<.035+.045*chAt(i).r){addF(i,'rock');if(Math.random()<.25){const f=feats[feats.length-1],lx2=Math.max(-5,Math.min(5,f.lx+(Math.random()<.5?-1:1)*(2+Math.random()*2)));addRockAt(i,lx2)}}else if(i>30){if(Math.random()<padP(i))padOwe++;if(padOwe&&addBoost(i))padOwe--}}}
 /* Boost pads on the ground: the usual rate, then from 20,000 m they thin out forever
    (half as many by 35,000 m, a third by 50,000 m, a fifth by 80,000 m...). */
 const padP=i=>(.03+.035*Math.max(0,1-i/2500))/(1+Math.max(0,i-20000)/15000);
-/* From 10,000 m a pad never lands on top of another one: re-roll its lane, or skip it. */
-function padNear(dd,lx){for(let k=feats.length-1,n=0;k>=0&&n<400;k--,n++){const o=feats[k];if(o.sk)continue;if(o.d<dd-4)break;if(o.t==='boost'&&Math.abs(o.d-dd)<3.6&&Math.abs(o.lx-lx)<2.8)return true}return false}
-function addBoost(i){let lx=(Math.random()-.5)*(i<600?6:10)*TWS;if(i>=10000){let n=0;while(padNear(i+.5,lx)){if(++n>6)return;lx=(Math.random()-.5)*10*TWS}}addF(i,'boost',lx)}
+/* Boost pads always keep clear space, on the whole road. A pad is 2.4 m wide and 3.2 m long and catches you up to 1.6 m beside its middle, so:
+   side by side at least 3.6 m from middle to middle (you can never hit two at once), one behind the other at least 12 m. A pad that finds
+   no room waits for the next free spot (padOwe), so there are as many as before. Rocks never sit on a pad either: they take another lane, and
+   where one must stand (guarding diamonds) the pad moves on (padOff). */
+const PAD_DX=3.6,PAD_DD=12,padQ=[];let padOwe=0;
+const rockOn=(pd,px,rd,rx,rs)=>Math.abs(pd-rd)<1.7+1.3*rs&&Math.abs(px-rx)<1.3+1.3*rs;
+function addBoost(i){const dd=i+.5,w=(i<600?6:10)*TWS;while(padQ.length&&padQ[0][0]<dd-40)padQ.shift();
+ for(let n=0;n<10;n++){const lx=(Math.random()-.5)*w;let ok=!padQ.some(p=>Math.abs(p[0]-dd)<PAD_DD&&Math.abs(p[1]-lx)<PAD_DX);
+  for(let k=feats.length-1,m=0;ok&&k>=0&&m<60;k--,m++){const o=feats[k];if(o.t==='rock'&&rockOn(dd,lx,o.d,o.lx,o.rs))ok=false}
+  if(ok){padQ.push([dd,lx]);addF(i,'boost',lx);return true}}return false}
+function padOff(f){for(let k=feats.length-1;k>=0;k--){const o=feats[k];if(o.t==='boost'&&!o.sk&&!o.u&&rockOn(o.d,o.lx,f.d,f.lx,f.rs)){freeObj(o.m);feats.splice(k,1);const j=padQ.findIndex(p=>p[0]===o.d&&p[1]===o.lx);if(j>=0)padQ.splice(j,1);padOwe++}}}
 const Hv=i=>i<0?0:(gen(i+1),H[i]);
 let sky=0;
 const Ht=d=>{const i=Math.floor(d);if(i<0)return 0;gen(i+2);return H[i]+(H[i+1]-H[i])*(d-i)};
@@ -799,7 +809,7 @@ function padFxStep(dt,wx,wz,th,spd){if(!gFx)return;if(st!=='run')boostT=0;const 
  for(const b of P.bl){if(b.userData.l<=0){b.visible=false;continue}b.userData.l-=dt;const u=Math.max(0,b.userData.l/b.userData.L);b.material.opacity=.5*u;const z=b.userData.s;b.scale.set(z*(.5+.5*u),1,z*(.6+.4*u))}}
 
 // ---- score, height & sky rings ----
-let score=0,lastD=2,trip=0/* every metre of this run, clouds and Space included */,maxH=0,maxV=0,scD=0,coinD=0,ringRun=0;
+let score=0,lastD=2,trip=0/* every metre of this run, clouds and Space included: this is the distance players see and get ranked by */,maxH=0,maxV=0,scD=0,coinD=0,ringRun=0;
 const SC={d:1,star:25,dm:150,pad:60,ring:1000,hit:.1};
 function scorePop(t,c){if(cvHud)return hudSay('sp',t,'',c||'#ffe9a6',1.1);const e=$('sp');e.textContent=t;e.style.color=c||'#ffe9a6';e.style.animation='none';e.offsetWidth;e.style.animation='spup 1.1s ease-out forwards'}
 /* points multiplier: clouds x2, Space x2.5 (25% more than the clouds, the hardest part of the game) */
@@ -993,7 +1003,8 @@ function skyFrame(dt){const t=clock.elapsedTime;
 function skyReset(){groundDrop();upFly=0;spReset();skMy.clear();skS.forEach(s=>{if(s.m){S.remove(s.m);s.m.geometry.dispose()}});skS.length=0;skEv.length=0;skRoadN=0;skGm=1;skSt=1;SKY_CH.n='The Clouds';skVis=0;skFalls=0;skRoadR=-1;skCont=0;clearFb();sky=0;skFall=0;skCl=0;skFlash=0;skBq.length=0;skBT=0;skLo=0;skI=0;
  const f=$('skf'),b=$('skb');if(f)f.style.opacity=0;if(b)b.style.display='none';bg.visible=true;skPl.visible=false;skPuff.forEach(p=>p.g.visible=false);shd.visible=true;cols.forEach(c=>c.m.visible=true);Object.values(gates).forEach(g=>g.visible=true)}
 /* The road below waits for you. While you're in the clouds or Space its distance stands still, and its shape, rocks and pads are kept
-   aside; when you fall you come down over the very spot you left. (trip keeps counting every metre: points, coins, power-ups.) */
+   aside; when you fall you come down over the very spot you left. dist is that place on the road (areas, birds, boulders). trip is every metre of
+   the run, on the road, in the clouds or in Space: the distance you see, best distance, rankings, awards, points, coins and power-ups. */
 let gHold=null;
 function groundHold(){gHold={d,n:H.length,q:q.map(o=>({l:o.l,s:o.s})),cur:{l:cur.l,s:cur.s},sc,feats:feats.splice(0)};for(const f of gHold.feats)S.remove(f.m)}
 function groundDrop(){if(gHold){for(const f of gHold.feats)freeObj(f.m);gHold=null}}
@@ -1084,7 +1095,7 @@ function fbDie(){if(st==='dying')return;rkT=0;rkDetach();const sp=gr?v:vx,pf=Pf(
  shake=1.2;
  let el=$('dy');if(!el){el=document.createElement('div');el.id='dy';el.style.cssText='position:fixed;left:0;right:0;top:15%;z-index:8;text-align:center;color:#fff;font-family:system-ui,sans-serif;pointer-events:auto;opacity:0;transition:opacity .35s;text-shadow:0 2px 0 rgba(0,0,0,.45)';el.addEventListener('pointerdown',e=>{e.stopPropagation();if(dyT>.7)dyTap=1});document.body.appendChild(el)}
  const L=(a,n,b)=>`<div style="font:800 18px system-ui;margin:4px 0;display:flex;gap:10px;justify-content:space-between;align-items:center;min-width:220px"><span>${a} ${n}</span><b style="color:#ffe27a">${b}</b></div>`;
- const pbD=!offPlay&&save.best>=60&&dist>save.best,rec=[];if(pbD)rec.push('📏 Distance');if(!offPlay&&(save.bs|0)>0&&score>(save.bs|0))rec.push('⭐ Score');if(!offPlay&&(save.bh|0)>0&&maxH>(save.bh|0))rec.push('🚀 Height');if(!offPlay&&(save.bv|0)>0&&maxV>(save.bv|0))rec.push('💨 Top speed');
+ const pbD=!offPlay&&save.best>=60&&trip>save.best,rec=[];if(pbD)rec.push('📏 Distance');if(!offPlay&&(save.bs|0)>0&&score>(save.bs|0))rec.push('⭐ Score');if(!offPlay&&(save.bh|0)>0&&maxH>(save.bh|0))rec.push('🚀 Height');if(!offPlay&&(save.bv|0)>0&&maxV>(save.bv|0))rec.push('💨 Top speed');
  el.innerHTML=`<div style="font:900 40px system-ui;color:#ffb347;text-shadow:0 3px 0 #7a1d00;animation:pop .5s ease-out">💥 BLOWN UP!</div><div style="margin-top:10px;font:700 13px system-ui;opacity:.8">tap to continue</div>`;el.style.display='block';el.style.opacity='0'}
 function dyClean(){for(const o of[dyBall,dyWhite,dyRing])if(o){S.remove(o)}dyBall=dyWhite=dyRing=null;dyDeb.forEach(q=>S.remove(q.m));dyDeb.length=0;const el=$('dy');if(el)el.style.display='none'}
 function dyEnd(){dyClean();window.__blown=1;end()}
@@ -1272,7 +1283,7 @@ let achRun=0;
 function achDone(a){if(save.ach[a.id]||achCl(a))return;const had=achHave(a.id);save.ach[a.id]=1;persist();if(window.nativeAch)nativeAch(a.id);/* Game Center / Play Games achievement */if(had)return;achRun++;
  AU.sfx('ach');hap('success');confetti(a.k==='h'||a.k==='v'?70:120,'both');achBanner(a.k==='h'?'🚀 '+a.m+' m HIGH!':a.k==='v'?'💨 '+a.m+' KM/H!':'🏆 AWARD COMPLETE',a.n+' · claim 💎 '+a.g+' in Awards'+(HMSG[a.m]&&a.k==='h'?' · '+HMSG[a.m]:''),a.k==='h'?2.6:3.4)}
 let hrec=0;
-function achStep(){for(const a of ACH){if(save.ach[a.id]||achCl(a))continue;if(a.k==='d'&&dist>=a.m)achDone(a);else if(a.k==='h'&&maxH>=a.m)achDone(a);else if(a.k==='v'&&maxV>=a.m)achDone(a)}
+function achStep(){for(const a of ACH){if(save.ach[a.id]||achCl(a))continue;if(a.k==='d'&&trip>=a.m)achDone(a);else if(a.k==='h'&&maxH>=a.m)achDone(a);else if(a.k==='v'&&maxV>=a.m)achDone(a)}
  if(!hrec&&!offPlay&&maxH>(save.bh|0)&&(save.bh|0)>=20&&maxH>=30){hrec=1;skBanner('📈 NEW HEIGHT RECORD','Previous best '+(save.bh|0)+' m · go higher!',2.4)}
  if(!save.ach.cu&&cloudsOpen()){save.ach.cu=1;persist();achBanner('☁ THE CLOUDS UNLOCKED','Fly high to enter',3.6)}}
 let achFx='';
@@ -1318,14 +1329,15 @@ function makeBest(bi){const g=new THREE.Group(),y0=H[bi];bestFl=[];
  bestLine={wide,core,cur};g.position.set(0,0,0);Q(bi);g.position.set(qx,0,qz);g.rotation.y=-qt;g.scale.x=TWS;return g}
 function animBest(t){{const dz=Math.abs(d-bestBi),k=Math.min(1,Math.max(.08,(dz-1)/9));bestLine.cur.material.opacity=(.45+.2*Math.sin(t*6+1))*k;bestLine.wide.material.opacity=(.6+.3*Math.sin(t*6))*Math.max(.35,k)}
  bestFl.forEach(F=>{const p=F.geo.attributes.position,o=F.o;for(let i=0;i<p.count;i++){const u=Math.min(1,Math.max(0,F.s>0?(o[i*3]+3.2)/6.4:(3.2-o[i*3])/6.4));p.array[i*3+2]=Math.sin(u*6-t*5)*u*1.1}p.needsUpdate=true})}
-function bestStep(){if(save.best<60)return;const bi=Math.floor(save.best)+2;
- if(!bestG&&!sky&&H.length>bi+3){bestG=makeBest(bi);bestBi=bi;S.add(bestG)}
+function bestStep(){if(save.best<60)return;const bi=Math.floor(save.best)-Math.round(trip-dist)+2;/* metres ridden above bring the line on the road closer */
+ if(bestG&&!sky&&bi!==bestBi){freeObj(bestG);bestG=null;bestFl=[];bestLine=null}
+ if(!bestG&&!sky&&bi>d-20&&H.length>bi+3){bestG=makeBest(bi);bestBi=bi;S.add(bestG)}
  if(bestG&&Math.abs(d-bi)<300)animBest(clock.elapsedTime);
- if(st==='run'&&!pbHit&&!offPlay&&dist>=save.best){pbHit=1;nbT=2.8;confetti(170,'both');AU.sfx('cheer');const e=$('nb');if(cvHud)hudSay('nb','🏆 NEW PERSONAL BEST!','Keep going!','#ffe066',2.8);else{e.innerHTML='🏆 NEW PERSONAL BEST!<small>Keep going!</small>';e.style.display='block';e.style.animation='none';e.offsetWidth;e.style.animation='pop .5s ease-out'}}
+ if(st==='run'&&!pbHit&&!offPlay&&trip>=save.best){pbHit=1;nbT=2.8;confetti(170,'both');AU.sfx('cheer');const e=$('nb');if(cvHud)hudSay('nb','🏆 NEW PERSONAL BEST!','Keep going!','#ffe066',2.8);else{e.innerHTML='🏆 NEW PERSONAL BEST!<small>Keep going!</small>';e.style.display='block';e.style.animation='none';e.offsetWidth;e.style.animation='pop .5s ease-out'}}
  if(nbT>0){nbT-=1/60;if(nbT<=0)$('nb').style.display='none'}}
 function clearBest(){if(bestG){freeObj(bestG);bestG=null}bestFl=[];bestLine=null;pbHit=0;nbT=0;const e=$('nb');if(e)e.style.display='none'}
 
-function newWorld(){skyReset();clearBirds();H=[0];PX=[0];PZ=[0];TH=[0];q=[{l:6,s:0},{l:45,s:-.32}];cur={l:0,s:0};sc=0;ph=Math.random()*6;Object.values(gates).forEach(g=>freeObj(g));gates={};clearBest();feats.forEach(f=>freeObj(f.m));feats.length=0;clearB();clearX();cols.forEach((c,k)=>{c.i=-15+k;place(c)});}
+function newWorld(){skyReset();clearBirds();H=[0];PX=[0];PZ=[0];TH=[0];q=[{l:6,s:0},{l:45,s:-.32}];cur={l:0,s:0};sc=0;ph=Math.random()*6;Object.values(gates).forEach(g=>freeObj(g));gates={};clearBest();feats.forEach(f=>freeObj(f.m));feats.length=0;padQ.length=0;padOwe=0;clearB();clearX();cols.forEach((c,k)=>{c.i=-15+k;place(c)});}
 // ---- rider: chick and lid are separate, tier-based builders ----
 function makeLid(t){const g=new THREE.Group(),m=new THREE.MeshLambertMaterial({color:[0x9aa0a6,0x4aa3ff,0xffc83d][Math.min(t,2)],flatShading:true});
  const disc=new THREE.Mesh(new THREE.CylinderGeometry(1.15,.85,.24,10),m);disc.position.y=.12;g.add(disc);
@@ -1356,7 +1368,7 @@ let pgK='';
 function progUpdate(){if(cvHud)return;const on=st==='run'||st==='count'||st==='pick',el=$('prog');el.style.display=on?'block':'none';if(!on)return;
  const lo=nextPick-MILE,of=Math.round(trip-dist),fr=Math.min(1,Math.max(0,(trip-lo)/MILE)),key=lo+'|'+Math.floor(save.best)+'|'+(sky?'s':of);
  if(key!==pgK){pgK=key;let h='';const at=(dm,t,c)=>{h+=`<div class="tk ${c||''}" style="bottom:calc(22px + (100% - 44px)*${(dm-lo)/MILE})">${t}</div>`};
-  if(!sky){CH.forEach((c,k)=>{const q=c.d+of;if(k&&q>lo&&q<nextPick)at(q,c.n)});const b=save.best+of;if(b>lo&&b<nextPick)at(b,'BEST','best')}$('tks').innerHTML=h}
+  if(!sky){CH.forEach((c,k)=>{const q=c.d+of;if(k&&q>lo&&q<nextPick)at(q,c.n)})}const b=save.best;if(b>lo&&b<nextPick)at(b,'BEST','best');$('tks').innerHTML=h}
  $('pgf').style.height=fr*100+'%';$('pgh').style.bottom=`calc(22px + (100% - 44px)*${fr})`;$('pgl').textContent=Math.floor(trip)+'/'+nextPick+'m'}
 /* cvHud: the new look draws everything you see during a run inside the 3D picture. The page's own display elements are then left alone
    (rewriting them every frame cost slower phones more than the whole 3D picture); Jump, Rocket and Pause stay as invisible touch areas.
@@ -1440,7 +1452,7 @@ let pickAt=0;
 let glassRun=0,pullN=0,pullHold=0,rkHap=0;
 function pickStart(){pickAt=performance.now()+500;AU.sfx('pick');hap('medium');st='pick';hold=false;steer=0;confetti(150,'both');setTimeout(()=>confetti(70,'rain'),350);const m=nextPick;nextPick+=MILE;if(m>=6000&&!glassRun){glassRun=1;AU.glass()}
  const ch=POOL.slice().sort(()=>Math.random()-.5).slice(0,3+sk('c3')),el=$('pick');el.style.display='flex';
- el.innerHTML=`<h2>${trip-dist>5?m.toLocaleString()+' m travelled!':m+' m!'}</h2><div class=sub>Choose a power-up</div>`+ch.map(p=>`<button class=pc onclick="choose('${p[0]}')"><div class=e>${p[1]}</div><div><b>${p[2]}</b><span>${p[3]}</span></div></button>`).join('');el.classList.add('wait');setTimeout(()=>el.classList.remove('wait'),500)}
+ el.innerHTML=`<h2>${m} m!</h2><div class=sub>Choose a power-up</div>`+ch.map(p=>`<button class=pc onclick="choose('${p[0]}')"><div class=e>${p[1]}</div><div><b>${p[2]}</b><span>${p[3]}</span></div></button>`).join('');el.classList.add('wait');setTimeout(()=>el.classList.remove('wait'),500)}
 function pwRender(){const e=$('pw'),rows=Math.max(3,Math.floor((innerHeight-404)/30)),sl=[];got.forEach((g,i)=>{sl[i%rows]=g});e.innerHTML=sl.map(x=>'<i>'+x+'</i>').join('')}
 /* Choosing a power-up: the card springs and glows, the others drop away, sparkles burst, and the icon flies up to the
    power-up list before the countdown starts. */
@@ -1771,7 +1783,7 @@ function showMenu(msg){window.__mnN++;lastMsg=msg;updCheck();dlCheck();const m=$
  else if(tab==='gacha')body=gachaHTML();
  else if(tab==='shop')body=shopHTML();
  else if(tab==='skills')body=`<div class="panel tall">${head('⭐ '+save.sp+' skill point'+(save.sp===1?'':'s'))}<div class=tsub>Tap a skill for details. Spend points in a branch to unlock higher tiers. ∞ skills never cap. You earn +3 ⭐ per level.</div>${skSpent()?'<button class=skrs onclick="skReset()">🔄 Reset skills &amp; refund points</button>':''}<div class=tree>`+SKT.map(b=>{const bp=brPts(b);return `<div class=br>`+b.s.slice().reverse().map((k,jj)=>{const lv=sk(k.id),tl=bp<TR[k.t],pl=skPre(k),lk=tl||pl,mx=lv>=k.m,ok=!lk&&!mx&&save.sp>=skCost(k,lv),inf=k.m>1e6;return `<button data-k="n${k.id}" class="tn${(k.id==='d1'||k.id==='d2')&&lv<1?' tp':''}${lk?' lk':''}${mx?' mx':''}${ok?' ok':''}${inf?' inf':''}${skSelId===k.id?' sel':''}" onclick="skPick('${k.id}')"><span class=ni>${lk?'🔒':k.i}</span><b>${k.n}</b><em>${inf?'Lv '+lv:lv+'/'+k.m}</em></button><div class=ln></div>`}).join('')+`<div class=bn>${b.i} ${b.n}<small>${bp} pts</small></div></div>`}).join('')+`</div>`+skDetail()+`</div>`;
- else{const rows=[['🏁 Best distance',Math.floor(save.best)+' m'],['⭐ Best score',(save.bs|0).toLocaleString()+' pts'],['🚀 Max height',(save.bh|0)+' m'],['☁️ Furthest road',(save.rd|0)+'/30'],['🗺️ Furthest area',chAt(save.best).n],['🎮 Runs played',save.runs],['📏 Total distance',Math.floor(save.tot)+' m'],['⭐ Level',save.lvl+1],['🎴 Collected',ITEMS.filter(i=>save.own[i.id]).length+'/'+ITEMS.length],['🌟 Skill levels',Object.values(save.sk).reduce((a,b)=>a+b,0)]];
+ else{const rows=[['🏁 Best distance',Math.floor(save.best)+' m'],['⭐ Best score',(save.bs|0).toLocaleString()+' pts'],['🚀 Max height',(save.bh|0)+' m'],['☁️ Furthest road',(save.rd|0)+'/30'],['🗺️ Furthest area',chAt(roadBest()).n],['🎮 Runs played',save.runs],['📏 Total distance',Math.floor(save.tot)+' m'],['⭐ Level',save.lvl+1],['🎴 Collected',ITEMS.filter(i=>save.own[i.id]).length+'/'+ITEMS.length],['🌟 Skill levels',Object.values(save.sk).reduce((a,b)=>a+b,0)]];
   body=`<div class=panel>${head('📊 Records')}`+rows.map(r=>`<div class=rec><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')+`</div>`}
  const tabs=`<div class=tabs>`+[['gacha','🎁','Prizes'],['garage','🏠','Garage'],['skills','🌟','Skills'],['records','📊','Records'],['shop','🛒','Shop']].map(([id,e,n])=>`<button data-k="t${id}" class="tb${tab===id?' on':''}" onclick="setTab('${id}')"><span>${e}</span>${n}${id==='skills'&&skCan()?`<i class=bd>${save.sp}</i>`:''}</button>`).join('')+`</div>`;
  document.body.classList.add('inmenu');const tm=resToast;resToast='';
@@ -1792,7 +1804,7 @@ let tutCur=null,tutQ=[],tutTm=0,tutT0=0,tutPz=0,gPause=0;
 /* Pause: the button (top-left, during runs) or the app going to the background freezes the run; Resume carries on,
    End run finishes it like any other run (tap twice to confirm). */
 function gamePause(){if(st!=='run'||gPause||tutPz)return;gPause=1;hap('light');hold=false;steer=0;shake=0;AU.sfx('click');const o=document.createElement('div');o.id='pzm';
- o.innerHTML=`<div class=pzp><h2>Paused</h2><div class=pzs>${Math.floor(dist).toLocaleString()} m · ${chAt(dist).n}</div><button class=go data-a=go>Resume</button><button class=end data-a=end>End run</button></div>`;
+ o.innerHTML=`<div class=pzp><h2>Paused</h2><div class=pzs>${Math.floor(trip).toLocaleString()} m · ${sky?SKY_CH.n:chAt(dist).n}</div><button class=go data-a=go>Resume</button><button class=end data-a=end>End run</button></div>`;
  const eat=e=>{e.stopPropagation();e.preventDefault()};['pointermove','pointerup','touchstart','touchend','click'].forEach(t=>o.addEventListener(t,eat));
  o.addEventListener('pointerdown',e=>{eat(e);const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='go')gameResume();else if(b.classList.contains('sure')){gameResume(1);end()}else{b.classList.add('sure');b.textContent='Tap again to end run';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='End run'}},2500)}});
  document.body.appendChild(o)}
@@ -1945,11 +1957,11 @@ function cfStep(dt){if(!fnCoins.length&&!cfLeft&&!cfGLeft&&!cfWave2)return;
   if(m.position.y<fl&&c.vy<0){m.position.y=fl;c.vy=-c.vy*.36;c.vx*=.55;c.vz*=.55;c.sx*=.5;c.sz*=.5}
   const f=c.L-c.t;if(f<.35)m.scale.setScalar(Math.max(.01,f/.35));if(f<=0){S.remove(m);fnCoins.splice(i,1)}}}
 function cfClear(){for(const c of fnCoins)S.remove(c.m);fnCoins.length=0;cfLeft=cfGLeft=0;cfWave2=0}
-function end(){const pb0=save.best;try{hzClear(1)}catch(e){}gameResume(1);tutHide('run');st='over';AU.sfx('over');const off=offPlay,nb=!off&&save.best>=60&&dist>save.best,nbv=!off&&(save.bv|0)>0&&maxV>(save.bv|0),bw=!!window.__blown;window.__blown=0;const base=liveCoin(),mc=Math.min(cost('sl'),cost('ld'),cost('inc')),earn=Math.max(base,3,Math.min(mc-save.coins,Math.ceil(mc*COIN_RATE)));save.coins+=earn;if(!off)save.best=Math.max(save.best,dist);const fs=Math.floor(score),fh=Math.floor(maxH),nbs=!off&&fs>(save.bs|0)&&(save.bs|0)>=300,nbh=!off&&fh>(save.bh|0)&&(save.bh|0)>=10;if(!off){save.bs=Math.max(save.bs|0,fs);save.bh=Math.max(save.bh|0,fh);save.bv=Math.max(save.bv|0,Math.floor(maxV));hourRoll();save.hr.d=Math.max(save.hr.d,Math.floor(dist));save.hr.s=Math.max(save.hr.s,fs);save.hr.h=Math.max(save.hr.h,fh);monthRoll();save.mo.d=Math.max(save.mo.d,Math.floor(dist));save.mo.s=Math.max(save.mo.s,fs);save.mo.h=Math.max(save.mo.h,fh)}save.runs++;save.tot+=trip;qCheck();qAdd('run',1);qAdd('tot',trip);qAdd('far',trip,1);qAdd('coin',earn);qAdd('high',fh);qAdd('fast',Math.floor(maxV));qAdd('score',fs);qAdd('air',Math.floor(airRun));if(!runHits)qAdd('clean',Math.floor(trip));const qd=qNew,ad=achRun;qNew=0;persist();if(!off)lbPost();if((nb||nbs)&&save.runs>=8&&window.askReview)setTimeout(()=>{if(st!=='run'&&st!=='count')window.askReview()},2600);/* store rating card after a personal best (native apps only; native.js limits how often) */if(nb)setTimeout(()=>confetti(180,'both'),350);else if(nbs||nbh)setTimeout(()=>confetti(100,'both'),350);resToast=`${nb?'🏆 NEW BEST! ':''}${Math.floor(dist)} m · +${earn} 🪙`+(xpRun?` · +${Math.round(xpRun)} ⭐`:'')+(dmRun?` · +${dmRun} 💎`:'')+(qd?` · 📜 ${qd} quest${qd>1?'s':''} done!`:'')+`<br>⭐ ${fs.toLocaleString()} pts${nbs?' 🏆':''} · 🚀 ${fh} m${nbh?' 🏆':''}`;const sd={off,nb,nbs,nbh,nbv,earn,fs,fh,qd,ad,bw,dist:Math.floor(dist),mv:Math.floor(maxV),xp:Math.round(xpRun),dm:dmRun,pu:got.length,area:chAt(dist).n,cl:!!(sky||skVis)};resToast='';
+function end(){const pb0=save.best;try{hzClear(1)}catch(e){}gameResume(1);tutHide('run');st='over';AU.sfx('over');const off=offPlay,nb=!off&&save.best>=60&&trip>save.best,nbv=!off&&(save.bv|0)>0&&maxV>(save.bv|0),bw=!!window.__blown;window.__blown=0;const base=liveCoin(),mc=Math.min(cost('sl'),cost('ld'),cost('inc')),earn=Math.max(base,3,Math.min(mc-save.coins,Math.ceil(mc*COIN_RATE)));save.coins+=earn;if(!off){save.rb=Math.max(roadBest(),dist);save.best=Math.max(save.best,trip)}const fs=Math.floor(score),fh=Math.floor(maxH),nbs=!off&&fs>(save.bs|0)&&(save.bs|0)>=300,nbh=!off&&fh>(save.bh|0)&&(save.bh|0)>=10;if(!off){save.bs=Math.max(save.bs|0,fs);save.bh=Math.max(save.bh|0,fh);save.bv=Math.max(save.bv|0,Math.floor(maxV));hourRoll();save.hr.d=Math.max(save.hr.d,Math.floor(trip));save.hr.s=Math.max(save.hr.s,fs);save.hr.h=Math.max(save.hr.h,fh);monthRoll();save.mo.d=Math.max(save.mo.d,Math.floor(trip));save.mo.s=Math.max(save.mo.s,fs);save.mo.h=Math.max(save.mo.h,fh)}save.runs++;save.tot+=trip;qCheck();qAdd('run',1);qAdd('tot',trip);qAdd('far',trip,1);qAdd('coin',earn);qAdd('high',fh);qAdd('fast',Math.floor(maxV));qAdd('score',fs);qAdd('air',Math.floor(airRun));if(!runHits)qAdd('clean',Math.floor(trip));const qd=qNew,ad=achRun;qNew=0;persist();if(!off)lbPost();if((nb||nbs)&&save.runs>=8&&window.askReview)setTimeout(()=>{if(st!=='run'&&st!=='count')window.askReview()},2600);/* store rating card after a personal best (native apps only; native.js limits how often) */if(nb)setTimeout(()=>confetti(180,'both'),350);else if(nbs||nbh)setTimeout(()=>confetti(100,'both'),350);resToast=`${nb?'🏆 NEW BEST! ':''}${Math.floor(trip)} m · +${earn} 🪙`+(xpRun?` · +${Math.round(xpRun)} ⭐`:'')+(dmRun?` · +${dmRun} 💎`:'')+(qd?` · 📜 ${qd} quest${qd>1?'s':''} done!`:'')+`<br>⭐ ${fs.toLocaleString()} pts${nbs?' 🏆':''} · 🚀 ${fh} m${nbh?' 🏆':''}`;const sd={off,nb,nbs,nbh,nbv,earn,fs,fh,qd,ad,bw,dist:Math.floor(trip),mv:Math.floor(maxV),xp:Math.round(xpRun),dm:dmRun,pu:got.length,area:chAt(dist).n,cl:!!(sky||skVis)};resToast='';
  /* the coins (and diamonds) you earned burst out of your ride; the summary follows (tap to skip) */
  endFin=()=>{endFin=null;clearTimeout(endTm);cfClear();enterMenu('');runSummary(sd)};hap('buzz');
  if(window.__instantEnd||document.hidden){endFin();return}
- const succ=nb?1.4:Math.max(.15,Math.min(1,dist/Math.max(pb0,300)));cfStart(earn,dmRun,succ);endTm=setTimeout(()=>{if(endFin)endFin()},(nb?CF_SECS+.8:CF_SECS)*1000)}
+ const succ=nb?1.4:Math.max(.15,Math.min(1,trip/Math.max(pb0,300)));cfStart(earn,dmRun,succ);endTm=setTimeout(()=>{if(endFin)endFin()},(nb?CF_SECS+.8:CF_SECS)*1000)}
 let endFin=null,endTm=0;addEventListener('pointerdown',e=>{if(endFin&&st==='over'&&performance.now()-cfT0>350){e.stopPropagation();e.preventDefault();endFin()}},true);
 function runSummary(o){let el=$('rsum');if(el)el.remove();el=document.createElement('div');el.id='rsum';
  const L=(a,n,b,hl)=>`<div class=rsr${hl?' hl':''}><span>${a} ${n}</span><b>${b}${hl?' 🏆':''}</b></div>`,rec=[];
@@ -1989,7 +2001,7 @@ function clearX(){gems.forEach(g=>freeObj(g.m));gems.length=0;nextXd=45;dms.forE
 /* Jewels are rare: 90% of planned jewels are left out (rocks and other obstacles stay). */
 const DM_KEEP=.1;
 function addDm(dd,lx,ay,hr,t){if(Math.random()>=DM_KEEP)return;t=t||'e';const m=mkJewel(t);m.scale.setScalar(JT[t].sz);S.add(m);dms.push({m,d:dd,lx,ay,hr,t,ph:Math.random()*6,c:0})}
-function addRockAt(i,lx){addF(i,'rock');const f=feats[feats.length-1];f.lx=lx;Q(i);f.m.position.set(qx+Math.cos(qt)*lx,H[i],qz+Math.sin(qt)*lx)}
+function addRockAt(i,lx){addF(i,'rock',lx)}
 function flatAt(d0){for(let k=0;k<45;k++){const i=Math.floor(d0)+k;gen(i+4);if(Math.abs(H[i+1]-H[i])<.3&&Math.abs(H[i+2]-H[i+1])<.3&&Math.abs(H[i+3]-H[i+2])<.3)return i}return -1}
 const pick1=a=>{let r=Math.random()*a.reduce((x,k)=>x+k[1],0);for(const k of a){if((r-=k[1])<=0)return k[0]}return a[0][0]};
 function spawnDm(d0,t){t=t||'e';let cr=-1;for(let i=Math.floor(d0);i<d0+70;i++){gen(i+3);const s0=H[i+1]-H[i],s1=H[i+2]-H[i+1];if(s0>.3&&s1<s0-.35){cr=i+1;break}}
@@ -2177,7 +2189,7 @@ function loopB(){const dt0=Math.min(clock.getDelta(),.033),pz=(tutPz||gPause)&&s
  if(!sky)CH.forEach((c,k)=>{if(k&&!gates[k]&&H.length>c.d+3){const g=new THREE.Group(),y0=H[c.d];[-8.6,8.6].forEach(x=>bm(1.4,10,1.4,0x8a8f96,x,y0+5,0,g));bm(18.4,1.6,1.6,0x8a8f96,0,y0+10,0,g);bm(15,2.6,.3,c.g,0,y0+8.2,0,g);Q(c.d);g.position.set(qx,0,qz);g.rotation.y=-qt;g.scale.x=TWS;S.add(g);gates[k]=g}});
  {const gv=!(sky&&spc);/* land gates sit far below Space: hide them there (visible must be true/false for three.js) */for(const k in gates)gates[k].visible=gv}
  bestStep();
- if(!cvHud){$('d').textContent=Math.floor(dist)+' m';$('c').textContent=ch.n}{const r3=st==='run'||st==='count'||st==='pick'||st==='dying';coinD+=((r3?liveCoin():0)-coinD)*Math.min(1,dt*10);if(!r3)coinD=0;scD+=((r3?score:0)-scD)*Math.min(1,dt*8);if(!r3)scD=0;if(!cvHud||st==='menu'){const mk=Math.round(save.coins+coinD)*1e7+save.gems;if(mk!==window.__mh){window.__mh=mk;$('m').innerHTML='<div>🪙 '+Math.round(save.coins+coinD).toLocaleString()+'</div><div>💎 '+save.gems.toLocaleString()+'</div>'}}const pe=$('pts'),hh=sky?(spc?SPACE_H:CLOUD_H)+Math.max(0,y-skH(d)):y-gy0;hudH=r3&&!skFall&&(sky?hh>12:(!gr&&hh>12))?hh:0;if(!cvHud){pe.style.display=r3&&SET.pts?'block':'none';if(r3){const pt='⭐ '+Math.round(scD).toLocaleString()+' pts';if(pt!==window.__pt){window.__pt=pt;pe.textContent=pt}}{const he=$('ht'),sh=r3&&!skFall&&(sky?hh>12:(!gr&&hh>12));he.style.display=sh?'block':'none';if(sh)he.textContent='▲ '+Math.round(hh)+' m'+(hh>(save.bh|0)&&(save.bh|0)>=20?' · RECORD':'')}}}
+ if(!cvHud){$('d').textContent=Math.floor(trip)+' m';$('c').textContent=ch.n}{const r3=st==='run'||st==='count'||st==='pick'||st==='dying';coinD+=((r3?liveCoin():0)-coinD)*Math.min(1,dt*10);if(!r3)coinD=0;scD+=((r3?score:0)-scD)*Math.min(1,dt*8);if(!r3)scD=0;if(!cvHud||st==='menu'){const mk=Math.round(save.coins+coinD)*1e7+save.gems;if(mk!==window.__mh){window.__mh=mk;$('m').innerHTML='<div>🪙 '+Math.round(save.coins+coinD).toLocaleString()+'</div><div>💎 '+save.gems.toLocaleString()+'</div>'}}const pe=$('pts'),hh=sky?(spc?SPACE_H:CLOUD_H)+Math.max(0,y-skH(d)):y-gy0;hudH=r3&&!skFall&&(sky?hh>12:(!gr&&hh>12))?hh:0;if(!cvHud){pe.style.display=r3&&SET.pts?'block':'none';if(r3){const pt='⭐ '+Math.round(scD).toLocaleString()+' pts';if(pt!==window.__pt){window.__pt=pt;pe.textContent=pt}}{const he=$('ht'),sh=r3&&!skFall&&(sky?hh>12:(!gr&&hh>12));he.style.display=sh?'block':'none';if(sh)he.textContent='▲ '+Math.round(hh)+' m'+(hh>(save.bh|0)&&(save.bh|0)>=20?' · RECORD':'')}}}
  if(!R.getContext().isContextLost())try{R.render(S,cam)}catch(_){}}
 addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?75:60;cam.updateProjectionMatrix()});
 /* the tablet fit changed (rotation, split screen): draw at the matching resolution */addEventListener('uifit',()=>{try{const pr=SET.gfx?Math.min(devicePixelRatio*(window.__uiS||1),2.6):1;R.setPixelRatio(pr);if(gmR)gmR.setPixelRatio(pr);R.setSize(innerWidth,innerHeight)}catch(_){}});
@@ -2217,4 +2229,4 @@ lbInit();
  // preload so swaps never flash
  setTimeout(()=>{for(const v of new Set(Object.values(MAP))){const i=new Image();i.src='../play/icons/'+v+'.webp'}},300)})();
 </script>
-<script src="look.js?1798220747"></script><script src="../play/native.js"></script><script src="keys.js?1798220747"></script><script src="panel.js?1798220747"></script></body></html>
+<script src="look.js?1798246699"></script><script src="../play/native.js"></script><script src="keys.js?1798246699"></script><script src="panel.js?1798246699"></script></body></html>
