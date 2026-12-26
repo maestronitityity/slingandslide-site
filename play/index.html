@@ -1410,7 +1410,7 @@ const ptUp=e=>{mDrag=0;if(stPt!==null&&e.pointerId!==stPt)return;stPt=null;hold=
 let bnN=0,jl=0,jcd=0,wingG=null,wingT=0,sv=0;
 function mkWings(){const g=new THREE.Group(),L=[];[-1,1].forEach(sd=>{const w=new THREE.Group();[[.55,.14,0xffffff,0],[.5,.14,0xf4f8ff,.14],[.42,.13,0xe9f1ff,.27],[.32,.12,0xdbe8ff,.39]].forEach((r,i)=>{const m=bm(r[0],.09,.28,r[2],sd*(r[0]/2+.02),r[3]*.55-.05,-.02*i,w);m.rotation.z=-sd*(.25+i*.14)});const t=bm(.14,.14,.14,0xffd23d,sd*.04,.08,0,w);w.position.set(sd*.14,.38,.5);w.userData.s=sd;g.add(w);L.push(w)});g.userData.L=L;g.visible=false;rider.add(g);return g}
 function wingStep(dt){if(!wingG)return;if(wingT>0)wingT-=dt;const on=wingT>0&&st==='run';wingG.visible=on;if(!on)return;const u=1-wingT,k=.3+1.2*Math.max(0,Math.min(1,u/.07,wingT/.16));wingG.scale.setScalar(k);
- /* three quick flaps: hard down, folded back up; each wing keeps to its own side */const t=Math.max(0,u-.045)/.26,p=t%1,A=t<1?1:t<2?.92:t<3?.8:0,e=A*(p<.42?Math.cos(p/.42*Math.PI):-Math.cos((p-.42)/.58*Math.PI)),fo=A&&p>.42?Math.sin((p-.42)/.58*Math.PI):0;wingG.userData.L.forEach(w=>{const s=w.userData.s;w.position.x=s*Math.max(.14,.22/k);w.rotation.z=s*(.10+.62*e);w.rotation.y=-s*.45*fo})}
+ /* two flaps: hard down, folded back up, then they glide; each wing keeps to its own side */const t=Math.max(0,u-.045)/.28,p=t%1,A=t<1?1:t<2?.8:0,e=A*(p<.42?Math.cos(p/.42*Math.PI):-Math.cos((p-.42)/.58*Math.PI)),fo=A&&p>.42?Math.sin((p-.42)/.58*Math.PI):0;wingG.userData.L.forEach(w=>{const s=w.userData.s;w.position.x=s*Math.max(.14,.22/k);w.rotation.z=s*(.10+.62*e);w.rotation.y=-s*.45*fo})}
 function jbUpdate(){const b=$('jb');if(!b)return;if(cvHud)return shw(b,inRun());const show=(st==='run'||st==='pick'||st==='count'),lk=jmpN()<1;b.style.display=show?'flex':'none';if(show){{const bi=b.firstChild.nextSibling.nextSibling,tv=String(lk?'🔒':jl);if(bi.dataset.v!==tv){bi.dataset.v=tv;bi.textContent=tv}}b.classList.toggle('off',lk||jl<=0||st==='pick')}}
 $('jb').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(jmpN()<1&&st==='run'){scorePop('🔒 Unlock Jump in Skills','#cfd8e6');return}doJump()});
 // ---- Rocket Pack ability: straps rockets on, lifts you and blasts forward; recharges after use ----
@@ -1874,7 +1874,7 @@ function renderSet(){const e=$('setm');if(!e)return;if(!setOpen){e.style.display
 /* ---- What's new (Settings): only the latest update; earlier ones are in the store listings ---- */
 const PATCH={v:'1.1.0',n:[
  'A whole new look! Every area now has its own scenery, light and weather, from the sunny Meadow to the Clouds and Space.',
- 'All 46 characters and rides are brand new: they blink, wave, lean into turns and flap their wings. The prize machine is new too.',
+ 'All 46 characters and rides are brand new. Characters blink, wave and flap their wings; wheels turn, oars row and propellers spin. The prize machine is new too.',
  'New menus and buttons. Like it darker? Turn on Dark mode in Settings.',
  'Prefer the classic look? Turn off Enhanced look in Settings.',
  'A clearer screen while you play: your shields are counted under the pause button, and the bar on the right only shows up when you get close to your best.',
@@ -1882,7 +1882,7 @@ const PATCH={v:'1.1.0',n:[
  'Every metre now counts for your best distance and the rankings: on the road, in the Clouds and in Space.',
  'The road waits for you: when you drop out of the Clouds or Space, you carry on where you left it.',
  'Boost pads always keep some space between them.',
- 'The Jump button is bigger, and a blocked hit sounds softer.']};
+ 'Nicer details: wings that really flap, coins with shadows, a softer sound when a shield blocks a hit, and a bigger Jump button.']};
 /* ---- Feedback: a message (and an optional email for a reply) sent to the developer's inbox via the game server ---- */
 const FB_API='https://sling-shop.slingandslide.workers.dev';
 // ---- Daily reward: a 7-day loop (1, 2, 3, 4, 5, 6, then 10 gems), one claim per calendar day ----
@@ -1942,7 +1942,8 @@ function enterMenu(msg){if(window.HUD&&HUD.clear)HUD.clear();abQ.length=0;abT=0;
 function play(){hap('medium');if(window.HUD&&HUD.clear)HUD.clear();cfClear();cdResume=0;glassRun=0;runHits=0;airRun=0;achRun=0;clearBirds();nextBird=BIRD_D;rkUsed=0;rkPend=0;skReN=0;rkT=0;rkDetach();setOpen=0;skFalls=0;skVis=0;skRoadR=-1;skCont=0;skHint=0;clearFb();renderSet();boostT=0;sv=0;score=0;lastD=2;trip=0;maxH=0;maxV=0;hrec=0;scD=0;coinD=0;ringRun=0;clearRings();document.body.classList.remove('inmenu');dust.forEach(p=>p.l=0);dist=0;pbHit=0;dmRun=0;xpRun=0;xpT=0;$('up').style.display='none';pw={};got=[];shield=M.sh+sk('sh');shG=0;nextPick=MILE;inv=0;cd=0;$('pw').textContent='';d=2;px=0;aim=0;lv=0;y=Hf(2);vx=vy=v=0;gr=true;airT=0;slow=0;pull=0;st='idle';$('menu').style.display='none';$('hint').style.display='block';ly=y+1.4}
 const effD=x=>x<=600?x:600*Math.pow(x/600,.63);
 /* ---- Coin fountain: gold star coins (plus a few diamonds) spray up out of the ride, tumble, bounce and fade.
-   One coin per few earned: 6 + 1.6*sqrt(coins), at most 70; two diamonds per diamond earned, at most 12. ---- */
+   One coin per few earned: 6 + 1.6*sqrt(coins), at most 70; two diamonds per diamond earned, at most 12.
+   Each one follows the slope of the road and has a soft shadow on the ground below it (the new look draws coins and shadows itself). ---- */
 const CF_SECS=1.9;let fnCoins=[],cfGeo=null,cfMat=null,cfGG=null,cfGM=null,cfLeft=0,cfGLeft=0,cfRate=0,cfT0=0,cfY0=0,cfN=0;
 function cfAssets(){if(cfGeo)return;const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d');
  const rg=g.createRadialGradient(50,46,6,64,64,64);rg.addColorStop(0,'#fff6b0');rg.addColorStop(.5,'#ffd23d');rg.addColorStop(1,'#e39b00');g.fillStyle=rg;g.beginPath();g.arc(64,64,64,0,7);g.fill();
@@ -1956,16 +1957,21 @@ let cfSucc=1,cfWave2=0;
 function cfStart(coins,gems,succ){cfAssets();cfClear();cfT0=performance.now();cfY0=rider.position.y;cfN=0;cfSucc=succ==null?1:succ;cfWave2=cfSucc>1?1:0;
  cfLeft=coins>0?Math.min(cfSucc>1?90:70,Math.max(3,Math.round((6+1.6*Math.sqrt(coins))*(.3+.7*Math.min(1,cfSucc))*(cfSucc>1?1.3:1)))):0;cfGLeft=Math.min(12,(gems|0)*2);cfRate=cfLeft+cfGLeft;/* all released within 0.9 s of real time */
  if(coins>0)scorePop('+'+coins.toLocaleString()+' 🪙','#ffd23d')}
+/* the ground below a coin: how far ahead of you it is along the road, and how high the road is there */
+let cfSh=null;const cfM4=new THREE.Matrix4(),cfQ=new THREE.Quaternion(),cfV=new THREE.Vector3(),cfN3=new THREE.Vector3(),cfZ=new THREE.Vector3(0,0,1),cfE=new THREE.Vector3();
+function cfGround(c,th){const p=c.m.position;c.d=Math.max(0,d+(p.x-rider.position.x)*Math.sin(th)-(p.z-rider.position.z)*Math.cos(th));return c.g=sky?cfY0:Hf(c.d)}
+function cfShInit(){if(cfSh)return;cfSh=new THREE.InstancedMesh(new THREE.CircleGeometry(.52,16),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.2,depthWrite:false}),180);cfSh.count=0;cfSh.visible=false;cfSh.frustumCulled=false;S.add(cfSh)}
+function cfShadows(th){const on=!cvHud&&!sky&&fnCoins.length>0;if(!on){if(cfSh)cfSh.visible=false;return}cfShInit();let n=0;const fx=Math.sin(th),fz=-Math.cos(th);for(const c of fnCoins){if(n>=180)break;const p=c.m.position;if(Math.hypot(p.x-rider.position.x,p.z-rider.position.z)<.8)continue;/* right above you: your own shadow is there */const h=Math.max(0,p.y-c.g),sl=slope(c.d),k=c.m.scale.x*Math.max(.35,1-h*.075);cfQ.setFromUnitVectors(cfZ,cfN3.set(-fx*sl,1,-fz*sl).normalize());cfM4.compose(cfV.set(p.x,c.g+.07,p.z),cfQ,cfE.set(k,k,1));cfSh.setMatrixAt(n++,cfM4)}cfSh.count=n;cfSh.visible=true;cfSh.instanceMatrix.needsUpdate=true}
 function cfOne(gem){const m=new THREE.Mesh(gem?cfGG:cfGeo,gem?cfGM:cfMat),R=Math.random,a=R()*6.283,h=1.1+R()*2.4;
  m.position.set(rider.position.x+(R()-.5)*.3,rider.position.y+.9,rider.position.z+(R()-.5)*.3);m.rotation.set(R()*6,R()*6,R()*6);S.add(m);
- fnCoins.push({m,vx:Math.cos(a)*h,vz:Math.sin(a)*h,vy:(7+5*Math.min(1.3,cfSucc))+R()*5.5,sx:(R()-.5)*16,sz:(R()-.5)*16,t:0,L:1.25+R()*.6})}
-function cfStep(dt){if(!fnCoins.length&&!cfLeft&&!cfGLeft&&!cfWave2)return;
+ fnCoins.push({m,gem:gem?1:0,vx:Math.cos(a)*h,vz:Math.sin(a)*h,vy:(7+5*Math.min(1.3,cfSucc))+R()*5.5,sx:(R()-.5)*16,sz:(R()-.5)*16,t:0,L:1.25+R()*.6})}
+function cfStep(dt){if(!fnCoins.length&&!cfLeft&&!cfGLeft&&!cfWave2){if(cfSh&&cfSh.visible)cfSh.visible=false;return}const th=Pf(d).t,rs=cvHud?.16+(LOOK.lift||0):.09;/* how high they lie: on top of the grass, not in it */
  if(cfWave2&&!cfLeft&&!cfGLeft&&performance.now()-cfT0>1000){cfWave2=0;cfLeft=Math.round(cfRate*.6);cfRate+=cfLeft;hap('success')}
  if(cfLeft||cfGLeft){let k=Math.max(1,Math.ceil(cfRate*Math.min(1,(performance.now()-cfT0)/900))-cfN);while(k-->0&&(cfLeft||cfGLeft)){const gem=cfGLeft&&(!cfLeft||Math.random()<cfGLeft/(cfLeft+cfGLeft));if(gem)cfGLeft--;else cfLeft--;cfOne(gem);if(++cfN%5===0){AU.sfx('star');hap('tick')}}}
- const fl=cfY0+.05;for(let i=fnCoins.length-1;i>=0;i--){const c=fnCoins[i],m=c.m;c.t+=dt;c.vy-=24*dt;m.position.x+=c.vx*dt;m.position.y+=c.vy*dt;m.position.z+=c.vz*dt;m.rotation.x+=c.sx*dt;m.rotation.z+=c.sz*dt;
+ for(let i=fnCoins.length-1;i>=0;i--){const c=fnCoins[i],m=c.m;c.t+=dt;c.vy-=24*dt;m.position.x+=c.vx*dt;m.position.y+=c.vy*dt;m.position.z+=c.vz*dt;m.rotation.x+=c.sx*dt;m.rotation.z+=c.sz*dt;const fl=cfGround(c,th)+rs;
   if(m.position.y<fl&&c.vy<0){m.position.y=fl;c.vy=-c.vy*.36;c.vx*=.55;c.vz*=.55;c.sx*=.5;c.sz*=.5}
-  const f=c.L-c.t;if(f<.35)m.scale.setScalar(Math.max(.01,f/.35));if(f<=0){S.remove(m);fnCoins.splice(i,1)}}}
-function cfClear(){for(const c of fnCoins)S.remove(c.m);fnCoins.length=0;cfLeft=cfGLeft=0;cfWave2=0}
+  const f=c.L-c.t;if(f<.35)m.scale.setScalar(Math.max(.01,f/.35));if(f<=0){S.remove(m);fnCoins.splice(i,1)}}cfShadows(th)}
+function cfClear(){for(const c of fnCoins)S.remove(c.m);fnCoins.length=0;if(cfSh)cfSh.visible=false;cfLeft=cfGLeft=0;cfWave2=0}
 function end(){const pb0=save.best;try{hzClear(1)}catch(e){}gameResume(1);tutHide('run');st='over';AU.sfx('over');const off=offPlay,nb=!off&&save.best>=60&&trip>save.best,nbv=!off&&(save.bv|0)>0&&maxV>(save.bv|0),bw=!!window.__blown;window.__blown=0;const base=liveCoin(),mc=Math.min(cost('sl'),cost('ld'),cost('inc')),earn=Math.max(base,3,Math.min(mc-save.coins,Math.ceil(mc*COIN_RATE)));save.coins+=earn;if(!off){save.rb=Math.max(roadBest(),dist);save.best=Math.max(save.best,trip)}const fs=Math.floor(score),fh=Math.floor(maxH),nbs=!off&&fs>(save.bs|0)&&(save.bs|0)>=300,nbh=!off&&fh>(save.bh|0)&&(save.bh|0)>=10;if(!off){save.bs=Math.max(save.bs|0,fs);save.bh=Math.max(save.bh|0,fh);save.bv=Math.max(save.bv|0,Math.floor(maxV));hourRoll();save.hr.d=Math.max(save.hr.d,Math.floor(trip));save.hr.s=Math.max(save.hr.s,fs);save.hr.h=Math.max(save.hr.h,fh);monthRoll();save.mo.d=Math.max(save.mo.d,Math.floor(trip));save.mo.s=Math.max(save.mo.s,fs);save.mo.h=Math.max(save.mo.h,fh)}save.runs++;save.tot+=trip;qCheck();qAdd('run',1);qAdd('tot',trip);qAdd('far',trip,1);qAdd('coin',earn);qAdd('high',fh);qAdd('fast',Math.floor(maxV));qAdd('score',fs);qAdd('air',Math.floor(airRun));if(!runHits)qAdd('clean',Math.floor(trip));const qd=qNew,ad=achRun;qNew=0;persist();if(!off)lbPost();if((nb||nbs)&&save.runs>=8&&window.askReview)setTimeout(()=>{if(st!=='run'&&st!=='count')window.askReview()},2600);/* store rating card after a personal best (native apps only; native.js limits how often) */if(nb)setTimeout(()=>confetti(180,'both'),350);else if(nbs||nbh)setTimeout(()=>confetti(100,'both'),350);resToast=`${nb?'🏆 NEW BEST! ':''}${Math.floor(trip)} m · +${earn} 🪙`+(xpRun?` · +${Math.round(xpRun)} ⭐`:'')+(dmRun?` · +${dmRun} 💎`:'')+(qd?` · 📜 ${qd} quest${qd>1?'s':''} done!`:'')+`<br>⭐ ${fs.toLocaleString()} pts${nbs?' 🏆':''} · 🚀 ${fh} m${nbh?' 🏆':''}`;const sd={off,nb,nbs,nbh,nbv,earn,fs,fh,qd,ad,bw,dist:Math.floor(trip),mv:Math.floor(maxV),xp:Math.round(xpRun),dm:dmRun,pu:got.length,area:chAt(dist).n,cl:!!(sky||skVis)};resToast='';
  /* the coins (and diamonds) you earned burst out of your ride; the summary follows (tap to skip) */
  endFin=()=>{endFin=null;clearTimeout(endTm);cfClear();enterMenu('');runSummary(sd)};hap('buzz');
@@ -2220,7 +2226,7 @@ function gfxWarm(){try{const g=new THREE.Group(),geo=new THREE.PlaneGeometry(.01
  cfAssets();R.initTexture(jTex);R.initTexture(cfMat[1].map)}catch(e){}}
 /* The first picture. The new look (look.js, loaded right after this script) draws it itself, so nothing is made ready twice; with the classic look
    it is drawn at once. When it is on screen the opening picture fades away. */
-function bootGo(){if(bootGo.d)return;bootGo.d=1;if(!(window.LOOK&&LOOK.on))try{R.compile(S,cam)}catch(e){}loop();requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$('boot');window.__openMs=Math.round(performance.now());if(b){b.className='x';setTimeout(()=>b.remove(),320)}}))}
+function bootGo(){if(bootGo.d)return;bootGo.d=1;if(!(window.LOOK&&LOOK.on))try{cfShInit();R.compile(S,cam)}catch(e){}loop();requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=$('boot');window.__openMs=Math.round(performance.now());if(b){b.className='x';setTimeout(()=>b.remove(),320)}}))}
 dress();cam.position.set(0,3,-6);enterMenu('Sling & Slide');gfxWarm();if(!SET.look||window.__noLook||/[?&]look=0/.test(location.search))bootGo();
 lbInit();
 
@@ -2241,4 +2247,4 @@ lbInit();
  // preload so swaps never flash
  setTimeout(()=>{for(const v of new Set(Object.values(MAP))){const i=new Image();i.src='icons/'+v+'.webp'}},300)})();
 </script>
-<script src="look.js?v=db4279c3"></script><script>bootGo()</script><script src="native.js?v=8d587e49"></script><script src="rankings.js?v=d775c9f4"></script><script src="web.js?v=e0fb3eda"></script></body></html>
+<script src="look.js?v=86c836aa"></script><script>bootGo()</script><script src="native.js?v=8d587e49"></script><script src="rankings.js?v=d775c9f4"></script><script src="web.js?v=e0fb3eda"></script></body></html>
