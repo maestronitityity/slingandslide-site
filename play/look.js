@@ -187,7 +187,7 @@ vec3 lkRc(vec3 w){vec3 q=(uRM*vec4(w,1.)).xyz;q.z=min(q.z,.9995);return q;}`;
     const rt = new T.WebGLRenderTarget(sz, sz, { minFilter: T.NearestFilter, magFilter: T.NearestFilter, format: T.RedFormat, stencilBuffer: false, generateMipmaps: false }), dt = new T.DepthTexture(sz, sz, T.UnsignedShortType); dt.minFilter = dt.magFilter = T.LinearFilter; rt.depthTexture = dt; rt.lkTex = null; return rt;
   }
   // lets the graphics chip compare and smooth shadow edges by itself (far cheaper than doing it by hand)
-  function compareOn(rt) { const p = R.properties.get(rt.depthTexture), t = p.__webglTexture; if (!t || t === rt.lkTex) return; const gl = R.getContext(); R.state.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); R.state.bindTexture(gl.TEXTURE_2D, null); rt.lkTex = t; }
+  function compareOn(rt) { const p = R.properties.get(rt.depthTexture), t = p.__webglTexture; if (!t || t === rt.lkTex) return; rt.lkTex = t; const gl = R.getContext(); R.state.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); R.state.bindTexture(gl.TEXTURE_2D, null); }
   const BIAS = new M4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1), sR = new V3(), sU = new V3(), sB = new M4();
   // aim a shadow camera along direction L at point C (square of half-size E, depth +-Z), snapped to whole shadow pixels; writes the lookup matrix to M
   function aim_(c, L, C, E, Z, sz, M) {
@@ -201,6 +201,28 @@ vec3 lkRc(vec3 w){vec3 q=(uRM*vec4(w,1.)).xyz;q.z=min(q.z,.9995);return q;}`;
     const ac = R.autoClear; R.setRenderTarget(rt); R.autoClear = false; if (clear) R.clear(false, true, false); draw0(sc, c); const gl = R.getContext(); glInv[0] = gl.COLOR_ATTACHMENT0; gl.invalidateFramebuffer(gl.FRAMEBUFFER, glInv); R.autoClear = ac;
   }
   const draw0 = R.render.bind(R);
+  // draws the answers of a small lookup into four by four points and reads them back: [red, green] of the first and the last column
+  function ask(tex, fs) {
+    const o = new T.WebGLRenderTarget(4, 4, { minFilter: T.NearestFilter, magFilter: T.NearestFilter, depthBuffer: false, stencilBuffer: false, generateMipmaps: false }), s = shScene(), p = new Uint8Array(64);
+    const m = new T.ShaderMaterial({ uniforms: { uShT: { value: tex } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `${G_SHT}varying vec2 u;void main(){${fs}}`, depthTest: false, depthWrite: false, fog: false, toneMapped: false }), q = still(new T.Mesh(new T.PlaneGeometry(2, 2), m)); s.add(q);
+    const ac = R.autoClear; R.autoClear = false; R.setRenderTarget(o); draw0(s, depthCam()); R.readRenderTargetPixels(o, 0, 0, 4, 4, p); R.setRenderTarget(null); R.autoClear = ac; q.geometry.dispose(); m.dispose(); o.dispose(); return [p[16], p[17], p[28], p[29]];
+  }
+  /* A test with a tiny shadow picture, made and looked up exactly like the real ones: a square at depth .5 in front of the left half. At .25
+     everything is in the light, at .75 the left half is in the shade */
+  function cmpOK() {
+    const rt = mkShadowRT(32), s = shScene(), g = new T.PlaneGeometry(2, 2), m = new T.ShaderMaterial({ vertexShader: 'void main(){gl_Position=vec4(position.x*.5-.5,position.y,0.,1.);}', fragmentShader: 'void main(){gl_FragColor=vec4(1.);}', side: T.DoubleSide, colorWrite: false, fog: false, toneMapped: false }); s.add(still(new T.Mesh(g, m)));
+    const ac = R.autoClear; R.setRenderTarget(rt); R.clear(true, true, false); compareOn(rt); shadowDraw(s, depthCam(), rt, true); R.setRenderTarget(null); R.autoClear = ac;
+    const a = ask(rt.depthTexture, 'gl_FragColor=vec4(texture(uShT,vec3(u,.25)),texture(uShT,vec3(u,.75)),0.,1.);'); g.dispose(); m.dispose(); rt.depthTexture.dispose(); rt.dispose(); return a[0] > 200 && a[1] < 55 && a[2] > 200 && a[3] > 200;
+  }
+  /* Not every chip gets this right (the iPhone simulator doesn't, real iPhones do), and then the whole world would lie in the dark. Such a device
+     goes without shadows. The good answer is kept for as long as the device and its browser stay the same */
+  let cmpId = ''; LK.cmp = 1; const noShade = () => { LK.opt.shadow = 0; LK.cmp = 0; console.warn('look: no shadows on this device'); };
+  function cmpFind() {
+    const id = CHIP + '|' + navigator.userAgent; try { if (localStorage.getItem('ss_cmp') === id) { cmpSeen = 1; return; } } catch (_) {}
+    cmpId = id; let ok = false; try { ok = cmpOK(); } catch (_) {} if (!ok) { cmpSeen = 1; noShade(); }
+  }
+  // and once more with the first real one: nothing stands right in front of the sun, so there everything must be in the light
+  let cmpSeen = 0; function cmpReal() { cmpSeen = 1; let a; try { a = ask(shA.rt.depthTexture, 'gl_FragColor=vec4(texture(uShT,vec3(u*.9+.05,.01)),texture(uShT,vec3(u*.5+.25,.01)),0.,1.);'); } catch (_) {} if (!a || Math.min(...a) < 200) noShade(); else try { localStorage.setItem('ss_cmp', cmpId); } catch (_) {} }
   // the pictures must exist (with comparing switched on) before anything that looks them up is drawn, also after the graphics were reset
   function shadowsInit() { if (!shA) { shA = mkSh(); shB = mkSh(); rsT = mkShadowRT(RSZ); } const ac = R.autoClear; for (const rt of [shA.rt, shB.rt, rsT]) { R.setRenderTarget(rt); R.clear(true, true, false); compareOn(rt); } R.setRenderTarget(null); R.autoClear = ac; shA.ok = shB.ok = 0; bq.length = 0; bN = 0; U.uShT.value = shA.rt.depthTexture; U.uRS.value = rsT.depthTexture; }
   const shadowsLost = () => R.properties.get(shA.rt.depthTexture).__webglTexture !== shA.rt.lkTex || R.properties.get(rsT.depthTexture).__webglTexture !== rsT.lkTex;
@@ -216,7 +238,7 @@ vec3 lkRc(vec3 w){vec3 q=(uRM*vec4(w,1.)).xyz;q.z=min(q.z,.9995);return q;}`;
     }
     if (bN) { // all in one go: phone chips draw a picture in small tiles, and every extra visit means loading and storing all of it again
       const n = bq.length; for (const m of SS.children) m.visible = false; let k = 0; while (k < n && bq.length) { bq.pop().visible = true; k++; } shadowDraw(SS, shB.cam, shB.rt, bN === 1); bN++;
-      if (!bq.length) { compareOn(shB.rt); const t = shA; shA = shB; shB = t; shA.ok = 1; bN = 0; U.uShT.value = shA.rt.depthTexture; U.uSM.value.copy(shA.M); if (force) shK = U.uFg.value.w = 1; }
+      if (!bq.length) { compareOn(shB.rt); const t = shA; shA = shB; shB = t; shA.ok = 1; bN = 0; U.uShT.value = shA.rt.depthTexture; U.uSM.value.copy(shA.M); if (force) shK = U.uFg.value.w = 1; if (!cmpSeen) cmpReal(); if (!LK.opt.shadow) shK = U.uFg.value.w = 0; }
     }
   }
   function riderShadow() { // the rider's own small shadow picture
@@ -1545,7 +1567,7 @@ vec3 w=o+lkRot(iB,position)*gw,n=normalize(lkRot(iB,normal)),V=cameraPosition-w;
         const ry = h(7) * Math.PI; cluds.set(key, ok ? { n: cluN.indexOf(L.k[h(6) * L.k.length | 0]), x, y: Y, z, a: Math.sin(ry), b: Math.cos(ry), s, R: 21 * s } : null);
       }
     }
-    for (const k of cluds.keys()) { const q = k >> 1; if ((Math.floor(q / 8) + 1) * CLR[q % 8].m < d - 40) cluds.delete(k); }
+    for (const k of cluds.keys()) { const q = k >> 1; if ((Math.floor(q / 8) + 1) * CLR[q & 7].m < d - 40) cluds.delete(k); }
   }
   function mkHeights() {
     rdU.uN.value = skyU.uN.value; cluM = cluMat(0);
@@ -2010,23 +2032,35 @@ void main(){vec3 N=normalize(n),V=normalize(cameraPosition-w);float nv=abs(dot(N
   let inited = 0, saved = null, lastK = -1, lastSky = -1, lastT = 0; const first = (a) => (SCN[1].ed.some((e) => e[0] === a) || SCN[0].ed.some((e) => e[0] === a) ? 1 : 0), todo = Object.keys(M).sort((a, b) => first(a) - first(b));
   function init() {
     if (inited) return; inited = 1; cols.forEach((c, k) => kOf.set(c, k)); hemi = S.children.find((o) => o.isHemisphereLight);
+    cmpFind();
     saved = { hs: hemi.color.clone(), hg: hemi.groundColor.clone(), hi: hemi.intensity, sc: sun.color.clone(), si: sun.intensity, sp: sun.position.clone() };
     mkMats(); mkTerrain(); mkSky(); mkHeights(); mkAir(); mkFx(); mkGlow(); mkExtras(); mkActors(); mkRig(); shadowsInit();
   }
   const ours = () => [terr, dome, stars, shoot, clouds, cluR, air, pfM, trail, shaft];
-  // every kind of drawing we do is prepared while the menu shows, so nothing has to be made ready in the middle of a run
+  /* Shaders. The first picture makes the ones it needs. All the others are made after it, one at a time while the menu is quiet, the most likely
+     ones first: so the game opens sooner, and nothing has to be made ready in the middle of a run. They are only slow the first time after an
+     install (an iPhone takes about a twentieth of a second for each); after that the device remembers them */
+  const late = [], lateSc = new Map();
   function warmUp() {
-    if (LK.warm) return; const q = new T.PlaneGeometry(1, 1), W = LK.warm = [[S, [terM[0], terM[1], propM, birdM, grassM, carpM, roadM, RG.p.m.material]], [GS, [terGm[0], terGm[1], terGm[2], propG, roadG, RG.p.gl.material]], [SS, [propD]], [RSc, [RG.p.s.material]]];
-    for (const w of W) { const g = new T.Group(); g.visible = false; for (const m of w[1]) g.add(new T.Mesh(q, m)); w[0].add(g); try { R.compile(w[0], cam); } catch (_) {} w[0].remove(g); }
+    if (LK.warm) return; LK.warm = 1; const q = new T.PlaneGeometry(1, 1), seen = new Set(), job = (sc, o) => { for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m && !seen.has(m)) { seen.add(m); late.push([sc, o]); } }, mats = (sc, L) => { for (const m of L) job(sc, new T.Mesh(q, m)); };
+    job(hS, hM); job(hS, HUD.lab(new T.Texture())); // the playing screen: needed the moment you tap Play
+    mats(S, [terM[0], terM[1], propM, birdM, grassM, carpM, roadM, cluM, RG.p.m.material]); mats(GS, [terGm[0], terGm[1], terGm[2], propG, roadG, RG.p.gl.material]); mats(SS, [propD]); mats(RSc, [RG.p.s.material]);
+    for (const sc of [GS, SS, RSc]) sc.traverse((o) => job(sc, o)); for (const o of ours()) job(S, o); S.traverse((o) => job(S, o)); // last what three.js still draws by itself
+  }
+  function lateStep() {
+    const P = R.info.programs, n = P.length, t0 = performance.now(); while (late.length && P.length === n && performance.now() - t0 < 4) {
+      const [sc, o] = late.shift(); let f = lateSc.get(sc); if (!f) lateSc.set(sc, f = { isScene: true, environment: null, o: null, traverseVisible: (g) => sc.traverseVisible(g), traverse: (g) => g(f.o) }); f.fog = sc.fog; f.o = o; try { R.compile(f, cam); } catch (_) {}
+    }
+    if (P.length !== n) canRun();
   }
   // a device that can't run one of our shaders simply keeps the classic look
-  const allRun = () => !R.info.programs.some((p) => p.diagnostics && p.diagnostics.runnable === false);
+  let ranN = 0; function canRun() { ranN = R.info.programs.length; if (!R.info.programs.some((p) => p.diagnostics && p.diagnostics.runnable === false)) return; LK.ok = false; LK.err = 'shader'; console.error('look: this device cannot run it, classic look stays'); LK.set(0); }
   LK.set = (on) => { on = on && LK.ok && !(QSoff) ? 1 : 0; if (on === LK.on) return; if (on) init(); if (!inited) return; LK.on = on; setLvl(LK.lvl);
     window.itemPic = on ? itemPic : null; if (on) {
       R.toneMapping = T.CustomToneMapping; S.fog = new T.Fog(0xffffff, 60, 146); for (const m of [bgM, bgM2, snowM]) m.needsUpdate = true;
       S.add(...ours()); for (const c of cols) S.remove(c.m, c.tr, c.lf, c.bd); S.remove(bg, cld); actorsOn(); for (const n in pools) S.add(pools[n].m);
-      lastK = lastSky = -1; gk = ''; RC.clear(); lastE = -1e9; RG.g = 0; LK.snapAir = LK.snap = 1; BGC.clear(); cols.forEach(strip); cols.forEach(rowX); warmUp();
-      hudOn(1); if (!allRun()) { LK.ok = false; LK.err = 'shader'; console.error('look: this device cannot run it, classic look stays'); LK.set(0); }
+      lastK = lastSky = -1; gk = ''; RC.clear(); lastE = -1e9; RG.g = 0; LK.snapAir = LK.snap = 1; BGC.clear(); cols.forEach(strip); cols.forEach(rowX);
+      hudOn(1); warmUp(); ranN = 0;
     } else {
       hudOn(0); R.toneMapping = T.NoToneMapping; R.toneMappingExposure = 1; S.fog = null; for (const m of [bgM, bgM2, snowM]) m.needsUpdate = true;
       S.remove(...ours()); for (const m of [...roads.keys()]) roadDrop(m); offPuffs(); actorsOff(); rigOff(); for (const c of cols) S.add(c.m, c.tr, c.lf, c.bd); S.add(bg, cld); for (const n in pools) S.remove(pools[n].m);
@@ -2035,7 +2069,7 @@ void main(){vec3 N=normalize(n),V=normalize(cameraPosition-w);float nv=abs(dot(N
   };
   const offPuffs = () => { for (const p of skPuff) for (const m of p.g.children) m.visible = true; cloudsGone(); };
   const place0 = place; window.place = (c) => { place0(c); if (LK.on) { strip(c); rowX(c); } };
-  let force = false;
+  let force = false, lateN = 0;
   function frame(dt) {
     const t = clock.elapsedTime, inSp = !!(sky && spc), D = Math.max(0, d), k = areaI(Math.max(0, dist + 34)), L = sky ? (inSp ? SPACE : CLOUD) : AREA[k], id = sky ? (inSp ? 'S' : 'C') : k, now = sky ? 1 + (inSp ? 1 : 0) : 0, jump = lastSky !== now || lastK === -1 || !!LK.snap; LK.snap = 0; force = jump || !!LK.snapS;
     lastK = id; lastSky = now;
@@ -2049,7 +2083,7 @@ void main(){vec3 N=normalize(n),V=normalize(cameraPosition-w);float nv=abs(dot(N
     skyU.top.value.copy(cur.top); skyU.hor.value.copy(cur.hor); skyU.bot.value.copy(cur.bot); skyU.gl.value.copy(cur.gl); skyU.sk.value = cur.sk; skyU.wisp.value = inSp ? 0 : cur.star > .3 ? .15 : .75; skyU.aur.value = cur.aur; skyU.neb.value = inSp ? 1 : 0; skyU.sd.value.set(c * cur.sdx + s, cur.sdy, s * cur.sdx - c);
     dome.position.copy(cam.position); clouds.visible = !sky && cur.star < .5; clouds.position.copy(cld.position); clouds.rotation.copy(cld.rotation); clouds.material.uniforms.co.value.setRGB(1, 1, 1).lerp(cur.hor, .10).lerp(cur.gl, .05);
     stars.visible = cur.star > .02 && !inSp; stars.material.uniforms.op.value = cur.star; if (stars.visible) stars.position.set(cam.position.x, cam.position.y - 60, cam.position.z); shoot.visible = cur.shoot > .02 && !sky; if (shoot.visible) { shoot.material.uniforms.op.value = cur.shoot; shoot.material.uniforms.az.value = cur.th; }
-    terr.visible = !sky; rowsStep(t); flush(); if (st === 'menu') { if (todo.length) pool(todo.pop()); else if (!hasTex(1, LK.opt.floor) && hasTex(0, LK.opt.floor)) wantTex(1, LK.opt.floor); else gmPrep(); }
+    terr.visible = !sky; rowsStep(t); flush(); if (late.length && (st === 'menu' || st === 'idle' && !dragging) && ranN && (lateN ^= 1)) lateStep(); else if (st === 'menu') { if (todo.length) pool(todo.pop()); else if (!hasTex(1, LK.opt.floor) && hasTex(0, LK.opt.floor)) wantTex(1, LK.opt.floor); else gmPrep(); }
     actors(dt, t, inSp); heights(inSp, t); airStep(dt, t, inSp); fxStep(dt, t); extras(dt, t, inSp); sendAll(); poolStep(force); LK.snapS = 0;
   }
   /* keeps it smooth on slower phones, and as sharp as each phone can take. If the picture stays below about 52 a second, it is drawn a little
@@ -2082,12 +2116,14 @@ void main(){vec3 N=normalize(n),V=normalize(cameraPosition-w);float nv=abs(dot(N
   R.render = (sc, c) => {
     if (sc !== S || !LK.on) return draw0(sc, c); if (GM.on) { if (!$('gm')) gmLeave(); else { try { gmDraw(); } catch (e) { LK.err = String(e && e.stack || e).slice(0, 600); console.error('look', LK.err); if (++GM.bad > 2) { GM.ok = 0; gmLeave(); } } return; } } const now = performance.now(); if (!LK.noCalm && (calm(now) || st === 'menu' && CLS > 1 && (mfr ^= 1))) return; const dt = Math.min(.05, (now - lastT) / 1000 || .016); lastT = now; quality(now); c.updateMatrixWorld();
     try { frame(dt); } catch (e) { LK.err = String(e && e.stack || e).slice(0, 600); console.error('look', LK.err); LK.set(0); return draw0(sc, c); }
+    if (!LK.on) return draw0(sc, c); // a shader made just now was refused
     const pl = skPl.visible, ar = R.info.autoReset; skPl.visible = false; for (const p of skPuff) if (p.g.visible) for (const m of p.g.children) if (m.visible) m.visible = false; // the look has clouds of its own
     shd.position.y += liftG; // your round shadow lies on top of the grass
     squash(); R.info.autoReset = false; R.info.reset();
     try { rigStep(dt); shadowStep(dt, force); riderShadow(); const gl = glowOK(), cut = sheet(); if (gl) glowPre(c); if (cut) { R.setScissor(0, innerHeight - cut, innerWidth, cut); R.setScissorTest(true); } R.setRenderTarget(null); draw0(sc, c); if (gl) glowPost(); if (cut) R.setScissorTest(false); hudDraw(dt, now); }
     catch (e) { LK.err = String(e && e.stack || e).slice(0, 600); console.error('look', LK.err); bad++; } // never hide a fault: after three in a row the classic look takes over
     finally { R.info.autoReset = ar; rider.scale.copy(rs0); shd.position.y -= liftG; skPl.visible = pl; R.setRenderTarget(null); R.setScissorTest(false); }
+    if (!ranN && LK.on && !bad) canRun(); // after the first picture
     if (bad !== bad0) { bad0 = bad; if (bad > 2) { bad = bad0 = 0; LK.set(0); } } else if (bad) bad = bad0 = 0;
   };
   const QSoff = /[?&]look=0/.test(location.search);
