@@ -75,6 +75,7 @@ img{display:block}a{color:inherit}
 .st{height:66px;padding:0 24px;border-radius:20px;background:#ead9b8;box-shadow:0 6px 0 var(--edge);color:var(--ink);font-size:20px;font-weight:600}
 .top{--h:100vh;position:relative;height:var(--h);overflow:hidden;background:#8ec3f2;isolation:isolate}
 @supports (height:100svh){.top{--h:max(26rem,100svh)}}
+@media (max-height:480px) and (min-aspect-ratio:1/1){@supports (height:100svh){.top{--h:max(300px,100svh)}}}
 .stage{--a:2.133333;--hs:max(100vw / var(--a),var(--h));position:absolute;left:50%;top:calc((var(--h) - var(--hs)) * .3);width:calc(var(--hs) * var(--a));height:var(--hs);margin-left:calc(var(--hs) * var(--a) / -2)}
 .stage picture,.stage picture img{position:absolute;inset:0;width:100%;height:100%}
 .stage picture{transition:opacity .7s ease}.stage picture.in{opacity:0}
@@ -136,6 +137,9 @@ img{display:block}a{color:inherit}
 @media (max-height:779px){.bar{bottom:22px;padding:15px 16px 18px 30px;border-radius:26px}.bar .say{font-size:29px}.bar .sub{font-size:18px;margin-top:2px}.bar .btn{height:56px;border-radius:17px}.bar .go{font-size:26px;padding:0 30px}.bar .st{font-size:18px;padding:0 20px}.times{top:18px;right:22px}}
 @media (max-height:779px) and (max-width:1039px){.bar{padding:14px 20px 20px;gap:10px}}
 @media (max-height:560px){.bar{padding:12px 14px 17px;bottom:14px}.bar .words{display:none}}
+@media (max-height:480px) and (min-aspect-ratio:1/1){
+ .bar{left:auto;right:max(16px,env(safe-area-inset-right));bottom:14px;margin:0;padding:12px 12px 17px;border-radius:22px}.bar .btns{flex-direction:column;align-items:stretch;gap:12px}.bar .btn{height:46px;padding:0 20px;border-radius:14px}.bar .go{font-size:24px}.bar .st{font-size:17px}
+}
 @media (max-aspect-ratio:1/1){.stage{--a:.769231;top:max(var(--h) - var(--hs),var(--hs) * -.1914 + 14px)}}
 @media (max-width:639px) and (max-aspect-ratio:1/1),(max-aspect-ratio:2/3){.stage{--a:.462366;top:max(var(--h) - var(--hs),var(--hs) * -.2194 + 12px)}}
 @media (max-width:639px){
@@ -171,7 +175,7 @@ img{display:block}a{color:inherit}
   var A = '/assets/home/', tall = '(max-width:639px) and (max-aspect-ratio:1/1),(max-aspect-ratio:2/3)', mid = '(max-aspect-ratio:1/1)';
   function set(f, k, e) { return k.map(function (n) { return A + f + '-' + n + '.' + e + ' ' + n + 'w'; }).join(','); }
   function src(m, f, k, e, z) { return '<source' + (m ? ' media="' + m + '"' : '') + ' type="image/' + e + '" srcset="' + set(f, k, e) + '" sizes="max(100vw,' + z + 'vh)">'; }
-  if (!(w.CSS && CSS.supports && CSS.supports('height', '100svh'))) document.getElementById('top').style.setProperty('--h', Math.max(416, w.innerHeight) + 'px'); // older browsers count the address bar in
+  if (!(w.CSS && CSS.supports && CSS.supports('height', '100svh'))) document.getElementById('top').style.setProperty('--h', Math.max(w.innerHeight < 480 && w.innerWidth > w.innerHeight ? 300 : 416, w.innerHeight) + 'px'); // older browsers count the address bar in
   w.SCENE = { time: t, tall: tall, mid: mid, picture: function (t, first) {
     var a = 'top-tall-' + t, b = 'top-mid-' + t, c = 'top-wide-' + t, p = document.createElement('picture');
     p.innerHTML = src(tall, a, [860, 1290], 'avif', 46.3) + src(mid, b, [1000, 1700], 'avif', 77) + src('', c, [1600, 2400, 3600], 'avif', 213.4) + src(tall, a, [860], 'webp', 46.3) + src(mid, b, [1000], 'webp', 77) + '<img src="' + A + c + '-2400.webp" srcset="' + set(c, [1600, 2400], 'webp') + '" sizes="max(100vw,213.4vh)" alt="' + (first ? 'A wooden start gate with the words Sling &amp; Slide stands over a green valley, with animals sitting on it and a slingshot below.' : '') + '" fetchpriority="high">';
@@ -229,6 +233,6 @@ img{display:block}a{color:inherit}
 <div class="foot"><nav aria-label="Help and legal"><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav><p>© 2026 Sling &amp; Slide</p><p>App Store is a trademark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p></div>
 </footer>
 <div class="float" id="float"><a class="btn go" href="/play/">Play now</a></div>
-<script src="/assets/home/home.js?v=27b7c59d" defer></script>
+<script src="/assets/home/home.js?v=f5780ce9" defer></script>
 </body>
 </html>
