@@ -9,6 +9,9 @@
   const h1 = (a, b) => { let h = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
   const LK = window.LOOK = { on: 0, ok: !!R.capabilities.isWebGL2, ready: 0, lvl: 0, opt: { floor: 'lush', shadow: 1, glow: 1, weather: 1, sides: 1, rays: 1 }, info: {} };
   if (!LK.ok) { LK.set = () => {}; return; }
+  /* the screen display passes one set of values per shape, the same at each of its corners, so it doesn't matter which corner they come from.
+     Taking them from the first one saves iPhones and Macs from rewriting the list of corners */
+  try { const e = R.getContext().getExtension('WEBGL_provoking_vertex'); if (e) e.provokingVertexWEBGL(e.FIRST_VERTEX_CONVENTION_WEBGL); } catch (_) {}
   /* how strong the graphics chip is, by its name: 0 current or unknown (iPhones don't tell), 1 a few years old, 2 older. It only decides where to
      start (sharpness) and a few savings nobody can see; the measured speed decides the rest */
   const CHIP = (() => { try { const g = R.getContext(), e = g.getExtension('WEBGL_debug_renderer_info'); return String(e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER)); } catch (_) { return ''; } })();
@@ -1516,7 +1519,7 @@ vec3 w=o+lkRot(iB,position)*gw,n=normalize(lkRot(iB,normal)),V=cameraPosition-w;
 #ifdef FAR
  p.z=p.w*.999998;
 #endif
- gl_Position=p;}`, fragmentShader: 'uniform mediump vec3 gl;varying mediump vec3 vC,vSk,vN,vV;varying mediump vec2 vF;void main(){mediump float e=1.-abs(dot(normalize(vN),normalize(vV)));e*=e;mediump vec3 c=mix(vC,vSk,max(vF.x,e*e*e*.60));c+=gl*(e*vF.y*.5);gl_FragColor=vec4(min(c,vec3(1.)),1.);}' });
+ gl_Position=p;}`, fragmentShader: 'uniform vec3 gl;varying mediump vec3 vC,vSk,vN,vV;varying mediump vec2 vF;void main(){mediump float e=1.-abs(dot(normalize(vN),normalize(vV)));e*=e;mediump vec3 c=mix(vC,vSk,max(vF.x,e*e*e*.60));c+=gl*(e*vF.y*.5);gl_FragColor=vec4(min(c,vec3(1.)),1.);}' });
   def('cluA', { cap: 90, sh: 0, sky: 1, mat: () => cluM, geo: () => cumulus(3, 19, 9, 10, 1, 26) }); def('cluB', { cap: 90, sh: 0, sky: 1, mat: () => cluM, geo: () => cumulus(8, 15, 10.5, 10, 1, 26) }); def('cluC', { cap: 60, sh: 0, sky: 1, mat: () => cluM, geo: () => cumulus(21, 16, 7, 8, 1, 12, 1) });
   /* where they stand: for each stretch of road and each side, one place per ring (small ones close by, big ones further out). A cloud that would
      come too near the road, or stand between you and the road ahead, is pushed outwards or left out */
@@ -1869,7 +1872,7 @@ c.a*=a;gl_FragColor=vec4(c.rgb*c.a,c.a);}` }, blend)))); hS.add(hM);
     }
     if (!run) hPbA = 0; else {
       // the last stretch to your personal best. Everywhere else the screen stays clear
-      { const p = pbNear(); if (p) { hPbF = p.f; hPbL = p.b - Math.floor(trip); } else if (hPbA > .01 && pbHit) { hPbF = 1; hPbL = 0; } hPbA += ((p ? 1 : 0) - hPbA) * Math.min(1, dt * (p ? 6 : 4)); if (hPbA > .02) { const a = hPbA, x = W - 27, y0 = Math.max(H * .17 + 34, hSafe.t + 96), y1 = H * .63 - 20, y = mix(y1, y0, hPbF), hh = (y1 - y0) / 2;
+      { const p = pbNear(); if (p) { hPbF = p.f; hPbL = p.b - Math.floor(trip); } else if (hPbA > .01 && pbHit) { hPbF = 1; hPbL = 0; } hPbA += ((p ? 1 : 0) - hPbA) * Math.min(1, dt * (p ? 6 : 4)); if (hPbA > .02) { const a = hPbA, x = W - 27, y0 = Math.max(H * .17 + 34, hSafe.t + 112), y1 = H * .63 - 20, y = mix(y1, y0, hPbF), hh = (y1 - y0) / 2;
         box(x, y0 + hh, 9, hh + 9, 9, K.ink, .55 * a); box(x, y0 + hh, 6, hh + 6, 6, K.w, .16 * a); if (hPbF > .002) box(x, (y + y1) / 2, 6, (y1 - y) / 2 + 6, 6, K.cy, a, K.grn);
         icon('🏆', x, y0 - 25, 17, a); box(x, y + 1.5, 15, 15, 15, K.ink, .35 * a); box(x, y, 14.5, 14.5, 14.5, K.w, a); icon('me', x, y, 11.5, a); if (hPbL > 0) txt(cma(hPbL) + ' m to go', W - 10, y1 + 24, 12.5, K.w, 2, a); } }
       const lh = SET.lh ? 1 : 0, cy = H - bot - 145;
