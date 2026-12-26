@@ -99,25 +99,50 @@
 
   /* ---------- time of day ---------- */
   var times = [].slice.call($('times').querySelectorAll('button')), stage = $('stage'), names = ['day', 'evening', 'night'];
-  function shown() { times.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === time ? 'true' : 'false'); }); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = LIGHT[time].bar; }
-  function turn(t) { if (t === time) return; time = t; shown(); load(); draw(); var p = SCENE.picture(t); p.className = 'in'; stage.appendChild(p); var im = p.querySelector('img'), done = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { p.className = ''; setTimeout(function () { while (stage.children.length > 1 && stage.lastElementChild === p) stage.removeChild(stage.firstElementChild); }, still.matches ? 0 : 760); }); }); }; if (im.decode) im.decode().then(done, done); else im.onload = done; }
+  function picked() { times.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === time ? 'true' : 'false'); }); var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = LIGHT[time].bar; }
+  function turn(t) { if (t === time) return; time = t; picked(); load(); draw(); var p = SCENE.picture(t); p.className = 'in'; stage.appendChild(p); var im = p.querySelector('img'), done = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { p.className = ''; setTimeout(function () { while (stage.children.length > 1 && stage.lastElementChild === p) stage.removeChild(stage.firstElementChild); }, still.matches ? 0 : 760); }); }); }; if (im.decode) im.decode().then(done, done); else im.onload = done; }
   times.forEach(function (b) { b.addEventListener('click', function () { turn(b.dataset.t === time ? names[(names.indexOf(time) + 1) % 3] : b.dataset.t); }); });
 
   /* ---------- the slide ---------- */
   var way = $('road'), bird = $('bird'), tilt = $('tilt'), tag = $('tag'), qP = matchMedia('(max-width:599px)'), land = 0, fall = { on: 0, t: 0 }, q2 = 0, lastY = null, trail = [], tn = 0, tagW = 0;
   for (var i = 0; i < 8; i++) { var d0 = document.createElement('i'); d0.className = 'puff'; way.insertBefore(d0, bird); trail.push(d0); }
-  var y00 = 0; function level(y) { return window.innerHeight * (.56 + .21 * Math.exp(-(y - y00) / 230)); } // y: how far down the slide, in its own units
+  // where the chick is in the window: low at the start, so that the words above stay readable, then a little below the middle. y: how far down the slide, in its own units
+  var y00 = 0; function level(y) { return window.innerHeight * (.56 + .21 * Math.exp(-(y - y00) / 230)); }
+
+  /* on phones the cards lie across the road. The chick never hides under one: it waits in front of it, then jumps over */
+  var cards = [], hop = null, shown = null, HOP = 400;
+  function measure() {
+    tagW = 0; cards = []; hop = null; shown = null; if (!qP.matches) return; var k = way.offsetWidth / G.slideP.w;
+    [].forEach.call(way.querySelectorAll('.card'), function (e) { var row = e.querySelector('.row'), t = e.offsetTop - (row ? row.offsetHeight - 9 : 0); cards.push({ a: t / k - 28, b: (e.offsetTop + e.offsetHeight) / k + 92, past: -1 }); });
+  }
+  function dodge(y, now) {
+    var to = y, jump = 0; cards.forEach(function (c) { var m = (c.a + c.b) / 2, p = c.past, n = y <= c.a ? 0 : y >= c.b ? 1 : p < 0 ? (y > m ? 1 : 0) : p ? (y < m - 6 ? 0 : 1) : (y > m + 6 ? 1 : 0); if (p >= 0 && n !== p) jump = 1; c.past = n; if (y > c.a && y < c.b) to = n ? c.b : c.a; });
+    if (shown === null || still.matches || Math.abs(to - shown) > 520) { hop = null; shown = to; return 0; }
+    if (jump) hop = { t: now, y: shown };
+    if (!hop) { shown = to; return 0; }
+    var u = clamp((now - hop.t) / HOP, 0, 1); shown = mix(hop.y, to, u * u * (3 - 2 * u)); if (u >= 1) { hop = null; shown = to; return -1; } return 4 * u * (1 - u);
+  }
   function place(now) {
-    q2 = 0; var B = qP.matches ? G.slideP : G.slideD, r = way.getBoundingClientRect(), k = r.width / B.w, vh = window.innerHeight, L = B.p, n = L.length - 1, a = 0, b = n, y0 = y00 = L[0][2], y1 = L[n][2], y; for (var z = 0; z < 24; z++) { y = (y0 + y1) / 2; if (r.top + y * k > level(y)) y1 = y; else y0 = y; } while (b - a > 1) { var m = (a + b) >> 1; if (L[m][2] <= y) a = m; else b = m; }
-    var p = L[a], q = L[b], u = (y - p[2]) / (q[2] - p[2] || 1), x = mix(p[1], q[1], u), d = mix(p[0], q[0], u), turnA = -Math.atan2(q[1] - p[1], q[2] - p[2]) * .66, lift = 0, sq = 1, top = r.top + y * k;
+    q2 = 0; now = now || performance.now(); var B = qP.matches ? G.slideP : G.slideD, r = way.getBoundingClientRect(), k = r.width / B.w, L = B.p, n = L.length - 1, y0 = y00 = L[0][2], y1 = L[n][2], y = y0, a = 0, b = n;
+    for (var z = 0; z < 24; z++) { y = (y0 + y1) / 2; if (r.top + y * k > level(y)) y1 = y; else y0 = y; }
+    var up = dodge(y, now); y = shown; while (b - a > 1) { var m = (a + b) >> 1; if (L[m][2] <= y) a = m; else b = m; }
+    var p = L[a], q = L[b], u = (y - p[2]) / (q[2] - p[2] || 1), x = mix(p[1], q[1], u), d = mix(p[0], q[0], u), turnA = -Math.atan2(q[1] - p[1], q[2] - p[2]) * .66, lift = 0, sq = 1, big = 1, top = r.top + y * k, X = x * k, Y = y * k;
     // the first time you see it, it lands
-    if (!fall.on && top < vh * .9 && top > -200) { fall.on = still.matches ? 2 : 1; if (fall.on === 1) tag.style.visibility = 'hidden'; fall.t = now || performance.now(); } if (top <= -200 && fall.on < 2) { fall.on = 2; tag.style.visibility = ''; bird.style.opacity = 1; }
-    if (fall.on === 1) { var t = ((now || performance.now()) - fall.t) / 1000, h0 = Math.min(top + 120, qP.matches ? 120 : 210); if (t < .40) { lift = h0 * (1 - Math.pow(t / .40, 2)); bird.style.opacity = Math.min(1, t / .1); } else if (t < .72) { var w = (t - .40) / .32; lift = 34 * 4 * w * (1 - w); sq = 1 - .24 * Math.max(0, 1 - w * 3); if (!fall.p) { fall.p = 1; tag.style.visibility = ''; tag.classList.add('new'); for (var j = 0; j < 6; j++) spray(x * k, y * k, j); } } else if (t < .9) sq = 1 - .1 * Math.sin((t - .72) / .18 * 3.14); else fall.on = 2; if (t >= .4) bird.style.opacity = 1; if (fall.on === 1) again(); }
-    else if (fall.on === 2 && lastY !== null && !still.matches) { lift = d - L[0][0] > .5 ? Math.abs(Math.sin(d * .42)) * 7 * k : 0; if (Math.abs(y - lastY) > 22) { if (y > lastY) spray(x * k, y * k); lastY = y; } } if (lastY === null) lastY = y;
-    bird.style.visibility = fall.on ? 'visible' : 'hidden'; bird.style.transform = 'translate(' + (x * k).toFixed(1) + 'px,' + (y * k).toFixed(1) + 'px)'; tilt.style.transform = 'translateY(' + (-lift).toFixed(1) + 'px) rotate(' + (turnA * 57.3 * .58).toFixed(1) + 'deg) scale(' + (2 - sq).toFixed(3) + ',' + sq.toFixed(3) + ')'; tag.style.setProperty('--up', -lift.toFixed(1) + 'px'); if (!tagW) tagW = tag.offsetWidth; var X = r.left + x * k, in_ = document.documentElement.clientWidth - tagW / 2 - 8; tag.style.setProperty('--in', (X > in_ ? in_ - X : Math.max(0, tagW / 2 + 8 - X)).toFixed(1) + 'px'); // the name never leaves the window
+    if (!fall.on && top < window.innerHeight * .9 && top > -200) { fall.on = still.matches ? 2 : 1; fall.t = now; if (fall.on === 1) tag.style.visibility = 'hidden'; } if (top <= -200 && fall.on < 2) { fall.on = 2; tag.style.visibility = ''; bird.style.opacity = 1; }
+    if (fall.on === 1) {
+      var t = (now - fall.t) / 1000, h0 = Math.min(top + 120, qP.matches ? 120 : 210), w = (t - .40) / .32;
+      if (t < .40) { lift = h0 * (1 - Math.pow(t / .40, 2)); bird.style.opacity = Math.min(1, t / .1); } else { bird.style.opacity = 1; if (t < .72) { lift = 136 * w * (1 - w); sq = 1 - .24 * Math.max(0, 1 - w * 3); } else if (t < .9) sq = 1 - .1 * Math.sin((t - .72) / .18 * 3.14); else fall.on = 2; if (!fall.p) { fall.p = 1; tag.style.visibility = ''; tag.classList.add('new'); ring(X, Y); } }
+      if (fall.on === 1) again();
+    } else if (fall.on === 2 && !still.matches) {
+      if (up > 0) { lift = 62 * up; big = 1 + .16 * up; again(); } else { if (up < 0) { ring(X, Y); again(); } lift = d - L[0][0] > .5 ? Math.abs(Math.sin(d * .42)) * 7 * k : 0; if (lastY !== null && Math.abs(y - lastY) > 22) { if (y > lastY && y - lastY < 200) spray(X, Y); lastY = y; } }
+    }
+    if (lastY === null) lastY = y; bird.style.zIndex = up > 0 ? 4 : ''; bird.style.visibility = fall.on ? 'visible' : 'hidden'; bird.style.transform = 'translate(' + X.toFixed(1) + 'px,' + Y.toFixed(1) + 'px)';
+    tilt.style.transform = 'translateY(' + (-lift).toFixed(1) + 'px) rotate(' + (turnA * 33.2).toFixed(1) + 'deg) scale(' + ((2 - sq) * big).toFixed(3) + ',' + (sq * big).toFixed(3) + ')'; tag.style.setProperty('--up', -(lift + (big - 1) * 60).toFixed(1) + 'px');
+    if (!tagW) tagW = tag.offsetWidth; var W1 = document.documentElement.clientWidth - tagW / 2 - 8, X1 = r.left + X; tag.style.setProperty('--in', (X1 > W1 ? W1 - X1 : Math.max(0, tagW / 2 + 8 - X1)).toFixed(1) + 'px'); // the name never leaves the window
     var l = clamp(Math.floor(d / B.len), 0, 13); if (l !== land) { land = l; tagW = 0; tag.textContent = G.names[l]; tag.classList.remove('new'); void tag.offsetWidth; tag.classList.add('new'); }
   }
-  function spray(x, y, ring) { var e = trail[tn++ % trail.length], a = ring === undefined ? -1.57 + (Math.random() - .5) * 1.6 : ring * 1.047 + .4, r = ring === undefined ? 14 + Math.random() * 12 : 58, s = ring === undefined ? .5 + Math.random() * .4 : 1; if (!e.animate) return; var x0 = x + (ring === undefined ? (Math.random() - .5) * 34 : 0); e.animate([{ transform: 'translate(' + x0 + 'px,' + y + 'px) scale(' + s * .5 + ')', opacity: .8 }, { transform: 'translate(' + (x0 + Math.cos(a) * r) + 'px,' + (y + Math.sin(a) * r * .6) + 'px) scale(' + s * 1.5 + ')', opacity: 0 }], { duration: 520, easing: 'ease-out' }); }
+  function ring(x, y) { for (var j = 0; j < 6; j++) spray(x, y, j); }
+  function spray(x, y, nr) { var e = trail[tn++ % trail.length], a = nr === undefined ? -1.57 + (Math.random() - .5) * 1.6 : nr * 1.047 + .4, r = nr === undefined ? 14 + Math.random() * 12 : 58, s = nr === undefined ? .5 + Math.random() * .4 : 1; if (!e.animate) return; var x0 = x + (nr === undefined ? (Math.random() - .5) * 34 : 0); e.animate([{ transform: 'translate(' + x0 + 'px,' + y + 'px) scale(' + s * .5 + ')', opacity: .8 }, { transform: 'translate(' + (x0 + Math.cos(a) * r) + 'px,' + (y + Math.sin(a) * r * .6) + 'px) scale(' + s * 1.5 + ')', opacity: 0 }], { duration: 520, easing: 'ease-out' }); }
   function again() { if (!q2) q2 = requestAnimationFrame(place); }
 
   /* after a shot the page follows the chick: first to the top of the slide, then a few lands down. Any touch, wheel or key stops it */
@@ -137,7 +162,7 @@
     new IntersectionObserver(function (es) { inView = es[es.length - 1].isIntersecting ? 1 : 0; if (!inView) reset(); }).observe($('top'));
   }
 
-  shown(); fit(); place(); hintSoon(1500);
-  window.addEventListener('scroll', again, { passive: true }); window.addEventListener('resize', function () { tagW = 0; fit(); again(); }); window.addEventListener('load', again);
+  picked(); fit(); measure(); place(); hintSoon(1500);
+  window.addEventListener('scroll', again, { passive: true }); window.addEventListener('resize', function () { fit(); measure(); again(); }); window.addEventListener('load', function () { measure(); again(); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); again(); });
   if (qT.addEventListener) [qT, qM].forEach(function (q) { q.addEventListener('change', fit); });
 })();
