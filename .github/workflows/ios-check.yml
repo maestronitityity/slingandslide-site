@@ -21,10 +21,18 @@ jobs:
           - { name: top, test: testTop, device: iPhone-16-Pro }
     steps:
       - uses: actions/checkout@v5
+      - name: Keep the pictures so far on the throwaway branch while the test runs   # push-loop
+        run: |
+          mkdir -p out && cat > /tmp/loop.sh <<'SH'
+          cd "$1"; while sleep 45; do rm -rf /tmp/snap; mkdir /tmp/snap; cp -R out/*.png out/*.log out/*.txt /tmp/snap/ 2>/dev/null; cd /tmp/snap; git init -q; git checkout -q -b pics; git add -A; git -c user.name="iPhone check" -c user.email="actions@users.noreply.github.com" commit -qm "so far"; git push -qf "https://x-access-token:$TOKEN@github.com/$REPO" "pics:$BRANCH" 2>/dev/null; cd "$1"; done
+          SH
+          nohup bash /tmp/loop.sh "$PWD" > /dev/null 2>&1 &
+        env: { TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}", BRANCH: "ios-pics-${{ matrix.name }}" }
       - run: bash ios-check/run.sh "${{ matrix.name }}" "${{ matrix.test }}" "${{ matrix.device }}"
       - name: Keep the pictures on a throwaway branch
         if: always()
         run: |
+          pkill -f /tmp/loop.sh || true
           [ -d out ] || exit 0
           cd out && rm -rf r.xcresult && ls -la
           git init -q && git checkout -q -b pics && git add -A

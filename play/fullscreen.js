@@ -56,7 +56,7 @@
 html.fsw #pzm{visibility:hidden}
 html.fsp{overflow:visible;height:auto;scrollbar-width:none;overscroll-behavior:none}html.fsp::-webkit-scrollbar{display:none}html.fsp body{overflow:visible;height:auto}html.fsp body>canvas{position:fixed;left:0;top:0}
 html.fsp.fsw,html.fsp.fsw body,html.fsw #fsc{touch-action:pan-y}#fspad{height:0}html.fsp #fspad{height:60000px}
-html.fse.nu #menu .tabs{position:relative}html.fse.nu #menu .tabs::after{content:'';position:absolute;left:0;right:0;top:100%;height:160px;background:inherit;pointer-events:none}`; d.head.appendChild(look);
+html.fse.nu.fsm,html.fse.nu.fsm body{background:var(--card)}html.fse.nu #menu .tabs{position:relative}html.fse.nu #menu .tabs::after{content:'';position:absolute;left:0;right:0;top:100%;height:160px;background:inherit;pointer-events:none}`; d.head.appendChild(look);
   const SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 10H5v11h14V10h-2"/></svg>', V = '<svg class="v" viewBox="0 0 68 28"><path d="M6 23 34 6l28 17"/></svg>';
   const shape = '<rect x="21" y="3" width="15" height="48" rx="7.5"/><rect x="33.5" y="28" width="13.5" height="30" rx="6.7"/><rect x="44.5" y="31" width="12.5" height="28" rx="6.2"/><rect x="20.5" y="38" width="36.5" height="37" rx="15"/><rect x="8" y="35" width="13.5" height="31" rx="6.7" transform="rotate(-30 15 50)"/>';
   const HAND = `<svg class="h" viewBox="0 0 64 80" aria-hidden="true"><g fill="#13294a" stroke="#13294a" stroke-width="8" stroke-linejoin="round">${shape}</g><g fill="#fff6e4">${shape}</g><path d="M34.7 43v7M46 45v6" stroke="#d9c39a" stroke-width="2.6" stroke-linecap="round"/></svg>`;
@@ -117,13 +117,13 @@ html.fse.nu #menu .tabs{position:relative}html.fse.nu #menu .tabs::after{content
   }
 
   // The picture behind the bars and the clock (Safari from iOS 26). It has to lie in the page: next to anything fixed to the
-  // window Safari paints a plain colour there. E: how much is drawn above and below the window
-  let E = null; const reach = +(/Version\/(\d+)/.exec(ua) || [])[1] >= 26 && /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPT\//.test(ua);
+  // window Safari paints a plain colour there. E: how much is drawn above and below the window, once the page has come to rest
+  let E = null, slid = -1e9; const reach = +(/Version\/(\d+)/.exec(ua) || [])[1] >= 26 && /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPT\//.test(ua);
   const foot = d.createElement('i'); foot.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding-bottom:env(safe-area-inset-bottom,0px)'; el.appendChild(foot);
   const lay = () => { pic.style.position = E ? 'absolute' : ''; pic.style.top = E ? scrollY - E.t + 'px' : ''; };
   function measure() { // above the window: the clock (72 at most), and the address bar if it is up there (130). Below it: the bar, or nothing where the window ends with the screen
     const m = Math.round(tall() - innerHeight), low = foot.offsetHeight > 0, up = low || large.offsetHeight > tall() - 70; E = null;
-    if (reach && !open && m > 7 && m < 300) E = { t: Math.min(m, up ? 130 : 72), b: low ? 0 : Math.min(Math.max(0, m - 20), 112), fix, y: (v) => (E.b - E.t + v * innerHeight) / (innerHeight + E.t + E.b) };
+    if (reach && !open && now() - slid > 200 && m > 7 && m < 300) E = { t: Math.min(m, up ? 130 : 72), b: low ? 0 : Math.min(Math.max(0, m - 20), 112), fix, y: (v) => (E.b - E.t + v * innerHeight) / (innerHeight + E.t + E.b) };
     window.__edge = E; lay();
   }
   const redraw = () => dispatchEvent(new Event('resize')); // the game lays itself out again
@@ -136,7 +136,7 @@ html.fse.nu #menu .tabs{position:relative}html.fse.nu #menu .tabs::after{content
     R.setSize = (a, h, c) => size.call(R, a, E && h === innerHeight ? h + E.t + E.b : h, c);
     cam.updateProjectionMatrix = function () { view.call(this); fix(this); };
     V.project = function (c) { at.call(this, c); if (E && c === cam) this.y = (this.y * (innerHeight + E.t + E.b) + E.t - E.b) / innerHeight; return this; }; // the game asks for places in the window
-    addEventListener('resize', measure, true); addEventListener('scroll', () => { if (E) lay(); }, { passive: true });
+    addEventListener('resize', measure, true); addEventListener('scroll', () => { slid = now(); if (E) lay(); }, { passive: true });
     el.classList.add('fse'); scrolls(); redraw();
   }
 
@@ -148,11 +148,13 @@ html.fse.nu #menu .tabs{position:relative}html.fse.nu #menu .tabs::after{content
     if (e.type === 'touchstart' && fingers === 1) { y0 = e.touches[0].clientY; s0 = scrollY; }
     if (e.type !== 'touchstart' && !fingers) { last = moved; touches++; const c = e.changedTouches[0]; if ((c && y0 - c.clientY > 50) || scrollY - s0 > 60) since = last; } };
   for (const t of ['touchstart', 'touchend', 'touchcancel']) addEventListener(t, T, { capture: true, passive: true }); addEventListener('touchmove', () => { moved = now(); }, { capture: true, passive: true });
+  const sky = d.querySelector('meta[name=theme-color]'); let tint = -1;
   function step() {
-    const s = state(), need = (s === 'idle' || s === 'run' || s === 'count') && !(s === 'run' && held() && !mine), h = px();
-    if (!open) { if (reach && scrollY < 1500 && !fingers) scrolls(); out = !off && need && !folded() ? out + 1 : 0; if (out < (s === 'idle' ? 2 : 3)) return; out = 0; start(); }
+    const s = state(), menu = s === 'menu' ? 1 : 0; if (reach && menu !== tint) { tint = menu; el.classList.toggle('fsm', !!menu); if (sky) sky.content = menu ? '#9ccaf0' : '#5f9fe6'; }
+    const need = (s === 'idle' || s === 'run' || s === 'count') && !(s === 'run' && held() && !mine), h = px();
+    if (!open) { if (reach && !fingers) { if (scrollY < 1500) scrolls(); if (!E && now() - slid > 200 && tall() - innerHeight > 7) { measure(); if (E) redraw(); } } out = !off && need && !folded() ? out + 1 : 0; if (out < (s === 'idle' ? 2 : 3)) return; out = 0; start(); }
     if (s === 'run' && !held()) { try { gamePause(); mine = held(); } catch (_) {} }
-    if (!need && !mine) return closeIt(); // back in the menu
+    if (!need && !(mine && s === 'run')) { mine = false; return closeIt(); } // the run is over
     if (fingers && now() - moved > 2500) fingers = 0; // a lift that was never reported
     still = !fingers && h === lastH ? still + 1 : 0; lastH = h; if (still < 2) return; // a finger is down, or the bars are still moving
     if (folded() || (since && h > h0 + 12)) { best[wide()] = h; return done(); }
