@@ -1,0 +1,26 @@
+tion 'com.apple.mobilesafari'
+    t =   303.28s     Check for interrupting elements affecting "Safari" Application
+    t =   303.53s     Synthesize event
+    t =   303.59s         Find the Application 'com.apple.mobilesafari'
+    t =   303.64s         Find the Application 'com.apple.mobilesafari'
+    t =   303.74s         Find the Application 'com.apple.mobilesafari'
+    t =   304.14s     Wait for com.apple.mobilesafari to idle
+STEP 1798348944.627 == window 402x754 errors 
+    t =   308.52s Tear Down
+Test Case '-[UITests.Check testTop]' passed (310.669 seconds).
+Test Suite 'Check' passed at 2026-12-27 05:22:26.815.
+	 Executed 1 test, with 0 failures (0 unexpected) in 310.669 (310.676) seconds
+Test Suite 'UITests.xctest' passed at 2026-12-27 05:22:26.818.
+	 Executed 1 test, with 0 failures (0 unexpected) in 310.669 (310.679) seconds
+Test Suite 'Selected tests' passed at 2026-12-27 05:22:26.819.
+	 Executed 1 test, with 0 failures (0 unexpected) in 310.669 (310.682) seconds
+2026-12-27 05:22:29.370 xcodebuild[3333:14847] [MT] IDETestOperationsObserverDebug: 402.772 elapsed -- Testing started completed.
+2026-12-27 05:22:29.370 xcodebuild[3333:14847] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 05:22:29.370 xcodebuild[3333:14847] [MT] IDETestOperationsObserverDebug: 402.772 sec, +402.772 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-Check-2026.12.27_05-15-24-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
