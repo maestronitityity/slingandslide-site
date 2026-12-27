@@ -53,6 +53,7 @@
   ]
 }
 </script>
+<link rel="alternate" type="application/atom+xml" title="Sling &amp; Slide blog" href="/blog/feed.xml">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/home/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
@@ -118,6 +119,15 @@ img{display:block}a{color:inherit}
 .end .go{height:76px;padding:0 48px;border-radius:24px;font-size:34px}.end .badge{display:block;border-radius:10px;transition:transform .15s}.end .badge:hover{transform:translateY(-2px)}.end .badge img{height:60px;width:auto}
 .end a:focus-visible{outline-color:#fff}
 .again{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 10px;border:0;background:none;color:#cfd8ff;font:600 19px Fredoka,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.news{max-width:1180px;margin:clamp(60px,7.4vw,112px) auto 0}.news h2{font-size:clamp(38px,4.3vw,78px);line-height:1.04}.nsub{margin-top:10px;color:#cfd8ff;font-size:clamp(18px,1.5vw,26px)}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:clamp(28px,3vw,46px);text-align:left}
+.post{display:flex;flex-direction:column;padding:13px 13px 22px;border-radius:28px;background:var(--panel);box-shadow:0 7px 0 var(--edge);color:var(--ink);text-decoration:none;transition:transform .15s}.post:hover{transform:translateY(-3px)}
+.post picture{display:contents}.post source{display:none}.post img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px}.post .t{display:block;padding:16px 9px 0}
+.post small{display:block;color:var(--soft);font-size:16px;line-height:1.35}.post b{display:block;margin-top:5px;font:400 27px/1.1 var(--head);text-wrap:balance}.post .d{display:block;margin-top:8px;color:var(--soft);font-size:18px;line-height:1.42;text-wrap:pretty}
+.post:hover b,.older a:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
+.older{columns:2;column-gap:44px;margin:clamp(26px,2.6vw,38px) 8px 0;padding:0;list-style:none;text-align:left}.older li{break-inside:avoid}
+.older a{display:flex;align-items:baseline;gap:14px;padding:11px 0;color:#fff;text-decoration:none;font-size:19px;line-height:1.35}.older time{flex:none;width:8.9em;white-space:nowrap;color:#aab5e2;font-size:17px}
+.news .btn{width:fit-content;margin:clamp(24px,2.6vw,36px) auto 0}
 .about{max-width:1000px;margin:clamp(56px,7vw,96px) auto 0;padding-top:clamp(36px,4vw,52px);border-top:2px solid rgba(207,216,255,.18);color:#c3ccf2;text-align:left}
 .about h3{color:#fff;font-size:30px;line-height:1.1;text-align:center}.about div{columns:2;column-gap:52px;margin-top:22px;font-size:18px;line-height:1.55}.about p+p{margin-top:.8em}.about a{color:#fff}
 .foot{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:44px;color:#aab5e2;font-size:15px}.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 34px;font-size:19px}.foot nav a{display:flex;align-items:center;min-height:44px;color:#cfd8ff}
@@ -130,7 +140,8 @@ img{display:block}a{color:inherit}
 }
 @media (max-width:639px){.times{top:calc(12px + env(safe-area-inset-top));right:12px}}
 @media (min-width:2200px) and (min-height:1050px){.bar{bottom:48px;gap:16px 56px;padding:26px 26px 30px 50px;border-radius:38px;box-shadow:0 9px 0 var(--edge),0 30px 70px rgba(10,34,14,.42)}.bar .say{font-size:44px}.bar .sub{font-size:25px}.bar .btns{gap:16px}.bar .btn{height:84px;border-radius:26px;box-shadow:0 8px 0 var(--edge)}.bar .go{padding:0 48px;font-size:37px;box-shadow:0 8px 0 #2f8f3c}.bar .st{padding:0 32px;font-size:25px}.hint{font-size:24px;padding:12px 20px 13px;border-radius:22px}.times{zoom:1.2}}
-@media (min-width:1800px){.end .go{height:92px;padding:0 60px;border-radius:29px;font-size:42px}.end .badge img{height:72px}.again{font-size:22px}.about{max-width:1180px}.about h3{font-size:36px}.about div{font-size:20px}}
+@media (min-width:600px) and (max-width:899px){.posts{grid-template-columns:minmax(0,1fr);gap:20px}.post{flex-direction:row;align-items:center;padding:13px 22px 13px 13px}.post img{flex:none;width:240px}.post .t{padding:0 0 0 22px}.older a{flex-direction:column;gap:1px}.older time{width:auto;font-size:16px}}
+@media (min-width:1800px){.news{max-width:1340px}.post b{font-size:31px}.post small{font-size:18px}.post .d,.older a{font-size:21px}.older time{font-size:19px}.end .go{height:92px;padding:0 60px;border-radius:29px;font-size:42px}.end .badge img{height:72px}.again{font-size:22px}.about{max-width:1180px}.about h3{font-size:36px}.about div{font-size:20px}}
 @media (max-width:719px){.end .btns{max-width:430px;margin:0 auto}.end .go{flex:1 0 100%}}
 @media (max-width:1039px){.bar{flex-direction:column;padding:18px 24px 24px;text-align:center}}
 @media (max-height:779px){.bar{bottom:22px;padding:15px 16px 18px 30px;border-radius:26px}.bar .say{font-size:29px}.bar .sub{font-size:18px;margin-top:2px}.bar .btn{height:56px;border-radius:17px}.bar .go{font-size:26px;padding:0 30px}.bar .st{font-size:18px;padding:0 20px}.times{top:18px;right:22px}}
@@ -157,6 +168,8 @@ img{display:block}a{color:inherit}
  .card.pic{display:flex;align-items:center;gap:15px;padding:11px 16px 11px 11px}.card.pic img{flex:none;width:104px;height:112px;aspect-ratio:auto;border-radius:15px}.card.pic div{padding:0}
  .card .row{left:10px;right:10px;width:calc(100% - 20px)}
  .end{padding:34px 18px 26px}.end .go{height:64px;font-size:30px;border-radius:20px}.end .btns{gap:18px 16px}.end .badge img{height:52px}
+ .posts{grid-template-columns:minmax(0,1fr);gap:18px}.post{flex-direction:row;align-items:center;padding:11px 14px 11px 11px;border-radius:22px;box-shadow:0 5px 0 var(--edge)}.post img{flex:none;width:112px;height:116px;aspect-ratio:auto;border-radius:15px}.post .t{padding:0 0 0 14px}.post b{font-size:22px}.post small{font-size:15px}.post .d,.post .v{display:none}
+ .older{columns:1;margin:22px 4px 0}.older a{flex-direction:column;gap:1px;padding:9px 0;font-size:19px}.older time{width:auto;font-size:15px}.news .btn{height:56px}
  .about div{columns:1;font-size:17px}.about h3{font-size:27px}
  .float{bottom:calc(16px + env(safe-area-inset-bottom))}.float .btn{height:54px;padding:0 24px;font-size:23px}
 }
@@ -222,6 +235,13 @@ img{display:block}a{color:inherit}
 <p class="say">The hill goes on for ever. The chick is waiting at the top.</p>
 <div class="btns" id="last"><a class="btn go" href="/play/">Play now</a><a class="badge" href="https://apps.apple.com/app/id6823469130"><img src="/assets/home/app-store.svg" alt="Download on the App Store" width="179" height="60" loading="lazy"></a><a class="badge" href="https://play.google.com/store/apps/details?id=com.slingandslide.game"><img src="/assets/home/google-play.png" alt="Get it on Google Play" width="202" height="60" loading="lazy"></a></div>
 <button class="again" id="again" type="button">Back up to the slingshot</button>
+<section class="news" id="blog">
+<h2>News from the hill</h2>
+<p class="nsub">The Sling &amp; Slide blog, with everything that's new in each update.</p>
+<div class="posts"><a class="post" href="/blog/new-look/"><picture><source type="image/avif" srcset="/assets/blog/new-look-760.avif 760w, /assets/blog/new-look-1120.avif 1120w, /assets/blog/new-look-2240.avif 2240w" sizes="(min-width:1240px) 372px, (min-width:900px) 30vw, 210px"><img src="/assets/blog/new-look.webp" alt="" width="1120" height="630" loading="lazy" decoding="async"></picture><span class="t"><small><span class="v">Version 1.1.0 · </span><time datetime="2026-12-26">26 December 2026</time></small><b>A whole new look</b><span class="d">All 14 lands, all 46 characters and rides, the menus and the prize machine have been redrawn.</span></span></a><a class="post" href="/blog/asteroids-and-ufos/"><picture><source type="image/avif" srcset="/assets/blog/asteroids-and-ufos-760.avif 760w, /assets/blog/asteroids-and-ufos-1120.avif 1120w, /assets/blog/asteroids-and-ufos-2240.avif 2240w" sizes="(min-width:1240px) 372px, (min-width:900px) 30vw, 210px"><img src="/assets/blog/asteroids-and-ufos.webp" alt="" width="1120" height="630" loading="lazy" decoding="async"></picture><span class="t"><small><span class="v">Version 1.0.9 · </span><time datetime="2026-12-25">25 December 2026</time></small><b>Look out: asteroids, meteors and UFOs</b><span class="d">Space gets rocks to dodge from Road 5, and UFOs with lasers from Road 10.</span></span></a><a class="post" href="/blog/achievements-daily-reward-left-handed-mode/"><picture><source type="image/avif" srcset="/assets/blog/achievements-daily-reward-left-handed-mode-760.avif 760w, /assets/blog/achievements-daily-reward-left-handed-mode-1120.avif 1120w, /assets/blog/achievements-daily-reward-left-handed-mode-2240.avif 2240w" sizes="(min-width:1240px) 372px, (min-width:900px) 30vw, 210px"><img src="/assets/blog/achievements-daily-reward-left-handed-mode.webp" alt="" width="1120" height="630" loading="lazy" decoding="async"></picture><span class="t"><small><span class="v">Version 1.0.8 · </span><time datetime="2026-12-21">21 December 2026</time></small><b>Achievements, a daily reward and a left-handed mode</b><span class="d">24 achievements, gems for coming back each day, and a layout for left-handed players.</span></span></a></div>
+<ul class="older"><li><a href="/blog/google-play/"><time datetime="2026-12-14">14 December 2026</time><span>Sling &amp; Slide is now on Google Play</span></a></li><li><a href="/blog/space/"><time datetime="2026-12-06">6 December 2026</time><span>Space is open</span></a></li><li><a href="/blog/automatic-rankings/"><time datetime="2026-11-13">13 November 2026</time><span>Rankings without the buttons</span></a></li><li><a href="/blog/rankings-on-iphone-and-ipad/"><time datetime="2026-11-12">12 November 2026</time><span>Global Rankings now work on iPhone and iPad</span></a></li><li><a href="/blog/feel-every-launch/"><time datetime="2026-11-11">11 November 2026</time><span>Feel every launch</span></a></li><li><a href="/blog/global-rankings/"><time datetime="2026-11-09">9 November 2026</time><span>Global Rankings are here</span></a></li><li><a href="/blog/new-leaderboards/"><time datetime="2026-11-08">8 November 2026</time><span>Six new leaderboards</span></a></li><li><a href="/blog/app-store/"><time datetime="2026-11-05">5 November 2026</time><span>Sling &amp; Slide is out on the App Store</span></a></li><li><a href="/blog/play-in-your-browser/"><time datetime="2026-11-03">3 November 2026</time><span>Play Sling &amp; Slide in your browser</span></a></li></ul>
+<a class="btn st" href="/blog/">All articles</a>
+</section>
 <section class="about">
 <h3>A slingshot game that goes all the way to space</h3>
 <div><p>Sling &amp; Slide is a bright, bouncy launch game you play with one finger. Pull back a giant slingshot, fling your chick down the hill and steer it as far as it can go. Hit boost pads, dodge rocks, jump gaps and fire your rocket to squeeze out every last metre.</p>
@@ -229,7 +249,7 @@ img{display:block}a{color:inherit}
 <p>Every run earns coins to upgrade your slingshot and your ride, and XP to unlock new skills, so you always go further. Win 46 characters and rides, finish daily quests and chase your best distance and score.</p>
 <p><a href="/play/">Play Sling &amp; Slide free in your browser</a>, or download it on the <a href="https://apps.apple.com/app/id6823469130">App Store</a> or <a href="https://play.google.com/store/apps/details?id=com.slingandslide.game">Google Play</a>. No ads, and it plays offline.</p></div>
 </section>
-<div class="foot"><nav aria-label="Help and legal"><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav><p>© 2026 Sling &amp; Slide</p><p>App Store is a trademark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p></div>
+<div class="foot"><nav aria-label="Help and legal"><a href="/blog/">Blog</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav><p>© 2026 Sling &amp; Slide</p><p>App Store is a trademark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p></div>
 </footer>
 <div class="float" id="float"><a class="btn go" href="/play/">Play now</a></div>
 <script src="/assets/home/home.js?v=ff0106f7" defer></script>

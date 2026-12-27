@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Sling &amp; Slide blog</title>
+<subtitle>What's new in Sling &amp; Slide, the free slingshot game for iPhone, iPad, Android and your browser. Every update since the first one, newest first.</subtitle>
+<link href="https://slingandslide.com/blog/"/>
+<link rel="self" type="application/atom+xml" href="https://slingandslide.com/blog/feed.xml"/>
+<id>https://slingandslide.com/blog/</id>
+<updated>2026-12-27T00:00:00+11:00</updated>
+<author><name>Sling &amp; Slide</name></author>
+<entry>
+<title>A whole new look</title>
+<link href="https://slingandslide.com/blog/new-look/"/>
+<id>https://slingandslide.com/blog/new-look/</id>
+<updated>2026-12-27T00:00:00+11:00</updated>
+<summary>Version 1.1.0, 26 December 2026. Sling &amp; Slide 1.1.0 redraws all 14 lands, 46 characters and rides, the menus and the prize machine, adds a Dark mode and runs smoothly on older phones.</summary>
+</entry>
+<entry>
+<title>Look out: asteroids, meteors and UFOs</title>
+<link href="https://slingandslide.com/blog/asteroids-and-ufos/"/>
+<id>https://slingandslide.com/blog/asteroids-and-ufos/</id>
+<updated>2026-12-27T00:00:00+11:00</updated>
+<summary>Version 1.0.9, 25 December 2026. Sling &amp; Slide 1.0.9 fills Space with asteroids, meteors and UFOs that shoot lasers. How the warnings work, how to dodge, and what else is new.</summary>
+</entry>
+<entry>
+<title>Achievements, a daily reward and a left-handed mode</title>
+<link href="https://slingandslide.com/blog/achievements-daily-reward-left-handed-mode/"/>
+<id>https://slingandslide.com/blog/achievements-daily-reward-left-handed-mode/</id>
+<updated>2026-12-27T00:00:00+11:00</updated>
+<summary>Version 1.0.8, 21 December 2026. Sling &amp; Slide 1.0.8 adds 24 achievements on Game Center and Google Play Games, a seven-day daily reward and a left-handed mode.</summary>
+</entry>
+<entry>
+<title>Sling &amp; Slide is now on Google Play</title>
+<link href="https://slingandslide.com/blog/google-play/"/>
+<id>https://slingandslide.com/blog/google-play/</id>
+<updated>2026-12-27T00:00:00+11:00</updated>
+<summary>Version 1.0.7, 14 December 2026. Sling &amp; Slide, the free slingshot launch game, is out on Google Play for Android phones and tablets. No ads, plays offline, same rankings as on iPhone.</summary>
+</entry>
+<entry>
+<title>Space is open</title>
+<link href="https://slingandslide.com/blog/space/"/>
+<id>https://slingandslide.com/blog/space/</id>
+<updated>2026-12-27T00:00:00+11:00</updated>
+<summary>Version 1.0.6, 6 December 2026. Sling &amp; Slide 1.0.6 adds Space above the Clouds: low gravity, thin platforms, huge gaps and 25% more points. How to get there, and what else is new.</summary>
+</entry>
+<entry>
+<title>Rankings without the buttons</title>
+<link href="https://slingandslide.com/blog/automatic-rankings/"/>
+<id>https://slingandslide.com/blog/automatic-rankings/</id>
+<updated>2026-12-27T00:00:00+11:00</updated>
+<summary>Version 1.0.5, 13 November 2026. Sling &amp; Slide 1.0.5 puts you in the Global Rankings automatically on iPhone and iPad. How to sign in to Game Center, and what you are ranked on.</summary>
+</entry>
+<entry>
+<title>Global Rankings now work on iPhone and iPad</title>
+<link href="https://slingandslide.com/blog/rankings-on-iphone-and-ipad/"/>
+<id>https://slingandslide.com/blog/rankings-on-iphone-and-ipad/</id>
+<updated>2026-12-27T00:00:00+11:00</updated>
+<summary>Version 1.0.4, 12 November 2026. Sling &amp; Slide 1.0.4 fixes the connection to Game Center on iPhone and iPad and starts new players with a higher camera.</summary>
+</entry>
+<entry>
+<title>Feel every launch</title>
+<link href="https://slingandslide.com/blog/feel-every-launch/"/>
+<id>https://slingandslide.com/blog/feel-every-launch/</id>
+<updated>2026-12-27T00:00:00+11:00</updated>
+<summary>Version 1.0.3, 11 November 2026. Sling &amp; Slide 1.0.3 adds vibration you can feel in every launch, a fountain of coins at the end of each run, and upgrades you can buy with diamonds.</summary>
+</entry>
+<entry>
+<title>Global Rankings are here</title>
+<link href="https://slingandslide.com/blog/global-rankings/"/>
+<id>https://slingandslide.com/blog/global-rankings/</id>
+<updated>2026-12-27T00:00:00+11:00</updated>
+<summary>Version 1.0.2, 9 November 2026. Sling &amp; Slide 1.0.2 adds Global Rankings for distance, score and height across iPhone, iPad and browser, plus bigger bird flocks and heavier jumps.</summary>
+</entry>
+<entry>
+<title>Six new leaderboards</title>
+<link href="https://slingandslide.com/blog/new-leaderboards/"/>
+<id>https://slingandslide.com/blog/new-leaderboards/</id>
+<updated>2026-12-27T00:00:00+11:00</updated>
+<summary>Version 1.0.1, 8 November 2026. Sling &amp; Slide 1.0.1 adds six Game Center leaderboards: daily and hourly distance, and all-time, weekly, daily and hourly score. How score works.</summary>
+</entry>
+<entry>
+<title>Sling &amp; Slide is out on the App Store</title>
+<link href="https://slingandslide.com/blog/app-store/"/>
+<id>https://slingandslide.com/blog/app-store/</id>
+<updated>2026-12-27T00:00:00+11:00</updated>
+<summary>Version 1.0, 5 November 2026. Sling &amp; Slide is a free slingshot launch game for iPhone and iPad with 14 lands, 46 characters and rides, no ads and offline play. What is in it, and tips.</summary>
+</entry>
+<entry>
+<title>Play Sling &amp; Slide in your browser</title>
+<link href="https://slingandslide.com/blog/play-in-your-browser/"/>
+<id>https://slingandslide.com/blog/play-in-your-browser/</id>
+<updated>2026-12-27T00:00:00+11:00</updated>
+<summary>Browser version, 3 November 2026. Play Sling &amp; Slide, a free slingshot launch game, in your browser. No download and no account. Keyboard controls, saving your progress and rankings.</summary>
+</entry>
+</feed>
