@@ -21,7 +21,7 @@ import XCTest
   func sizes() -> [String: Any] { guard let l = log().components(separatedBy: "\n").last(where: { $0.contains(" SIZE ") }), let i = l.range(of: " SIZE ") else { return [:] }; return (try? JSONSerialization.jsonObject(with: Data(l[i.upperBound...].utf8)) as? [String: Any]) ?? [:] }
   func val(_ k: String) -> String { sizes()[k].map { "\($0)" } ?? "" }
   @discardableResult func until(_ what: String, _ secs: Double, _ f: () -> Bool) -> Bool { let t = Date(); while Date().timeIntervalSince(t) < secs { if f() { return true }; rest(0.25) }; say("NOT REACHED: \(what)"); return false }
-  func state(_ s: String, _ secs: Double = 20) { until("state \(s)", secs) { val("st") == s } }
+  @discardableResult func state(_ s: String, _ secs: Double = 20) -> Bool { until("state \(s)", secs) { val("st") == s } }
   func js(_ s: String) { try? s.write(toFile: "\(out)/cmd.txt", atomically: true, encoding: .utf8); until("js", 6) { !FileManager.default.fileExists(atPath: "\(out)/cmd.txt") }; rest(0.3) }
   func folded() -> Bool { let a = Double(val("in").split(separator: "x").last ?? "0") ?? 0, b = Double(val("lvh")) ?? 0; return a > b - 6 }
   /// centre of a page element on the screen: the page's own numbers plus where the page starts
@@ -62,7 +62,7 @@ import XCTest
   func swipe() { for k in 1...4 { drag(W / 2, H * 0.62, W / 2, H * 0.28); if until("cover gone", 25, { val("cov").isEmpty }) { rest(1.5); say("SWIPED, try \(k): window \(val("in")) edge \(val("edge")) picture \(val("pic"))"); return } } }
   func game(_ tag: String) {
     open("/play/?fast"); state("menu", 90); rest(6); shot("\(tag)-menu"); say("window \(val("in")) edge \(val("edge")) picture \(val("pic"))")
-    tap(W / 2, H * 0.45); state("idle", 30); until("cover", 40) { !val("cov").isEmpty }; rest(1); shot("\(tag)-gate"); swipe(); shot("\(tag)-idle")
+    for _ in 1...4 { tap(W / 2, H * 0.45); if state("idle", 15) { break } }; until("cover", 40) { !val("cov").isEmpty }; rest(1); shot("\(tag)-gate"); swipe(); shot("\(tag)-idle")
     say("the slingshot"); drag(W / 2, H * 0.5, W / 2, H * 0.78, .slow, hold: 0.4); state("run", 30); rest(3); shot("\(tag)-run"); say("window \(val("in")) edge \(val("edge")) picture \(val("pic")) cover \(val("cov"))")
     say("steer"); drag(W * 0.55, H * 0.72, W * 0.85, H * 0.72, .slow, hold: 1.2)
     say("pause"); js("gamePause()"); rest(1.5); shot("\(tag)-paused"); js("gameResume()"); state("run", 25)
@@ -78,6 +78,17 @@ import XCTest
     for q in ["plain", "theme", "theme-hud", "theme-btn", "theme-bar", "theme-fixed"] { open("/ios-check/edge.html?\(q)"); drag(W / 2, H * 0.62, W / 2, H * 0.3); until("painted", 12) { log().contains(" \(q)\n") && log().contains("PAINTED") }; rest(2); say("folded \(folded())"); shot("\(tag)-\(q)") }
     drag(W / 2, H * 0.45, W / 2, H * 0.75, .slow, hold: 0.6); rest(1.5); say("after a pull: folded \(folded())"); shot("\(tag)-pulled")
   }
+  /// does a pull ever get taken away from the page once it is held still?
+  func pulls(_ tag: String) {
+    open("/ios-check/edge.html?clear-theme"); let c = count("PAINTED"); for _ in 1...3 { drag(W / 2, H * 0.62, W / 2, H * 0.3); if until("painted", 12, { count("PAINTED") > c }) { break } }; rest(2)
+    let a = count("TT touchend"), b = count("TT touchcancel"); for k in 0..<14 { let up = k % 7 == 6; drag(W / 2 + Double(k * 4), H * (up ? 0.6 : 0.5), W / 2 + Double(k * 4), H * (up ? 0.3 : 0.78), k % 2 == 0 ? .slow : .default, hold: k % 3 == 0 ? 0.4 : 0) }
+    rest(2); say("PLAIN PAGE \(tag): lifted \(count("TT touchend") - a), taken away \(count("TT touchcancel") - b), of 14"); shot("\(tag)-pulls")
+    open("/play/?fast"); state("menu", 90); rest(5); for _ in 1...4 { tap(W / 2, H * 0.45); if state("idle", 15) { break } }; until("cover", 40) { !val("cov").isEmpty }; rest(1); swipe(); var ok = 0
+    for k in 1...6 { drag(W / 2, H * 0.5, W / 2, H * 0.78, k % 2 == 0 ? .slow : .default, hold: 0.4); if until("run after pull \(k)", 15, { val("st") == "run" }) { ok += 1 }; js("window.__instantEnd=1;gPause=0;if(st==='run')end()"); rest(2); js("document.querySelectorAll('#rsum').forEach((e)=>e.remove());if(st!=='idle'){st='menu';play()}"); state("idle", 15); rest(1.5) }
+    say("THE GAME \(tag): \(ok) of 6 pulls launched, window \(val("in"))"); shot("\(tag)-pulls-game")
+  }
+  func testPulls() { pulls("compact") }
+  func testPullsTop() { layout("Top"); pulls("top") }
   func turned(_ tag: String) { say("sideways"); XCUIDevice.shared.orientation = .landscapeLeft; rest(3); let f = app.frame; W = f.width; H = f.height; shot("\(tag)-side-menu"); tap(W / 2, H * 0.4); rest(2); shot("\(tag)-side-gate"); drag(W / 2, H * 0.75, W / 2, H * 0.2); rest(2.5); shot("\(tag)-side-idle"); XCUIDevice.shared.orientation = .portrait; rest(3); shot("\(tag)-upright") }
 
   func testDefault() { game("game"); turned("game") }
