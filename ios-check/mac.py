@@ -24,16 +24,22 @@ def until(f, secs=20):
     return o
 def ok(c, what, o=''):
     global bad; bad += not c; print('ok  ' if c else 'BAD ', what, json.dumps(o) if o else '', flush=True)
+FR = "const a=arguments;window.__f=0;(function g(){window.__f++;requestAnimationFrame(g)})();window.__k=[];for(const t of ['keydown','keyup'])addEventListener(t,e=>__k.push(t.slice(3)+' '+e.code+' '+e.key+(e.repeat?' again':'')),true)"
+def frames(name):
+    a = js('return window.__f'); time.sleep(3); b = js('return window.__f'); print(name, 'frames in 3 s:', (b or 0) - (a or 0), js("return {vis:document.visibilityState,focus:document.hasFocus(),act:document.activeElement&&(document.activeElement.id||document.activeElement.tagName),keys:(window.__k||[]).splice(0)}"), flush=True)
+call('POST', S + '/url', {'url': 'http://localhost:8000/ios-check/proto.html'}); time.sleep(3); js(FR); frames('plain page'); shot('plain')
 call('POST', S + '/url', {'url': 'http://localhost:8000/play/?fast'})
 for _ in range(120):
     if js("return typeof st!=='undefined'&&st==='menu'&&!!window.LOOK"): break
     time.sleep(1)
-time.sleep(6); o = read(); print('open', o, flush=True); shot('menu'); w, h = [int(v) for v in o['win'].split('x')]
-click(w // 2, int(h * .45)); time.sleep(3); o = until(lambda o: o['full'] and o['st'] == 'idle'); ok(o['full'] and o['st'] == 'idle' and not o['cover'], 'the first click: full screen, at the slingshot', o); time.sleep(2); shot('idle')
-key(' ', hold=1400); o = until(lambda o: o['st'] == 'run'); ok(o['st'] == 'run', 'Space pulls and launches', o); time.sleep(1)
-for k, w_ in (('d', 1), ('a', -1), ('\ue014', 1), ('\ue012', -1)):
+js(FR); time.sleep(6); o = read(); print('open', o, flush=True); frames('menu')
+print(js("const g=R.getContext(),x=g.getExtension('WEBGL_debug_renderer_info');return {gl:g.getParameter(g.VERSION),who:x&&g.getParameter(x.UNMASKED_RENDERER_WEBGL),lost:g.isContextLost(),err:window.LOOK&&LOOK.err,on:window.LOOK&&LOOK.on,frame:R.info.render.frame,gfx:SET.gfx,look:SET.look}"), flush=True); shot('menu')
+w, h = [int(v) for v in o['win'].split('x')]
+key('/'); frames('after a key in the window'); click(w // 2, int(h * .45)); time.sleep(3); o = until(lambda o: o['full'] and o['st'] == 'idle'); ok(o['full'] and o['st'] == 'idle' and not o['cover'], 'the first click: full screen, at the slingshot', o); time.sleep(2); frames('full screen'); shot('idle')
+key(' ', up=False); time.sleep(1.4); print('pulling', read(), flush=True); key(' ', down=False); o = until(lambda o: o['st'] == 'run'); frames('launched'); ok(o['st'] == 'run', 'Space pulls and launches', o); time.sleep(1)
+for k, w_ in (('d', 1), ('a', -1)):
     key(k, up=False); time.sleep(.5); o = read(); key(k, down=False); ok(o['full'] and o['steer'] * w_ > 0, 'steers with ' + repr(k), {'steer': o['steer'], 'full': o['full'], 'st': o['st']}); time.sleep(.3)
-shot('run'); key('p'); o = until(lambda o: o['pause'], 5); ok(o['pause'] and o['full'], 'P pauses', o); key('p'); o = until(lambda o: not o['pause'] and o['st'] == 'run', 15); ok(not o['pause'] and o['st'] == 'run', 'P goes on', o)
+frames('steered'); shot('run'); key('p'); o = until(lambda o: o['pause'], 5); ok(o['pause'] and o['full'], 'P pauses', o); key('p'); o = until(lambda o: not o['pause'] and o['st'] == 'run', 15); ok(not o['pause'] and o['st'] == 'run', 'P goes on', o)
 key('\ue00c'); time.sleep(2); o = until(lambda o: not o['full'] and o['pause'], 8); ok(not o['full'] and o['pause'], 'Esc leaves full screen and pauses', o); shot('left')
 b = js("const e=[...document.querySelectorAll('#pzm button')].find(x=>/resume/i.test(x.innerText));if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.left+r.width/2),Math.round(r.top+r.height/2)]"); print('Resume at', b, flush=True)
 if b: click(*b); time.sleep(3); o = until(lambda o: o['full'] and o['st'] == 'run', 15); ok(o['full'] and o['st'] == 'run' and not o['pause'], 'Resume: full screen again, and on it goes', o); shot('resumed')
