@@ -13,6 +13,10 @@ class H(http.server.SimpleHTTPRequestHandler):
         self.send_response(204); self.send_header('content-length', '0'); self.end_headers()
     def do_GET(self):
         p = self.path.split('?')[0].split('#')[0]
+        if p == '/__cmd':  # a line of script left by the test for the page to run
+            c = 'out/cmd.txt'; b = b''
+            if os.path.isfile(c): b = open(c, 'rb').read(); os.remove(c)
+            self.send_response(200); self.send_header('content-type', 'text/plain'); self.send_header('content-length', str(len(b))); self.send_header('cache-control', 'no-store'); self.end_headers(); self.wfile.write(b); return
         if p.endswith('/'): p += 'index.html'
         f = os.path.normpath(os.path.join(ROOT, p.lstrip('/')))
         if not f.startswith(ROOT) or not os.path.isfile(f):
@@ -22,4 +26,6 @@ class H(http.server.SimpleHTTPRequestHandler):
             i = b.find(b'<head>') + 6; b = b[:i] + b'<script src="/ios-check/probe.js"></script>' + b[i:]; say('PAGE ' + self.path)
         self.send_response(200); self.send_header('content-type', t); self.send_header('content-length', str(len(b)))
         self.send_header('cache-control', 'no-store'); self.send_header('content-security-policy', CSP); self.end_headers(); self.wfile.write(b)
-http.server.ThreadingHTTPServer(('0.0.0.0', PORT), H).serve_forever()
+class S(http.server.ThreadingHTTPServer):
+    def handle_error(self, *a): pass
+S(('0.0.0.0', PORT), H).serve_forever()
