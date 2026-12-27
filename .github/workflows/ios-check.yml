@@ -1,24 +1,24 @@
 # Temporary: tries the browser version in real Safari on a simulated iPhone 16 Pro (swiping, pulling, tapping) and keeps pictures.
 # Runs only for the ios-check branch. Nothing here is published.
-name: iPhone check
+name: iPhone check (sideways 2)
 on:
   push:
-    branches: [ios-check]
+    branches: [ios-check-side2]
 permissions:
   contents: write   # puts the pictures on a throwaway branch
 concurrency:
-  group: ios-check
+  group: ios-check-side2
   cancel-in-progress: true
 jobs:
   look:
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { name: compact, test: testDefault, device: iPhone-16-Pro }
-          - { name: top, test: testTop, device: iPhone-16-Pro }
+          - { name: side, test: testSides, device: iPhone-16-Pro }
+          - { name: sidetop, test: testSidesTop, device: iPhone-16-Pro }
     steps:
       - uses: actions/checkout@v5
       - name: Keep the pictures so far on the throwaway branch while the test runs   # push-loop
@@ -27,7 +27,7 @@ jobs:
           cd "$1"; while sleep 45; do rm -rf /tmp/snap; mkdir /tmp/snap; cp -R out/*.png out/*.log out/*.txt /tmp/snap/ 2>/dev/null; cd /tmp/snap; git init -q; git checkout -q -b pics; git add -A; git -c user.name="iPhone check" -c user.email="actions@users.noreply.github.com" commit -qm "so far"; git push -qf "https://x-access-token:$TOKEN@github.com/$REPO" "pics:$BRANCH" 2>/dev/null; cd "$1"; done
           SH
           nohup bash /tmp/loop.sh "$PWD" > /dev/null 2>&1 &
-        env: { TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}", BRANCH: "ios-pics-${{ matrix.name }}" }
+        env: { TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}", BRANCH: "ios-pics-26-${{ matrix.name }}2" }
       - run: bash ios-check/run.sh "${{ matrix.name }}" "${{ matrix.test }}" "${{ matrix.device }}"
       - name: Keep the pictures on a throwaway branch
         if: always()
@@ -37,4 +37,4 @@ jobs:
           cd out && rm -rf r.xcresult && ls -la
           git init -q && git checkout -q -b pics && git add -A
           git -c user.name="iPhone check" -c user.email="actions@users.noreply.github.com" commit -qm "iPhone check ${{ matrix.name }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "pics:ios-pics-${{ matrix.name }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "pics:ios-pics-26-${{ matrix.name }}2"
