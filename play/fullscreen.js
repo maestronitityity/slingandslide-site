@@ -56,7 +56,7 @@
 html.fsw #pzm{visibility:hidden}
 html.fsp{overflow:visible;height:auto;scrollbar-width:none;overscroll-behavior:none}html.fsp::-webkit-scrollbar{display:none}html.fsp body{overflow:visible;height:auto}html.fsp body>canvas{position:fixed;left:0;top:0}
 html.fsp.fsw,html.fsp.fsw body,html.fsw #fsc{touch-action:pan-y}#fspad{height:0}html.fsp #fspad{height:60000px}
-html.fse.nu.fsm,html.fse.nu.fsm body{background:var(--card)}html.fse.nu #menu .tabs{position:relative}html.fse.nu #menu .tabs::after{content:'';position:absolute;left:0;right:0;top:100%;height:160px;background:inherit;pointer-events:none}`; d.head.appendChild(look);
+html.fse.nu.fsm,html.fse.nu.fsm body{background:var(--card)}html.fse #menu{position:absolute;top:var(--fsy,0);bottom:auto;height:100dvh}html.fse.nu #menu .tabs{position:relative}html.fse.nu #menu .tabs::after{content:'';position:absolute;left:0;right:0;top:100%;height:160px;background:inherit;pointer-events:none}`; d.head.appendChild(look);
   const SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 10H5v11h14V10h-2"/></svg>', V = '<svg class="v" viewBox="0 0 68 28"><path d="M6 23 34 6l28 17"/></svg>';
   const shape = '<rect x="21" y="3" width="15" height="48" rx="7.5"/><rect x="33.5" y="28" width="13.5" height="30" rx="6.7"/><rect x="44.5" y="31" width="12.5" height="28" rx="6.2"/><rect x="20.5" y="38" width="36.5" height="37" rx="15"/><rect x="8" y="35" width="13.5" height="31" rx="6.7" transform="rotate(-30 15 50)"/>';
   const HAND = `<svg class="h" viewBox="0 0 64 80" aria-hidden="true"><g fill="#13294a" stroke="#13294a" stroke-width="8" stroke-linejoin="round">${shape}</g><g fill="#fff6e4">${shape}</g><path d="M34.7 43v7M46 45v6" stroke="#d9c39a" stroke-width="2.6" stroke-linecap="round"/></svg>`;
@@ -118,10 +118,10 @@ html.fse.nu.fsm,html.fse.nu.fsm body{background:var(--card)}html.fse.nu #menu .t
 
   // The picture behind the bars and the clock (Safari from iOS 26). It has to lie in the page: next to anything fixed to the
   // window Safari paints a plain colour there, and goes on painting it for as long as that thing exists. So the picture is only
-  // ever fixed under the cover, which is what Safari then looks at, and which goes away. E: how much is drawn above and below the window
+  // ever fixed under the cover, which is what Safari then looks at, and which goes away, and the menu lies in the page too. E: how much is drawn above and below the window
   let E = null, slid = -1e9; const reach = +(/Version\/(\d+)/.exec(ua) || [])[1] >= 26 && /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPT\//.test(ua);
   const foot = d.createElement('i'); foot.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding-bottom:env(safe-area-inset-bottom,0px)'; el.appendChild(foot);
-  const lay = () => { pic.style.position = open ? '' : 'absolute'; pic.style.top = open ? '' : scrollY - (E ? E.t : 0) + 'px'; };
+  const lay = () => { pic.style.position = open ? '' : 'absolute'; pic.style.top = open ? '' : scrollY - (E ? E.t : 0) + 'px'; el.style.setProperty('--fsy', scrollY + 'px'); };
   function measure() { // above the window: the clock (72 at most), and the address bar if it is up there (130). Below it: the bar, or nothing where the window ends with the screen
     const m = Math.round(tall() - innerHeight), low = foot.offsetHeight > 0, up = low || large.offsetHeight > tall() - 70; E = null;
     if (!open && m > 7 && m < 300) E = { t: Math.min(m, up ? 130 : 72), b: low ? 0 : Math.min(Math.max(0, m - 20), 112), fix, y: (v) => (E.b - E.t + v * innerHeight) / (innerHeight + E.t + E.b) };
