@@ -1,0 +1,59 @@
+1798352568.986 PAGE /ios-check/proto.html?warm
+1798352569.920 LOADED /ios-check/proto.html?warm Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1 touch 5 api true,true enabled true,true
+1798352570.335 SIZE {"svh":1094,"lvh":1123,"dvh":1094,"vh":1123,"pc":1094,"sat":0,"sab":20,"in":"820x1094","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1094 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","act":"","err":""}
+1798352797.293 == open /play/?fast
+1798352801.310 SIZE {"svh":1048,"lvh":1123,"dvh":1094,"vh":1123,"pc":1094,"sat":0,"sab":20,"in":"820x1048","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1048 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","act":"","err":""}
+1798352801.585 PAGE /play/?fast
+1798352802.519 LOADED /play/?fast Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15 touch 5 api true,true enabled true,true
+1798352802.553 SIZE {"svh":621.7,"lvh":666.2,"dvh":621,"vh":666.2,"pc":621,"sat":0,"sab":20,"in":"486x622","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"486 622 0 1.7","fs":false,"sa":false,"jb":"off","rb":"off","ui":1.6857142857142857,"str":0,"cov":"","pz":false,"edge":"","pic":"","act":"","err":""}
+1798352809.819 SIZE {"svh":621.7,"lvh":666.2,"dvh":621,"vh":666.2,"pc":621,"sat":0,"sab":20,"in":"486x622","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"486 622 0 1.7","fs":false,"sa":false,"st":"menu","jb":"off","rb":"off","ui":1.6857142857142857,"gp":0,"jl":0,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 622","act":"","err":""}
+1798352814.595 SIZE {"svh":621.7,"lvh":666.2,"dvh":621,"vh":666.2,"pc":621,"sat":0,"sab":20,"in":"486x621","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"486 621 0 1.7","fs":false,"sa":false,"st":"menu","jb":"off","rb":"off","ui":1.6857142857142857,"gp":0,"jl":0,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 621","act":"","err":""}
+1798352816.136 == app (0.0, 0.0, 820.0, 1180.0) page (0.0, 0.0, 820.0, 1180.0)
+1798352823.018 == menu: state menu window 486x621 scale 1.685714285714286 edge  picture 0 621 cover  paused 0 buttons off / off
+1798352823.018 == turned: side-menu
+1798352833.414 SIZE {"svh":688,"lvh":763,"dvh":408,"vh":763,"pc":408,"sat":0,"sab":20,"in":"700x408","out":"1180x820","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"700 408 0 1.7","fs":false,"sa":false,"st":"menu","jb":"off","rb":"off","ui":1,"gp":0,"jl":0,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 408","act":"","err":""}
+1798352833.951 == side-menu: state menu window 486x621 scale 1.685714285714286 edge  picture 0 621 cover  paused 0 buttons off / off
+1798352833.951 == tap 590,328
+1798352841.252 SIZE {"svh":688,"lvh":763,"dvh":688,"vh":763,"pc":688,"sat":0,"sab":20,"in":"1180x688","out":"1180x820","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"1180 688 0 1","fs":false,"sa":false,"st":"menu","jb":"off","rb":"off","ui":1,"gp":0,"jl":0,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 688","act":"","err":""}
+1798352841.594 TOUCH pointerdown 590,196
+1798352841.676 TT touchstart 590,196 left 1 moves 0 on DIV action auto scroll 0 t 36403 late 376
+1798352841.759 TOUCH pointerup 590,196
+1798352842.572 TT touchend 590,196 left 0 moves 0 on DIV action auto scroll 0 t 36469 late 742
+1798352842.700 SIZE {"svh":688,"lvh":763,"dvh":688,"vh":763,"pc":688,"sat":0,"sab":20,"in":"1180x688","out":"1180x820","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"1180 688 0 1","fs":false,"sa":false,"st":"idle","jb":"off","rb":"off","ui":1,"gp":0,"jl":0,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 688","act":"","err":""}
+1798352845.832 == side-tapped: state idle window 1180x688 scale 1 edge  picture 0 688 cover  paused 0 buttons off / off
+1798352846.466 == drag 590,369 to 590,697
+1798352846.466 == side-idle: state idle window 1180x688 scale 1 edge  picture 0 688 cover  paused 0 buttons off / off
+1798352967.238 == NOT REACHED: state run
+1798352968.541 TOUCH pointerdown 590,237
+1798352969.069 TT touchstart 590,237 left 1 moves 0 on CANVAS action auto scroll 0 t 134343 late 399
+1798352969.149 TOUCH pointerup 590,565
+1798352969.166 TT touchend 590,565 left 0 moves 58 on CANVAS action auto scroll 0 t 136126 late 98
+1798352969.182 SIZE {"svh":688,"lvh":763,"dvh":688,"vh":763,"pc":688,"sat":0,"sab":20,"in":"1180x688","out":"1180x820","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"1180 688 0 1","fs":false,"sa":false,"st":"run","jb":"off","rb":"off","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 688","act":"","err":""}
+1798352969.186 SIZE {"svh":688,"lvh":763,"dvh":688,"vh":763,"pc":688,"sat":0,"sab":20,"in":"1180x688","out":"1180x820","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"1180 688 0 1","fs":false,"sa":false,"st":"run","jb":"12 511 101 599","rb":"109 523 173 587","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 688","act":"","err":""}
+1798352971.416 == side-run: state run window 1180x688 scale 1 edge  picture 0 688 cover  paused 0 buttons 12 511 101 599 / 109 523 173 587
+1798352971.416 == turned: upright
+1798352975.931 SIZE {"svh":1048,"lvh":1123,"dvh":1048,"vh":1123,"pc":1048,"sat":0,"sab":20,"in":"820x1048","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1048 0 1","fs":false,"sa":false,"st":"run","jb":"12 834 110 932","rb":"119 848 189 918","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 1048","act":"","err":""}
+1798352976.526 SIZE {"svh":621.7,"lvh":666.2,"dvh":621,"vh":666.2,"pc":621,"sat":0,"sab":20,"in":"486x621","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"486 621 0 1.7","fs":false,"sa":false,"st":"run","jb":"12 407 110 505","rb":"119 421 189 491","ui":1.6857142857142857,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 1048","act":"","err":""}
+1798352976.696 SIZE {"svh":621.7,"lvh":666.2,"dvh":621,"vh":666.2,"pc":621,"sat":0,"sab":20,"in":"486x621","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"486 621 0 1.7","fs":false,"sa":false,"st":"run","jb":"12 478 92 558","rb":"100 488 158 547","ui":1.6857142857142857,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 621","act":"","err":""}
+1798352980.738 == upright: state run window 486x621 scale 1.685714285714286 edge  picture 0 621 cover  paused 0 buttons 12 478 92 558 / 100 488 158 547
+1798352986.149 == turned: side-again
+1798352986.149 == upright-run: state run window 486x621 scale 1.685714285714286 edge  picture 0 621 cover  paused 0 buttons 12 478 92 558 / 100 488 158 547
+1798352988.266 SIZE {"svh":408.1,"lvh":452.6,"dvh":408,"vh":452.6,"pc":408,"sat":0,"sab":20,"in":"700x408","out":"1180x820","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"700 408 0 1.7","fs":false,"sa":false,"st":"run","jb":"12 296 84 368","rb":"91 305 145 359","ui":1.6857142857142857,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 408","act":"","err":""}
+1798352988.420 SIZE {"svh":688,"lvh":763,"dvh":408,"vh":763,"pc":408,"sat":0,"sab":20,"in":"700x408","out":"1180x820","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"700 408 0 1.7","fs":false,"sa":false,"st":"run","jb":"12 296 84 368","rb":"91 305 145 359","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 408","act":"","err":""}
+1798352988.461 SIZE {"svh":688,"lvh":763,"dvh":688,"vh":763,"pc":688,"sat":0,"sab":20,"in":"1180x688","out":"1180x820","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"1180 688 0 1","fs":false,"sa":false,"st":"run","jb":"12 511 101 599","rb":"109 523 173 587","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 688","act":"","err":""}
+1798352994.007 == side-again: state run window 1180x688 scale 1 edge  picture 0 688 cover  paused 0 buttons 12 511 101 599 / 109 523 173 587
+1798352999.404 == side-again-run: state run window 1180x688 scale 1 edge  picture 0 688 cover  paused 0 buttons 12 511 101 599 / 109 523 173 587
+1798352999.764 JS ok window.__instantEnd=1;gPause=0;end()
+1798353000.268 SIZE {"svh":688,"lvh":763,"dvh":688,"vh":763,"pc":688,"sat":0,"sab":20,"in":"1180x688","out":"1180x820","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"1180 688 0 1","fs":false,"sa":false,"st":"menu","jb":"off","rb":"off","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 688","act":"","err":""}
+1798353004.499 == side-over: state menu window 1180x688 scale 1 edge  picture 0 688 cover  paused 0 buttons off / off
+1798353004.499 == tap 118,492
+1798353005.669 TOUCH pointerdown 118,360
+1798353005.689 TT touchstart 118,360 left 1 moves 0 on rsum action auto scroll 0 t 204558 late 92
+1798353005.711 TOUCH pointerup 118,360
+1798353005.726 TT touchend 118,360 left 0 moves 0 on rsum action auto scroll 0 t 204624 late 50
+1798353011.297 == side-menu-after: state menu window 1180x688 scale 1 edge  picture 0 688 cover  paused 0 buttons off / off
+1798353011.297 == turned: upright-menu
+1798353015.350 SIZE {"svh":1048,"lvh":1123,"dvh":1048,"vh":1123,"pc":1048,"sat":0,"sab":20,"in":"820x1048","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1048 0 1","fs":false,"sa":false,"st":"menu","jb":"off","rb":"off","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 1048","act":"","err":""}
+1798353016.050 SIZE {"svh":621.7,"lvh":666.2,"dvh":1048,"vh":666.2,"pc":1048,"sat":0,"sab":20,"in":"820x1048","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1048 0 1","fs":false,"sa":false,"st":"menu","jb":"off","rb":"off","ui":1.6857142857142857,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 1048","act":"","err":""}
+1798353016.181 SIZE {"svh":621.7,"lvh":666.2,"dvh":621,"vh":666.2,"pc":621,"sat":0,"sab":20,"in":"486x621","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"486 621 0 1.7","fs":false,"sa":false,"st":"menu","jb":"off","rb":"off","ui":1.6857142857142857,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 621","act":"","err":""}
+1798353019.538 == upright-menu: state menu window 486x621 scale 1.685714285714286 edge  picture 0 621 cover  paused 0 buttons off / off

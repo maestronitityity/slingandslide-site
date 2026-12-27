@@ -1,0 +1,25 @@
+rientation to Portrait
+    t =   215.54s     Device orientation changed to Portrait
+    t =   216.27s     Interface orientation changed to Portrait
+    t =   216.33s     Wait for com.apple.mobilesafari to idle
+    t =   216.74s     Wait for com.apple.springboard to idle
+    t =   223.12s Find the Application 'com.apple.mobilesafari'
+STEP 1798353019.538 == upright-menu: state menu window 486x621 scale 1.685714285714286 edge  picture 0 621 cover  paused 0 buttons off / off
+    t =   223.76s Tear Down
+Test Case '-[UITests.Check testSides]' passed (236.764 seconds).
+Test Suite 'Check' passed at 2026-12-27 06:30:32.565.
+	 Executed 1 test, with 0 failures (0 unexpected) in 236.764 (236.769) seconds
+Test Suite 'UITests.xctest' passed at 2026-12-27 06:30:32.570.
+	 Executed 1 test, with 0 failures (0 unexpected) in 236.764 (236.775) seconds
+Test Suite 'Selected tests' passed at 2026-12-27 06:30:32.571.
+	 Executed 1 test, with 0 failures (0 unexpected) in 236.764 (236.777) seconds
+2026-12-27 06:30:34.516 xcodebuild[4482:18491] [MT] IDETestOperationsObserverDebug: 408.555 elapsed -- Testing started completed.
+2026-12-27 06:30:34.516 xcodebuild[4482:18491] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 06:30:34.516 xcodebuild[4482:18491] [MT] IDETestOperationsObserverDebug: 408.555 sec, +408.555 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-Check-2026.12.27_06-23-11-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

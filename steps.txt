@@ -1,0 +1,22 @@
+1798352797.293 == open /play/?fast
+1798352816.136 == app (0.0, 0.0, 820.0, 1180.0) page (0.0, 0.0, 820.0, 1180.0)
+1798352823.018 == menu: state menu window 486x621 scale 1.685714285714286 edge  picture 0 621 cover  paused 0 buttons off / off
+1798352823.018 == turned: side-menu
+1798352833.951 == side-menu: state menu window 486x621 scale 1.685714285714286 edge  picture 0 621 cover  paused 0 buttons off / off
+1798352833.951 == tap 590,328
+1798352845.832 == side-tapped: state idle window 1180x688 scale 1 edge  picture 0 688 cover  paused 0 buttons off / off
+1798352846.466 == side-idle: state idle window 1180x688 scale 1 edge  picture 0 688 cover  paused 0 buttons off / off
+1798352846.466 == drag 590,369 to 590,697
+1798352967.238 == NOT REACHED: state run
+1798352971.416 == side-run: state run window 1180x688 scale 1 edge  picture 0 688 cover  paused 0 buttons 12 511 101 599 / 109 523 173 587
+1798352971.416 == turned: upright
+1798352980.738 == upright: state run window 486x621 scale 1.685714285714286 edge  picture 0 621 cover  paused 0 buttons 12 478 92 558 / 100 488 158 547
+1798352986.149 == upright-run: state run window 486x621 scale 1.685714285714286 edge  picture 0 621 cover  paused 0 buttons 12 478 92 558 / 100 488 158 547
+1798352986.149 == turned: side-again
+1798352994.007 == side-again: state run window 1180x688 scale 1 edge  picture 0 688 cover  paused 0 buttons 12 511 101 599 / 109 523 173 587
+1798352999.404 == side-again-run: state run window 1180x688 scale 1 edge  picture 0 688 cover  paused 0 buttons 12 511 101 599 / 109 523 173 587
+1798353004.499 == side-over: state menu window 1180x688 scale 1 edge  picture 0 688 cover  paused 0 buttons off / off
+1798353004.499 == tap 118,492
+1798353011.297 == side-menu-after: state menu window 1180x688 scale 1 edge  picture 0 688 cover  paused 0 buttons off / off
+1798353011.297 == turned: upright-menu
+1798353019.538 == upright-menu: state menu window 486x621 scale 1.685714285714286 edge  picture 0 621 cover  paused 0 buttons off / off
