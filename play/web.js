@@ -501,7 +501,7 @@
 
 // Keyboard controls (computers). Touch and mouse keep working as before.
 //   Slingshot:  hold Space (or W / ↑) to pull back, release to launch; A/D or ←/→ aim
-//   Run:        A/D or ←/→ steer · W/↑ dive · Space jump · R rocket · Esc/P pause
+//   Run:        A/D or ←/→ steer · W/↑ dive · Space jump · R rocket · P pause (Esc too, it also leaves full screen)
 //   Menus:      Space/Enter play · 1-4 pick a power-up · Space/Enter close a tip
 (() => {
   'use strict';
@@ -594,7 +594,7 @@
     if (n >= 3) return;
     try { localStorage.setItem('ss_keys', String(n + 1)); } catch (_) {}
     const g = d.createElement('div'); g.id = 'sskeys';
-    g.innerHTML = '<b>⌨️ Keyboard</b><span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> steer</span><span><kbd>W</kbd> / <kbd>↑</kbd> dive</span><span><kbd>Space</kbd> jump</span><span><kbd>R</kbd> rocket</span><span><kbd>Esc</kbd> pause</span>';
+    g.innerHTML = '<b>⌨️ Keyboard</b><span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> steer</span><span><kbd>W</kbd> / <kbd>↑</kbd> dive</span><span><kbd>Space</kbd> jump</span><span><kbd>R</kbd> rocket</span><span><kbd>P</kbd> pause</span>';
     g.style.cssText = 'position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 56px);transform:translateX(-50%);z-index:60;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;max-width:calc(100% - 24px);box-sizing:border-box;padding:9px 14px;border-radius:14px;background:rgba(19,40,61,.9);color:#fff;font:700 12px/1.6 system-ui,-apple-system,sans-serif;pointer-events:none;transition:opacity .6s';
     const css = d.createElement('style');
     css.textContent = '#sskeys b{color:#ffd23d;margin-right:2px}#sskeys kbd{display:inline-block;min-width:16px;padding:0 5px;margin:0 1px;border-radius:5px;background:#fff;color:#13283d;font:800 11px/18px system-ui,sans-serif;text-align:center;box-shadow:0 2px 0 #8aa0b8}#hint b{color:#ffd23d}';

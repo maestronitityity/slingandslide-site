@@ -39,27 +39,29 @@
   // ---- the cover that asks for full screen
   let cv = null;
   const look = d.createElement('style'); look.textContent = `
-#fsc{position:fixed;inset:0;z-index:2147482000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;font-family:Fredoka,system-ui,sans-serif;background:linear-gradient(rgba(8,42,88,.72),rgba(8,42,88,.5) 45%,rgba(8,42,88,.78));user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;animation:fscin .22s ease-out;cursor:pointer}
-#fsc b{display:block;font:400 clamp(30px,10vw,46px)/1.08 "Lilita One",Fredoka,system-ui,sans-serif;letter-spacing:.5px;padding:0 18px;text-shadow:0 3px 0 #0b2a50,0 0 1px #0b2a50,2px 0 0 #0b2a50,-2px 0 0 #0b2a50,0 -2px 0 #0b2a50}
-#fsc p{margin:12px 26px 0;max-width:330px;font-weight:500;font-size:16.5px;line-height:1.35;text-shadow:0 1px 3px rgba(5,25,55,.8)}
-#fsc .up{position:relative;width:74px;height:168px;margin:0 0 20px}
-#fsc .up svg{position:absolute;left:0;width:74px;height:30px;fill:none;stroke:#ffd23d;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.25;animation:fscup 1.5s linear infinite}
-#fsc .up svg:nth-child(1){top:0;animation-delay:.36s}#fsc .up svg:nth-child(2){top:30px;animation-delay:.18s}#fsc .up svg:nth-child(3){top:60px}
-#fsc .up i{position:absolute;left:14px;top:112px;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.28),0 5px 12px rgba(5,25,55,.45);animation:fscdot 1.5s cubic-bezier(.4,0,.3,1) infinite}
-#fsc small{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);padding:0 24px;font-weight:500;font-size:14px;line-height:1.45;color:#dcebfb}#fsc small a{color:#ffe08a;font-weight:600}#fsc small svg{width:15px;height:15px;vertical-align:-2.5px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-@keyframes fscin{from{opacity:0}}@keyframes fscup{0%,70%,100%{opacity:.25}22%{opacity:1}}@keyframes fscdot{0%{transform:none;opacity:0}15%{opacity:1}70%{transform:translateY(-92px);opacity:1}85%,100%{transform:translateY(-104px);opacity:0}}
-@media (max-height:520px){#fsc .up{height:112px;margin-bottom:8px;scale:.7}#fsc p{margin-top:6px;font-size:15px}}
+#fsc{position:fixed;inset:0;z-index:2147482000;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;padding:0 14px 84px;text-align:center;color:#fff;font-family:Fredoka,system-ui,sans-serif;background:linear-gradient(rgba(10,40,84,.78),rgba(10,40,84,.52) 38%,rgba(10,40,84,.8));user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;animation:fscin .2s ease-out;cursor:pointer}
+#fsc b{display:block;font:400 clamp(32px,11vw,50px)/1.06 "Lilita One",Fredoka,system-ui,sans-serif;letter-spacing:.5px;-webkit-text-stroke:9px #13294a;paint-order:stroke fill}#fsc b em{font-style:normal;color:#ffd23d}
+#fsc p{margin:13px 12px 0;max-width:320px;font-weight:500;font-size:17px;line-height:1.35;text-shadow:0 1px 3px rgba(5,22,48,.85)}
+#fsc .up{position:relative;width:96px;height:176px;margin:0 0 14px}
+#fsc .up svg{position:absolute;overflow:visible}#fsc .up .v{left:14px;width:68px;height:28px;fill:none;stroke:#ffd23d;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;opacity:.22;animation:fscup 1.6s linear infinite}
+#fsc .up .v:nth-child(1){top:0;animation-delay:.4s}#fsc .up .v:nth-child(2){top:29px;animation-delay:.2s}#fsc .up .v:nth-child(3){top:58px}
+#fsc .up .h{left:20px;top:92px;width:64px;height:80px;animation:fsch 1.6s cubic-bezier(.45,0,.25,1) infinite}
+#fsc small{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);max-width:380px;margin:0 auto;box-sizing:border-box;padding:10px 14px 11px;border-radius:18px;background:var(--card,#f1e5cf);color:var(--ink,#3d2c1c);box-shadow:0 5px 0 var(--edge,#bfa273);font-weight:500;font-size:14.5px;line-height:1.4}#fsc small a{color:inherit;font-weight:600}#fsc small svg{width:15px;height:15px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes fscin{from{opacity:0}}@keyframes fscup{0%,75%,100%{opacity:.22}25%{opacity:1}}@keyframes fsch{0%{transform:translateY(8px);opacity:0}14%{transform:none;opacity:1}66%{transform:translateY(-78px);opacity:1}84%,100%{transform:translateY(-88px);opacity:0}}
+@media (max-height:560px){#fsc{padding-bottom:70px}#fsc .up{height:96px;width:52px;margin-bottom:4px}#fsc .up>*{scale:.54;transform-origin:0 0}#fsc .up .v:nth-child(2){top:15px}#fsc .up .v:nth-child(3){top:31px}#fsc .up .v{left:8px}#fsc .up .h{left:10px;top:50px}#fsc p{margin-top:8px;font-size:15.5px;max-width:520px}#fsc small{font-size:13.5px;padding:7px 12px 8px;max-width:620px}}
 @media (prefers-reduced-motion:reduce){#fsc .up *{animation:none;opacity:1}}
 html.fsw #pzm{visibility:hidden}
 html.fsp{overflow:visible;height:auto;scrollbar-width:none;overscroll-behavior:none}html.fsp::-webkit-scrollbar{display:none}html.fsp body{overflow:visible;height:auto}html.fsp body>canvas{position:fixed;left:0;top:0}
 html.fsp.fsw,html.fsp.fsw body,html.fsw #fsc{touch-action:pan-y}#fspad{height:0}html.fsp #fspad{height:60000px}`; d.head.appendChild(look);
-  const SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 10H5v11h14V10h-2"/></svg>', V = '<svg viewBox="0 0 74 30"><path d="M8 24 37 7l29 17"/></svg>';
+  const SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 10H5v11h14V10h-2"/></svg>', V = '<svg class="v" viewBox="0 0 68 28"><path d="M6 23 34 6l28 17"/></svg>';
+  const shape = '<rect x="21" y="3" width="15" height="48" rx="7.5"/><rect x="33.5" y="28" width="13.5" height="30" rx="6.7"/><rect x="44.5" y="31" width="12.5" height="28" rx="6.2"/><rect x="20.5" y="38" width="36.5" height="37" rx="15"/><rect x="8" y="35" width="13.5" height="31" rx="6.7" transform="rotate(-30 15 50)"/>';
+  const HAND = `<svg class="h" viewBox="0 0 64 80" aria-hidden="true"><g fill="#13294a" stroke="#13294a" stroke-width="8" stroke-linejoin="round">${shape}</g><g fill="#fff6e4">${shape}</g><path d="M34.7 43v7M46 45v6" stroke="#d9c39a" stroke-width="2.6" stroke-linecap="round"/></svg>`;
   function cover(kind) {
     if (cv) { if (cv.dataset.k === kind) return; cv.remove(); }
-    const run = state() === 'run' || state() === 'count', c = cv = d.createElement('div'); c.id = 'fsc'; c.dataset.k = kind; c.setAttribute('role', 'dialog');
+    const on = state() === 'run' || state() === 'count' ? 'to keep playing' : 'to play', c = cv = d.createElement('div'); c.id = 'fsc'; c.dataset.k = kind; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Full screen');
     c.innerHTML = kind === 'swipe'
-      ? `<div class="up">${V}${V}${V}<i></i></div><b>Swipe up<br>to ${run ? 'keep playing' : 'play'}</b><p>That makes room: your browser folds its bars away and the game fills the screen.</p><small>No bars at all: tap ${SHARE} Share, then Add to Home Screen. Or get the <a href="https://apps.apple.com/app/id6823469130">free app</a>.</small>`
-      : `<b>${kind === 'click' ? 'Click' : 'Tap'} to ${run ? 'keep playing' : 'play'}<br>full screen</b>${kind === 'click' ? '<p>Or press any key.</p>' : ''}`;
+      ? `<div class="up">${V}${V}${V}${HAND}</div><b><em>Swipe up</em><br>${on}</b><p>Your browser's bars fold away and the game fills the screen.</p><small>No bars at all: tap ${SHARE} Share, then Add to Home Screen. Or get the <a href="https://apps.apple.com/app/id6823469130">free app</a>.</small>`
+      : `<b><em>${kind === 'click' ? 'Click' : 'Tap'}</em> ${on}<br>full screen</b>${kind === 'click' ? '<p>Any key works too.</p>' : ''}`;
     // nothing done on the cover reaches the game underneath
     for (const t of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'click', 'mousedown', 'mouseup']) c.addEventListener(t, (e) => e.stopPropagation(), { passive: true });
     d.body.appendChild(c);
@@ -69,7 +71,7 @@ html.fsp.fsw,html.fsp.fsw body,html.fsw #fsc{touch-action:pan-y}#fspad{height:0}
   // ---- computers and Android: real full screen
   if (ask) {
     let busy = 0, no = 0, was = false;
-    const full = () => !!(d.fullscreenElement || d.webkitFullscreenElement) || mm('(display-mode: fullscreen)') || (innerWidth * S() >= screen.width && innerHeight * S() >= screen.height);
+    const full = () => !!(d.fullscreenElement || d.webkitFullscreenElement) || mm('(display-mode: fullscreen)'); // the second one: F11
     const fail = () => { busy = 0; no++; };
     const go = (e) => {
       if (no > 2 || full() || busy > now()) return;
@@ -102,7 +104,8 @@ html.fsp.fsw,html.fsp.fsw body,html.fsw #fsc{touch-action:pan-y}#fspad{height:0}
   let open = false, off = false, mine = false, fingers = 0, y0 = 0, s0 = 0, h0 = 0, tries = 0, touches = 0, since = 0, last = 0, clean = 0;
   const pad = d.createElement('div'); pad.id = 'fspad'; d.body.appendChild(pad);
   function start() {
-    open = true; tries = touches = since = clean = 0; h0 = innerHeight; el.classList.add('fsp', 'fsw'); cover('swipe');
+    open = true; tries = touches = since = clean = 0; h0 = innerHeight; const g = d.querySelector('body>canvas'); if (g && d.body.firstElementChild !== g) d.body.prepend(g); // first in the page: it stays behind the menus once it is fixed
+    el.classList.add('fsp', 'fsw'); cover('swipe');
     if (scrollY < 1500 || scrollY > 40000) scrollTo(0, 3000); // away from the top, where a finger moving down would reload the page
   }
   function done() {

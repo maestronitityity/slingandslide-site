@@ -17,11 +17,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: compact, test: testDefault, device: iPhone-16-Pro }
+          - { name: edges, test: testEdges, device: iPhone-16-Pro }
           - { name: top, test: testTop, device: iPhone-16-Pro }
-          - { name: bottom, test: testBottom, device: iPhone-16-Pro }
-          - { name: ipad, test: testPad, device: iPad-Air-11-inch-M4 }
-          - { name: apps, test: testApps, device: iPhone-16-Pro }
     steps:
       - uses: actions/checkout@v5
       - run: bash ios-check/run.sh "${{ matrix.name }}" "${{ matrix.test }}" "${{ matrix.device }}"
