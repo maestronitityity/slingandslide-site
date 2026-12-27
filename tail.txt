@@ -1,0 +1,21 @@
+.94s Tear Down
+Test Case '-[UITests.Check testEdges]' passed (224.424 seconds).
+Test Suite 'Check' passed at 2026-12-27 02:36:36.022.
+	 Executed 1 test, with 0 failures (0 unexpected) in 224.424 (224.448) seconds
+Test Suite 'UITests.xctest' passed at 2026-12-27 02:36:36.027.
+	 Executed 1 test, with 0 failures (0 unexpected) in 224.424 (224.455) seconds
+Test Suite 'Selected tests' passed at 2026-12-27 02:36:36.027.
+	 Executed 1 test, with 0 failures (0 unexpected) in 224.424 (224.466) seconds
+2026-12-27 02:36:36.692 xcodebuild[2879:14352] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-27 02:36:36.700 xcodebuild[2879:14352] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-27 02:36:36.717 xcodebuild[2879:14352] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-27 02:36:38.920 xcodebuild[2879:14352] [MT] IDETestOperationsObserverDebug: 268.973 elapsed -- Testing started completed.
+2026-12-27 02:36:38.920 xcodebuild[2879:14352] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 02:36:38.920 xcodebuild[2879:14352] [MT] IDETestOperationsObserverDebug: 268.973 sec, +268.973 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-Check-2026.12.27_02-31-22-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
