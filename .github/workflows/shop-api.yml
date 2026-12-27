@@ -10,7 +10,7 @@ name: Deploy shop API
 #   CLOUDFLARE_ACCOUNT_ID
 #   STRIPE_KEY                Stripe restricted key; also signs the private tools' requests (tool.py)
 #   PLAY_GAMES_CLIENT_SECRET  optional: Google OAuth client secret, lets Android players join Global Rankings
-#   FEEDBACK_FORM             optional: pre-filled link of the Google Form that receives the feedback
+#   FEEDBACK_FORM             pre-filled link of the Google Form that receives the feedback (its address is in no public place)
 
 on:
   workflow_dispatch:
@@ -68,6 +68,10 @@ jobs:
             case "$LIVE_KEY" in
               rk_test_*|sk_test_*|rk_live_*|sk_live_*) ;;
               *) echo "::error title=Wrong Stripe key::STRIPE_KEY should start with rk_live_ (a restricted key), or rk_test_, sk_test_, sk_live_."; exit 1 ;;
+            esac
+            case "$FORM" in
+              https://docs.google.com/forms/d/e/*/viewform\?*entry.*=*) ;;
+              *) echo "::error title=No feedback form::FEEDBACK_FORM should be the feedback form's pre-filled link."; exit 1 ;;
             esac
           else
             LIVE_KEY="no_payments_$(openssl rand -hex 24)"; echo "$LIVE_KEY" > "$RUNNER_TEMP/copykey"

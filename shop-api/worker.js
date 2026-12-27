@@ -309,19 +309,18 @@ async function account(req, env, ctx, h, path) {
 const back = (env, frag) => new Response(null, { status: 303, headers: { Location: (env.SITE_URL || SITE) + '#' + frag, 'Cache-Control': 'no-store' } });
 // Sends one stored feedback message to the game's private Google Form (owned by slingandslide@gmail.com,
 // which has "email notifications for new responses" on); records the result for the health check.
-// FEEDBACK_FORM (a secret) can name another form: its pre-filled link, exactly as Google Forms gives it.
-const FB_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSelUkbv-ANtDG80FkK6FWqfzUYAyesfY3G9eUTg8fYrwFii_Q/formResponse';
-const FB_ENTRY = 'entry.1693960435';
+// The form's address stands nowhere in public, so that nobody can write into it directly: the secret
+// FEEDBACK_FORM holds the form's pre-filled link, exactly as Google Forms gives it. Without it messages are only kept.
 async function fbEmail(env, rec) {
-  const own = String(env.FEEDBACK_FORM || '').match(/^(https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+)\/viewform\?.*?\b(entry\.\d+)=/);
-  let why = '';
-  try {
+  const form = String(env.FEEDBACK_FORM || '').match(/^(https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+)\/viewform\?.*?\b(entry\.\d+)=/);
+  let why = 'no form set';
+  if (form) try {
     const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 8000);
     const text = rec.msg + '\n\n---\nReply to: ' + (rec.contact || '(not given)') + '\nPlatform: ' + (rec.plat || '-') + '\nVersion: ' + (rec.ver || '-');
-    const e = await fetch(own ? own[1] + '/formResponse' : FB_FORM, {
+    const e = await fetch(form[1] + '/formResponse', {
       method: 'POST', signal: ctl.signal, redirect: 'follow',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ [own ? own[2] : FB_ENTRY]: text }).toString(),
+      body: new URLSearchParams({ [form[2]]: text }).toString(),
     });
     clearTimeout(tm);
     const txt = await e.text();
