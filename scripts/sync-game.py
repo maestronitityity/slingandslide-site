@@ -21,8 +21,8 @@ HEAD_NEW = ('<title>Play Sling &amp; Slide Free Online: Slingshot Launch Game</t
             '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" '
             'content="Sling &amp; Slide"><meta name="theme-color" content="#8fc6f2">')
 LAST_SCRIPT = '<script src="rankings.js"></script>'
-# What the page may load and talk to: its own files, Google's sign-in and our server. Everything else is refused, so even a
-# text that slipped in as HTML couldn't bring in a script or send anything away. Website only; the apps don't get it.
+# What the page may load and talk to: its own files, Google's sign-in and our server. Everything else is refused. Scripts written
+# inside the page still run ('unsafe-inline'), because the game's click handlers are. Website only; the apps don't get this.
 GSI, API = 'https://accounts.google.com/gsi/', 'https://sling-shop.slingandslide.workers.dev'
 POLICY = '; '.join((
     "default-src 'none'", f"script-src 'self' 'unsafe-inline' {GSI}client", f"style-src 'self' 'unsafe-inline' {GSI}style",
