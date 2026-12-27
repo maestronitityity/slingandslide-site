@@ -242,12 +242,13 @@ export class Hub {
 
   // Clears what isn't needed any more: once a day, and ten minutes after a feedback message
   tidy(now) {
-    this.sql.exec("UPDATE feedback SET ip = '' WHERE ip <> '' AND t < ?", now - 6e5);
+    this.unmark(now);
     this.sql.exec('DELETE FROM feedback WHERE t < ?', now - 365 * 864e5);
     this.sql.exec('DELETE FROM diag WHERE t < ? OR rowid <= (SELECT MAX(rowid) FROM diag) - 5000', now - 30 * 864e5);
     this.sql.exec('DELETE FROM sessions WHERE exp < ?', now);
   }
   async alarm() { this.tidy(Date.now()); }
+  unmark(now) { this.sql.exec("UPDATE feedback SET ip = '' WHERE ip <> '' AND t < ?", now - 6e5); } // senders' marks, after ten minutes
 
   // The best results at the start of today (UTC): new records are measured against these, so they can't climb step by step in a day
   today(now) {
@@ -272,6 +273,7 @@ export class Hub {
     // (after that the sender's mark is cleared) and 200 a day in all
     if (op === 'fb_add') {
       const b = body || {}, now = Date.now(), n = (q, ...a) => this.one('SELECT COUNT(*) AS n FROM feedback WHERE ' + q, ...a).n;
+      this.unmark(now); // (the alarm below moves on with every message)
       if ((b.ip && n('ip = ? AND t > ?', b.ip, now - 6e5) >= 5) || n('t > ?', now - 864e5) >= 200) return R({ error: 'too_many' }, 429);
       this.sql.exec('INSERT INTO feedback (t, ip, plat, ver, msg, contact, sent) VALUES (?, ?, ?, ?, ?, ?, 0)', now, b.ip || '', b.plat || '', b.ver || '', b.msg, b.contact || '');
       await this.ctx.storage.setAlarm(now + 605e3);
@@ -289,6 +291,7 @@ export class Hub {
         o.onRankings[k] = n('SELECT COUNT(*) AS n FROM lb WHERE sub LIKE ?', like);
         o.lastJoin[k] = (this.one('SELECT MAX(exp) AS m FROM sessions WHERE sub LIKE ?', like) || {}).m ? new Date(this.one('SELECT MAX(exp) AS m FROM sessions WHERE sub LIKE ?', like).m - SESSION_DAYS * 864e5).toISOString() : null;
       }
+      o.waiting = n('SELECT COUNT(*) AS n FROM held');
       o.feedback = { total: n('SELECT COUNT(*) AS n FROM feedback'), notEmailed: n('SELECT COUNT(*) AS n FROM feedback WHERE sent = 0') };
       o.players.google = n("SELECT COUNT(*) AS n FROM users WHERE sub NOT LIKE 'gc:%' AND sub NOT LIKE 'pg:%'");
       { const le = this.one("SELECT k, t FROM diag WHERE k LIKE 'feedback email%' ORDER BY t DESC LIMIT 1"); if (le) o.feedback.lastEmail = { k: le.k, at: new Date(le.t).toISOString() }; }
