@@ -6,7 +6,7 @@
   window.__uiS=S;if(c!==window.__vpC){window.__vpC=c;m.content=c;if(window.__vpRebase)setTimeout(window.__vpRebase,700);try{dispatchEvent(new Event('uifit'))}catch(e){}
    /* iPhones and iPads take a moment to apply it and then don't report the new size, so the game would keep drawing at the old one */
    var a=innerWidth,b=innerHeight,n=0;clearInterval(k);k=setInterval(function(){if(++n>40)clearInterval(k);if(innerWidth!==a||innerHeight!==b){a=innerWidth;b=innerHeight;dispatchEvent(new Event('resize'))}},50)}};
- fit();var t=0;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,200)});addEventListener('orientationchange',function(){setTimeout(fit,300)})}catch(e){}})();
+ fit();/* a browser can be late with its new outer size, so look a few times */var t=[],soon=function(){t.forEach(clearTimeout);t=[200,500,1000,2000].map(function(d){return setTimeout(fit,d)})};addEventListener('resize',soon);addEventListener('orientationchange',soon)}catch(e){}})();
 /* The page must never zoom (a double-tap on Jump or a two-finger pinch while steering used to zoom it in, with no way back).
    The viewport above locks the scale on every device; this also blocks iOS pinch gestures and, if the page ever does end up
    zoomed, puts it straight back by re-applying the viewport. */
