@@ -1,11 +1,13 @@
 // Web version of Sling & Slide (slingandslide.com/play). Loaded after the game.
 //
 // Shop: diamond packs and the Starter Pack are sold with Stripe Checkout through
-// the shop API (shop-api/worker.js). The API sets the prices and rewards, and only
-// takes the money once this game has collected the reward, so an abandoned checkout
-// or a card from outside Australia is never charged. Until the API is set up (or
-// while it is still on a Stripe test key) the Shop points players to the app, except
-// with ?shoptest in the address, which is how test payments are tried out.
+// the shop API (shop-api/worker.js), which sets the prices and rewards and picks the
+// checkout: Australian cards pay the game itself and are only charged once this game has
+// collected the reward; everybody else buys from Stripe's Link, which charges at once. So a
+// purchase is noted here before the player leaves for the checkout, and the game keeps asking
+// for it until it has arrived. Until the API is set up (or while it is still on a Stripe test
+// key) the Shop points players to the app, except with ?shoptest in the address, which is how
+// test payments are tried out. ?shop=world tries the checkout for other countries from Australia.
 (() => {
   'use strict';
   const API = 'https://sling-shop.slingandslide.workers.dev';
@@ -21,6 +23,7 @@
   };
   const qs = new URLSearchParams(location.search);
   if (qs.has('shoptest')) ss.set('ss_shoptest', '1');
+  if (qs.get('shop') === 'world') ss.set('ss_world', '1');
 
   let device = ls.get('ss_dev');
   if (!/^[A-Za-z0-9_-]{16,64}$/.test(device || '')) {
@@ -35,8 +38,9 @@
       if (st === 'menu') { if (open) tab = 'shop'; showMenu(lastMsg); }
     } catch (_) {}
   };
-  const money = (c) => '$' + (c / 100).toFixed(2);
-  let shopOn = false, busy = false;
+  // Where the server sees this player: 'home' (Australia), 'world' (the other checkout) or 'none' (only Australian cards)
+  let zone = 'home', shopOn = false, busy = false;
+  const money = (c) => (zone === 'home' ? '$' : 'A$') + (c / 100).toFixed(2);
   const toApp = () => say(APP_MSG);
 
   // ---- pending purchases (saved before leaving for checkout, cleared once credited)
@@ -63,22 +67,29 @@
     return true;
   }
 
-  let claiming = false;
+  let claiming = false, tries = 0;
   async function claimAll(fromReturn) {
     if (!API || claiming) return;
     claiming = true;
-    const got = [], notes = [];
+    const got = [], notes = [], quiet = fromReturn === 'again'; let again = false; // again: something is still on its way
     try {
       for (const p of pend()) {
         let r;
         try { r = await post('/claim', { id: p.id, device }); }
-        catch (_) { notes.push("We couldn't confirm your purchase yet. It will be checked again next time you open the Shop, and you're only charged once it's added."); continue; }
+        catch (_) { again = true; if (!quiet) notes.push("We couldn't confirm your purchase yet. The game keeps checking and adds it as soon as it can."); continue; }
         if (r.state === 'paid') { if (credit(p.id, r.reward)) got.push(r.reward); dropPend(p.id); }
-        else if (r.state === 'country') { dropPend(p.id); notes.push("Sorry, web purchases are for Australian cards for now. You haven't been charged."); }
-        else if (r.state === 'open') { if (Date.now() - p.t > 2 * 36e5) dropPend(p.id); else if (fromReturn === 'return') notes.push('Your payment is still processing. Tap Restore purchases in a moment.'); }
-        else dropPend(p.id);
+        else if (r.state === 'country') {
+          dropPend(p.id); if (r.world) ls.set('ss_world', '1');
+          notes.push(r.world ? 'That card is from outside Australia, so nothing was charged. Tap the pack again: the next checkout takes it.' : "Sorry, we can't take cards from your country yet. You haven't been charged.");
+        }
+        else if (r.state === 'open') {
+          if (Date.now() - p.t > (r.wait ? 14 * 864e5 : 2 * 36e5)) dropPend(p.id);
+          else if (r.wait || p.id === paid) { again = true; if (!quiet) notes.push('Your payment is still processing. The game adds your purchase as soon as it is through.'); }
+        }
+        else { dropPend(p.id); if (r.state === 'other_device' && fromReturn === 'return') notes.push('This purchase belongs to the browser you started it in. Open the game there to get it.'); }
       }
     } finally { claiming = false; }
+    if (again && ++tries < 30) setTimeout(claimAll, Math.min(tries * 10, 120) * 1000, 'again');
     if (got.length) {
       const g = got.reduce((a, r) => a + (r.gems | 0), 0), c = got.reduce((a, r) => a + (r.coins | 0), 0);
       say('Thank you! +' + g.toLocaleString() + ' 💎' + (c ? ' +' + c.toLocaleString() + ' 🪙' : ''), true);
@@ -90,9 +101,10 @@
   async function buy(item) {
     if (!shopOn) return toApp();
     if (busy) return;
+    if (ls.get('ss_dev') !== device) return say("This browser isn't saving anything for the game, so a purchase couldn't be kept. Please allow cookies for this site or use another browser.");
     busy = true; say('Opening secure checkout…');
     try {
-      const r = await post('/checkout', { item, device });
+      const r = await post('/checkout', { item, device, world: ls.get('ss_world') === '1' || ss.get('ss_world') === '1' });
       addPend(r.id);
       persist();
       location.href = r.url;
@@ -114,14 +126,15 @@
   const baseShop = window.shopHTML;
   window.shopHTML = function () {
     const h = baseShop.apply(this, arguments);
-    return shopOn ? h.replace('<div class=gh>Diamonds</div>', '<div class=gh>Diamonds · AUD, Australian cards</div>') : h;
+    const how = { home: 'AUD', world: 'Australian dollars', none: 'AUD, Australian cards' }[zone];
+    return shopOn ? h.replace('<div class=gh>Diamonds</div>', `<div class=gh>Diamonds · ${how}</div>`) : h;
   };
   const redraw = () => { try { if (st === 'menu' && tab === 'shop') showMenu(lastMsg); } catch (_) {} };
   redraw();
 
   // Returning from Stripe Checkout
   const paid = qs.get('paid'), cancel = qs.get('shop') === 'cancel';
-  if (paid || cancel || qs.has('shoptest')) {
+  if (paid || qs.has('shop') || qs.has('shoptest')) {
     try { history.replaceState(null, '', location.pathname + location.hash); } catch (_) {}
   }
   if (paid && /^cs_(test|live)_[A-Za-z0-9]{10,200}$/.test(paid)) addPend(paid);
@@ -131,7 +144,7 @@
     fetch(API + '/config').then((r) => r.json()).then((c) => {
       if (!c || !c.items) return;
       if (c.mode === 'live' || ss.get('ss_shoptest') === '1') {
-        shopOn = true;
+        shopOn = true; if (/^(home|world|none)$/.test(c.zone)) zone = c.zone;
         try { PACKS.forEach((p, i) => { const it = c.items[ITEM_OF[i]]; if (it) p[1] = money(it.aud); }); } catch (_) {}
         if (c.items.starter) window.IAP.starterPrice = money(c.items.starter.aud);
         redraw();

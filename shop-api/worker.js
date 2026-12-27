@@ -2,12 +2,15 @@
 //
 // The browser game never sees the Stripe key and never decides what a purchase is
 // worth: prices and rewards live here. Flow:
-//   POST /checkout {item, device}  -> Stripe Checkout session (card is only authorised)
-//   POST /claim    {id, device}    -> checks the session, then
-//        Australian card -> captures the payment and returns the reward
-//        other card      -> cancels the authorisation (player is not charged)
-// Because the money is only captured when the player's own game collects the reward,
-// an abandoned or failed return never charges anyone (Stripe drops the hold).
+//   POST /checkout {item, device}  -> Stripe Checkout session
+//   POST /claim    {id, device}    -> checks the session and returns the reward
+// There are two checkouts, because other countries want sales tax from a seller's first sale:
+//   Australia: we sell. The card is only authorised, and /claim captures the payment when the
+//     player's own game collects the reward, so an abandoned return never charges anyone. Only
+//     Australian cards: for any other card /claim cancels the authorisation (nothing is charged).
+//   Elsewhere: Stripe's Link sells ("Managed Payments", sold through Link). It works out, collects
+//     and pays the tax for 3.5% extra, and takes any card. Stripe charges right away here (it can't
+//     hold these payments), so the game keeps asking until it has the reward.
 // Claiming again with the same device returns the same reward, and the game
 // ignores sessions it has already credited, so retries are safe.
 //
@@ -36,6 +39,17 @@ const ALLOWED_ORIGINS = [
 ];
 const SITE = 'https://slingandslide.com/play/';
 const COUNTRIES = ['AU'];
+// Australia with its islands, and the countries where Managed Payments takes care of the tax
+// (docs.stripe.com/payments/managed-payments/tax-compliance, December 2026). In a country on neither
+// list the tax would be ours to register and pay, so there only Australian cards are taken.
+const HOME = ['AU', 'NF', 'CX', 'CC'];
+const TAXED = ('CM EG GH KE NG UG ZA ZM ZW AM AU AZ BN GE HK ID IL IN JP KG KR KW KZ LA MO MY NP NZ PH QA SA SG TH TJ TR TW VN ' +
+  'AL BY CH GB GI IS LI MD NO RS UA AT BE BG CY CZ DE DK EE ES FI FR GR HR HU IE IT LT LU LV MT NL PL PT RO SE SI SK BB BM KY MX VG CA US').split(' ');
+// Where the visitor's connection is (Cloudflare knows it; nothing is stored): 'home', 'world' (covered, or unknown) or 'none'
+const zoneOf = (req) => {
+  const c = (req.cf && req.cf.country) || '';
+  return HOME.includes(c) ? 'home' : TAXED.includes(c) || c === 'XX' || !/^[A-Z]{2}$/.test(c) ? 'world' : 'none';
+};
 const DEVICE_RE = /^[A-Za-z0-9_-]{16,64}$/;
 const SESSION_RE = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
 
@@ -87,11 +101,11 @@ function form(obj, prefix, out = new URLSearchParams()) {
   return out;
 }
 
-async function stripe(env, method, path, params) {
+async function stripe(env, method, path, params, version = '2024-06-20') {
   const url = `https://api.stripe.com/v1/${path}`;
   const init = {
     method,
-    headers: { Authorization: `Bearer ${env.STRIPE_KEY}`, 'Stripe-Version': '2024-06-20' },
+    headers: { Authorization: `Bearer ${env.STRIPE_KEY}`, 'Stripe-Version': version },
   };
   let target = url;
   if (params && method === 'GET') target += `?${form(params)}`;
@@ -120,23 +134,34 @@ async function checkout(req, env, h) {
   const it = Object.hasOwn(ITEMS, b.item) && ITEMS[b.item];
   if (!it) return json({ error: 'unknown_item' }, 400, h);
   if (!DEVICE_RE.test(b.device || '')) return json({ error: 'bad_device' }, 400, h);
-  const base = env.SITE_URL || SITE;
-  const s = await stripe(env, 'POST', 'checkout/sessions', {
+  const base = env.SITE_URL || SITE, zone = zoneOf(req);
+  // b.world: somebody in Australia whose card is from another country (the game asks for it after such a card was turned down)
+  const world = zone === 'world' || (zone === 'home' && b.world === true);
+  const metadata = { app: 'sling-web', item: b.item, device: b.device }, about = `Sling & Slide web: ${it.name}`;
+  const price = { currency: 'aud', unit_amount: it.aud, product_data: { name: `Sling & Slide: ${it.name}` } };
+  const common = {
     mode: 'payment',
-    payment_method_types: ['card'], // cards, Apple Pay and Google Pay
-    line_items: { 0: { quantity: 1, price_data: { currency: 'aud', unit_amount: it.aud, product_data: { name: `Sling & Slide: ${it.name}` } } } },
-    payment_intent_data: {
-      capture_method: 'manual',
-      description: `Sling & Slide web: ${it.name}`,
-      metadata: { app: 'sling-web', item: b.item, device: b.device },
-    },
-    metadata: { app: 'sling-web', item: b.item, device: b.device },
+    metadata,
     success_url: `${base}?paid={CHECKOUT_SESSION_ID}`,
     cancel_url: `${base}?shop=cancel`,
     expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
-    custom_text: { submit: { message: 'Australian cards only for now (you are not charged if your card is from elsewhere). Your items are added to the browser you are playing in.' } },
     locale: 'auto',
-  });
+  };
+  const s = world
+    ? await stripe(env, 'POST', 'checkout/sessions', {
+        ...common,
+        managed_payments: { enabled: true },
+        // the price stays the same everywhere: the buyer's sales tax is inside it. The tax code is the one Stripe's guide uses for game coins.
+        line_items: { 0: { quantity: 1, price_data: { ...price, tax_behavior: 'inclusive', product_data: { ...price.product_data, tax_code: 'txcd_10201000' } } } },
+        payment_intent_data: { description: about, metadata },
+      }, '2026-04-22.dahlia')
+    : await stripe(env, 'POST', 'checkout/sessions', {
+        ...common,
+        payment_method_types: ['card'], // cards, Apple Pay and Google Pay
+        line_items: { 0: { quantity: 1, price_data: price } },
+        payment_intent_data: { capture_method: 'manual', description: about, metadata },
+        custom_text: { submit: { message: `This checkout is for Australian cards. A card from another country is not charged${zone === 'home' ? ', and the game then offers another checkout for it' : ''}. Your items are added to the browser you are playing in.` } },
+      });
   return json({ id: s.id, url: s.url }, 200, h);
 }
 
@@ -155,21 +180,21 @@ async function claim(req, env, h) {
   if (md.device !== b.device) return json({ state: 'other_device' }, 200, h);
   if (s.status === 'open') return json({ state: 'open' }, 200, h);
   if (s.status === 'expired') return json({ state: 'gone' }, 200, h);
-  const pi = s.payment_intent;
-  if (!pi || typeof pi !== 'object') return json({ state: 'gone' }, 200, h);
+  const pi = s.payment_intent && typeof s.payment_intent === 'object' ? s.payment_intent : null;
+  const ch = pi && pi.latest_charge && typeof pi.latest_charge === 'object' ? pi.latest_charge : null;
+  if (ch && ch.refunded) return json({ state: 'gone' }, 200, h);
+  if (s.payment_status === 'paid' || (pi && pi.status === 'succeeded')) return json({ state: 'paid', reward: reward(md.item) }, 200, h);
+  if (!pi) return json({ state: 'gone' }, 200, h);
+  const refused = { state: 'country', world: zoneOf(req) === 'home' }; // world: the other checkout takes this card
+  if (pi.status === 'canceled') return json(pi.metadata && pi.metadata.reason === 'country' ? refused : { state: 'gone' }, 200, h);
+  // still on its way (some ways to pay take a while): the game keeps it and asks again
+  if (pi.status !== 'requires_capture') return json({ state: 'open', wait: pi.status === 'processing' }, 200, h);
 
-  if (pi.status === 'succeeded') return json({ state: 'paid', reward: reward(md.item) }, 200, h);
-  if (pi.status === 'canceled') {
-    return json({ state: pi.metadata && pi.metadata.reason === 'country' ? 'country' : 'gone' }, 200, h);
-  }
-  if (pi.status !== 'requires_capture') return json({ state: 'open' }, 200, h);
-
-  const ch = pi.latest_charge && typeof pi.latest_charge === 'object' ? pi.latest_charge : null;
   const country = ch && ch.payment_method_details && ch.payment_method_details.card && ch.payment_method_details.card.country;
   if (!COUNTRIES.includes(country)) {
     await stripe(env, 'POST', `payment_intents/${pi.id}`, { metadata: { reason: 'country', card_country: country || 'unknown' } });
     await stripe(env, 'POST', `payment_intents/${pi.id}/cancel`, { cancellation_reason: 'abandoned' });
-    return json({ state: 'country' }, 200, h);
+    return json(refused, 200, h);
   }
   let done;
   try {
@@ -330,7 +355,7 @@ export default {
       if (!env.STRIPE_KEY) return json({ error: 'not_configured' }, 503, h);
       if (m === 'GET' && pathname === '/config') {
         const items = Object.fromEntries(Object.entries(ITEMS).map(([k, v]) => [k, { aud: v.aud }]));
-        return json({ mode: modeOf(env.STRIPE_KEY), currency: 'aud', countries: COUNTRIES, items, google: env.GOOGLE_CLIENT_ID || null, accounts: !!env.HUB }, 200, h);
+        return json({ mode: modeOf(env.STRIPE_KEY), currency: 'aud', countries: COUNTRIES, zone: zoneOf(req), items, google: env.GOOGLE_CLIENT_ID || null, accounts: !!env.HUB }, 200, h);
       }
       if (m === 'POST' && pathname === '/checkout') return await checkout(req, env, h);
       if (m === 'POST' && pathname === '/claim') return await claim(req, env, h);
