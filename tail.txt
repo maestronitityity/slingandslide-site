@@ -1,0 +1,24 @@
+   Requesting snapshot of accessibility hierarchy for app with pid 4513
+    t =   197.91s         Find the Application 'com.apple.mobilesafari'
+    t =   197.91s             Requesting snapshot of accessibility hierarchy for app with pid 4513
+    t =   197.94s         Find the Application 'com.apple.mobilesafari'
+    t =   197.94s             Requesting snapshot of accessibility hierarchy for app with pid 4513
+    t =   198.87s     Wait for com.apple.mobilesafari to idle
+    t =   212.24s Tear Down
+Test Case '-[UITests.Check testEdges]' passed (213.447 seconds).
+Test Suite 'Check' passed at 2026-12-27 04:02:54.390.
+	 Executed 1 test, with 0 failures (0 unexpected) in 213.447 (213.455) seconds
+Test Suite 'UITests.xctest' passed at 2026-12-27 04:02:54.391.
+	 Executed 1 test, with 0 failures (0 unexpected) in 213.447 (213.457) seconds
+Test Suite 'Selected tests' passed at 2026-12-27 04:02:54.392.
+	 Executed 1 test, with 0 failures (0 unexpected) in 213.447 (213.459) seconds
+2026-12-27 04:02:56.496 xcodebuild[2779:13747] [MT] IDETestOperationsObserverDebug: 349.514 elapsed -- Testing started completed.
+2026-12-27 04:02:56.497 xcodebuild[2779:13747] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 04:02:56.497 xcodebuild[2779:13747] [MT] IDETestOperationsObserverDebug: 349.514 sec, +349.514 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-Check-2026.12.27_03-56-31-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

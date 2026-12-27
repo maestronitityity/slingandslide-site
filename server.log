@@ -1,0 +1,105 @@
+1798343867.376 PAGE /ios-check/proto.html?warm
+1798343909.622 LOADED /ios-check/proto.html?warm Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1 touch 5 api false,false enabled ,
+1798343913.605 SIZE {"svh":714,"lvh":754,"dvh":714,"vh":754,"pc":714,"sat":0,"sab":0,"in":"402x714","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 714 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344005.512 PAGE /ios-check/edge.html?clear
+1798344005.659 LOADED /ios-check/edge.html?clear Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1 touch 5 api false,false enabled ,
+1798344005.887 SIZE {"svh":660,"lvh":874,"dvh":660,"vh":874,"pc":660,"sat":0,"sab":0,"in":"402x660","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 660 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344093.787 SIZE {"svh":660,"lvh":874,"dvh":669.7,"vh":874,"pc":669.7,"sat":0,"sab":0,"in":"402x670","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 670 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344094.463 TOUCH pointercancel 0,0
+1798344094.471 SIZE {"svh":660,"lvh":874,"dvh":762.7,"vh":874,"pc":762.7,"sat":0,"sab":29.3,"in":"402x763","out":"402x874","scr":"402x874 avail 874 top 0","sy":200,"vv":"402 763 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344094.482 TOUCH pointerdown 201,420
+1798344094.487 SIZE {"svh":660,"lvh":874,"dvh":767.3,"vh":874,"pc":767.3,"sat":0,"sab":33.3,"in":"402x767","out":"402x874","scr":"402x874 avail 874 top 0","sy":200,"vv":"402 767 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344094.489 SIZE {"svh":660,"lvh":874,"dvh":768,"vh":874,"pc":768,"sat":0,"sab":34,"in":"402x768","out":"402x874","scr":"402x874 avail 874 top 0","sy":400,"vv":"402 768 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344094.489 PAINTED sy 357 h 768 clear
+1798344098.818 PAGE /ios-check/edge.html?clear-theme
+1798344099.000 LOADED /ios-check/edge.html?clear-theme Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1 touch 5 api false,false enabled ,
+1798344099.168 SIZE {"svh":660,"lvh":874,"dvh":660,"vh":874,"pc":660,"sat":0,"sab":0,"in":"402x660","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 660 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344101.652 TOUCH pointerdown 201,420
+1798344101.744 TOUCH pointercancel 0,0
+1798344102.082 SIZE {"svh":660,"lvh":874,"dvh":690.7,"vh":874,"pc":690.7,"sat":0,"sab":0,"in":"402x691","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 691 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344102.164 SIZE {"svh":660,"lvh":874,"dvh":761,"vh":874,"pc":761,"sat":0,"sab":28,"in":"402x761","out":"402x874","scr":"402x874 avail 874 top 0","sy":200,"vv":"402 761 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344102.914 SIZE {"svh":660,"lvh":874,"dvh":768,"vh":874,"pc":768,"sat":0,"sab":34,"in":"402x768","out":"402x874","scr":"402x874 avail 874 top 0","sy":200,"vv":"402 768 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344102.915 SIZE {"svh":660,"lvh":874,"dvh":768,"vh":874,"pc":768,"sat":0,"sab":34,"in":"402x768","out":"402x874","scr":"402x874 avail 874 top 0","sy":400,"vv":"402 768 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344103.341 PAINTED sy 398 h 768 clear-theme
+1798344107.598 PAGE /ios-check/edge.html?theme
+1798344107.843 LOADED /ios-check/edge.html?theme Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1 touch 5 api false,false enabled ,
+1798344107.968 SIZE {"svh":660,"lvh":812,"dvh":660,"vh":812,"pc":660,"sat":0,"sab":0,"in":"402x660","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 660 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344108.352 SIZE {"svh":660,"lvh":874,"dvh":660,"vh":874,"pc":660,"sat":0,"sab":0,"in":"402x660","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 660 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344110.507 TOUCH pointerdown 201,420
+1798344110.597 TOUCH pointercancel 0,0
+1798344110.676 SIZE {"svh":660,"lvh":874,"dvh":663.7,"vh":874,"pc":663.7,"sat":0,"sab":0,"in":"402x664","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 664 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344110.952 SIZE {"svh":660,"lvh":874,"dvh":681,"vh":874,"pc":681,"sat":0,"sab":0,"in":"402x681","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 681 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344111.036 SIZE {"svh":660,"lvh":874,"dvh":681,"vh":874,"pc":681,"sat":0,"sab":0,"in":"402x681","out":"402x874","scr":"402x874 avail 874 top 0","sy":200,"vv":"402 681 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344111.309 SIZE {"svh":660,"lvh":874,"dvh":758.3,"vh":874,"pc":758.3,"sat":0,"sab":25.7,"in":"402x758","out":"402x874","scr":"402x874 avail 874 top 0","sy":200,"vv":"402 758 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344111.399 SIZE {"svh":660,"lvh":874,"dvh":768,"vh":874,"pc":768,"sat":0,"sab":34,"in":"402x768","out":"402x874","scr":"402x874 avail 874 top 0","sy":200,"vv":"402 768 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344111.402 SIZE {"svh":660,"lvh":874,"dvh":768,"vh":874,"pc":768,"sat":0,"sab":34,"in":"402x768","out":"402x874","scr":"402x874 avail 874 top 0","sy":400,"vv":"402 768 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344111.984 PAINTED sy 377 h 768 theme
+1798344120.349 PAGE /ios-check/edge.html?theme-strip-turn
+1798344120.493 LOADED /ios-check/edge.html?theme-strip-turn Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1 touch 5 api false,false enabled ,
+1798344120.944 SIZE {"svh":660,"lvh":812,"dvh":660,"vh":812,"pc":660,"sat":0,"sab":0,"in":"402x660","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 660 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344121.001 SIZE {"svh":660,"lvh":874,"dvh":660,"vh":874,"pc":660,"sat":0,"sab":0,"in":"402x660","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 660 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344123.215 TOUCH pointerdown 201,420
+1798344123.321 TOUCH pointercancel 0,0
+1798344123.804 SIZE {"svh":660,"lvh":874,"dvh":672,"vh":874,"pc":672,"sat":0,"sab":0,"in":"402x672","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 672 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344124.170 SIZE {"svh":660,"lvh":874,"dvh":681,"vh":874,"pc":681,"sat":0,"sab":0,"in":"402x681","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 681 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344124.172 SIZE {"svh":660,"lvh":874,"dvh":746,"vh":874,"pc":746,"sat":0,"sab":15.3,"in":"402x746","out":"402x874","scr":"402x874 avail 874 top 0","sy":200,"vv":"402 746 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344124.173 SIZE {"svh":660,"lvh":874,"dvh":710,"vh":874,"pc":710,"sat":0,"sab":0,"in":"402x710","out":"402x874","scr":"402x874 avail 874 top 0","sy":200,"vv":"402 710 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344124.364 SIZE {"svh":660,"lvh":874,"dvh":768,"vh":874,"pc":768,"sat":0,"sab":34,"in":"402x768","out":"402x874","scr":"402x874 avail 874 top 0","sy":400,"vv":"402 768 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344124.996 PAINTED sy 413 h 768 theme-strip-turn
+1798344128.041 COLOUR #10d010
+1798344131.130 COLOUR #f0e010
+1798344134.054 COLOUR #2030f0
+1798344137.027 COLOUR #e01010
+1798344137.652 PAGE /ios-check/edge.html?clear-theme-turn
+1798344137.938 LOADED /ios-check/edge.html?clear-theme-turn Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1 touch 5 api false,false enabled ,
+1798344138.241 SIZE {"svh":660,"lvh":874,"dvh":660,"vh":874,"pc":660,"sat":0,"sab":0,"in":"402x660","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 660 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344140.236 COLOUR #10d010
+1798344140.944 TOUCH pointerdown 201,420
+1798344141.065 TOUCH pointercancel 0,0
+1798344141.314 SIZE {"svh":660,"lvh":874,"dvh":685,"vh":874,"pc":685,"sat":0,"sab":0,"in":"402x685","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 685 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344142.082 SIZE {"svh":660,"lvh":874,"dvh":765.3,"vh":874,"pc":765.3,"sat":0,"sab":31.7,"in":"402x765","out":"402x874","scr":"402x874 avail 874 top 0","sy":200,"vv":"402 765 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344142.140 SIZE {"svh":660,"lvh":874,"dvh":768,"vh":874,"pc":768,"sat":0,"sab":34,"in":"402x768","out":"402x874","scr":"402x874 avail 874 top 0","sy":200,"vv":"402 768 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344142.444 SIZE {"svh":660,"lvh":874,"dvh":768,"vh":874,"pc":768,"sat":0,"sab":34,"in":"402x768","out":"402x874","scr":"402x874 avail 874 top 0","sy":400,"vv":"402 768 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344142.451 PAINTED sy 383 h 768 clear-theme-turn
+1798344143.555 COLOUR #f0e010
+1798344145.391 COLOUR #10d010
+1798344147.476 COLOUR #2030f0
+1798344148.394 COLOUR #f0e010
+1798344151.402 COLOUR #2030f0
+1798344151.524 COLOUR #e01010
+1798344154.595 COLOUR #e01010
+1798344156.018 PAGE /ios-check/edge.html?clear-body-turn
+1798344156.243 LOADED /ios-check/edge.html?clear-body-turn Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1 touch 5 api false,false enabled ,
+1798344156.580 SIZE {"svh":660,"lvh":874,"dvh":660,"vh":874,"pc":660,"sat":0,"sab":0,"in":"402x660","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 660 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344157.768 COLOUR #10d010
+1798344157.837 COLOUR #10d010
+1798344158.927 TOUCH pointerdown 201,420
+1798344159.026 TOUCH pointercancel 0,0
+1798344159.184 SIZE {"svh":660,"lvh":874,"dvh":690.7,"vh":874,"pc":690.7,"sat":0,"sab":0,"in":"402x691","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 691 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344159.365 SIZE {"svh":660,"lvh":874,"dvh":757.3,"vh":874,"pc":757.3,"sat":0,"sab":25,"in":"402x757","out":"402x874","scr":"402x874 avail 874 top 0","sy":200,"vv":"402 757 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344159.549 SIZE {"svh":660,"lvh":874,"dvh":767.7,"vh":874,"pc":767.7,"sat":0,"sab":33.7,"in":"402x768","out":"402x874","scr":"402x874 avail 874 top 0","sy":200,"vv":"402 768 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344159.930 SIZE {"svh":660,"lvh":874,"dvh":768,"vh":874,"pc":768,"sat":0,"sab":34,"in":"402x768","out":"402x874","scr":"402x874 avail 874 top 0","sy":200,"vv":"402 768 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344159.951 SIZE {"svh":660,"lvh":874,"dvh":768,"vh":874,"pc":768,"sat":0,"sab":34,"in":"402x768","out":"402x874","scr":"402x874 avail 874 top 0","sy":400,"vv":"402 768 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798344160.418 PAINTED sy 402 h 768 clear-body-turn
+1798344161.033 COLOUR #f0e010
+1798344161.525 COLOUR #f0e010
+1798344163.454 COLOUR #10d010
+1798344165.239 COLOUR #2030f0
+1798344165.525 COLOUR #2030f0
+1798344166.426 COLOUR #f0e010
+1798344169.014 COLOUR #e01010
+1798344169.437 COLOUR #2030f0
+1798344169.575 COLOUR #e01010
+1798344172.435 COLOUR #e01010
+1798344173.016 COLOUR #10d010
+1798344173.524 COLOUR #10d010
+1798344175.445 COLOUR #10d010
+1798344178.392 COLOUR #f0e010
+1798344178.442 COLOUR #f0e010
+1798344181.445 COLOUR #2030f0
+1798344182.014 COLOUR #2030f0
+1798344184.450 COLOUR #e01010
+1798344186.121 COLOUR #e01010
+1798344187.452 COLOUR #10d010
+1798344189.984 COLOUR #10d010
+1798344190.458 COLOUR #f0e010
