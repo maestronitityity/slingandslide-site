@@ -36,9 +36,10 @@ js(FR); time.sleep(6); o = read(); print('open', o, flush=True); frames('menu')
 print(js("const g=R.getContext(),x=g.getExtension('WEBGL_debug_renderer_info');return {gl:g.getParameter(g.VERSION),who:x&&g.getParameter(x.UNMASKED_RENDERER_WEBGL),lost:g.isContextLost(),err:window.LOOK&&LOOK.err,on:window.LOOK&&LOOK.on,frame:R.info.render.frame,gfx:SET.gfx,look:SET.look}"), flush=True); shot('menu')
 w, h = [int(v) for v in o['win'].split('x')]
 key('/'); frames('after a key in the window'); click(w // 2, int(h * .45)); time.sleep(3); o = until(lambda o: o['full'] and o['st'] == 'idle'); ok(o['full'] and o['st'] == 'idle' and not o['cover'], 'the first click: full screen, at the slingshot', o); time.sleep(2); frames('full screen'); shot('idle')
-key(' ', up=False); time.sleep(1.4); print('pulling', read(), flush=True); key(' ', down=False); o = until(lambda o: o['st'] == 'run'); frames('launched'); ok(o['st'] == 'run', 'Space pulls and launches', o); time.sleep(1)
-for k, w_ in (('d', 1), ('a', -1)):
-    key(k, up=False); time.sleep(.5); o = read(); key(k, down=False); ok(o['full'] and o['steer'] * w_ > 0, 'steers with ' + repr(k), {'steer': o['steer'], 'full': o['full'], 'st': o['st']}); time.sleep(.3)
+js("window.__s=[0,0];setInterval(()=>{__s[0]=Math.min(__s[0],steer);__s[1]=Math.max(__s[1],steer)},40)")
+key('\ue00d', hold=1500); o = until(lambda o: o['st'] == 'run'); frames('launched'); ok(o['st'] == 'run', 'Space pulls and launches', o); time.sleep(1)
+for k, i in (('d', 1), ('a', 0), ('\ue014', 1), ('\ue012', 0)):
+    js('__s[0]=__s[1]=0'); key(k, hold=700); v = js('return __s'); o = read(); ok(o['full'] and abs(v[i]) > .1, 'steers with ' + repr(k), {'most left and right': v, 'full': o['full'], 'st': o['st'], 'after': o['steer']}); time.sleep(.4)
 frames('steered'); shot('run'); key('p'); o = until(lambda o: o['pause'], 5); ok(o['pause'] and o['full'], 'P pauses', o); key('p'); o = until(lambda o: not o['pause'] and o['st'] == 'run', 15); ok(not o['pause'] and o['st'] == 'run', 'P goes on', o)
 key('\ue00c'); time.sleep(2); o = until(lambda o: not o['full'] and o['pause'], 8); ok(not o['full'] and o['pause'], 'Esc leaves full screen and pauses', o); shot('left')
 b = js("const e=[...document.querySelectorAll('#pzm button')].find(x=>/resume/i.test(x.innerText));if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.left+r.width/2),Math.round(r.top+r.height/2)]"); print('Resume at', b, flush=True)
