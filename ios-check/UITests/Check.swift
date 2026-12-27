@@ -99,6 +99,19 @@ import XCTest
     }
     for _ in 1...4 { tap(W / 2, H * 0.45); if state("idle", 15) { break } }; until("cover", 40) { !val("cov").isEmpty }; rest(1); swipe(); shot("\(tag)-idle"); drag(W / 2, H * 0.5, W / 2, H * 0.78, .slow, hold: 0.4); state("run", 30); rest(2); shot("\(tag)-run")
   }
+  /// turned sideways and back
+  func sides(_ tag: String) {
+    func turn(_ o: UIDeviceOrientation, _ name: String) { say("turned: \(name)"); XCUIDevice.shared.orientation = o; rest(6); let f = app.frame; W = f.width; H = f.height; note(name) }
+    func note(_ name: String) { shot("\(tag)-\(name)"); say("\(name): state \(val("st")) window \(val("in")) scale \(val("ui")) edge \(val("edge")) picture \(val("pic")) cover \(val("cov").prefix(12)) paused \(val("gp")) buttons \(val("jb")) / \(val("rb"))") }
+    func go() { for _ in 1...4 { if val("cov").isEmpty { return }; drag(W / 2, H * 0.8, W / 2, H * 0.2); if until("cover gone", 15, { val("cov").isEmpty }) { rest(1.5); return } } }
+    open("/play/?fast"); state("menu", 90); rest(6); note("menu"); turn(.landscapeLeft, "side-menu")
+    for _ in 1...4 { tap(W / 2, H * 0.4); if state("idle", 12) { break } }; rest(2); note("side-tapped"); go(); note("side-idle")
+    drag(W / 2, H * 0.45, W / 2, H * 0.85, .slow, hold: 0.4); state("run", 30); rest(3); note("side-run")
+    turn(.portrait, "upright"); go(); rest(5); note("upright-run"); turn(.landscapeRight, "side-again"); go(); rest(5); note("side-again-run")
+    js("window.__instantEnd=1;gPause=0;end()"); rest(4); note("side-over"); for _ in 1...3 { tap(W * 0.1, H * 0.6); rest(3); if val("st") == "menu" { break } }; rest(2); note("side-menu-after"); turn(.portrait, "upright-menu")
+  }
+  func testSides() { sides("side") }
+  func testSidesTop() { layout("Top"); sides("top") }
   func testType() { typing("compact") }
   func testTypeTop() { layout("Top"); typing("top") }
   func testPulls() { pulls("compact") }

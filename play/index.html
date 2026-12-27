@@ -2,8 +2,10 @@
  var dims=function(){var sw=screen.width,sh=screen.height,big=Math.max(sw,sh)+2,ow=window.outerWidth,oh=window.outerHeight;
   if(ow>0&&oh>0&&ow<=big&&oh<=big)return[ow,oh];/* the app's own window */
   var land=window.matchMedia&&matchMedia('(orientation: landscape)').matches,a=Math.min(sw,sh),b=Math.max(sw,sh);return land?[b,a]:[a,b]};
- var fit=function(){var d=dims(),w=d[0],h=d[1],c=base,S=1;if(Math.min(w/390,h/844)>1.15)S=Math.min(w/390,h/700);else if(w>h&&h<600&&w>=600)S=h/600;/* a short window (split screen): lay out 600 tall, shown smaller */if(S!==1){var z=S.toFixed(4);c='width='+Math.round(w/S)+',initial-scale='+z+',minimum-scale='+z+',maximum-scale='+z+',user-scalable=no,viewport-fit=cover'}
-  window.__uiS=S;if(c!==window.__vpC){window.__vpC=c;m.content=c;if(window.__vpRebase)setTimeout(window.__vpRebase,700);try{dispatchEvent(new Event('uifit'))}catch(e){}}};
+ var k=0,fit=function(){var d=dims(),w=d[0],h=d[1],c=base,S=1;if(Math.min(w/390,h/844)>1.15)S=Math.min(w/390,h/700);else if(w>h&&h<600&&w>=600)S=h/600;/* a short window (split screen): lay out 600 tall, shown smaller */if(S!==1){var z=S.toFixed(4);c='width='+Math.round(w/S)+',initial-scale='+z+',minimum-scale='+z+',maximum-scale='+z+',user-scalable=no,viewport-fit=cover'}
+  window.__uiS=S;if(c!==window.__vpC){window.__vpC=c;m.content=c;if(window.__vpRebase)setTimeout(window.__vpRebase,700);try{dispatchEvent(new Event('uifit'))}catch(e){}
+   /* iPhones and iPads take a moment to apply it and then don't report the new size, so the game would keep drawing at the old one */
+   var a=innerWidth,b=innerHeight,n=0;clearInterval(k);k=setInterval(function(){if(++n>40)clearInterval(k);if(innerWidth!==a||innerHeight!==b){a=innerWidth;b=innerHeight;dispatchEvent(new Event('resize'))}},50)}};
  fit();var t=0;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,200)});addEventListener('orientationchange',function(){setTimeout(fit,300)})}catch(e){}})();
 /* The page must never zoom (a double-tap on Jump or a two-finger pinch while steering used to zoom it in, with no way back).
    The viewport above locks the scale on every device; this also blocks iOS pinch gestures and, if the page ever does end up
@@ -2253,4 +2255,4 @@ lbInit();
  // preload so swaps never flash
  setTimeout(()=>{for(const v of new Set(Object.values(MAP))){const i=new Image();i.src='icons/'+v+'.webp'}},300)})();
 </script>
-<script src="look.js?v=d6b232d7"></script><script>bootGo()</script><script src="native.js?v=8d587e49"></script><script src="rankings.js?v=d775c9f4"></script><script src="web.js?v=58a22738"></script><script src="fullscreen.js?v=5785a84d"></script></body></html>
+<script src="look.js?v=d6b232d7"></script><script>bootGo()</script><script src="native.js?v=8d587e49"></script><script src="rankings.js?v=d775c9f4"></script><script src="web.js?v=58a22738"></script><script src="fullscreen.js?v=a12d1ef8"></script></body></html>
