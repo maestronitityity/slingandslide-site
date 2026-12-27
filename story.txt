@@ -1,0 +1,7 @@
+1798351458.792 PAGE /ios-check/proto.html?warm
+1798351473.580 LOADED /ios-check/proto.html?warm Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1 touch 5 api false,false enabled ,
+1798351474.498 SIZE {"svh":714,"lvh":754,"dvh":714,"vh":754,"pc":714,"sat":0,"sab":0,"in":"402x714","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 714 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","act":"","err":""}
+1798351743.317 == tap 201,393
+1798351767.791 == drag 201,541 to 201,244
+1798351878.564 == drag 201,437 to 201,681
+1798351889.654 == drag 80,725 to 300,725

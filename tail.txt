@@ -1,0 +1,24 @@
+ =   201.09s         Find the Application 'com.apple.mobilesafari'
+    t =   201.38s         Find the Application 'com.apple.mobilesafari'
+    t =   201.53s         Find the Application 'com.apple.mobilesafari'
+    t =   201.69s         Find the Application 'com.apple.mobilesafari'
+    t =   205.14s     Wait for com.apple.mobilesafari to idle
+    t =   222.95s Tear Down
+Test Case '-[UITests.Check testLive]' passed (237.172 seconds).
+Test Suite 'Check' passed at 2026-12-27 06:12:06.533.
+	 Executed 1 test, with 0 failures (0 unexpected) in 237.172 (237.182) seconds
+Test Suite 'UITests.xctest' passed at 2026-12-27 06:12:06.561.
+	 Executed 1 test, with 0 failures (0 unexpected) in 237.172 (237.210) seconds
+Test Suite 'Selected tests' passed at 2026-12-27 06:12:06.561.
+	 Executed 1 test, with 0 failures (0 unexpected) in 237.172 (237.212) seconds
+2026-12-27 06:12:45.229658+0000 UITests-Runner[9485:38245] [Default] Xcode took 36.57 seconds to acknowledge that testing finished.
+2026-12-27 06:13:10.992 xcodebuild[4195:18056] [MT] IDETestOperationsObserverDebug: 421.582 elapsed -- Testing started completed.
+2026-12-27 06:13:11.052 xcodebuild[4195:18056] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 06:13:11.052 xcodebuild[4195:18056] [MT] IDETestOperationsObserverDebug: 421.582 sec, +421.582 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-Check-2026.12.27_06-05-16-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
