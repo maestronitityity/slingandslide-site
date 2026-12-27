@@ -93,8 +93,8 @@ jobs:
           [ "$mode" = test ] || [ "$mode" = live ] || { echo "::error title=Shop API not answering::$url/config returned: $cfg"; exit 1; }
           curl -fsS "$url/lb" | jq -e '.docs | type == "array"' > /dev/null || { echo "::error title=Rankings not answering"; exit 1; }
           [ -n "$LIVE_KEY" ] || LIVE_KEY=$(cat "$RUNNER_TEMP/copykey")
-          # the private tools' key works, and only that key
-          SHOP_URL="$url" STRIPE_KEY="$LIVE_KEY" python3 -I tool.py waiting
+          # the private tools' key works (for a moment the version before this one can still answer), and only that key
+          for i in 1 2 3 4 5 6; do SHOP_URL="$url" STRIPE_KEY="$LIVE_KEY" python3 -I tool.py waiting && break; [ $i = 6 ] && exit 1; sleep 5; done
           if SHOP_URL="$url" STRIPE_KEY="not-the-key-not-the-key-not-the-key" python3 -I tool.py waiting 2>/dev/null; then echo "::error title=Private tools are open"; exit 1; fi
 
       # Checks the Game Center sign-in path against Apple's real signing certificates: the
