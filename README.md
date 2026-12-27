@@ -11,3 +11,5 @@ Public site for the Sling & Slide game, served by GitHub Pages:
 - the text file with the long name: lets us tell search engines about new pages (IndexNow)
 
 The other pages are plain HTML and CSS (`style.css`), with no build step. The game's code lives in a separate private repo.
+
+The main branch can't be deleted or force-pushed (Settings > Rules > Protect main). The domain is verified for GitHub Pages: its TXT record `_github-pages-challenge-…` at GoDaddy has to stay.
