@@ -1,0 +1,23 @@
+1798349214.690 == layout Top
+1798349356.655 == open /play/?fast
+1798349412.751 == app (0.0, 0.0, 402.0, 874.0) page (0.0, 0.0, 402.0, 874.0)
+1798349419.530 == menu: state menu window 402x660 scale 1 edge 130/112 picture -130 902 cover  paused 0 buttons off / off
+1798349419.530 == turned: side-menu
+1798349427.631 == side-menu: state menu window 1304x600 scale 0.67 edge  picture 0 600 cover  paused 0 buttons off / off
+1798349427.631 == tap 437,160
+1798349431.784 == side-tapped: state idle window 1304x600 scale 0.67 edge  picture 0 600 cover  paused 0 buttons off / off
+1798349432.065 == side-idle: state idle window 1304x600 scale 0.67 edge  picture 0 600 cover  paused 0 buttons off / off
+1798349432.065 == drag 437,180 to 437,341
+1798349436.946 == side-run: state run window 1304x600 scale 0.67 edge  picture 0 600 cover  paused 0 buttons 12 386 110 484 / 119 400 189 470
+1798349436.946 == turned: upright
+1798349446.438 == upright: state run window 402x660 scale 1 edge  picture 0 660 cover Swipe up to  paused 1 buttons 12 517 97 602 / 105 529 167 591
+1798349446.438 == drag 201,699 to 201,174
+1798349456.277 == upright-run: state run window 402x768 scale 1 edge 106/0 picture -106 874 cover  paused 0 buttons 12 540 110 638 / 119 554 189 624
+1798349456.277 == turned: side-again
+1798349462.937 == side-again: state run window 1304x600 scale 0.67 edge  picture 0 600 cover  paused 0 buttons 12 386 110 484 / 119 400 189 470
+1798349468.246 == side-again-run: state run window 1304x600 scale 0.67 edge  picture 0 600 cover  paused 0 buttons 12 386 110 484 / 119 400 189 470
+1798349473.085 == side-over: state menu window 1304x600 scale 0.67 edge  picture 0 600 cover  paused 0 buttons off / off
+1798349473.085 == tap 87,241
+1798349478.919 == side-menu-after: state menu window 1304x600 scale 0.67 edge  picture 0 600 cover  paused 0 buttons off / off
+1798349478.919 == turned: upright-menu
+1798349485.777 == upright-menu: state menu window 402x660 scale 1 edge 130/112 picture -130 902 cover  paused 0 buttons off / off
