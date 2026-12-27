@@ -1,0 +1,2 @@
+2026-12-27 05:38:17.600 defaults[11949:43244] 
+Domain com.apple.mobilesafari does not exist

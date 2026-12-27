@@ -1,0 +1,30 @@
+1798349476.679 == open /play/?fast
+1798349489.266 == app (0.0, 0.0, 402.0, 874.0) page (0.0, 0.0, 402.0, 874.0)
+1798349495.829 == menu: state menu window 402x714 scale 1 edge 72/112 picture -72 898 cover  paused 0 buttons off / off
+1798349495.829 == turned: side-menu
+1798349503.343 == side-menu: state menu window 874x402 scale 1 edge  picture 0 402 cover  paused 0 buttons off / off
+1798349503.346 == tap 437,160
+1798349517.008 == NOT REACHED: state idle
+1798349517.009 == tap 437,160
+1798349530.287 == NOT REACHED: state idle
+1798349530.287 == tap 437,160
+1798349543.894 == NOT REACHED: state idle
+1798349543.898 == tap 437,160
+1798349557.499 == NOT REACHED: state idle
+1798349560.354 == side-tapped: state menu window 874x402 scale 1 edge  picture 0 402 cover  paused 0 buttons off / off
+1798349560.753 == side-idle: state menu window 874x402 scale 1 edge  picture 0 402 cover  paused 0 buttons off / off
+1798349560.753 == drag 437,180 to 437,341
+1798349597.921 == NOT REACHED: state run
+1798349601.296 == side-run: state menu window 874x402 scale 1 edge  picture 0 402 cover  paused 0 buttons off / off
+1798349601.296 == turned: upright
+1798349609.936 == upright: state menu window 402x714 scale 1 edge 72/112 picture -72 898 cover  paused 0 buttons off / off
+1798349615.364 == upright-run: state menu window 402x714 scale 1 edge 72/112 picture -72 898 cover  paused 0 buttons off / off
+1798349615.364 == turned: side-again
+1798349625.710 == side-again: state menu window 1304x600 scale 0.67 edge  picture 0 600 cover  paused 0 buttons off / off
+1798349644.900 == side-again-run: state menu window 1304x600 scale 0.67 edge  picture 0 600 cover  paused 0 buttons off / off
+1798349661.248 == NOT REACHED: js
+1798349666.750 == side-over: state menu window 1304x600 scale 0.67 edge  picture 0 600 cover  paused 0 buttons off / off
+1798349666.763 == tap 87,241
+1798349718.605 == side-menu-after: state menu window 1304x600 scale 0.67 edge  picture 0 600 cover  paused 0 buttons off / off
+1798349718.606 == turned: upright-menu
+1798349727.790 == upright-menu: state menu window 1304x600 scale 0.67 edge  picture 0 600 cover  paused 0 buttons off / off
