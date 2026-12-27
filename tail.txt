@@ -1,0 +1,25 @@
+ Find the Application 'com.apple.mobilesafari'
+    t =   198.70s         Find the Application 'com.apple.mobilesafari'
+    t =   198.77s         Find the Application 'com.apple.mobilesafari'
+    t =   198.79s         Find the Application 'com.apple.mobilesafari'
+    t =   198.86s         Find the Application 'com.apple.mobilesafari'
+    t =   200.62s     Wait for com.apple.mobilesafari to idle
+STEP 1798345924.906 == THE GAME compact: 6 of 6 pulls launched, window 402x754
+    t =   206.99s Tear Down
+Test Case '-[UITests.Check testPulls]' passed (216.150 seconds).
+Test Suite 'Check' passed at 2026-12-27 04:32:14.824.
+	 Executed 1 test, with 0 failures (0 unexpected) in 216.150 (216.189) seconds
+Test Suite 'UITests.xctest' passed at 2026-12-27 04:32:14.846.
+	 Executed 1 test, with 0 failures (0 unexpected) in 216.150 (216.212) seconds
+Test Suite 'Selected tests' passed at 2026-12-27 04:32:14.847.
+	 Executed 1 test, with 0 failures (0 unexpected) in 216.150 (216.214) seconds
+2026-12-27 04:32:23.862 xcodebuild[3762:16772] [MT] IDETestOperationsObserverDebug: 470.928 elapsed -- Testing started completed.
+2026-12-27 04:32:23.864 xcodebuild[3762:16772] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 04:32:23.864 xcodebuild[3762:16772] [MT] IDETestOperationsObserverDebug: 470.928 sec, +470.928 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-Check-2026.12.27_04-23-42-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
