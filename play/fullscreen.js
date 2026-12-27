@@ -100,12 +100,15 @@ html.fsp.fsw,html.fsp.fsw body,html.fsw #fsc{touch-action:pan-y}#fspad{height:0}
   // ---- iPhone: one swipe up folds the browser's bars away (on an iPad they take up next to nothing, so it is left alone)
   if (!apple || !touch || Math.min(screen.width, screen.height) > 600) return;
   const ruler = (h) => { const e = d.createElement('i'); e.style.cssText = 'position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none;height:' + h; el.appendChild(e); return e; }, small = ruler('100svh'), large = ruler('100lvh');
-  const best = {}; // the height reached after a swipe, upright and sideways, for browsers that don't tell
-  const folded = () => { const a = small.offsetHeight, b = large.offsetHeight, h = innerHeight, m = best[wide()]; if (b - a > 14) return h > b - Math.max(8, (b - a) * .35); return m ? h > m - 10 : false; };
-  let open = false, off = false, mine = false, fingers = 0, y0 = 0, s0 = 0, h0 = 0, tries = 0, touches = 0, since = 0, last = 0, clean = 0;
+  // Browsers name two sizes, with their bars out and folded. The second can be more than the window ever gets (Safari with its
+  // address bar at the top), so anything clearly taller than the first counts as folded. 0: this browser doesn't say
+  const told = () => { const a = small.offsetHeight, b = large.offsetHeight; return b - a > 14 ? a + Math.max(12, (b - a) * .35) : 0; };
+  const best = {}, px = () => innerHeight * S(); // the height a swipe has led to, upright and sideways: that is what this window can do
+  const folded = () => { const m = best[wide()], t = told(); return m ? px() > m - 12 : t ? innerHeight > t : false; };
+  let open = false, off = false, mine = false, fingers = 0, y0 = 0, s0 = 0, h0 = 0, tries = 0, touches = 0, since = 0, last = 0, moved = 0, still = 0, lastH = 0, out = 0;
   const pad = d.createElement('div'); pad.id = 'fspad'; d.body.appendChild(pad);
   function start() {
-    open = true; tries = touches = since = clean = 0; h0 = innerHeight; const g = d.querySelector('body>canvas'); if (g && d.body.firstElementChild !== g) d.body.prepend(g); // first in the page: it stays behind the menus once it is fixed
+    open = true; tries = touches = since = still = 0; h0 = px(); const g = d.querySelector('body>canvas'); if (g && d.body.firstElementChild !== g) d.body.prepend(g); // first in the page: it stays behind the menus once it is fixed
     el.classList.add('fsp', 'fsw'); cover('swipe');
     if (scrollY < 1500 || scrollY > 40000) scrollTo(0, 3000); // away from the top, where a finger moving down would reload the page
   }
@@ -114,20 +117,19 @@ html.fsp.fsw,html.fsp.fsw body,html.fsw #fsc{touch-action:pan-y}#fspad{height:0}
     if (mine) { mine = false; try { gameResume(); } catch (_) {} }
   }
   const giveUp = () => { off = true; done(); };
-  const T = (e) => { fingers = e.touches.length; if (!open) return;
+  const T = (e) => { moved = now(); fingers = e.touches.length; if (!open) return;
     if (e.type === 'touchstart' && fingers === 1) { y0 = e.touches[0].clientY; s0 = scrollY; }
-    if (e.type !== 'touchstart' && !fingers) { last = now(); touches++; const c = e.changedTouches[0]; if ((c && y0 - c.clientY > 50) || scrollY - s0 > 60) since = last; } };
-  for (const t of ['touchstart', 'touchend', 'touchcancel']) addEventListener(t, T, { capture: true, passive: true });
+    if (e.type !== 'touchstart' && !fingers) { last = moved; touches++; const c = e.changedTouches[0]; if ((c && y0 - c.clientY > 50) || scrollY - s0 > 60) since = last; } };
+  for (const t of ['touchstart', 'touchend', 'touchcancel']) addEventListener(t, T, { capture: true, passive: true }); addEventListener('touchmove', () => { moved = now(); }, { capture: true, passive: true });
   function step() {
-    const s = state(), need = (s === 'idle' || s === 'run' || s === 'count') && !(s === 'run' && held() && !mine);
-    if (!open) { if (!off && need && !folded()) start(); else return; }
+    const s = state(), need = (s === 'idle' || s === 'run' || s === 'count') && !(s === 'run' && held() && !mine), h = px();
+    if (!open) { out = !off && need && !folded() ? out + 1 : 0; if (out < (s === 'idle' ? 2 : 3)) return; out = 0; start(); }
     if (s === 'run' && !held()) { try { gamePause(); mine = held(); } catch (_) {} }
     if (!need && !mine) { open = false; el.classList.remove('fsw'); uncover(); return; } // back in the menu
-    if (fingers) { clean = 0; return; }
-    const told = large.offsetHeight - small.offsetHeight > 14;
-    if (!told && since && innerHeight > h0 + 14) best[wide()] = Math.max(best[wide()] || 0, innerHeight);
-    if (folded()) { if (++clean > 1) done(); return; } clean = 0;
-    if (since && now() - since > 1100) { since = 0; if (++tries >= (told ? 3 : 1)) giveUp(); } else if (!since && touches >= 6 && now() - last > 1100) giveUp();
+    if (fingers && now() - moved > 2500) fingers = 0; // a lift that was never reported
+    still = !fingers && h === lastH ? still + 1 : 0; lastH = h; if (still < 2) return; // a finger is down, or the bars are still moving
+    if (folded() || (since && h > h0 + 12)) { best[wide()] = h; return done(); }
+    if (since && now() - since > 1100) { since = 0; const t = told(); if (t && innerHeight > t) { best[wide()] = h; return done(); } if (++tries >= (t ? 2 : 1)) giveUp(); } else if (!since && touches >= 6 && now() - last > 1100) giveUp();
   }
   setInterval(step, 120);
 })();
