@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script>/* Tablet scaling: the game is laid out for a phone (390 wide). On tablets (iPad, Android tablets in portrait) the page is laid out at a compact phone size (700 tall, like a small iPhone) and magnified, so the HUD, menus and buttons are large and keep their phone proportions. Phones are unchanged. The fit follows the game's own window (rotation, split screen, foldables, resizable windows): a wide window (a tablet in landscape) is laid out at its real size, like the website on a computer. */(function(){try{var m=document.querySelector('meta[name=viewport]'),base=m.content;window.__uiS=1;window.__vpC=base;
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://sling-shop.slingandslide.workers.dev https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src blob:; manifest-src 'self'; form-action https://sling-shop.slingandslide.workers.dev; base-uri 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script>/* Tablet scaling: the game is laid out for a phone (390 wide). On tablets (iPad, Android tablets in portrait) the page is laid out at a compact phone size (700 tall, like a small iPhone) and magnified, so the HUD, menus and buttons are large and keep their phone proportions. Phones are unchanged. The fit follows the game's own window (rotation, split screen, foldables, resizable windows): a wide window (a tablet in landscape) is laid out at its real size, like the website on a computer. */(function(){try{var m=document.querySelector('meta[name=viewport]'),base=m.content;window.__uiS=1;window.__vpC=base;
  var dims=function(){var sw=screen.width,sh=screen.height,big=Math.max(sw,sh)+2,ow=window.outerWidth,oh=window.outerHeight;
   if(ow>0&&oh>0&&ow<=big&&oh<=big)return[ow,oh];/* the app's own window */
   var land=window.matchMedia&&matchMedia('(orientation: landscape)').matches,a=Math.min(sw,sh),b=Math.max(sw,sh);return land?[b,a]:[a,b]};
@@ -432,7 +432,10 @@ html.nu #pw{visibility:hidden}
 <script>
 const $=id=>document.getElementById(id);
 let save={q:null,coins:0,gems:0,sl:0,gl:0,inc:0,ck:0,ld:0,best:0,xp:0,lvl:0,sp:0,sk:{},runs:0,tot:0,char:'chick',dev:'lid',own:{chick:1,lid:1},pity:0,npity:0};
-try{Object.assign(save,JSON.parse(localStorage.getItem('vs')||'{}'))}catch(e){}
+/* A saved game can also come from an online account or a damaged copy: texts lose every character that could act as HTML,
+   and the values the game counts with have to be numbers. */
+const cleanSave=x=>typeof x==='string'?x.replace(/[<>&"'`]/g,''):!x||typeof x!=='object'?x:Array.isArray(x)?x.map(cleanSave):Object.fromEntries(Object.entries(x).filter(([k])=>/^[\w.:-]+$/.test(k)&&k!=='__proto__').map(([k,v])=>[k,cleanSave(v)]));
+try{const o=cleanSave(JSON.parse(localStorage.getItem('vs')||'{}'));for(const k in save)if(k in o){if(typeof save[k]==='number'){const n=+o[k];o[k]=Number.isFinite(n)?n:0}else if(typeof o[k]!==typeof save[k]||!o[k])delete o[k]}Object.assign(save,o)}catch(e){}
 /* Balance: all earned coins at 50% (run earnings, catch-up minimum, quest rewards). Purchases are unchanged. */
 const COIN_RATE=.5;
 /* Quests created before the change: halve their unclaimed coin rewards once (x.h marks a quest as already at the new rate). */
@@ -2255,4 +2258,4 @@ lbInit();
  // preload so swaps never flash
  setTimeout(()=>{for(const v of new Set(Object.values(MAP))){const i=new Image();i.src='icons/'+v+'.webp'}},300)})();
 </script>
-<script src="look.js?v=d6b232d7"></script><script>bootGo()</script><script src="native.js?v=8d587e49"></script><script src="rankings.js?v=d775c9f4"></script><script src="web.js?v=58a22738"></script><script src="fullscreen.js?v=a12d1ef8"></script></body></html>
+<script src="look.js?v=d6b232d7"></script><script>bootGo()</script><script src="native.js?v=8d587e49"></script><script src="rankings.js?v=0fd9aa01"></script><script src="web.js?v=5eb178a6"></script><script src="fullscreen.js?v=a12d1ef8"></script></body></html>

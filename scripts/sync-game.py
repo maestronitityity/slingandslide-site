@@ -5,7 +5,7 @@
 
 Copies the game's files into play/ (keeping the website-only files web.js,
 fullscreen.js and manifest.webmanifest), then adds the website's page header and
-those two scripts to play/index.html, and a short code of each script's contents to its address
+those two scripts to play/index.html, the content policy (POLICY below), and a short code of each script's contents to its address
 (look.js?v=1a2b3c4d), so a browser never mixes an old file with a new page. Stops
 without changing anything if the game's index.html doesn't look as expected.
 """
@@ -21,14 +21,22 @@ HEAD_NEW = ('<title>Play Sling &amp; Slide Free Online: Slingshot Launch Game</t
             '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" '
             'content="Sling &amp; Slide"><meta name="theme-color" content="#8fc6f2">')
 LAST_SCRIPT = '<script src="rankings.js"></script>'
+# What the page may load and talk to: its own files, Google's sign-in and our server. Everything else is refused, so even a
+# text that slipped in as HTML couldn't bring in a script or send anything away. Website only; the apps don't get it.
+GSI, API = 'https://accounts.google.com/gsi/', 'https://sling-shop.slingandslide.workers.dev'
+POLICY = '; '.join((
+    "default-src 'none'", f"script-src 'self' 'unsafe-inline' {GSI}client", f"style-src 'self' 'unsafe-inline' {GSI}style",
+    "img-src 'self' data: blob:", "media-src 'self' data: blob:", "font-src 'self' data:", f"connect-src 'self' {API} {GSI}",
+    f'frame-src {GSI}', 'worker-src blob:', "manifest-src 'self'", f'form-action {API}', "base-uri 'none'", "object-src 'none'"))
+TOP = '<head><meta charset="utf-8">'
 
 src = Path(sys.argv[1] if len(sys.argv) > 1 else '../sling-and-slide/www').resolve()
 dst = Path(__file__).resolve().parent.parent / 'play'
 html = (src / 'index.html').read_text(encoding='utf-8')
-for need in (HEAD_OLD, LAST_SCRIPT):
+for need in (TOP, HEAD_OLD, LAST_SCRIPT):
     if html.count(need) != 1:
         sys.exit(f'stopped: expected exactly one {need!r} in {src / "index.html"}')
-html = html.replace(HEAD_OLD, HEAD_NEW).replace(LAST_SCRIPT, LAST_SCRIPT + '<script src="web.js"></script><script src="fullscreen.js"></script>')
+html = html.replace(TOP, f'{TOP}<meta http-equiv="Content-Security-Policy" content="{POLICY}">').replace(HEAD_OLD, HEAD_NEW).replace(LAST_SCRIPT, LAST_SCRIPT + '<script src="web.js"></script><script src="fullscreen.js"></script>')
 
 for p in dst.iterdir():
     if p.name in WEB_ONLY:

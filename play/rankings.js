@@ -56,6 +56,7 @@
     doc: () => ({
       set: async (o) => {
         const r = await api('POST', '/lb', { doc: o });
+        if (r.j.held) { const k = [o.b, o.s, o.h].join(); if (ls.get('ss_held') !== k) { ls.set('ss_held', k); toast('Wow! Results this big get a quick check before they show in the rankings.'); } }
         if (r.s === 200 && r.j.doc) { const x = { ...r.j.doc, id: r.j.id }; docs = docs.filter((y) => y.id !== x.id).concat(x); emit(); return; }
         throw Object.assign(new Error('rankings'), { code: r.j && r.j.error });
       },

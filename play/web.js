@@ -174,14 +174,25 @@
   const getRev = () => parseInt(ls.get('ss_rev') || '0', 10) || 0;
   const isDirty = () => ls.get('ss_dirty') === '1';
 
-  // Sign-in that came back from Google's redirect flow (home-screen app).
-  const hm = location.hash.match(/ss_tok=([0-9a-f]{64})/);
+  // Sign-in that came back from Google's redirect flow (home-screen app). It has to carry the random mark this browser
+  // made when it started (ss_n), so a link from somewhere else can't sign anyone in to a stranger's account.
   let fromRedirect = false;
-  if (hm) {
-    tok = hm[1]; ls.set('ss_tok', tok); fromRedirect = true;
+  if (/ss_(tok|signin)=/.test(location.hash)) {
+    const hm = location.hash.match(/ss_tok=([0-9a-f]{64})&ss_n=([0-9a-f]{32})$/), mine = mark();
+    ls.del('ss_mark');
+    if (hm && mine && hm[2] === mine) { tok = hm[1]; ls.set('ss_tok', tok); fromRedirect = true; }
+    else setTimeout(() => toast("Google sign-in didn't work. Please try again."), 800);
     try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
   }
-  if (/ss_signin=fail/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {} setTimeout(() => toast("Google sign-in didn't work. Please try again."), 800); }
+  // The mark of a sign-in started here within the last hour; with make, a new one if there is none.
+  function mark(make) {
+    const [m, t] = (ls.get('ss_mark') || '').split('.');
+    if (/^[0-9a-f]{32}$/.test(m) && Date.now() - t < 36e5) return m;
+    if (!make) return null;
+    const n = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, '0')).join('');
+    ls.set('ss_mark', n + '.' + Date.now());
+    return n;
+  }
 
   const api = async (m, path, body, opt = {}) => {
     const r = await fetch(API + path, {
@@ -349,6 +360,7 @@
     doc: () => ({
       set: async (o) => {
         const r = await api('POST', '/lb', { doc: o });
+        if (r.j.held) { const k = [o.b, o.s, o.h].join(); if (ls.get('ss_held') !== k) { ls.set('ss_held', k); toast('Wow! Results this big get a quick check before they show in the rankings.'); } }
         if (r.s === 200 && r.j.doc) { const x = { ...r.j.doc, id: r.j.id }; docs = docs.filter((y) => y.id !== x.id).concat(x); emit(); return; }
         throw Object.assign(new Error('rankings'), { code: r.j && r.j.error });
       },
@@ -438,7 +450,7 @@
       if (!gInit) {
         google.accounts.id.initialize({
           client_id: cfg.google, callback: (resp) => signIn(resp.credential), auto_select: false, itp_support: true,
-          ux_mode: standalone ? 'redirect' : 'popup', login_uri: API + '/auth/google/redirect',
+          ...(standalone ? { ux_mode: 'redirect', login_uri: API + '/auth/google/redirect', nonce: mark(true) } : { ux_mode: 'popup' }),
         });
         gInit = true;
       }
