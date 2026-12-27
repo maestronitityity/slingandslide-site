@@ -112,8 +112,12 @@ jobs:
           top=$(echo $found | awk '{print $1}')
           body=$(jq -nc --arg u "https://static.gc.apple.com/public-key/gc-prod-$top.cer" --arg ts "$(date +%s%3N)" \
             '{playerId:"T:_smoketest",bundleId:"com.slingandslide.game",publicKeyUrl:$u,timestamp:$ts,salt:"AAAAAA==",signature:"AAAA",name:"x"}')
-          res=$(curl -sS -X POST -H 'Content-Type: application/json' -d "$body" "$url/auth/gamecenter")
-          echo "Server answer: $res"
-          why=$(echo "$res" | jq -r '.why // empty')
+          # (a brand-new address needs a moment until Cloudflare knows it everywhere)
+          for i in 1 2 3 4 5 6; do
+            res=$(curl -sS -X POST -H 'Content-Type: application/json' -d "$body" "$url/auth/gamecenter" || true)
+            echo "Server answer: $res"
+            why=$(echo "$res" | jq -r '.why // empty' 2>/dev/null || true)
+            [ -n "$why" ] && break; sleep 10
+          done
           if [ "$why" = signature ]; then echo "::notice title=Game Center sign-in check::Apple keys$found read OK; the server reached Apple and checked the signature."
           else echo "::error title=Game Center sign-in check::The server refused before the signature check: $res"; exit 1; fi
