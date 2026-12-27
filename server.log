@@ -1,0 +1,27 @@
+1798350275.021 PAGE /ios-check/proto.html?warm
+1798350275.709 LOADED /ios-check/proto.html?warm Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1 touch 5 api false,false enabled ,
+1798350276.084 SIZE {"svh":714,"lvh":754,"dvh":714,"vh":754,"pc":714,"sat":0,"sab":0,"in":"402x714","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 714 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","act":"","err":""}
+1798350602.652 PAGE /play/?fast
+1798350603.444 LOADED /play/?fast Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1 touch 5 api false,false enabled ,
+1798350603.659 SIZE {"svh":660,"lvh":812,"dvh":660,"vh":812,"pc":660,"sat":0,"sab":0,"in":"402x660","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 660 0 1","fs":false,"sa":false,"jb":"off","rb":"off","ui":1,"str":0,"cov":"","pz":false,"edge":"","pic":"","act":"","err":""}
+1798350608.948 SIZE {"svh":660,"lvh":812,"dvh":660,"vh":812,"pc":660,"sat":0,"sab":0,"in":"402x660","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 660 0 1","fs":false,"sa":false,"st":"menu","jb":"off","rb":"off","ui":1,"gp":0,"jl":0,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 660","act":"","err":""}
+1798350616.114 SIZE {"svh":660,"lvh":874,"dvh":660,"vh":874,"pc":660,"sat":0,"sab":0,"in":"402x660","out":"402x874","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 660 0 1","fs":false,"sa":false,"st":"menu","jb":"off","rb":"off","ui":1,"gp":0,"jl":0,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 660","act":"","err":""}
+1798350635.384 SIZE {"svh":292,"lvh":402,"dvh":292,"vh":402,"pc":292,"sat":0,"sab":20,"in":"874x292","out":"874x402","scr":"402x874 avail 874 top 0","sy":0,"vv":"874 292 0 1","fs":false,"sa":false,"st":"menu","jb":"off","rb":"off","ui":1,"gp":0,"jl":0,"str":0,"hold":false,"cov":"","pz":false,"edge":"","pic":"0 660","act":"","err":""}
+1798350638.006 SIZE {"svh":292,"lvh":402,"dvh":292,"vh":402,"pc":292,"sat":0,"sab":20,"in":"874x292","out":"874x402","scr":"402x874 avail 874 top 0","sy":3000,"vv":"874 292 0 1","fs":false,"sa":false,"st":"menu","jb":"off","rb":"off","ui":1,"gp":0,"jl":0,"str":0,"hold":false,"cov":"","pz":false,"edge":"110/0","pic":"-110 402","act":"","err":""}
+1798350639.194 SIZE {"svh":435.8,"lvh":600,"dvh":292,"vh":600,"pc":292,"sat":0,"sab":20,"in":"874x292","out":"874x402","scr":"402x874 avail 874 top 0","sy":3000,"vv":"874 292 0 1","fs":false,"sa":false,"st":"menu","jb":"off","rb":"off","ui":0.67,"gp":0,"jl":0,"str":0,"hold":false,"cov":"","pz":false,"edge":"110/0","pic":"-110 402","act":"","err":""}
+1798350640.211 SIZE {"svh":435.8,"lvh":600,"dvh":436,"vh":600,"pc":436,"sat":0,"sab":20,"in":"1304x436","out":"874x402","scr":"402x874 avail 874 top 0","sy":3000,"vv":"1304 436 0 0.7","fs":false,"sa":false,"st":"menu","jb":"off","rb":"off","ui":0.67,"gp":0,"jl":0,"str":0,"hold":false,"cov":"","pz":false,"edge":"164/0","pic":"-164 600","act":"","err":""}
+1798350642.351 TOUCH pointerdown 652,76
+1798350644.538 TT touchstart 652,76 left 1 moves 0 on DIV action auto scroll 3000 t 43196 late 532
+1798350645.125 TOUCH pointerup 652,76
+1798350645.211 TT touchend 652,76 left 0 moves 0 on DIV action auto scroll 3000 t 43263 late 881
+1798350656.395 TOUCH pointerdown 652,76
+1798350657.209 TT touchstart 652,76 left 1 moves 0 on DIV action auto scroll 3000 t 57439 late 67
+1798350657.541 TOUCH pointerup 652,76
+1798350658.193 TT touchend 652,76 left 0 moves 0 on DIV action auto scroll 3000 t 57506 late 28
+1798350659.443 SIZE {"svh":435.8,"lvh":600,"dvh":436,"vh":600,"pc":436,"sat":0,"sab":20,"in":"1304x436","out":"874x402","scr":"402x874 avail 874 top 0","sy":3000,"vv":"1304 436 0 0.7","fs":false,"sa":false,"st":"idle","jb":"off","rb":"off","ui":0.67,"gp":0,"jl":0,"str":0,"hold":false,"cov":"","pz":false,"edge":"164/0","pic":"-164 600","act":"","err":""}
+1798350663.291 SIZE {"svh":435.8,"lvh":600,"dvh":436,"vh":600,"pc":436,"sat":0,"sab":20,"in":"1304x436","out":"874x402","scr":"402x874 avail 874 top 0","sy":3000,"vv":"1304 436 0 0.7","fs":false,"sa":false,"st":"idle","jb":"off","rb":"off","ui":0.67,"gp":0,"jl":0,"str":0,"hold":false,"cov":"Swipe up to play Your browser's bars fol","pz":false,"edge":"","pic":"0 436","act":"","err":""}
+1798350666.057 TOUCH pointerdown 652,106
+1798350666.809 TT touchstart 652,106 left 1 moves 0 on rect action auto scroll 3000 t 66705 late 37
+1798350667.138 TOUCH pointercancel 0,0
+1798350667.606 SIZE {"svh":435.8,"lvh":600,"dvh":436,"vh":600,"pc":436,"sat":0,"sab":20,"in":"1304x436","out":"874x402","scr":"402x874 avail 874 top 0","sy":2800,"vv":"1304 436 0 0.7","fs":false,"sa":false,"st":"idle","jb":"off","rb":"off","ui":0.67,"gp":0,"jl":0,"str":0,"hold":false,"cov":"Swipe up to play Your browser's bars fol","pz":false,"edge":"","pic":"0 436","act":"","err":""}
+1798350668.278 TT touchend 652,346 left 0 moves 31 on rect action auto scroll 2781 t 67822 late 39
