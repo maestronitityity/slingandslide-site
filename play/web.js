@@ -501,7 +501,7 @@
 
 // Keyboard controls (computers). Touch and mouse keep working as before.
 //   Slingshot:  hold Space (or W / ↑) to pull back, release to launch; A/D or ←/→ aim
-//   Run:        A/D or ←/→ steer · W/↑ dive · Space jump · R rocket · Esc/P pause
+//   Run:        A/D or ←/→ steer · W/↑ dive · Space jump · R rocket · P pause (Esc too, it also leaves full screen)
 //   Menus:      Space/Enter play · 1-4 pick a power-up · Space/Enter close a tip
 (() => {
   'use strict';
@@ -594,7 +594,7 @@
     if (n >= 3) return;
     try { localStorage.setItem('ss_keys', String(n + 1)); } catch (_) {}
     const g = d.createElement('div'); g.id = 'sskeys';
-    g.innerHTML = '<b>⌨️ Keyboard</b><span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> steer</span><span><kbd>W</kbd> / <kbd>↑</kbd> dive</span><span><kbd>Space</kbd> jump</span><span><kbd>R</kbd> rocket</span><span><kbd>Esc</kbd> pause</span>';
+    g.innerHTML = '<b>⌨️ Keyboard</b><span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> steer</span><span><kbd>W</kbd> / <kbd>↑</kbd> dive</span><span><kbd>Space</kbd> jump</span><span><kbd>R</kbd> rocket</span><span><kbd>P</kbd> pause</span>';
     g.style.cssText = 'position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 56px);transform:translateX(-50%);z-index:60;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;max-width:calc(100% - 24px);box-sizing:border-box;padding:9px 14px;border-radius:14px;background:rgba(19,40,61,.9);color:#fff;font:700 12px/1.6 system-ui,-apple-system,sans-serif;pointer-events:none;transition:opacity .6s';
     const css = d.createElement('style');
     css.textContent = '#sskeys b{color:#ffd23d;margin-right:2px}#sskeys kbd{display:inline-block;min-width:16px;padding:0 5px;margin:0 1px;border-radius:5px;background:#fff;color:#13283d;font:800 11px/18px system-ui,sans-serif;text-align:center;box-shadow:0 2px 0 #8aa0b8}#hint b{color:#ffd23d}';
@@ -604,46 +604,4 @@
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     try { const h = $('hint'); if (h) h.innerHTML = 'Pull back &amp; release (or hold <b>Space</b>) · steer with the mouse, <b>A</b>/<b>D</b> or <b>←</b>/<b>→</b>'; } catch (_) {}
   }
-})();
-
-// Full screen, app style. Browsers only allow full screen from a tap, so the
-// first tap on a phone or tablet (and every tap after leaving full screen)
-// switches it on. iPhones can't do this in Safari, so there they get a one-time
-// tip to add the game to the Home Screen, which opens it full screen like an app.
-(() => {
-  'use strict';
-  const d = document, el = d.documentElement;
-  const standalone = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone === true;
-  const touch = matchMedia('(pointer: coarse)').matches;
-  if (standalone || !touch) return;
-  const req = el.requestFullscreen || el.webkitRequestFullscreen;
-  const isFs = () => !!(d.fullscreenElement || d.webkitFullscreenElement);
-  if (req) {
-    const go = () => {
-      if (isFs()) return;
-      try {
-        const p = req.call(el, { navigationUI: 'hide' });
-        if (p && p.then) p.then(() => { try { screen.orientation.lock('portrait').catch(() => {}); } catch (_) {} }).catch(() => {});
-      } catch (_) {}
-    };
-    d.addEventListener('pointerup', go, true);
-    d.addEventListener('touchend', go, true);
-    return;
-  }
-  // No full screen support (iPhone): show the Home Screen tip once.
-  let seen = false;
-  try { seen = localStorage.getItem('ss_a2hs') === '1'; } catch (_) {}
-  if (seen) return;
-  const tip = d.createElement('div');
-  tip.id = 'a2hs'; tip.setAttribute('role', 'status');
-  tip.innerHTML = '<b>Play full screen</b><span>Tap <svg viewBox="0 0 24 24" width="16" height="16" aria-label="Share"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg> then <b>Add to Home Screen</b></span><button aria-label="Close">✕</button>';
-  tip.style.cssText = 'position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 54px);transform:translateX(-50%);z-index:9999;width:min(340px,calc(100% - 32px));box-sizing:border-box;padding:10px 40px 10px 14px;border-radius:14px;background:rgba(19,40,61,.94);color:#fff;font:700 13px/1.35 system-ui,-apple-system,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);border:2px solid #ffd23d';
-  tip.querySelector('b').style.cssText = 'display:block;color:#ffd23d;font-size:14px';
-  tip.querySelector('svg').style.cssText = 'vertical-align:-3px;margin:0 2px';
-  const x = tip.querySelector('button');
-  x.style.cssText = 'position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;background:none;color:#fff;font-size:16px;font-family:inherit';
-  const close = (ev) => { if (ev) { ev.stopPropagation(); ev.preventDefault(); } tip.remove(); try { localStorage.setItem('ss_a2hs', '1'); } catch (_) {} };
-  x.addEventListener('pointerdown', close);
-  const show = () => { d.body.appendChild(tip); setTimeout(() => { if (tip.isConnected) close(); }, 12000); };
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', show); else setTimeout(show, 600);
 })();

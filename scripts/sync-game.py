@@ -3,16 +3,16 @@
 
     python3 scripts/sync-game.py ../sling-and-slide/www
 
-Copies the game's files into play/ (keeping the website-only files web.js and
-manifest.webmanifest), then adds the website's page header and the web.js script
-to play/index.html, and a short code of each script's contents to its address
+Copies the game's files into play/ (keeping the website-only files web.js,
+fullscreen.js and manifest.webmanifest), then adds the website's page header and
+those two scripts to play/index.html, and a short code of each script's contents to its address
 (look.js?v=1a2b3c4d), so a browser never mixes an old file with a new page. Stops
 without changing anything if the game's index.html doesn't look as expected.
 """
 import hashlib, re, shutil, sys
 from pathlib import Path
 
-WEB_ONLY = {'web.js', 'manifest.webmanifest'}
+WEB_ONLY = {'web.js', 'fullscreen.js', 'manifest.webmanifest'}
 HEAD_OLD = '<title>Sling &amp; Slide</title>'
 HEAD_NEW = ('<title>Play Sling &amp; Slide Free Online: Slingshot Launch Game</title><meta name="description" content="Play Sling &amp; Slide free in your browser, no download: '
             'launch your chick from a giant slingshot, slide downhill, fly through the clouds and into space."><link rel="canonical" href="https://slingandslide.com/play/"><link rel="icon" href="../assets/favicon.png">'
@@ -28,7 +28,7 @@ html = (src / 'index.html').read_text(encoding='utf-8')
 for need in (HEAD_OLD, LAST_SCRIPT):
     if html.count(need) != 1:
         sys.exit(f'stopped: expected exactly one {need!r} in {src / "index.html"}')
-html = html.replace(HEAD_OLD, HEAD_NEW).replace(LAST_SCRIPT, LAST_SCRIPT + '<script src="web.js"></script>')
+html = html.replace(HEAD_OLD, HEAD_NEW).replace(LAST_SCRIPT, LAST_SCRIPT + '<script src="web.js"></script><script src="fullscreen.js"></script>')
 
 for p in dst.iterdir():
     if p.name in WEB_ONLY:

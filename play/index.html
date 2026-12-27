@@ -10,7 +10,7 @@
    zoomed, puts it straight back by re-applying the viewport. */
 (function(){var stop=function(e){if(e.cancelable)e.preventDefault()};['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,stop,{passive:false})});
  document.addEventListener('touchmove',function(e){if(typeof e.scale==='number'&&e.scale!==1&&e.cancelable)e.preventDefault()},{passive:false});
- var vv=window.visualViewport;if(!vv)return;var base=null,busy=0;window.__vpFix=function(){var m=document.querySelector('meta[name=viewport]');if(!m||busy)return;busy=1;var c=window.__vpC||m.content;m.content=c+',shrink-to-fit=no';setTimeout(function(){m.content=c;busy=0;try{window.scrollTo(0,0)}catch(e){}},60)};
+ var vv=window.visualViewport;if(!vv)return;var base=null,busy=0;window.__vpFix=function(){var m=document.querySelector('meta[name=viewport]');if(!m||busy)return;busy=1;var c=window.__vpC||m.content;m.content=c+',shrink-to-fit=no';setTimeout(function(){m.content=c;busy=0;try{window.scrollTo(0,window.__vpY||0)}catch(e){}},60)};
  var chk=function(){if(base==null)return;var ae=document.activeElement,typing=ae&&(ae.tagName==='TEXTAREA'||(ae.tagName==='INPUT'&&ae.type!=='range'));if(Math.abs(vv.scale-base)>.02||(!typing&&(Math.abs(vv.offsetLeft)>1||Math.abs(vv.offsetTop)>1)))window.__vpFix()};vv.addEventListener('resize',chk);vv.addEventListener('scroll',chk);
  window.__vpRebase=function(){base=vv.scale};setTimeout(window.__vpRebase,700)})();</script><title>Play Sling &amp; Slide Free Online: Slingshot Launch Game</title><meta name="description" content="Play Sling &amp; Slide free in your browser, no download: launch your chick from a giant slingshot, slide downhill, fly through the clouds and into space."><link rel="canonical" href="https://slingandslide.com/play/"><link rel="icon" href="../assets/favicon.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sling &amp; Slide"><meta name="theme-color" content="#2f8fe8"><meta name="format-detection" content="telephone=no"><style>:root{color-scheme:light}body{font-size:14px;line-height:normal;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>
@@ -1404,6 +1404,12 @@ addEventListener('pointerdown',e=>{if(st==='menu'&&FREECAM.includes(tab)&&e.clie
 /* One finger (stPt) steers or pulls the slingshot; other fingers (Jump, Rocket, a stray thumb) never move or end it. dvOff: Dive
    (hold in the air) is off after you jump, rocket or get thrown while holding, so steering through a jump doesn't dive. */
 let stPt=null,dvOff=0;
+/* Jump and Rocket: [from the side, from the bottom, radius]. The browser version makes them smaller and lower where the browser's bars take height away. */
+const BTN={j:[61,145,49],r:[154,145,35]};
+/* A finger that goes down on Jump or Rocket and then slides sideways steers too, unless another finger already does. */
+let btPt=null,btX=0;const btDown=e=>{if(stPt===null){btPt=e.pointerId;btX=e.clientX}};
+addEventListener('pointermove',e=>{if(btPt!==e.pointerId)return;if(stPt!==null||st!=='run'){btPt=null;return}const x=e.clientX-btX;if(Math.abs(x)<14)return;stPt=btPt;btPt=null;hold=true;dvOff=1;steer=0;sx=btX+Math.sign(x)*14;sy=e.clientY},true);
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>{if(btPt===e.pointerId)btPt=null},true));
 cv.addEventListener('pointerdown',e=>{if(stPt!==null&&e.pointerId!==stPt&&!e.isPrimary&&(hold||dragging))return;stPt=e.pointerId;dvOff=0;steer=0;sx=e.clientX;sy=e.clientY;if(st==='idle'){dragging=true;pull=0;aim=0;$('pbar').style.display='block'}else if(st==='run')hold=true});
 addEventListener('pointermove',e=>{if(mDrag){mAz=mAz0+(e.clientX-mx0)*.012;mEl=Math.max(-.5,Math.min(1.1,mEl0+(e.clientY-my0)*.008))}if(stPt!==null&&e.pointerId!==stPt)return;if(dragging){pull=Math.min(Math.max(e.clientY-sy,0)/230,1);aim=Math.max(-1,Math.min(1,-(e.clientX-sx)/150));px=-aim*2.5;const mx=pull>=.98;$('pbar').firstChild.style.height=pull*100+'%';$('pbar').classList.toggle('max',mx);$('pbl').style.display=mx?'block':'none'}else if(hold)steer=Math.max(-1,Math.min(1,(e.clientX-sx)/80))});
 const ptUp=e=>{mDrag=0;if(stPt!==null&&e.pointerId!==stPt)return;stPt=null;hold=false;steer=0;if(dragging){dragging=false;$('pbar').style.display=$('pbl').style.display='none';if(pull>.12&&e.type!=='pointercancel')launch();else{pull=0;px=0;aim=0}}};addEventListener('pointerup',ptUp);addEventListener('pointercancel',ptUp);
@@ -1412,7 +1418,7 @@ function mkWings(){const g=new THREE.Group(),L=[];[-1,1].forEach(sd=>{const w=ne
 function wingStep(dt){if(!wingG)return;if(wingT>0)wingT-=dt;const on=wingT>0&&st==='run';wingG.visible=on;if(!on)return;const u=1-wingT,k=.3+1.2*Math.max(0,Math.min(1,u/.07,wingT/.16));wingG.scale.setScalar(k);
  /* two flaps: hard down, folded back up, then they glide; each wing keeps to its own side */const t=Math.max(0,u-.045)/.28,p=t%1,A=t<1?1:t<2?.8:0,e=A*(p<.42?Math.cos(p/.42*Math.PI):-Math.cos((p-.42)/.58*Math.PI)),fo=A&&p>.42?Math.sin((p-.42)/.58*Math.PI):0;wingG.userData.L.forEach(w=>{const s=w.userData.s;w.position.x=s*Math.max(.14,.22/k);w.rotation.z=s*(.10+.62*e);w.rotation.y=-s*.45*fo})}
 function jbUpdate(){const b=$('jb');if(!b)return;if(cvHud)return shw(b,inRun());const show=(st==='run'||st==='pick'||st==='count'),lk=jmpN()<1;b.style.display=show?'flex':'none';if(show){{const bi=b.firstChild.nextSibling.nextSibling,tv=String(lk?'🔒':jl);if(bi.dataset.v!==tv){bi.dataset.v=tv;bi.textContent=tv}}b.classList.toggle('off',lk||jl<=0||st==='pick')}}
-$('jb').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(jmpN()<1&&st==='run'){scorePop('🔒 Unlock Jump in Skills','#cfd8e6');return}doJump()});
+$('jb').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();btDown(e);if(jmpN()<1&&st==='run'){scorePop('🔒 Unlock Jump in Skills','#cfd8e6');return}doJump()});
 // ---- Rocket Pack ability: straps rockets on, lifts you and blasts forward; recharges after use ----
 let rkT=0,rkUsed=0,rkG=null,rkV=100,rkP=[],rkC=1,rkMax=3.2,rkLast=0;
 const rkLv=()=>sk('d1');
@@ -1439,7 +1445,7 @@ function shbStep(dt){const on=shield>0&&(st==='run'||st==='pick'||st==='count');
 function rkFx(dt){if(rkG&&rkT>0){rkG.userData.fl.forEach(f=>{f.scale.set(1,.8+.5*Math.random(),1)});
   if(st==='run')for(let q=0;q<2;q++){const sd=q?1:-1,w=new THREE.Vector3(sd*.52,.5,1.2);rider.localToWorld(w);for(let k=0;k<2;k++){const fire=k===0,sp=new THREE.Sprite(new THREE.SpriteMaterial({map:jTex,color:fire?0xffa030:0xcfd6dc,transparent:true,blending:fire?THREE.AdditiveBlending:THREE.NormalBlending,depthWrite:false,opacity:fire?.9:.4}));sp.position.copy(w);sp.scale.setScalar(fire?.9:1.1);S.add(sp);rkP.push({sp,l:fire?.35:.8,L:fire?.35:.8,fire,vx:(Math.random()-.5)*1.2,vy:(Math.random()-.5)*1.2+(fire?0:.8),vz:(Math.random()-.5)*1.2})}}}
  for(let i=rkP.length-1;i>=0;i--){const p=rkP[i];p.l-=dt;if(p.l<=0){S.remove(p.sp);p.sp.material.dispose();rkP.splice(i,1);continue}const u=p.l/p.L;p.sp.position.x+=p.vx*dt;p.sp.position.y+=p.vy*dt;p.sp.position.z+=p.vz*dt;p.sp.scale.setScalar((p.fire?.9:1.1)*(p.fire?u:2-u));p.sp.material.opacity=(p.fire?.9:.4)*u}}
-$('rb').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(hold)dvOff=1;doRocket()});
+$('rb').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();btDown(e);if(hold)dvOff=1;doRocket()});
 $('pzb').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();gamePause()});
 /* Jump: upward boost from the ground (g) and in the air (a). For wt seconds after a jump (or until you land) you weigh
    heavy x more, so jumps peak lower and don't float; slingshot flights are unaffected. (Was 15.5 / 13, no extra weight.) */
@@ -2247,4 +2253,4 @@ lbInit();
  // preload so swaps never flash
  setTimeout(()=>{for(const v of new Set(Object.values(MAP))){const i=new Image();i.src='icons/'+v+'.webp'}},300)})();
 </script>
-<script src="look.js?v=cd8b65c9"></script><script>bootGo()</script><script src="native.js?v=8d587e49"></script><script src="rankings.js?v=d775c9f4"></script><script src="web.js?v=e0fb3eda"></script></body></html>
+<script src="look.js?v=86e77324"></script><script>bootGo()</script><script src="native.js?v=8d587e49"></script><script src="rankings.js?v=d775c9f4"></script><script src="web.js?v=58a22738"></script><script src="fullscreen.js?v=70947a6b"></script></body></html>
