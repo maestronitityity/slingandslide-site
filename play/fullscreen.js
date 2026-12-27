@@ -117,13 +117,14 @@ html.fse.nu.fsm,html.fse.nu.fsm body{background:var(--card)}html.fse.nu #menu .t
   }
 
   // The picture behind the bars and the clock (Safari from iOS 26). It has to lie in the page: next to anything fixed to the
-  // window Safari paints a plain colour there. E: how much is drawn above and below the window, once the page has come to rest
+  // window Safari paints a plain colour there, and goes on painting it for as long as that thing exists. So the picture is only
+  // ever fixed under the cover, which is what Safari then looks at, and which goes away. E: how much is drawn above and below the window
   let E = null, slid = -1e9; const reach = +(/Version\/(\d+)/.exec(ua) || [])[1] >= 26 && /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPT\//.test(ua);
   const foot = d.createElement('i'); foot.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding-bottom:env(safe-area-inset-bottom,0px)'; el.appendChild(foot);
-  const lay = () => { pic.style.position = E ? 'absolute' : ''; pic.style.top = E ? scrollY - E.t + 'px' : ''; };
+  const lay = () => { pic.style.position = open ? '' : 'absolute'; pic.style.top = open ? '' : scrollY - (E ? E.t : 0) + 'px'; };
   function measure() { // above the window: the clock (72 at most), and the address bar if it is up there (130). Below it: the bar, or nothing where the window ends with the screen
     const m = Math.round(tall() - innerHeight), low = foot.offsetHeight > 0, up = low || large.offsetHeight > tall() - 70; E = null;
-    if (reach && !open && now() - slid > 200 && m > 7 && m < 300) E = { t: Math.min(m, up ? 130 : 72), b: low ? 0 : Math.min(Math.max(0, m - 20), 112), fix, y: (v) => (E.b - E.t + v * innerHeight) / (innerHeight + E.t + E.b) };
+    if (!open && m > 7 && m < 300) E = { t: Math.min(m, up ? 130 : 72), b: low ? 0 : Math.min(Math.max(0, m - 20), 112), fix, y: (v) => (E.b - E.t + v * innerHeight) / (innerHeight + E.t + E.b) };
     window.__edge = E; lay();
   }
   const redraw = () => dispatchEvent(new Event('resize')); // the game lays itself out again
@@ -131,17 +132,18 @@ html.fse.nu.fsm,html.fse.nu.fsm body{background:var(--card)}html.fse.nu #menu .t
     if (!E) return; const h = innerHeight, H = h + E.t + E.b, k = h / H, o = (E.b - E.t) / H, m = c.projectionMatrix.elements;
     for (let i = 0; i < 16; i += 4) m[i + 1] = m[i + 1] * k + m[i + 3] * o; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
   }
+  addEventListener('scroll', () => { slid = now(); }, { passive: true });
   if (reach) {
     const size = R.setSize, view = cam.updateProjectionMatrix, V = THREE.Vector3.prototype, at = V.project;
     R.setSize = (a, h, c) => size.call(R, a, E && h === innerHeight ? h + E.t + E.b : h, c);
     cam.updateProjectionMatrix = function () { view.call(this); fix(this); };
     V.project = function (c) { at.call(this, c); if (E && c === cam) this.y = (this.y * (innerHeight + E.t + E.b) + E.t - E.b) / innerHeight; return this; }; // the game asks for places in the window
-    addEventListener('resize', measure, true); addEventListener('scroll', () => { slid = now(); if (E) lay(); }, { passive: true });
+    addEventListener('resize', measure, true); addEventListener('scroll', lay, { passive: true });
     el.classList.add('fse'); scrolls(); redraw();
   }
 
-  function start() { open = true; tries = touches = since = still = 0; h0 = px(); scrolls(); el.classList.add('fsw'); cover('swipe'); if (E) redraw(); }
-  function closeIt() { open = false; el.classList.remove('fsw'); uncover(); scrollTo(0, scrollY); if (reach) redraw(); } // the page stays scrolled, and now holds still
+  function start() { open = true; tries = touches = since = still = 0; h0 = px(); scrolls(); el.classList.add('fsw'); cover('swipe'); if (reach) redraw(); }
+  function closeIt() { open = false; el.classList.remove('fsw'); if (reach) redraw(); uncover(); scrollTo(0, scrollY); } // the page stays scrolled, and now holds still
   function done() { closeIt(); if (mine) { mine = false; try { gameResume(); } catch (_) {} } }
   const giveUp = () => { off = true; done(); };
   const T = (e) => { moved = now(); fingers = e.touches.length; if (!open) return;
@@ -152,12 +154,12 @@ html.fse.nu.fsm,html.fse.nu.fsm body{background:var(--card)}html.fse.nu #menu .t
   function step() {
     const s = state(), menu = s === 'menu' ? 1 : 0; if (reach && menu !== tint) { tint = menu; el.classList.toggle('fsm', !!menu); } // (the page's own colour is what Safari paints below the menu)
     const need = (s === 'idle' || s === 'run' || s === 'count') && !(s === 'run' && held() && !mine), h = px();
-    if (!open) { if (reach && !fingers) { if (scrollY < 1500) scrolls(); if (!E && now() - slid > 200 && tall() - innerHeight > 7) { measure(); if (E) redraw(); } } out = !off && need && !folded() ? out + 1 : 0; if (out < (s === 'idle' ? 2 : 3)) return; out = 0; start(); }
+    if (!open) { if (reach && !fingers && scrollY < 1500) scrolls(); out = !off && need && !folded() ? out + 1 : 0; if (out < (s === 'idle' ? 2 : 3)) return; out = 0; start(); }
     if (s === 'run' && !held()) { try { gamePause(); mine = held(); } catch (_) {} }
     if (!need && !(mine && s === 'run')) { mine = false; return closeIt(); } // the run is over
     if (fingers && now() - moved > 2500) fingers = 0; // a lift that was never reported
     still = !fingers && h === lastH ? still + 1 : 0; lastH = h; if (still < 2) return; // a finger is down, or the bars are still moving
-    if (folded() || (since && h > h0 + 12)) { best[wide()] = h; return done(); }
+    if (folded() || (since && h > h0 + 12)) { if (now() - slid < 130 && now() - last < 900) return scrollTo(0, scrollY); /* let the page come to rest first */ best[wide()] = h; return done(); }
     if (since && now() - since > 1100) { since = 0; const t = told(); if (t && innerHeight > t) { best[wide()] = h; return done(); } if (++tries >= (t ? 2 : 1)) giveUp(); } else if (!since && touches >= 6 && now() - last > 1100) giveUp();
   }
   setInterval(step, 120);
