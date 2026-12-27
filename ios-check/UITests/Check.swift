@@ -112,7 +112,7 @@ import XCTest
   }
   /// the published page, as a new player meets it: nothing is reported from there, so only pictures
   func testLive() {
-    layout("Top"); XCUIDevice.shared.system.open(URL(string: "https://slingandslide.com/play/")!); _ = safari.wait(for: .runningForeground, timeout: 60); let f = safari.frame; W = f.width; H = f.height
+    XCUIDevice.shared.system.open(URL(string: "https://slingandslide.com/play/")!); _ = safari.wait(for: .runningForeground, timeout: 60); let f = safari.frame; W = f.width; H = f.height
     rest(20); shot("live-20s"); rest(20); shot("live-40s"); tap(W / 2, H * 0.45); rest(12); shot("live-tapped"); drag(W / 2, H * 0.62, W / 2, H * 0.28); rest(10); shot("live-swiped")
     drag(W / 2, H * 0.5, W / 2, H * 0.78, .slow, hold: 1); rest(3); shot("live-run"); rest(4); shot("live-run2"); drag(80, H * 0.83, 300, H * 0.83, .slow, hold: 2); shot("live-steer"); rest(15); shot("live-later")
   }
