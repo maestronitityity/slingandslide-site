@@ -148,9 +148,9 @@ html.fse.nu.fsm,html.fse.nu.fsm body{background:var(--card)}html.fse.nu #menu .t
     if (e.type === 'touchstart' && fingers === 1) { y0 = e.touches[0].clientY; s0 = scrollY; }
     if (e.type !== 'touchstart' && !fingers) { last = moved; touches++; const c = e.changedTouches[0]; if ((c && y0 - c.clientY > 50) || scrollY - s0 > 60) since = last; } };
   for (const t of ['touchstart', 'touchend', 'touchcancel']) addEventListener(t, T, { capture: true, passive: true }); addEventListener('touchmove', () => { moved = now(); }, { capture: true, passive: true });
-  const sky = d.querySelector('meta[name=theme-color]'); let tint = -1;
+  let tint = -1;
   function step() {
-    const s = state(), menu = s === 'menu' ? 1 : 0; if (reach && menu !== tint) { tint = menu; el.classList.toggle('fsm', !!menu); if (sky) sky.content = menu ? '#9ccaf0' : '#5f9fe6'; }
+    const s = state(), menu = s === 'menu' ? 1 : 0; if (reach && menu !== tint) { tint = menu; el.classList.toggle('fsm', !!menu); } // (the page's own colour is what Safari paints below the menu)
     const need = (s === 'idle' || s === 'run' || s === 'count') && !(s === 'run' && held() && !mine), h = px();
     if (!open) { if (reach && !fingers) { if (scrollY < 1500) scrolls(); if (!E && now() - slid > 200 && tall() - innerHeight > 7) { measure(); if (E) redraw(); } } out = !off && need && !folded() ? out + 1 : 0; if (out < (s === 'idle' ? 2 : 3)) return; out = 0; start(); }
     if (s === 'run' && !held()) { try { gamePause(); mine = held(); } catch (_) {} }
