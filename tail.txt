@@ -1,0 +1,26 @@
+esafari'
+    t =   196.16s     Check for interrupting elements affecting "Safari" Application
+    t =   196.35s     Synthesize event
+    t =   196.36s         Find the Application 'com.apple.mobilesafari'
+    t =   196.40s         Find the Application 'com.apple.mobilesafari'
+    t =   196.44s         Find the Application 'com.apple.mobilesafari'
+    t =   196.78s     Wait for com.apple.mobilesafari to idle
+STEP 1798337773.352 == tab tap 18 from the bottom: folded false
+    t =   199.29s Tear Down
+Test Case '-[UITests.Check testBottom]' passed (211.446 seconds).
+Test Suite 'Check' passed at 2026-12-27 02:16:25.838.
+	 Executed 1 test, with 0 failures (0 unexpected) in 211.446 (211.454) seconds
+Test Suite 'UITests.xctest' passed at 2026-12-27 02:16:25.849.
+	 Executed 1 test, with 0 failures (0 unexpected) in 211.446 (211.464) seconds
+Test Suite 'Selected tests' passed at 2026-12-27 02:16:25.850.
+	 Executed 1 test, with 0 failures (0 unexpected) in 211.446 (211.466) seconds
+2026-12-27 02:16:31.252 xcodebuild[3005:13974] [MT] IDETestOperationsObserverDebug: 265.699 elapsed -- Testing started completed.
+2026-12-27 02:16:31.253 xcodebuild[3005:13974] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 02:16:31.253 xcodebuild[3005:13974] [MT] IDETestOperationsObserverDebug: 265.699 sec, +265.699 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-Check-2026.12.27_02-10-47-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

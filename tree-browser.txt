@@ -1,0 +1,142 @@
+Attributes: Application, 0x113428780, pid: 7982, label: 'Safari'
+Element subtree:
+ →Application, 0x113428780, pid: 7982, label: 'Safari'
+    Window (Main), 0x11342b200, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11342b340, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11342b480, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11342b5c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11342b700, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11342b840, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x11342b980, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x11342bac0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11342bc00, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x11342bd40, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x11342be80, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=96F1618D-9983-4E38-9F01-E19AAFD861A2&UsingLoweredBar=true&IsSecure=false&IsTabBarAvailable=false'
+                        Other, 0x113528000, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x113528140, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x113528280, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x1135283c0, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x113528500, {{0.0, 0.0}, {402.0, 49.0}}
+                            Other, 0x113528640, {{0.0, 0.0}, {402.0, 62.0}}
+                            ScrollView, 0x113528780, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1135288c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=361DCA72-A8C8-4D6A-96A0-9BE742A0486A&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=8055'
+                                WebView, 0x113528a00, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'WebView'
+                                  WebView, 0x113528b40, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x113528c80, {{0.0, 0.0}, {402.0, 62.0}}
+                                    Other, 0x113528dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    WebView, 0x113528f00, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x113529040, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x113529180, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x1135292c0, {{0.0, 62.0}, {402.0, 874.0}}
+                                            Other, 0x113529400, {{0.0, 62.0}, {402.0, 30000.0}}, label: 'Check', Focused
+                                              StaticText, 0x113529540, {{4.0, 63.0}, {9.0, 17.0}}, label: '0', value: 0, Focused
+                                              StaticText, 0x113529680, {{4.0, 113.0}, {17.0, 17.0}}, label: '50', value: 50, Focused
+                                              StaticText, 0x1135297c0, {{4.0, 163.0}, {24.0, 17.0}}, label: '100', value: 100, Focused
+                                              StaticText, 0x113529900, {{4.0, 213.0}, {24.0, 17.0}}, label: '150', value: 150, Focused
+                                              StaticText, 0x113529a40, {{4.0, 263.0}, {26.0, 17.0}}, label: '200', value: 200, Focused
+                                              StaticText, 0x113529b80, {{4.0, 313.0}, {26.0, 17.0}}, label: '250', value: 250, Focused
+                                              StaticText, 0x113529cc0, {{4.0, 363.0}, {26.0, 17.0}}, label: '300', value: 300, Focused
+                                              StaticText, 0x113529e00, {{4.0, 413.0}, {26.0, 17.0}}, label: '350', value: 350, Focused
+                                              StaticText, 0x113529f40, {{4.0, 463.0}, {26.0, 17.0}}, label: '400', value: 400, Focused
+                                              StaticText, 0x11352a080, {{4.0, 513.0}, {26.0, 17.0}}, label: '450', value: 450, Focused
+                                              StaticText, 0x11352a1c0, {{4.0, 563.0}, {26.0, 17.0}}, label: '500', value: 500, Focused
+                                              StaticText, 0x11352a300, {{4.0, 613.0}, {26.0, 17.0}}, label: '550', value: 550, Focused
+                                              StaticText, 0x11352a440, {{4.0, 663.0}, {26.0, 17.0}}, label: '600', value: 600, Focused
+                                              StaticText, 0x11352a580, {{4.0, 713.0}, {26.0, 17.0}}, label: '650', value: 650, Focused
+                                              StaticText, 0x11352a6c0, {{4.0, 763.0}, {25.0, 17.0}}, label: '700', value: 700, Focused
+                                              StaticText, 0x11352a800, {{4.0, 813.0}, {25.0, 17.0}}, label: '750', value: 750, Focused
+                                              StaticText, 0x11352a940, {{4.0, 863.0}, {26.0, 17.0}}, label: '800', value: 800, Focused
+                                              StaticText, 0x11352aa80, {{4.0, 913.0}, {26.0, 17.0}}, label: '850', value: 850, Focused
+                                              StaticText, 0x11352abc0, {{4.0, 963.0}, {26.0, 17.0}}, label: '900', value: 900, Focused
+                                              StaticText, 0x11352ad00, {{4.0, 1013.0}, {26.0, 17.0}}, label: '950', value: 950, Focused
+                                              StaticText, 0x11352ae40, {{4.0, 1063.0}, {33.0, 17.0}}, label: '1000', value: 1000, Focused
+                                              StaticText, 0x11352af80, {{4.0, 1113.0}, {32.0, 17.0}}, label: '1050', value: 1050, Focused
+                                              StaticText, 0x11352b0c0, {{4.0, 1163.0}, {30.0, 17.0}}, label: '1100', value: 1100, Focused
+                                              StaticText, 0x11352b200, {{4.0, 1213.0}, {30.0, 17.0}}, label: '1150', value: 1150, Focused
+                                              StaticText, 0x11352b340, {{4.0, 1263.0}, {32.0, 17.0}}, label: '1200', value: 1200, Focused
+                                              StaticText, 0x11352b480, {{4.0, 1313.0}, {32.0, 17.0}}, label: '1250', value: 1250, Focused
+                                              Other, 0x11352b5c0, {{50.0, 132.0}, {332.0, 80.0}}, Focused
+                                                StaticText, 0x11352b700, {{56.0, 138.0}, {306.0, 68.0}}, label: 'svh:714  lvh:754  dvh:714  vh:754  pc:714  sat:0  sab:0  in:402x714  out:402x874  scr:402x874 avail 874 top 0  sy:0  vv:402 714 0 1  fs:false  sa:false  str:0  cov:  pz:false', value: svh:714  lvh:754  ..., Focused
+                                              StaticText, 0x11352b840, {{129.0, 400.0}, {144.0, 38.0}}, label: 'SWIPE UP', value: SWIPE UP, Focused
+                                    Other, 0x11352b980, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x11352bac0, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x11352bc00, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 43 pages', value: 0%
+                                      Other, 0x11352bd40, {{396.0, 65.0}, {3.0, 36.0}}
+                                    Other, 0x11352be80, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x11353c000, {{65.0, 868.0}, {272.0, 3.0}}
+                                    Other, 0x11353c140, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 43 pages', value: 0%
+                                      Other, 0x11353c280, {{396.0, 65.0}, {3.0, 36.0}}
+                                    Other, 0x11353c3c0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x11353c500, {{65.0, 868.0}, {272.0, 3.0}}
+                              Other, 0x11353c640, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x11353c780, {{59.0, 868.0}, {284.0, 3.0}}
+                              Other, 0x11353c8c0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x11353ca00, {{59.0, 868.0}, {284.0, 3.0}}
+                        Other, 0x11353cb40, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'CapsuleViewController'
+                          Other, 0x11353cc80, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x11353cdc0, {{0.0, 776.0}, {402.0, 98.0}}
+                              Other, 0x11353cf00, {{0.0, 776.0}, {402.0, 98.0}}
+                                Other, 0x11353d040, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x11353d180, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x11353d2c0, {{0.0, 776.0}, {402.0, 98.0}}
+                                      Other, 0x11353d400, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x11353d540, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x11353d680, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x11353d7c0, {{34.0, 792.0}, {48.0, 48.0}}
+                              Other, 0x11353d900, {{34.0, 792.0}, {48.0, 48.0}}
+                                Button, 0x11353da40, {{34.0, 792.0}, {48.0, 48.0}}, identifier: 'BackButton', label: 'Back', Disabled
+                            Other, 0x11353db80, {{90.0, 792.0}, {222.0, 48.0}}
+                              Other, 0x11353dcc0, {{90.0, 792.0}, {222.0, 48.0}}
+                                Other, 0x11353de00, {{90.0, 792.0}, {222.0, 48.0}}
+                                  Other, 0x11353df40, {{90.0, 792.0}, {222.0, 48.0}}, identifier: 'CapsuleNavigationBar?isSelected=true&isDistractionControlOverlayUp=false', Selected
+                                    Button, 0x11353e080, {{94.0, 796.0}, {40.0, 40.0}}, identifier: 'PageFormatMenuButton', label: 'Page Menu'
+                                      StaticText, 0x11353e1c0, {{94.0, 796.0}, {0.0, 0.0}}
+                                    TextField, 0x11353e300, {{165.7, 806.0}, {71.0, 20.3}}, identifier: 'TabBarItemTitle', label: 'Address', value: ‎localhost
+                                    Button, 0x11353e440, {{281.3, 805.7}, {17.7, 21.0}}, identifier: 'ReloadButton', label: 'refresh'
+                            Other, 0x11353e580, {{320.0, 792.0}, {48.0, 48.0}}
+                              Other, 0x11353e6c0, {{320.0, 792.0}, {48.0, 48.0}}
+                                Button, 0x11353e800, {{320.0, 792.0}, {48.0, 48.0}}, identifier: 'MoreMenuButton', label: 'More'
+                  Other, 0x11353e940, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x11353ea80, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11353ebc0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x11353ed00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11353ee40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11353ef80, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+        Popover, 0x11353f0c0, {{72.0, 593.0}, {320.0, 199.3}}
+          Image, 0x11353f200, {{-78.0, 443.0}, {620.0, 486.3}}
+          Other, 0x11353f340, {{72.0, 593.0}, {320.0, 199.3}}
+            Other, 0x11353f480, {{72.0, 593.0}, {320.0, 199.3}}
+              Other, 0x11353f5c0, {{72.0, 593.0}, {320.0, 199.3}}
+                Other, 0x11353f700, {{72.0, 593.0}, {320.0, 199.3}}
+                  Other, 0x11353f840, {{72.0, 593.0}, {320.0, 199.3}}
+                    Other, 0x11353f980, {{72.0, 593.0}, {320.0, 199.3}}
+                      Other, 0x11353fac0, {{72.0, 593.0}, {0.0, 0.0}}
+                        Other, 0x11353fc00, {{72.0, 593.0}, {320.0, 199.3}}
+                          Other, 0x11353fd40, {{72.0, 593.0}, {320.0, 199.3}}
+                            Other, 0x11353fe80, {{72.0, 593.0}, {320.0, 199.3}}
+                              Other, 0x113554000, {{72.0, 593.0}, {320.0, 199.3}}
+            Other, 0x113554140, {{72.0, 593.0}, {320.0, 199.3}}
+              Other, 0x113554280, {{72.0, 593.0}, {320.0, 199.3}}
+                Other, 0x1135543c0, {{72.0, 593.0}, {320.0, 199.3}}
+                  Other, 0x113554500, {{72.0, 593.0}, {320.0, 199.3}}
+                    Other, 0x113554640, {{72.0, 593.2}, {320.0, 199.3}}, identifier: 'TipView'
+                      ScrollView, 0x113554780, {{72.0, 593.0}, {320.0, 199.3}}
+                        Other, 0x1135548c0, {{72.0, 593.3}, {320.0, 186.0}}
+                          StaticText, 0x113554a00, {{152.0, 611.2}, {184.7, 64.3}}, label: 'View Bookmarks, Share Menu, and Open Tabs'
+                          StaticText, 0x113554b40, {{152.0, 679.6}, {218.0, 78.0}}, label: 'You can now view these items in the  menu.
+You can change this at any time in Safari settings.'
+                        Other, 0x113554c80, {{359.0, 627.0}, {30.0, 124.2}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                          Other, 0x113554dc0, {{386.0, 629.8}, {3.0, 118.3}}
+                        Other, 0x113554f00, {{359.0, 627.0}, {30.0, 124.2}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                          Other, 0x113555040, {{386.0, 629.8}, {3.0, 118.3}}
+                      Button, 0x113555180, {{351.7, 607.0}, {26.0, 26.0}}, identifier: 'xmark.circle.fill', label: 'Close'
+    Window, 0x1135552c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x113555400, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x113555540, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x113428780, pid: 7982, label: 'Safari'
+Query chain:
+ →Find: Application 'com.apple.mobilesafari'
+  Output: {
+    Application, 0x113555680, pid: 7982, label: 'Safari'
+  }

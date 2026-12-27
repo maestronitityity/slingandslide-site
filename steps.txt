@@ -1,0 +1,65 @@
+1798337575.360 == layout Bottom
+1798337616.267 == open /ios-check/proto.html?a
+1798337642.011 == app (0.0, 0.0, 402.0, 874.0) page (0.0, 0.0, 402.0, 874.0)
+1798337642.951 == drag 201,541 to 201,262
+1798337647.884 == folded true
+1798337647.884 == slingshot pull, slow
+1798337647.884 == drag 201,393 to 201,655
+1798337651.596 == folded false
+1798337651.793 == quick flick down
+1798337651.793 == drag 201,262 to 201,655
+1798337654.406 == folded false
+1798337654.407 == steer
+1798337654.407 == drag 120,611 to 300,611
+1798337656.281 == folded false
+1798337656.281 == taps down to the bottom edge
+1798337656.282 == tap 201,764
+1798337657.980 == BARS BACK after a tap 110 from the bottom
+1798337658.164 == swipe again
+1798337658.164 == drag 201,541 to 201,262
+1798337661.271 == folded false
+1798337661.501 == taps at the top
+1798337661.501 == tap 201,110
+1798337663.253 == BARS BACK after a tap 110 from the top
+1798337663.423 == open /play/
+1798337672.207 == app (0.0, 0.0, 402.0, 874.0) page (0.0, 0.0, 402.0, 874.0)
+1798337679.942 == tap 201,393
+1798337686.639 == cover: Swipe up to play Your browser's bars fol
+1798337686.639 == drag 201,576 to 201,262
+1798337695.573 == folded false cover: Swipe up to play Your browser's bars fol
+1798337696.011 == swiping once more
+1798337696.016 == drag 201,576 to 201,218
+1798337714.903 == folded true cover: 
+1798337715.331 == the slingshot
+1798337715.331 == drag 201,437 to 201,681
+1798337720.834 == folded true
+1798337721.339 == steer
+1798337721.339 == drag 221,629 to 341,629
+1798337727.265 == jump at (60.5, 611.5)
+1798337727.266 == tap 60,611
+1798337728.768 == jumps left 2
+1798337728.768 == slide from the jump button
+1798337728.768 == drag 60,611 to 190,611
+1798337731.620 == jumps left 2
+1798337731.620 == taps down to the bottom edge
+1798337731.620 == tap 201,804
+1798337733.652 == tap 201,819
+1798337737.392 == BARS BACK after a tap 55 from the bottom, paused 1
+1798337737.923 == drag 201,576 to 201,262
+1798337742.736 == folded true cover:  paused 0
+1798337743.036 == from the left edge
+1798337743.038 == drag 2,524 to 230,524
+1798337747.523 == stayed
+1798337747.959 == the menu, bars folded
+1798337752.053 == tap 201,393
+1798337755.374 == folded true
+1798337755.374 == tap 120,794
+1798337757.392 == tab tap 80 from the bottom: folded true
+1798337757.392 == tap 120,814
+1798337760.269 == tab tap 60 from the bottom: folded false
+1798337760.269 == tap 120,829
+1798337765.157 == tab tap 45 from the bottom: folded false
+1798337765.158 == tap 120,844
+1798337770.458 == tab tap 30 from the bottom: folded false
+1798337770.458 == tap 120,856
+1798337773.352 == tab tap 18 from the bottom: folded false
