@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Check</title><style>
+html,body{margin:0;height:100%;background:#8fd3ff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;font:600 13px/1.35 system-ui}
+html.free,html.free body{height:auto;overflow:visible}html.free,html.free body,html.free #cover{touch-action:pan-y}html.free.lock,html.free.lock body,html.free.lock #cover{touch-action:none}
+#game{position:fixed;inset:0;background:repeating-linear-gradient(#5fb84a 0 50px,#57ad43 50px 100px)}#game i{position:absolute;left:0;right:0;font-style:normal;color:#fff;padding-left:4px;border-top:1px solid #fff8}
+#t{position:fixed;left:0;right:0;top:0;height:12px;background:#e11}#b{position:fixed;left:0;right:0;bottom:0;height:12px;background:#e0e}#s{position:fixed;left:50px;top:70px;right:20px;color:#022;background:#fffc;padding:6px;white-space:pre-wrap;word-break:break-word}
+#cover{position:fixed;inset:0;background:#06386a99;color:#fff;display:flex;align-items:center;justify-content:center;font:800 30px system-ui}html.lock #cover{display:none}#pad{height:30000px}
+</style></head><body><div id="game"></div><div id="t"></div><div id="b"></div><div id="s"></div><div id="cover">SWIPE UP</div><script>
+const q = location.search.slice(1), g = document.getElementById('game'), h = document.documentElement; for (let y = 0; y < 1300; y += 50) { const i = document.createElement('i'); i.style.top = y + 'px'; i.textContent = y; g.appendChild(i); }
+document.addEventListener('touchmove', (e) => { if (typeof e.scale === 'number' && e.scale !== 1 && e.cancelable) e.preventDefault(); }, { passive: false });
+if (!/fs/.test(q)) { h.classList.add('free'); const p = document.createElement('div'); p.id = 'pad'; document.body.appendChild(p); }
+let h0 = 0, sv = null; const upd = () => { const o = window.__read && window.__read(); if (!o) return; document.getElementById('s').textContent = JSON.stringify(o).replace(/["{}]/g, '').replace(/,/g, '  '); if (!h0) h0 = innerHeight;
+  if (!/fs/.test(q) && !h.classList.contains('lock') && innerHeight > h0 + 12 && !dn) { clearTimeout(sv); sv = setTimeout(() => { if (innerHeight > h0 + 12) { h.classList.add('lock'); __say('LOCK at ' + innerHeight + ' sy ' + scrollY); if (/hid/.test(q)) { h.classList.remove('free'); __say('HIDE overflow'); } } }, 300); } };
+let dn = 0; addEventListener('touchstart', () => { dn = 1; }, true); for (const t of ['touchend', 'touchcancel']) addEventListener(t, () => { dn = 0; }, true); setInterval(upd, 100);
+if (/fs/.test(q)) addEventListener('pointerup', () => { const f = h.requestFullscreen || h.webkitRequestFullscreen; if (!f || document.fullscreenElement || document.webkitFullscreenElement) return; try { const p = f.call(h); p && p.then && p.then(() => __say('FS ok'), (e) => __say('FS no ' + e)); } catch (e) { __say('FS threw ' + e); } });
+</script></body></html>

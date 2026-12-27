@@ -1,0 +1,22 @@
+name: Check
+options:
+  bundleIdPrefix: com.slingandslide.check
+  deploymentTarget: { iOS: "18.0" }
+settings:
+  base: { CODE_SIGNING_ALLOWED: "NO", SWIFT_VERSION: "5.0", GENERATE_INFOPLIST_FILE: "NO" }
+targets:
+  Host:
+    type: application
+    platform: iOS
+    sources: [Host]
+    info: { path: Host/Info.plist, properties: { UILaunchScreen: {}, NSAppTransportSecurity: { NSAllowsArbitraryLoads: true } } }
+  UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{ target: Host }]
+    info: { path: UITests/Info.plist, properties: { NSAppTransportSecurity: { NSAllowsArbitraryLoads: true } } }
+schemes:
+  Check:
+    build: { targets: { Host: all, UITests: [test] } }
+    test: { targets: [UITests] }
