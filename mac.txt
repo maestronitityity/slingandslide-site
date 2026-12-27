@@ -1,0 +1,22 @@
+{'browserVersion': '27.2', 'platformName': 'macOS'}
+plain page frames in 3 s: 183 {'keys': [], 'focus': True, 'act': 'BODY', 'vis': 'visible'}
+open {'screen': '1024x768', 'canvas': '1024x674', 'gp': 0, 'pause': False, 'win': '1024x674', 'steer': 0, 'pull': 0, 'cover': '', 'full': False, 'st': 'menu'}
+menu frames in 3 s: 184 {'keys': [], 'focus': True, 'act': 'BODY', 'vis': 'visible'}
+{'on': 1, 'who': 'Apple GPU', 'lost': False, 'err': None, 'frame': 444, 'look': 1, 'gl': 'WebGL 2.0', 'gfx': 0}
+after a key in the window frames in 3 s: 186 {'keys': ['down Slash /', 'up Slash /'], 'focus': True, 'act': 'BODY', 'vis': 'visible'}
+ok   the first click: full screen, at the slingshot {"screen": "1024x768", "canvas": "1024x768", "gp": 0, "pause": false, "win": "1024x768", "steer": 0, "pull": 0, "cover": "", "full": true, "st": "idle"}
+full screen frames in 3 s: 183 {'keys': [], 'focus': True, 'act': 'BODY', 'vis': 'visible'}
+launched frames in 3 s: 182 {'keys': ['down Space  ', 'up Space  '], 'focus': True, 'act': 'BODY', 'vis': 'visible'}
+ok   Space pulls and launches {"screen": "1024x768", "canvas": "1024x768", "gp": 0, "pause": false, "win": "1024x768", "steer": 0, "pull": 0, "cover": "", "full": true, "st": "run"}
+ok   steers with 'd' {"most left and right": [0, 0.9997842377246263], "full": true, "st": "run", "after": 0}
+ok   steers with 'a' {"most left and right": [-0.999999986401867, 0], "full": true, "st": "run", "after": 0}
+ok   steers with '\ue014' {"most left and right": [0, 0.99999997033605], "full": true, "st": "run", "after": 0}
+ok   steers with '\ue012' {"most left and right": [-0.9999999804312775, 0], "full": true, "st": "run", "after": 0}
+steered frames in 3 s: 184 {'keys': ['down KeyD d', 'up KeyD d', 'down KeyA a', 'up KeyA a', 'down ArrowRight ArrowRight', 'up ArrowRight ArrowRight', 'down ArrowLeft ArrowLeft', 'up ArrowLeft ArrowLeft'], 'focus': True, 'act': 'BODY', 'vis': 'visible'}
+ok   P pauses {"screen": "1024x768", "canvas": "1024x768", "gp": 1, "pause": true, "win": "1024x768", "steer": 0, "pull": 0, "cover": "", "full": true, "st": "run"}
+ok   P goes on {"screen": "1024x768", "canvas": "1024x768", "gp": 0, "pause": false, "win": "1024x768", "steer": 0, "pull": 0, "cover": "", "full": true, "st": "run"}
+ok   Esc leaves full screen and pauses {"screen": "1024x768", "canvas": "1024x674", "gp": 1, "pause": true, "win": "1024x674", "steer": 0, "pull": 0, "cover": "", "full": false, "st": "run"}
+Resume at [512, 343]
+ok   Resume: full screen again, and on it goes {"screen": "1024x768", "canvas": "1024x768", "gp": 0, "pause": false, "win": "1024x768", "steer": 0, "pull": 0, "cover": "", "full": true, "st": "run"}
+ok   the run ends in full screen {"screen": "1024x768", "canvas": "1024x768", "gp": 0, "pause": false, "win": "1024x768", "steer": 0, "pull": 0, "cover": "", "full": true, "st": "menu"}
+ALL FINE
