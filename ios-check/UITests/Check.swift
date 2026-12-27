@@ -110,6 +110,12 @@ import XCTest
     turn(.portrait, "upright"); go(); rest(5); note("upright-run"); turn(.landscapeRight, "side-again"); go(); rest(5); note("side-again-run")
     js("window.__instantEnd=1;gPause=0;end()"); rest(4); note("side-over"); for _ in 1...3 { tap(W * 0.1, H * 0.6); rest(3); if val("st") == "menu" { break } }; rest(2); note("side-menu-after"); turn(.portrait, "upright-menu")
   }
+  /// the published page, as a new player meets it: nothing is reported from there, so only pictures
+  func testLive() {
+    layout("Top"); XCUIDevice.shared.system.open(URL(string: "https://slingandslide.com/play/")!); _ = safari.wait(for: .runningForeground, timeout: 60); let f = safari.frame; W = f.width; H = f.height
+    rest(20); shot("live-20s"); rest(20); shot("live-40s"); tap(W / 2, H * 0.45); rest(12); shot("live-tapped"); drag(W / 2, H * 0.62, W / 2, H * 0.28); rest(10); shot("live-swiped")
+    drag(W / 2, H * 0.5, W / 2, H * 0.78, .slow, hold: 1); rest(3); shot("live-run"); rest(4); shot("live-run2"); drag(80, H * 0.83, 300, H * 0.83, .slow, hold: 2); shot("live-steer"); rest(15); shot("live-later")
+  }
   func testSides() { sides("side") }
   func testSidesTop() { layout("Top"); sides("top") }
   func testType() { typing("compact") }
