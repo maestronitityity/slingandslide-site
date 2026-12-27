@@ -9,7 +9,11 @@
 //   saves    one game save per account, with a revision number so two devices
 //            can't silently overwrite each other
 //   lb       one rankings entry per account (the game's own leaderboard format)
+//   held     results that wait for a look before the rankings show them (guard.js says which)
+//   flags    players hidden from the rankings, or shown under a neutral name (tool.py)
 // No email address, name or photo from Google is stored.
+
+import { unfair, shownName, plainName } from './guard.js';
 
 const enc = new TextEncoder();
 const b64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
@@ -26,6 +30,7 @@ async function googleKeys(env, force) {
   return jwks;
 }
 
+// Returns { sub, nonce } or null. The nonce is the random mark the browser gave Google when it started this sign-in.
 export async function verifyGoogle(token, env) {
   const parts = String(token || '').split('.');
   if (parts.length !== 3) return null;
@@ -43,16 +48,17 @@ export async function verifyGoogle(token, env) {
   if (!env.GOOGLE_CLIENT_ID || claims.aud !== env.GOOGLE_CLIENT_ID) return null;
   if (!(claims.exp > now - 60) || (claims.iat && claims.iat > now + 300)) return null;
   if (typeof claims.sub !== 'string' || !/^[0-9A-Za-z_-]{1,64}$/.test(claims.sub)) return null;
-  return claims.sub;
+  return { sub: claims.sub, nonce: /^[0-9a-f]{32}$/.test(claims.nonce || '') ? claims.nonce : '' };
 }
 
 // ---- Game Center identity check (iPhone app) -------------------------------------
 // The app asks Game Center for an identity signature (GKLocalPlayer
 // fetchItemsForIdentityVerificationSignature). Apple signs
 //   teamPlayerID + bundle ID + timestamp (UInt64, big-endian) + salt
-// with a key whose certificate is published on an apple.com address. We fetch that
-// certificate over HTTPS from Apple, check the signature and that it is recent.
+// with a key whose certificate is published in one folder on Apple's Game Center server (the file name changes
+// when Apple renews it). We fetch it over HTTPS from there only, check the signature and that it is recent.
 export const BUNDLE_ID = 'com.slingandslide.game';
+const APPLE_CERT = /^https:\/\/(static|sandbox)\.gc\.apple\.com\/public-key\/[\w.-]{1,80}\.cer$/;
 const certCache = new Map();
 
 // Minimal DER reader: enough to find the public key in an X.509 certificate.
@@ -87,32 +93,29 @@ function ecRaw(sig, size) {
 }
 const b64d = (s) => Uint8Array.from(atob(String(s || '')), (c) => c.charCodeAt(0));
 
-// Returns 'gc:<teamPlayerID>' or null. gcCheck says why a proof was turned down, so the app can show it.
-export async function verifyGameCenter(b, env) { return (await gcCheck(b, env)).sub || null; }
-export async function gcCheck(b, env) {
+// Returns { sub: 'gc:<teamPlayerID>' }, or { why }: the reason a proof was turned down, so the app can show it.
+export async function gcCheck(b) {
   const no = (why) => ({ why });
-  b = b && typeof b === 'object' ? b : {};
   const pid = String(b.playerId || '');
   if (!/^[A-Za-z0-9:._\-]{3,120}$/.test(pid)) return no('player_id');
   if (b.bundleId !== BUNDLE_ID) return no('bundle_id');
-  let url; try { url = new URL(String(b.publicKeyUrl || '')); } catch (_) { return no('key_url'); }
-  const testOk = env.GC_TEST_KEY_ORIGIN && url.origin === env.GC_TEST_KEY_ORIGIN;
-  if (!testOk && (url.protocol !== 'https:' || !/(^|\.)apple\.com$/i.test(url.hostname))) return no('key_url');
+  const url = String(b.publicKeyUrl || '');
+  if (!APPLE_CERT.test(url)) return no('key_url');
   const ts = Number(b.timestamp);
   if (!Number.isSafeInteger(ts)) return no('timestamp');
   if (Math.abs(Date.now() - ts) > 20 * 60e3) return no('clock');
   let sig, salt; try { sig = b64d(b.signature); salt = b64d(b.salt); } catch (_) { return no('encoding'); }
   if (!sig.length || !salt.length || salt.length > 64) return no('encoding');
-  let key = certCache.get(url.href);
+  let key = certCache.get(url);
   if (!key) {
-    let r; try { r = await fetch(url.href); } catch (_) { return no('apple_key_fetch'); }
+    let r; try { r = await fetch(url, { redirect: 'manual' }); } catch (_) { return no('apple_key_fetch'); }
     if (!r.ok) return no('apple_key_' + r.status);
     try {
       const { spki, algo } = spkiFromCert(new Uint8Array(await r.arrayBuffer()));
       key = { algo, k: await crypto.subtle.importKey('spki', spki, algo, false, ['verify']) };
     } catch (e) { return no('apple_key_read'); }
     if (certCache.size > 20) certCache.clear();
-    certCache.set(url.href, key);
+    certCache.set(url, key);
   }
   const p = enc.encode(pid), bid = enc.encode(BUNDLE_ID), msg = new Uint8Array(p.length + bid.length + 8 + salt.length);
   msg.set(p, 0); msg.set(bid, p.length);
@@ -151,7 +154,7 @@ export async function verifyPlayGames(b, env) {
   return { sub: 'pg:' + id, name: pl.displayName };
 }
 
-// Game Center and Play Games names are chosen and checked by Apple / Google; we only tidy them up.
+// Game Center and Play Games names: tidied up here, clear cases replaced in guard.js (shownName).
 export function gcName(raw) {
   const n = String(raw || '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069<>]/g, '').replace(/\s+/g, ' ').trim();
   return [...n].slice(0, 20).join('') || 'Player';
@@ -213,8 +216,9 @@ export function cleanEntry(d, nick) {
 }
 
 // ---- Durable Object -------------------------------------------------------------
-const SESSION_DAYS = 365;
+const SESSION_DAYS = 365, SESSIONS_EACH = 20;
 const MAX_SAVE = 300000;
+const NOTES_A_DAY = 5; // emails about held results
 
 export class Hub {
   constructor(ctx, env) {
@@ -228,10 +232,34 @@ export class Hub {
         uk INTEGER, ub INTEGER, us INTEGER, uh INTEGER, qk INTEGER, qb INTEGER, qs INTEGER, qh INTEGER, t INTEGER);
       CREATE INDEX IF NOT EXISTS lb_b ON lb(b);
       CREATE TABLE IF NOT EXISTS diag (k TEXT NOT NULL, t INTEGER NOT NULL);
-      CREATE TABLE IF NOT EXISTS feedback (t INTEGER NOT NULL, ip TEXT, plat TEXT, ver TEXT, msg TEXT NOT NULL, contact TEXT, sent INTEGER);`);
+      CREATE TABLE IF NOT EXISTS feedback (t INTEGER NOT NULL, ip TEXT, plat TEXT, ver TEXT, msg TEXT NOT NULL, contact TEXT, sent INTEGER);
+      CREATE TABLE IF NOT EXISTS held (sub TEXT PRIMARY KEY, pid TEXT NOT NULL, doc TEXT NOT NULL, why TEXT NOT NULL, t INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS flags (sub TEXT PRIMARY KEY, hide INTEGER NOT NULL DEFAULT 0, plain INTEGER NOT NULL DEFAULT 0);
+      CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL);`);
   }
 
   one(q, ...a) { const r = this.sql.exec(q, ...a).toArray(); return r[0] || null; }
+
+  // Clears what isn't needed any more: once a day, and ten minutes after a feedback message
+  tidy(now) {
+    this.sql.exec("UPDATE feedback SET ip = '' WHERE ip <> '' AND t < ?", now - 6e5);
+    this.sql.exec('DELETE FROM feedback WHERE t < ?', now - 365 * 864e5);
+    this.sql.exec('DELETE FROM diag WHERE t < ? OR rowid <= (SELECT MAX(rowid) FROM diag) - 5000', now - 30 * 864e5);
+    this.sql.exec('DELETE FROM sessions WHERE exp < ?', now);
+  }
+  async alarm() { this.tidy(Date.now()); }
+
+  // The best results at the start of today (UTC): new records are measured against these, so they can't climb step by step in a day
+  today(now) {
+    const d = Math.floor(now / 864e5), m = this.one("SELECT v FROM meta WHERE k = 'day'"), v = m && JSON.parse(m.v);
+    if (v && v.d === d) return v;
+    const best = { d, notes: 0, ...this.one('SELECT MAX(b) AS b, MAX(s) AS s, MAX(h) AS h FROM lb') };
+    this.setToday(best); this.tidy(now);
+    return best;
+  }
+  setToday(v) { this.sql.exec("INSERT INTO meta (k, v) VALUES ('day', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", JSON.stringify(v)); }
+  flag(sub) { return this.one('SELECT hide, plain FROM flags WHERE sub = ?', sub) || { hide: 0, plain: 0 }; }
+  setFlag(sub, k, v) { this.sql.exec(`INSERT INTO flags (sub, ${k}) VALUES (?, ?) ON CONFLICT(sub) DO UPDATE SET ${k} = excluded.${k}`, sub, v); }
 
   async fetch(req) {
     const { op, sub, tok, body } = await req.json();
@@ -239,13 +267,14 @@ export class Hub {
     if (op === 'lb_get') return R({ docs: this.lbDocs() });
     // Anonymous sign-in health (counts only, no names or IDs): which platforms are joining, and why
     // Game Center / Play Games sign-ins get refused.
-    if (op === 'diag_note') { this.sql.exec('INSERT INTO diag (k, t) VALUES (?, ?)', String(body && body.k || '').slice(0, 60), Date.now()); this.sql.exec('DELETE FROM diag WHERE t < ?', Date.now() - 30 * 864e5); return R({ ok: true }); }
-    // Player feedback (Settings › Send feedback): kept here as a backup of the email; at most 5 per sender per 10 minutes
+    if (op === 'diag_note') { this.sql.exec('INSERT INTO diag (k, t) VALUES (?, ?)', String(body && body.k || '').slice(0, 60), Date.now()); return R({ ok: true }); }
+    // Player feedback (Settings › Send feedback): kept here as a backup of the email; at most 5 per sender in 10 minutes
+    // (after that the sender's mark is cleared) and 200 a day in all
     if (op === 'fb_add') {
-      const b = body || {}, now = Date.now();
-      if ((this.one('SELECT COUNT(*) AS n FROM feedback WHERE ip = ? AND t > ?', b.ip || '', now - 6e5) || {}).n >= 5) return R({ error: 'too_many' }, 429);
+      const b = body || {}, now = Date.now(), n = (q, ...a) => this.one('SELECT COUNT(*) AS n FROM feedback WHERE ' + q, ...a).n;
+      if ((b.ip && n('ip = ? AND t > ?', b.ip, now - 6e5) >= 5) || n('t > ?', now - 864e5) >= 200) return R({ error: 'too_many' }, 429);
       this.sql.exec('INSERT INTO feedback (t, ip, plat, ver, msg, contact, sent) VALUES (?, ?, ?, ?, ?, ?, 0)', now, b.ip || '', b.plat || '', b.ver || '', b.msg, b.contact || '');
-      this.sql.exec('DELETE FROM feedback WHERE t < ?', now - 365 * 864e5);
+      await this.ctx.storage.setAlarm(now + 605e3);
       return R({ ok: true, t: now });
     }
     if (op === 'fb_unsent') return R({ items: this.sql.exec('SELECT t, plat, ver, msg, contact FROM feedback WHERE sent = 0 ORDER BY t LIMIT 10').toArray() });
@@ -266,14 +295,41 @@ export class Hub {
       for (const r of this.sql.exec('SELECT k, COUNT(*) AS c, MAX(t) AS last FROM diag WHERE t > ? GROUP BY k', Date.now() - 7 * 864e5).toArray()) o.events7d[r.k] = { count: r.c, last: new Date(r.last).toISOString() };
       return R(o);
     }
+    // ---- the private tools (tool.py; worker.js lets only signed requests through). IDs and results only, never names
+    if (op === 'waiting') return R({ held: this.sql.exec('SELECT pid, doc, why, t, sub FROM held ORDER BY t DESC LIMIT 50').toArray().map((r) => {
+      const v = (d) => { const o = d ? JSON.parse(d.doc) : {}; return { m: o.b | 0, pts: o.s | 0, high: o.h | 0 }; };
+      return { id: r.pid, why: r.why, at: new Date(r.t).toISOString(), result: v(r), shown: v(this.one('SELECT doc FROM lb WHERE sub = ?', r.sub)) };
+    }) });
+    if (op === 'show' || op === 'hide' || op === 'rename') {
+      const p = this.one('SELECT sub, pid FROM users WHERE pid = ?', String(body && body.id || ''));
+      if (!p) return R({ error: 'unknown_id' }, 404);
+      const row = this.one(`SELECT doc FROM ${op === 'show' ? 'held' : 'lb'} WHERE sub = ?`, p.sub), o = row && JSON.parse(row.doc);
+      if (op === 'show') {
+        this.setFlag(p.sub, 'hide', 0);
+        if (o) { this.putLb(p.sub, p.pid, o); this.sql.exec('DELETE FROM held WHERE sub = ?', p.sub); }
+      } else if (op === 'hide') {
+        this.setFlag(p.sub, 'hide', 1);
+        if (o) { this.hold(p.sub, p.pid, o, 'hidden'); this.sql.exec('DELETE FROM lb WHERE sub = ?', p.sub); this.lbCache = null; }
+      } else {
+        const nick = plainName(p.pid);
+        this.setFlag(p.sub, 'plain', 1);
+        this.sql.exec('UPDATE users SET nick = ?, nick_l = NULL WHERE sub = ?', nick, p.sub);
+        if (o) this.putLb(p.sub, p.pid, { ...o, n: nick });
+      }
+      return R({ ok: true, done: op, id: p.pid, hadResult: !!o });
+    }
     if (op === 'login' || op === 'login_gc') {
       if (!this.one('SELECT sub FROM users WHERE sub = ?', sub)) this.sql.exec('INSERT INTO users (sub, pid, nick, nick_l, created) VALUES (?, ?, NULL, NULL, ?)', sub, 'p' + hex(crypto.getRandomValues(new Uint8Array(10))), Date.now());
       // Game Center players appear under their Game Center name (kept up to date; not
       // part of the website's unique-nickname list)
-      if (op === 'login_gc') this.sql.exec('UPDATE users SET nick = ?, nick_l = NULL WHERE sub = ?', gcName(body && body.name), sub);
-      this.sql.exec('DELETE FROM sessions WHERE sub = ? AND exp < ?', sub, Date.now());
+      if (op === 'login_gc') {
+        const { pid, nick } = this.one('SELECT pid, nick FROM users WHERE sub = ?', sub), name = gcName(body && body.name);
+        // (a name that was already there before the filter stays)
+        this.sql.exec('UPDATE users SET nick = ?, nick_l = NULL WHERE sub = ?', this.flag(sub).plain ? plainName(pid) : name === nick ? name : shownName(name, pid), sub);
+      }
       const raw = hex(crypto.getRandomValues(new Uint8Array(32)));
       this.sql.exec('INSERT INTO sessions (th, sub, exp) VALUES (?, ?, ?)', await sha256(raw), sub, Date.now() + SESSION_DAYS * 864e5);
+      this.sql.exec('DELETE FROM sessions WHERE sub = ?1 AND th NOT IN (SELECT th FROM sessions WHERE sub = ?1 ORDER BY exp DESC LIMIT ?2)', sub, SESSIONS_EACH);
       return R({ token: raw, ...this.me(sub) });
     }
     // everything else needs a signed-in session
@@ -309,24 +365,38 @@ export class Hub {
       case 'lb_set': {
         const n = this.one('SELECT nick, pid FROM users WHERE sub = ?', u);
         if (!n || !n.nick) return R({ error: 'no_nick' }, 409);
-        const o = cleanEntry(body && body.doc, n.nick);
-        this.sql.exec(`INSERT INTO lb (sub, pid, doc, b, s, h, mk, mb, ms, mh, pk, pb, ps, ph, uk, ub, us, uh, qk, qb, qs, qh, t)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-          ON CONFLICT(sub) DO UPDATE SET pid=excluded.pid, doc=excluded.doc, b=excluded.b, s=excluded.s, h=excluded.h, mk=excluded.mk, mb=excluded.mb, ms=excluded.ms, mh=excluded.mh,
-          pk=excluded.pk, pb=excluded.pb, ps=excluded.ps, ph=excluded.ph, uk=excluded.uk, ub=excluded.ub, us=excluded.us, uh=excluded.uh,
-          qk=excluded.qk, qb=excluded.qb, qs=excluded.qs, qh=excluded.qh, t=excluded.t`,
-          u, n.pid, JSON.stringify(o), o.b, o.s, o.h, o.mk ?? null, o.mb ?? 0, o.ms ?? 0, o.mh ?? 0, o.pk ?? null, o.pb ?? 0, o.ps ?? 0, o.ph ?? 0,
-          o.uk ?? null, o.ub ?? 0, o.us ?? 0, o.uh ?? 0, o.qk ?? null, o.qb ?? 0, o.qs ?? 0, o.qh ?? 0, o.t);
-        this.lbCache = null;
+        const now = Date.now(), o = cleanEntry(body && body.doc, n.nick), cur = this.one('SELECT doc FROM lb WHERE sub = ?', u), was = cur && JSON.parse(cur.doc), day = this.today(now);
+        const why = this.flag(u).hide ? 'hidden' : unfair(o, was, day, now);
+        if (why) {
+          // Kept apart until someone has looked (tool.py); the first time, worker.js sends an email about it
+          const first = why !== 'hidden' && !this.one('SELECT sub FROM held WHERE sub = ?', u) && day.notes < NOTES_A_DAY;
+          this.hold(u, n.pid, o, why);
+          if (first) this.setToday({ ...day, notes: day.notes + 1 });
+          return R({ ok: true, held: true, id: n.pid, doc: was || cleanEntry({}, n.nick), note: first ? { id: n.pid, why, b: o.b, s: o.s, h: o.h } : undefined });
+        }
+        this.putLb(u, n.pid, o);
+        this.sql.exec('DELETE FROM held WHERE sub = ?', u);
         return R({ ok: true, id: n.pid, doc: o });
       }
       case 'delete': {
-        for (const tb of ['sessions', 'saves', 'lb', 'users']) this.sql.exec(`DELETE FROM ${tb} WHERE sub = ?`, u);
+        for (const tb of ['sessions', 'saves', 'lb', 'held', 'flags', 'users']) this.sql.exec(`DELETE FROM ${tb} WHERE sub = ?`, u);
         this.lbCache = null;
         return R({ ok: true });
       }
     }
     return R({ error: 'bad_op' }, 400);
+  }
+
+  hold(sub, pid, o, why) { this.sql.exec('INSERT INTO held (sub, pid, doc, why, t) VALUES (?, ?, ?, ?, ?) ON CONFLICT(sub) DO UPDATE SET doc = excluded.doc, why = excluded.why, t = excluded.t', sub, pid, JSON.stringify(o), why, Date.now()); }
+  putLb(u, pid, o) {
+    this.sql.exec(`INSERT INTO lb (sub, pid, doc, b, s, h, mk, mb, ms, mh, pk, pb, ps, ph, uk, ub, us, uh, qk, qb, qs, qh, t)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(sub) DO UPDATE SET pid=excluded.pid, doc=excluded.doc, b=excluded.b, s=excluded.s, h=excluded.h, mk=excluded.mk, mb=excluded.mb, ms=excluded.ms, mh=excluded.mh,
+      pk=excluded.pk, pb=excluded.pb, ps=excluded.ps, ph=excluded.ph, uk=excluded.uk, ub=excluded.ub, us=excluded.us, uh=excluded.uh,
+      qk=excluded.qk, qb=excluded.qb, qs=excluded.qs, qh=excluded.qh, t=excluded.t`,
+      u, pid, JSON.stringify(o), o.b, o.s, o.h, o.mk ?? null, o.mb ?? 0, o.ms ?? 0, o.mh ?? 0, o.pk ?? null, o.pb ?? 0, o.ps ?? 0, o.ph ?? 0,
+      o.uk ?? null, o.ub ?? 0, o.us ?? 0, o.uh ?? 0, o.qk ?? null, o.qb ?? 0, o.qs ?? 0, o.qh ?? 0, o.t);
+    this.lbCache = null;
   }
 
   me(u) {
@@ -340,23 +410,16 @@ export class Hub {
   // Everyone who could appear on any board the game shows (all-time, this and last
   // month, this and last hour, for distance, score and height).
   lbDocs() {
-    if (this.lbCache && Date.now() - this.lbCache.at < 5000) return this.lbCache.docs;
-    const K = monthKey(), P = prevMonth(K), H = hourKey(), D = dayKey(), seen = new Map();
-    const add = (q, ...a) => { for (const r of this.sql.exec(q, ...a).toArray()) if (!seen.has(r.pid)) seen.set(r.pid, r); };
-    add('SELECT pid, doc FROM lb WHERE b > 0 ORDER BY b DESC LIMIT 300');
-    for (const c of ['s', 'h']) add(`SELECT pid, doc FROM lb WHERE ${c} > 0 ORDER BY ${c} DESC LIMIT 100`);
+    if (this.lbCache && Date.now() - this.lbCache.at < 15000) return this.lbCache.docs;
+    const K = monthKey(), P = prevMonth(K), H = hourKey(), D = dayKey(), pick = new Set();
+    const all = this.sql.exec('SELECT pid, doc FROM lb').toArray().map((r) => ({ ...JSON.parse(r.doc), id: r.pid }));
+    const top = (n, val) => { for (const e of all.map((x) => [x, val(x) || 0]).filter((e) => e[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, n)) pick.add(e[0]); };
+    for (const [c, n] of [['b', 300], ['s', 100], ['h', 100]]) top(n, (x) => x[c]);
     for (const c of ['b', 's', 'h']) {
-      add(`SELECT pid, doc FROM lb WHERE mk = ? AND m${c} > 0 ORDER BY m${c} DESC LIMIT 100`, K);
-      add(`SELECT pid, doc FROM lb WHERE mk = ? AND m${c} > 0 ORDER BY m${c} DESC LIMIT 60`, P);
-      add(`SELECT pid, doc FROM lb WHERE pk = ? AND p${c} > 0 ORDER BY p${c} DESC LIMIT 60`, P);
-      add(`SELECT pid, doc FROM lb WHERE uk = ? AND u${c} > 0 ORDER BY u${c} DESC LIMIT 50`, H);
-      add(`SELECT pid, doc FROM lb WHERE uk = ? AND u${c} > 0 ORDER BY u${c} DESC LIMIT 20`, H - 1);
-      add(`SELECT pid, doc FROM lb WHERE qk = ? AND q${c} > 0 ORDER BY q${c} DESC LIMIT 20`, H - 1);
-      add(`SELECT pid, doc FROM lb WHERE uk = ? AND u${c} > 0 ORDER BY u${c} DESC LIMIT 50`, D);
-      add(`SELECT pid, doc FROM lb WHERE uk = ? AND u${c} > 0 ORDER BY u${c} DESC LIMIT 20`, D - 1);
-      add(`SELECT pid, doc FROM lb WHERE qk = ? AND q${c} > 0 ORDER BY q${c} DESC LIMIT 20`, D - 1);
+      for (const [kf, key, pre, n] of [['mk', K, 'm', 100], ['mk', P, 'm', 60], ['pk', P, 'p', 60],
+        ['uk', H, 'u', 50], ['uk', H - 1, 'u', 20], ['qk', H - 1, 'q', 20], ['uk', D, 'u', 50], ['uk', D - 1, 'u', 20], ['qk', D - 1, 'q', 20]]) top(n, (x) => (x[kf] === key ? x[pre + c] : 0));
     }
-    const docs = [...seen.values()].map((r) => ({ ...JSON.parse(r.doc), id: r.pid }));
+    const docs = [...pick];
     this.lbCache = { at: Date.now(), docs };
     return docs;
   }

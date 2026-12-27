@@ -1,0 +1,33 @@
+name: Rankings tools
+
+# Run by hand (Actions > Rankings tools > Run workflow). What each tool does is at the top of shop-api/tool.py.
+# This project is public and so are its logs: the tools print player codes and results, never names.
+on:
+  workflow_dispatch:
+    inputs:
+      tool:
+        description: What to do
+        type: choice
+        options: [waiting, show, hide, rename, health, resend]
+        default: waiting
+      player:
+        description: Player code, for show, hide and rename (starts with p)
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - env:
+          STRIPE_KEY: ${{ secrets.STRIPE_KEY }}
+          TOOL: ${{ inputs.tool }}
+          PLAYER: ${{ inputs.player }}
+        run: python3 -I shop-api/tool.py "$TOOL" "$PLAYER"

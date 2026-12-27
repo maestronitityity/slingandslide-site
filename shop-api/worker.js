@@ -10,8 +10,12 @@
 // an abandoned or failed return never charges anyone (Stripe drops the hold).
 // Claiming again with the same device returns the same reward, and the game
 // ignores sessions it has already credited, so retries are safe.
+//
+// guard.js holds what keeps the server usable and fair (request limits, impossible results, names);
+// tool.py runs the private tools (what is waiting, show, hide, rename, health).
 
 import { Hub, verifyGoogle, gcCheck, verifyPlayGames } from './accounts.js';
+import { visitor, tooMany, adminOk } from './guard.js';
 export { Hub };
 
 export const ITEMS = {
@@ -27,7 +31,6 @@ export const ITEMS = {
 const ALLOWED_ORIGINS = [
   'https://slingandslide.com',
   'https://www.slingandslide.com',
-  'https://maestronitityity.github.io',
   'capacitor://localhost', // iPhone/iPad app
   'https://localhost', // Android app
 ];
@@ -38,11 +41,10 @@ const SESSION_RE = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
 
 const modeOf = (key) => (/^(sk|rk)_live_/.test(key || '') ? 'live' : 'test');
 
+const knownOrigin = (origin, env) => ALLOWED_ORIGINS.includes(origin) || (env.EXTRA_ORIGINS || '').split(',').some((s) => s.trim() && s.trim() === origin);
 function cors(origin, env) {
-  const extra = (env.EXTRA_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
-  const ok = ALLOWED_ORIGINS.includes(origin) || extra.includes(origin);
   return {
-    'Access-Control-Allow-Origin': ok ? origin : ALLOWED_ORIGINS[0],
+    'Access-Control-Allow-Origin': knownOrigin(origin, env) ? origin : ALLOWED_ORIGINS[0],
     'Access-Control-Allow-Methods': 'GET, POST, PUT, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Access-Control-Max-Age': '86400',
@@ -53,8 +55,26 @@ function cors(origin, env) {
 const json = (body, status, headers) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...headers },
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...headers },
   });
+
+// Reads what was sent, up to a size that fits its purpose
+const TOO_BIG = new Error('too_big');
+async function readText(req, max) {
+  if (Number(req.headers.get('Content-Length')) > max) throw TOO_BIG;
+  if (!req.body) return '';
+  const rd = req.body.getReader(), dec = new TextDecoder();
+  for (let n = 0, s = ''; ; ) {
+    const { done, value } = await rd.read();
+    if (done) return s + dec.decode();
+    if ((n += value.length) > max) { rd.cancel().catch(() => {}); throw TOO_BIG; }
+    s += dec.decode(value, { stream: true });
+  }
+}
+async function readJson(req, max = 16e3) {
+  const t = await readText(req, max);
+  try { const o = JSON.parse(t); return o && typeof o === 'object' ? o : {}; } catch (_) { return {}; }
+}
 
 // Minimal Stripe REST client (form encoded, no SDK needed in a Worker).
 function form(obj, prefix, out = new URLSearchParams()) {
@@ -96,8 +116,8 @@ const reward = (itemId) => {
 };
 
 async function checkout(req, env, h) {
-  const b = await req.json().catch(() => ({}));
-  const it = ITEMS[b.item];
+  const b = await readJson(req);
+  const it = Object.hasOwn(ITEMS, b.item) && ITEMS[b.item];
   if (!it) return json({ error: 'unknown_item' }, 400, h);
   if (!DEVICE_RE.test(b.device || '')) return json({ error: 'bad_device' }, 400, h);
   const base = env.SITE_URL || SITE;
@@ -121,7 +141,7 @@ async function checkout(req, env, h) {
 }
 
 async function claim(req, env, h) {
-  const b = await req.json().catch(() => ({}));
+  const b = await readJson(req);
   if (!SESSION_RE.test(b.id || '') || !DEVICE_RE.test(b.device || '')) return json({ error: 'bad_request' }, 400, h);
   let s;
   try {
@@ -172,40 +192,43 @@ async function hubCall(env, op, extra) {
 }
 const bearer = (req) => ((req.headers.get('Authorization') || '').match(/^Bearer ([0-9a-f]{64})$/) || [])[1] || null;
 
-async function account(req, env, h, path) {
+let lbSeen = { t: 0, body: null };
+async function account(req, env, ctx, h, path) {
   if (!env.HUB) return json({ error: 'not_configured' }, 503, h);
   const m = req.method;
   if (m === 'GET' && path === '/lb') {
-    const r = await hubCall(env, 'lb_get');
-    return json(r.body, r.status, { ...h, 'Cache-Control': 'no-store' });
+    if (Date.now() - lbSeen.t > 5000) { // many players asking at once share one answer
+      const r = await hubCall(env, 'lb_get');
+      if (r.status !== 200) return json(r.body, r.status, h);
+      lbSeen = { t: Date.now(), body: r.body };
+    }
+    return json(lbSeen.body, 200, h);
   }
-  if (m === 'GET' && path === '/diag') {
-    const r = await hubCall(env, 'diag_get');
-    return json(r.body, r.status, { ...h, 'Cache-Control': 'no-store' });
-  }
-  // The app reports where Game Center sign-in got stuck on the phone (a short code, nothing personal)
-  if (m === 'POST' && path === '/diag') {
-    const b = await req.json().catch(() => ({}));
-    const k = String(b.k || '').replace(/[^\w :.\-]/g, '').slice(0, 50);
-    if (k) await hubCall(env, 'diag_note', { body: { k: 'app: ' + k } }).catch(() => {});
-    return json({ ok: true }, 200, h);
+  // The private tools (tool.py): signed requests only, everybody else sees "not found"
+  if (m === 'POST' && path === '/admin') {
+    const raw = await readText(req, 2e3);
+    if (!(await adminOk(req, env, raw))) return json({ error: 'not_found' }, 404, h);
+    const b = JSON.parse(raw);
+    if (b.op === 'resend') { // feedback that couldn't be emailed yet
+      const out = [];
+      for (const it of (await hubCall(env, 'fb_unsent')).body.items.slice(0, 5)) out.push(await fbEmail(env, it));
+      return json({ tried: out.length, results: out }, 200, h);
+    }
+    const op = { health: 'diag_get', waiting: 'waiting', show: 'show', hide: 'hide', rename: 'rename' }[b.op];
+    if (!op) return json({ error: 'bad_op' }, 400, h);
+    const r = await hubCall(env, op, { body: { id: b.id } });
+    lbSeen.t = 0;
+    return json(r.body, r.status, h);
   }
   // Feedback from the game: stored, then sent to the game's Google Form, which emails slingandslide@gmail.com.
-  // Resends stored messages that were not sent yet
-  if (m === 'POST' && path === '/feedback/retry') {
-    const r = await hubCall(env, 'fb_unsent');
-    const out = [];
-    for (const it of (r.body.items || []).slice(0, 5)) out.push(await fbEmail(env, it));
-    return json({ tried: out.length, results: out }, 200, h);
-  }
   if (m === 'POST' && path === '/feedback') {
-    const b = await req.json().catch(() => ({}));
+    const b = await readJson(req);
     const msg = String(b.message || '').replace(/\r/g, '').trim().slice(0, 2000);
     if (msg.length < 2) return json({ error: 'empty' }, 400, h);
     const clean = (x, n) => String(x || '').replace(/[^\w .:@+()\-\/]/g, '').slice(0, n);
     const contact = String(b.contact || '').trim().slice(0, 120);
-    const ipRaw = req.headers.get('CF-Connecting-IP') || '';
-    const ip = ipRaw ? hex8(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('fb:' + ipRaw))) : '';
+    // the sender's mark: can't be turned back into an address, and is cleared after ten minutes
+    const ip = hex8(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('fb:' + env.STRIPE_KEY + ':' + visitor(req))));
     const rec = { ip, plat: clean(b.platform, 20), ver: clean(b.version, 30), msg, contact };
     const r = await hubCall(env, 'fb_add', { body: rec });
     if (r.status !== 200) return json(r.body, r.status, h);
@@ -214,35 +237,34 @@ async function account(req, env, h, path) {
   }
   if (m === 'POST' && path === '/auth/google') {
     if (!env.GOOGLE_CLIENT_ID) return json({ error: 'not_configured' }, 503, h);
-    const b = await req.json().catch(() => ({}));
-    const sub = await verifyGoogle(b.credential, env);
-    if (!sub) return json({ error: 'bad_token' }, 401, h);
-    const r = await hubCall(env, 'login', { sub });
+    const b = await readJson(req);
+    const g = await verifyGoogle(b.credential, env);
+    if (!g) return json({ error: 'bad_token' }, 401, h);
+    const r = await hubCall(env, 'login', { sub: g.sub });
     return json(r.body, r.status, h);
   }
   if (m === 'POST' && path === '/auth/google/redirect') {
     // Google's redirect sign-in (used by the home-screen app, where pop-ups are unreliable):
     // Google posts the token here as a form, and the player is sent back to the game
-    // with a session token in the address fragment (never sent to any server).
-    const back = (frag) => new Response(null, { status: 303, headers: { Location: (env.SITE_URL || SITE) + '#' + frag, 'Cache-Control': 'no-store' } });
-    if (!env.GOOGLE_CLIENT_ID) return back('ss_signin=fail');
-    const f = await req.formData().catch(() => null);
-    const sub = f && (await verifyGoogle(f.get('credential'), env));
-    if (!sub) return back('ss_signin=fail');
-    const r = await hubCall(env, 'login', { sub });
-    return r.body && r.body.token ? back('ss_tok=' + r.body.token) : back('ss_signin=fail');
+    // with a session token in the address fragment (never sent to any server). ss_n is the mark the
+    // browser gave Google when it started: the game only accepts a sign-in that carries its own.
+    if (!env.GOOGLE_CLIENT_ID) return back(env, 'ss_signin=fail');
+    const g = await verifyGoogle(new URLSearchParams(await readText(req, 16e3)).get('credential'), env);
+    if (!g) return back(env, 'ss_signin=fail');
+    const r = await hubCall(env, 'login', { sub: g.sub });
+    return back(env, r.body && r.body.token ? 'ss_tok=' + r.body.token + '&ss_n=' + g.nonce : 'ss_signin=fail');
   }
   if (m === 'POST' && path === '/auth/gamecenter') {
-    const b = await req.json().catch(() => ({}));
+    const b = await readJson(req);
     // The reason goes in the error text: the app shows it ("the rankings server said …").
-    const v = await gcCheck(b, env).catch(() => ({ why: 'server' }));
+    const v = await gcCheck(b).catch(() => ({ why: 'server' }));
     if (!v.sub) { await hubCall(env, 'diag_note', { body: { k: 'gamecenter refused: ' + v.why } }).catch(() => {}); return json({ error: 'bad_token: ' + v.why, why: v.why }, 401, h); }
     const r = await hubCall(env, 'login_gc', { sub: v.sub, body: { name: b.name } });
     await hubCall(env, 'diag_note', { body: { k: 'gamecenter joined' } }).catch(() => {});
     return json(r.body, r.status, h);
   }
   if (m === 'POST' && path === '/auth/playgames') {
-    const b = await req.json().catch(() => ({}));
+    const b = await readJson(req);
     const v = await verifyPlayGames(b, env).catch(() => null);
     if (!v) { await hubCall(env, 'diag_note', { body: { k: 'playgames refused' } }).catch(() => {}); return json({ error: env.PGS_CLIENT_SECRET ? 'bad_token' : 'not_set_up' }, 401, h); }
     const r = await hubCall(env, 'login_gc', { sub: v.sub, body: { name: v.name } });
@@ -250,26 +272,31 @@ async function account(req, env, h, path) {
   }
   const tok = bearer(req);
   if (!tok) return json({ error: 'signed_out' }, 401, h);
-  const body = m === 'GET' ? null : await req.json().catch(() => ({}));
+  const body = m === 'GET' ? null : await readJson(req, path === '/save' ? 7e5 : 16e3);
   const op = { 'GET /me': 'me', 'POST /signout': 'signout', 'POST /me/nick': 'nick', 'POST /me/delete': 'delete',
     'GET /save': 'save_get', 'PUT /save': 'save_put', 'POST /lb': 'lb_set' }[m + ' ' + path];
   if (!op) return json({ error: 'not_found' }, 404, h);
-  const r = await hubCall(env, op, { tok, body });
-  return json(r.body, r.status, h);
+  const r = await hubCall(env, op, { tok, body }), { note, ...out } = r.body;
+  if (op === 'lb_set' || op === 'delete') lbSeen.t = 0;
+  if (note) ctx.waitUntil(fbEmail(env, { plat: 'rankings', msg: `A result is waiting: the rankings show it once someone has looked at it.\n\nPlayer: ${note.id}\nDistance: ${note.b} m\nPoints: ${note.s}\nHeight: ${note.h} m\nReason: ${note.why}\n\nAsk Claude to check it, or open the website's project on GitHub, Actions, "Rankings tools", Run workflow, and choose "show" or "hide" with the player's code above.` }));
+  return json(out, r.status, h);
 }
+const back = (env, frag) => new Response(null, { status: 303, headers: { Location: (env.SITE_URL || SITE) + '#' + frag, 'Cache-Control': 'no-store' } });
 // Sends one stored feedback message to the game's private Google Form (owned by slingandslide@gmail.com,
-// which has "email notifications for new responses" on); records the result in /diag.
+// which has "email notifications for new responses" on); records the result for the health check.
+// FEEDBACK_FORM (a secret) can name another form: its pre-filled link, exactly as Google Forms gives it.
 const FB_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSelUkbv-ANtDG80FkK6FWqfzUYAyesfY3G9eUTg8fYrwFii_Q/formResponse';
 const FB_ENTRY = 'entry.1693960435';
 async function fbEmail(env, rec) {
+  const own = String(env.FEEDBACK_FORM || '').match(/^(https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+)\/viewform\?.*?\b(entry\.\d+)=/);
   let why = '';
   try {
     const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 8000);
     const text = rec.msg + '\n\n---\nReply to: ' + (rec.contact || '(not given)') + '\nPlatform: ' + (rec.plat || '-') + '\nVersion: ' + (rec.ver || '-');
-    const e = await fetch(env.FEEDBACK_FORM || FB_FORM, {
+    const e = await fetch(own ? own[1] + '/formResponse' : FB_FORM, {
       method: 'POST', signal: ctl.signal, redirect: 'follow',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ [FB_ENTRY]: text }).toString(),
+      body: new URLSearchParams({ [own ? own[2] : FB_ENTRY]: text }).toString(),
     });
     clearTimeout(tm);
     const txt = await e.text();
@@ -280,26 +307,38 @@ async function fbEmail(env, rec) {
   return why;
 }
 const hex8 = (buf) => [...new Uint8Array(buf)].slice(0, 8).map((x) => x.toString(16).padStart(2, '0')).join('');
-const ACCOUNT_PATHS = ['/lb', '/diag', '/feedback', '/feedback/retry', '/auth/google', '/auth/google/redirect', '/auth/gamecenter', '/auth/playgames', '/me', '/me/nick', '/me/delete', '/signout', '/save'];
+const ACCOUNT_PATHS = ['/lb', '/admin', '/feedback', '/auth/google', '/auth/google/redirect', '/auth/gamecenter', '/auth/playgames', '/me', '/me/nick', '/me/delete', '/signout', '/save'];
+
+// How often one visitor may ask (the numbers per minute are in wrangler.toml). A game that is told to wait simply
+// tries again a little later. RL_ALL counts everything; these have their own, stricter count; the rest that reaches
+// the database shares RL_HUB.
+const LIMITS = { '/checkout': 'RL_FEW', '/feedback': 'RL_FEW', '/claim': 'RL_SOME', '/admin': 'RL_SOME', '/auth/google': 'RL_SOME', '/auth/google/redirect': 'RL_SOME', '/auth/gamecenter': 'RL_SOME', '/auth/playgames': 'RL_SOME' };
 
 export default {
-  async fetch(req, env) {
-    const h = cors(req.headers.get('Origin') || '', env);
-    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
-    const { pathname } = new URL(req.url);
+  async fetch(req, env, ctx) {
+    const origin = req.headers.get('Origin') || '', h = cors(origin, env), m = req.method;
+    if (m === 'OPTIONS') return new Response(null, { status: 204, headers: h });
+    const { pathname } = new URL(req.url), who = visitor(req), own = LIMITS[pathname], redirect = pathname === '/auth/google/redirect';
     try {
-      if (ACCOUNT_PATHS.includes(pathname)) return await account(req, env, h, pathname);
+      const free = m === 'GET' && (pathname === '/lb' || pathname === '/config'); // answered without the database
+      if ((await tooMany(env, 'RL_ALL', who)) || (!free && (await tooMany(env, own || 'RL_HUB', own ? who + pathname : who)))) {
+        return redirect ? back(env, 'ss_signin=fail') : json({ error: 'too_many' }, 429, { ...h, 'Retry-After': '60' });
+      }
+      // Other websites can't act through a visitor's browser (Google's sign-in page is the one that may)
+      if (m !== 'GET' && origin && !redirect && !knownOrigin(origin, env)) return json({ error: 'bad_origin' }, 403, h);
+      if (ACCOUNT_PATHS.includes(pathname)) return await account(req, env, ctx, h, pathname);
       if (!env.STRIPE_KEY) return json({ error: 'not_configured' }, 503, h);
-      if (req.method === 'GET' && pathname === '/config') {
+      if (m === 'GET' && pathname === '/config') {
         const items = Object.fromEntries(Object.entries(ITEMS).map(([k, v]) => [k, { aud: v.aud }]));
         return json({ mode: modeOf(env.STRIPE_KEY), currency: 'aud', countries: COUNTRIES, items, google: env.GOOGLE_CLIENT_ID || null, accounts: !!env.HUB }, 200, h);
       }
-      if (req.method === 'POST' && pathname === '/checkout') return await checkout(req, env, h);
-      if (req.method === 'POST' && pathname === '/claim') return await claim(req, env, h);
+      if (m === 'POST' && pathname === '/checkout') return await checkout(req, env, h);
+      if (m === 'POST' && pathname === '/claim') return await claim(req, env, h);
       return json({ error: 'not_found' }, 404, h);
     } catch (e) {
-      console.log('shop error', pathname, e.status || '', e.message);
-      return json({ error: 'server' }, 502, h);
+      if (e !== TOO_BIG) console.log('shop error', pathname, e.status || '', e.message);
+      if (redirect) return back(env, 'ss_signin=fail'); // (this one is a page the player is looking at)
+      return e === TOO_BIG ? json({ error: 'too_big' }, 413, h) : json({ error: 'server' }, 502, h);
     }
   },
 };

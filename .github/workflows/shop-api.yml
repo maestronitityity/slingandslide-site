@@ -1,16 +1,25 @@
 name: Deploy shop API
 
-# Puts shop-api/worker.js on Cloudflare Workers. Needs three repository secrets:
-#   CLOUDFLARE_API_TOKEN  (template "Edit Cloudflare Workers")
+# Puts shop-api/ on Cloudflare Workers. Only ever started by hand (Actions > Deploy shop API > Run workflow), so that
+# a change to the code can't reach the live payments server by accident. Where to:
+#   test copy         https://sling-shop-test.slingandslide.workers.dev, with its own empty database and no Stripe key
+#   live              https://sling-shop.slingandslide.workers.dev, the address in the website and in every app version
+#   remove test copy  takes the copy away again
+# Repository secrets:
+#   CLOUDFLARE_API_TOKEN      template "Edit Cloudflare Workers"
 #   CLOUDFLARE_ACCOUNT_ID
-#   STRIPE_KEY            (Stripe restricted key, test first, live later)
-# The result (address and test/live mode) shows as a notice on the run.
+#   STRIPE_KEY                Stripe restricted key; also signs the private tools' requests (tool.py)
+#   PLAY_GAMES_CLIENT_SECRET  optional: Google OAuth client secret, lets Android players join Global Rankings
+#   FEEDBACK_FORM             optional: pre-filled link of the Google Form that receives the feedback
 
 on:
-  push:
-    branches: [main]
-    paths: ['shop-api/**', '.github/workflows/shop-api.yml']
   workflow_dispatch:
+    inputs:
+      where:
+        description: Where to put it
+        type: choice
+        options: [test copy, live, remove test copy]
+        default: test copy
 
 permissions:
   contents: read
@@ -19,92 +28,83 @@ concurrency:
   group: shop-api
   cancel-in-progress: false
 
+env:
+  WRANGLER_SEND_METRICS: 'false'
+  NAME: ${{ inputs.where == 'live' && 'sling-shop' || 'sling-shop-test' }}
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: shop-api
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
-      - name: Check secrets
-        id: check
+      # Cloudflare's tool and everything it needs, exactly as listed in package-lock.json, without their install scripts
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Remove test copy
+        if: inputs.where == 'remove test copy'
         env:
-          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          STRIPE_KEY: ${{ secrets.STRIPE_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --no-install wrangler delete --name sling-shop-test --force
+
+      - name: Deploy
+        if: inputs.where != 'remove test copy'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          LIVE_KEY: ${{ inputs.where == 'live' && secrets.STRIPE_KEY || '' }}
+          PGS: ${{ inputs.where == 'live' && secrets.PLAY_GAMES_CLIENT_SECRET || '' }}
+          FORM: ${{ inputs.where == 'live' && secrets.FEEDBACK_FORM || '' }}
         run: |
-          missing=""
-          [ -n "$CF_TOKEN" ] || missing="$missing CLOUDFLARE_API_TOKEN"
-          [ -n "$CF_ACCOUNT" ] || missing="$missing CLOUDFLARE_ACCOUNT_ID"
-          [ -n "$STRIPE_KEY" ] || missing="$missing STRIPE_KEY"
-          if [ -n "$missing" ]; then
-            echo "::notice title=Shop API not deployed yet::Add these repository secrets, then run this workflow again:$missing"
-            echo "ready=false" >> "$GITHUB_OUTPUT"; exit 0
+          umask 077
+          if [ "$NAME" = sling-shop ]; then
+            case "$LIVE_KEY" in
+              rk_test_*|sk_test_*|rk_live_*|sk_live_*) ;;
+              *) echo "::error title=Wrong Stripe key::STRIPE_KEY should start with rk_live_ (a restricted key), or rk_test_, sk_test_, sk_live_."; exit 1 ;;
+            esac
+          else
+            LIVE_KEY="no_payments_$(openssl rand -hex 24)"; echo "$LIVE_KEY" > "$RUNNER_TEMP/copykey"
           fi
-          echo "ready=true" >> "$GITHUB_OUTPUT"
-          case "$STRIPE_KEY" in
-            rk_test_*|sk_test_*|rk_live_*|sk_live_*) ;;
-            pk_*) echo "::error title=Wrong Stripe key::STRIPE_KEY is a publishable key (pk_). Use a restricted key (rk_) or secret key (sk_)."; exit 1 ;;
-            *) echo "::error title=Wrong Stripe key::STRIPE_KEY should start with rk_test_, rk_live_, sk_test_ or sk_live_."; exit 1 ;;
-          esac
+          K="$LIVE_KEY" P="$PGS" F="$FORM" jq -n '{STRIPE_KEY: env.K, PGS_CLIENT_SECRET: env.P, FEEDBACK_FORM: env.F} | with_entries(select(.value != ""))' > "$RUNNER_TEMP/secrets.json"
+          npx --no-install wrangler deploy --name "$NAME" --secrets-file "$RUNNER_TEMP/secrets.json" --message "$GITHUB_SHA"
+          rm -f "$RUNNER_TEMP/secrets.json"
 
-      - name: Deploy worker
-        if: steps.check.outputs.ready == 'true'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: shop-api
-          secrets: |
-            STRIPE_KEY
+      - name: Is it answering?
+        if: inputs.where != 'remove test copy'
         env:
-          STRIPE_KEY: ${{ secrets.STRIPE_KEY }}
-
-      # Optional: the Google OAuth client secret that lets Android players join Global Rankings
-      # with Google Play Games (repository secret PLAY_GAMES_CLIENT_SECRET).
-      - name: Play Games sign-in secret
-        if: steps.check.outputs.ready == 'true' && env.PGS_CLIENT_SECRET != ''
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: shop-api
-          secrets: |
-            PGS_CLIENT_SECRET
-        env:
-          PGS_CLIENT_SECRET: ${{ secrets.PLAY_GAMES_CLIENT_SECRET }}
-
-      - name: Report address and mode
-        if: steps.check.outputs.ready == 'true'
-        env:
-          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          LIVE_KEY: ${{ inputs.where == 'live' && secrets.STRIPE_KEY || '' }}
         run: |
-          sub=$(curl -fsS -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/subdomain" | jq -r '.result.subdomain // empty')
-          if [ -z "$sub" ]; then echo "::error title=No workers.dev subdomain::Open Cloudflare > Workers & Pages once to pick a workers.dev subdomain, then re-run."; exit 1; fi
-          url="https://sling-shop.$sub.workers.dev"
+          url="https://$NAME.slingandslide.workers.dev"
           cfg=""
-          for i in 1 2 3 4 5 6; do cfg=$(curl -fsS "$url/config" || true); [ -n "$cfg" ] && break; sleep 10; done
+          for i in 1 2 3 4 5 6 7 8; do cfg=$(curl -fsS "$url/config" || true); [ -n "$cfg" ] && break; sleep 10; done
           mode=$(echo "$cfg" | jq -r '.mode // "unreachable"' 2>/dev/null || echo unreachable)
           echo "::notice title=Shop API::$url mode=$mode"
           [ "$mode" = test ] || [ "$mode" = live ] || { echo "::error title=Shop API not answering::$url/config returned: $cfg"; exit 1; }
+          curl -fsS "$url/lb" | jq -e '.docs | type == "array"' > /dev/null || { echo "::error title=Rankings not answering"; exit 1; }
+          [ -n "$LIVE_KEY" ] || LIVE_KEY=$(cat "$RUNNER_TEMP/copykey")
+          # the private tools' key works, and only that key
+          SHOP_URL="$url" STRIPE_KEY="$LIVE_KEY" python3 -I tool.py waiting
+          if SHOP_URL="$url" STRIPE_KEY="not-the-key-not-the-key-not-the-key" python3 -I tool.py waiting 2>/dev/null; then echo "::error title=Private tools are open"; exit 1; fi
 
       # Checks the Game Center sign-in path against Apple's real signing certificates: the
       # server must be able to download and read Apple's key, so a made-up proof is refused
       # only for its signature (anything else means iPhone players can't join Global Rankings).
       - name: Game Center sign-in check
-        if: steps.check.outputs.ready == 'true'
-        env:
-          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        if: inputs.where != 'remove test copy'
         run: |
-          sub=$(curl -fsS -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/subdomain" | jq -r '.result.subdomain // empty')
-          url="https://sling-shop.$sub.workers.dev"
+          url="https://$NAME.slingandslide.workers.dev"
           found=""
           for n in $(seq 20 -1 1); do
-            k="https://static.gc.apple.com/public-key/gc-prod-$n.cer"
-            if curl -fsS -o "gc-$n.cer" "$k" 2>/dev/null; then
+            if curl -fsS -o "$RUNNER_TEMP/gc-$n.cer" "https://static.gc.apple.com/public-key/gc-prod-$n.cer" 2>/dev/null; then
               found="$found $n"
-              node --input-type=module -e "import { spkiFromCert } from './shop-api/accounts.js'; import { readFileSync } from 'fs'; const { spki, algo } = spkiFromCert(new Uint8Array(readFileSync('gc-$n.cer'))); await crypto.subtle.importKey('spki', spki, algo, false, ['verify']); console.log('gc-prod-$n.cer read OK:', JSON.stringify(algo));" \
+              CER="$RUNNER_TEMP/gc-$n.cer" node --input-type=module -e "import { spkiFromCert } from './accounts.js'; import { readFileSync } from 'fs'; const { spki, algo } = spkiFromCert(new Uint8Array(readFileSync(process.env.CER))); await crypto.subtle.importKey('spki', spki, algo, false, ['verify']); console.log('gc-prod-$n.cer read OK:', JSON.stringify(algo));" \
                 || { echo "::error title=Game Center key unreadable::gc-prod-$n.cer could not be read by the server code"; exit 1; }
             fi
           done
@@ -113,7 +113,7 @@ jobs:
           body=$(jq -nc --arg u "https://static.gc.apple.com/public-key/gc-prod-$top.cer" --arg ts "$(date +%s%3N)" \
             '{playerId:"T:_smoketest",bundleId:"com.slingandslide.game",publicKeyUrl:$u,timestamp:$ts,salt:"AAAAAA==",signature:"AAAA",name:"x"}')
           res=$(curl -sS -X POST -H 'Content-Type: application/json' -d "$body" "$url/auth/gamecenter")
-          echo "Live server answer: $res"
+          echo "Server answer: $res"
           why=$(echo "$res" | jq -r '.why // empty')
-          if [ "$why" = signature ]; then echo "::notice title=Game Center sign-in check::Apple keys$found read OK; live server reached Apple and checked the signature."
-          else echo "::error title=Game Center sign-in check::Live server refused before the signature check: $res"; exit 1; fi
+          if [ "$why" = signature ]; then echo "::notice title=Game Center sign-in check::Apple keys$found read OK; the server reached Apple and checked the signature."
+          else echo "::error title=Game Center sign-in check::The server refused before the signature check: $res"; exit 1; fi

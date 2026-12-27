@@ -1,0 +1,6 @@
+{
+  "name": "sling-shop",
+  "private": true,
+  "description": "Only the tool that puts the server on Cloudflare, at a fixed version. The server itself uses no packages.",
+  "devDependencies": { "wrangler": "4.173.1" }
+}
