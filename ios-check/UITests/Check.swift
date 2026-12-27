@@ -87,6 +87,20 @@ import XCTest
     for k in 1...6 { drag(W / 2, H * 0.5, W / 2, H * 0.78, k % 2 == 0 ? .slow : .default, hold: 0.4); if until("run after pull \(k)", 15, { val("st") == "run" }) { ok += 1 }; js("window.__instantEnd=1;gPause=0;if(st==='run')end()"); rest(2); js("document.querySelectorAll('#rsum').forEach((e)=>e.remove());if(st!=='idle'){st='menu';play()}"); state("idle", 15); rest(1.5) }
     say("THE GAME \(tag): \(ok) of 6 pulls launched, window \(val("in"))"); shot("\(tag)-pulls-game")
   }
+  /// text fields: what the keyboard does to the page
+  func typing(_ tag: String) {
+    open("/play/?fast"); state("menu", 90); rest(6); shot("\(tag)-menu"); let up = val("svh") == "660"
+    func field(_ k: String) { let p = val(k).split(separator: " ").compactMap { Double($0) }; guard p.count == 4 else { say("no \(k)"); return }; tap((p[0] + p[2]) / 2, (up ? (folded2() ? 106 : 122) : 62) + (p[1] + p[3]) / 2); rest(3); say("\(k): typing in \(val("act")) window \(val("in")) seen \(val("vv")) scrolled \(val("sy"))") }
+    func folded2() -> Bool { (Double(val("in").split(separator: "x").last ?? "0") ?? 0) > 740 }
+    for (n, a, k, z) in [("feedback", "fbOpen()", "fbt", "fbClose()"), ("rankings", "lbShow()", "lbi", "lbHide()")] {
+      js(a); rest(2); shot("\(tag)-\(n)"); field(k); shot("\(tag)-\(n)-keys"); app.typeText("Hello"); rest(1.5); shot("\(tag)-\(n)-typed")
+      if k == "fbt" { app.typeText("\nsecond line\nthird line"); rest(1.5); shot("\(tag)-\(n)-lines") }
+      js(z); rest(3); shot("\(tag)-\(n)-closed"); say("closed: window \(val("in")) seen \(val("vv")) scrolled \(val("sy")) picture \(val("pic"))")
+    }
+    for _ in 1...4 { tap(W / 2, H * 0.45); if state("idle", 15) { break } }; until("cover", 40) { !val("cov").isEmpty }; rest(1); swipe(); shot("\(tag)-idle"); drag(W / 2, H * 0.5, W / 2, H * 0.78, .slow, hold: 0.4); state("run", 30); rest(2); shot("\(tag)-run")
+  }
+  func testType() { typing("compact") }
+  func testTypeTop() { layout("Top"); typing("top") }
   func testPulls() { pulls("compact") }
   func testPullsTop() { layout("Top"); pulls("top") }
   func turned(_ tag: String) { say("sideways"); XCUIDevice.shared.orientation = .landscapeLeft; rest(3); let f = app.frame; W = f.width; H = f.height; shot("\(tag)-side-menu"); tap(W / 2, H * 0.4); rest(2); shot("\(tag)-side-gate"); drag(W / 2, H * 0.75, W / 2, H * 0.2); rest(2.5); shot("\(tag)-side-idle"); XCUIDevice.shared.orientation = .portrait; rest(3); shot("\(tag)-upright") }
