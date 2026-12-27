@@ -1,0 +1,1583 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project ios-check/Check.xcodeproj -scheme Check -destination id=AD81F035-8A17-4C02-85BF-DAE32F669BC9 "-only-testing:UITests/Check/testType" -derivedDataPath /tmp/dd -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:AD81F035-8A17-4C02-85BF-DAE32F669BC9, OS:26.5, name:check }
+{ platform:iOS Simulator, arch:x86_64, id:AD81F035-8A17-4C02-85BF-DAE32F669BC9, OS:26.5, name:check }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'UITests' in project 'Check'
+        ➜ Explicit dependency on target 'Host' in project 'Check'
+    Target 'Host' in project 'Check' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: e20637c3eb17095488e635f06069ad05
+Build description path: /tmp/dd/Build/Intermediates.noindex/XCBuildData/e20637c3eb17095488e635f06069ad05.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Check.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex
+
+CreateBuildDirectory /tmp/dd/Build/Products
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Products
+
+CreateBuildDirectory /tmp/dd/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Check-61e9995a59d85d352bae91a3d4c89a38-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Check.xcodeproj
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Check-61e9995a59d85d352bae91a3d4c89a38-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests.hmap (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests.DependencyStaticMetadataFileList (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests.DependencyMetadataFileList (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-project-headers.hmap (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-own-target-headers.hmap (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-generated-files.hmap (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-all-target-headers.hmap (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-all-non-framework-target-headers.hmap (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/ProductTypeInfoPlistAdditions.plist (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests_const_extract_protocols.json (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.SwiftFileList (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.SwiftFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.SwiftConstValuesFileList (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.LinkFileList (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.LinkFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-OutputFileMap.json (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftConstValuesFileList (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.LinkFileList (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.LinkFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.hmap (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyStaticMetadataFileList (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyMetadataFileList (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-non-framework-target-headers.hmap (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-DebugDylibPath-normal-arm64.txt (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-DebugDylibInstallName-normal-arm64.txt (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest
+
+MkDir /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app
+
+Ld /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/__preview.dylib normal (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/tmp/dd/Build/Products/Debug-iphonesimulator -F/tmp/dd/Build/Products/Debug-iphonesimulator -install_name @rpath/Host.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_dependency_info.dat -o /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/__preview.dylib
+
+ProcessInfoPlistFile /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Info.plist /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Host/Info.plist (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-infoPlistUtility /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Host/Info.plist -producttype com.apple.product-type.application -genpkginfo /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Info.plist
+
+SwiftDriver Host normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Host -Onone @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -F /tmp/dd/Build/Products/Debug-iphonesimulator -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h -working-directory /Users/runner/work/slingandslide-site/slingandslide-site/ios-check -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/SwiftShims-C23EZFKUR14EOIXGRD6NCJW4N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_stdbool-8XLNB4HG7FAAO8XBX8B9FPFK7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_float-4U0K5KED6USVLJF2N883IA1UM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_AvailabilityInternal-44L0B0FR5EUSER9KJ1YUG7YFR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/ptrcheck-EIUDL08BRHIWW03PEZTDRRMIH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_stdarg-268EQEQZDUD6V3CEHKTODWLXF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/DeveloperToolsSupport-5Y332BQTZ0WV8NXKDNDT5A95P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_stddef-B8MKV6G4X8QGM2KA31XLRW4H7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_SwiftConcurrencyShims-YSGBX46BN2KNFK5XJLVGHB3P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/ptrauth-EO90QZH9PM0TDUI0FUJXGU5UM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_DarwinFoundation1-3KHRXPI6H0WNO32LF29G9Z7R2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_DarwinFoundation2-3F2XYU46081BJMJ1Q5QW0YZQK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_limits-BDP5YWZCPH2T7XWND9YMOWNB6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_stdint-68IZ5UYJ39PPPIM8I92GWDYBI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/sys_types-5U2CLS0UQ17VEY0DIRWRUZQE7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_tgmath-7V83RHJ9P51ZSWZEETYX9UJQJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_DarwinFoundation3-8VFVIWB6NNQOBQXATW5W7OPCY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_intrinsics-A0QG0WCELP0QVK6G4J0TFE1OD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_stdatomic-3U4TP3CYIKT3DGQ6C967195ZA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_inttypes-4KYSC572LVTDGW0COLBYPF9OG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Darwin-7HISZVUYAFRL0OR65Y5D3RSUA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/simd-1DV7TJOT382OXT87MSZHYWID.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/ObjectiveC-D285FDLIJM3XF8J47DXJAM6GZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/MachO-7TITKNIPA2NZEFNLPK5A13A7M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/os_object-9L0H1CZGF4QQ6ZB2LZJB8H75U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/os_workgroup-8ZVIVCF37VB9WY5P1GK7IXGJM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Dispatch-9L6RDQCFZ625XFP425PYL5Y1H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Spatial-5VHQOBB1WAY80KM1JGH0R6KF6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/dnssd-50LRBXJSSFWK8P2PNBOVKJ6F1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/XPC-LB2R402ZGFFKRQGQMA0FRDP5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreFoundation-CH1C5B6NX9YE1LDP4R2L15I48.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/os-8OACVNA2I68STD7AVTZVL6ACG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CFNetwork-BXWVPPJ8KPUEVO5VBLLEHXD5Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Security-9GUXF41TIDMY34ZL9F1HXSLMZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreGraphics-7ZOX92HNO5W4D82RWB634OR6E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Foundation-6OFEHI7AYTI1J5FGAW31RXR06.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/ImageIO-28XRQ7EG427KNQEAG64HUSZ4E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreText-CCX2C0GCMQC9KGVWFCEVXR553.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/OpenGLES-7HLDUNTQF3TD8T88REDM3G2J9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/IOSurface-5NLDO0A7K5NA6SICV56JTOK51.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/OSLog-5IG8M4FS1QEFQ91GVHMQJE7DW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Symbols-2L5RUQE3NSQ0V89MV2FIQAD2T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Accessibility-AD8RGAFMS58TJAZKV6NGTKRSP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/UIUtilities-EIS2FGADA6T45THJYQ1CB3D2X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreTransferable-E58LD4DJZ2WM2QQW285K57LK7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/UniformTypeIdentifiers-73UAY5YVA43RAMMZ3GAJLF5KZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Network-CPEWKD99S0IVBCLLUCM31JLZ3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Metal-6731IE3Y0QR8SYUBUUKBM1X3G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/DataDetection-5VNG3WGFZOM3J353D49QGVLAF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/UserNotifications-5ZRBPG9H0U1RFTJ7M6CIJ2Z66.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/FileProvider-8217HDDZR0DFEVBKC8GXK4672.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreVideo-79CI0TRNF1BOCXRJ875GJRKJI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/QuartzCore-4O2VN3DQ70EDT8QL8EU5XLL1B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreImage-9HTNHHW6R002DSHY4XAZ68VM4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/SwiftUICore-CC854WK625ZRBJ8DYW2JD4D4V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/UIKit-6K6JQOW6S77WDPES0D7IJ31O5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/WebKit-CVQNMERJWU8NX02Q6AFMR3FY0.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Host (in target 'Host' from project 'Check')
+
+SwiftCompile normal arm64 /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Host/App.swift (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    
+
+SwiftCompile normal arm64 Compiling\ App.swift /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Host/App.swift (in target 'Host' from project 'Check')
+SwiftCompile normal arm64 /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Host/App.swift (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Host (in target 'Host' from project 'Check')
+
+SwiftDriver\ Compilation\ Requirements Host normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Host -Onone @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -F /tmp/dd/Build/Products/Debug-iphonesimulator -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h -working-directory /Users/runner/work/slingandslide-site/slingandslide-site/ios-check -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+SwiftMergeGeneratedHeaders /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources/Host-Swift.h /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-swiftHeaderTool -arch arm64 /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h -o /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources/Host-Swift.h
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftdoc (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftdoc /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.abi.json (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.abi.json /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftsourceinfo (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftsourceinfo /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriver UITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name UITests -Onone @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-Swift.h -working-directory /Users/runner/work/slingandslide-site/slingandslide-site/ios-check -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-DJ7Q1EPX6XQEHX0XM5ZCEBUKC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-2PBZ9MKQH6E58BZGMEGRRGSIV.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-I9GKARSR93K0.swiftmodule
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-2JIJHPYIF30RD.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ UITests (in target 'UITests' from project 'Check')
+
+SwiftCompile normal arm64 /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/UITests/Check.swift (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    
+
+SwiftCompile normal arm64 Compiling\ Check.swift /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/UITests/Check.swift (in target 'UITests' from project 'Check')
+
+SwiftCompile normal arm64 /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/UITests/Check.swift (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for UITests (in target 'UITests' from project 'Check')
+
+SwiftDriver\ Compilation\ Requirements UITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name UITests -Onone @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-Swift.h -working-directory /Users/runner/work/slingandslide-site/slingandslide-site/ios-check -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources/UITests-Swift.h /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-Swift.h (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-swiftHeaderTool -arch arm64 /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-Swift.h -o /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources/UITests-Swift.h
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftmodule (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftmodule /tmp/dd/Build/Products/Debug-iphonesimulator/UITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftdoc (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftdoc /tmp/dd/Build/Products/Debug-iphonesimulator/UITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.abi.json (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.abi.json /tmp/dd/Build/Products/Debug-iphonesimulator/UITests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftsourceinfo (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftsourceinfo /tmp/dd/Build/Products/Debug-iphonesimulator/UITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Check.swift (in target 'UITests' from project 'Check')
+
+SwiftDriver\ Compilation UITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name UITests -Onone @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-Swift.h -working-directory /Users/runner/work/slingandslide-site/slingandslide-site/ios-check -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling App.swift (in target 'Host' from project 'Check')
+
+SwiftDriver\ Compilation Host normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Host -Onone @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -F /tmp/dd/Build/Products/Debug-iphonesimulator -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h -working-directory /Users/runner/work/slingandslide-site/slingandslide-site/ios-check -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib normal (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/dd/Build/Products/Debug-iphonesimulator -F/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/dd/Build/Products/Debug-iphonesimulator -filelist /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.LinkFileList -install_name @rpath/Host.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib
+
+ConstructStubExecutorLinkFileList /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-ExecutorLinkFileList-normal-arm64.txt (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    construct-stub-executor-link-file-list /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Host' from project 'Check')
+
+Ld /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host normal (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/tmp/dd/Build/Products/Debug-iphonesimulator -F/tmp/dd/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-ExecutorLinkFileList-normal-arm64.txt /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib -o /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host
+
+CopySwiftLibs /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Frameworks --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/PlugIns --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/SystemExtensions --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.49inUk/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.49inUk/Metal.xctoolchain --module-name Host --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 18.0 --bundle-identifier com.slingandslide.check.Host --output /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host --dependency-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_dependency_info.dat --stringsdata-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList --metadata-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyMetadataFileList --static-metadata-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-27 05:20:21.415 appintentsmetadataprocessor[3386:15362] Starting appintentsmetadataprocessor export
+2026-12-27 05:20:21.430 appintentsmetadataprocessor[3386:15362] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Info.plist --temp-dir-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/ssu --bundle-id com.slingandslide.check.Host --product-path /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app --extracted-metadata-path /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Metadata.appintents --metadata-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyMetadataFileList --source-file /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Info.plist --archive-ssu-assets
+2026-12-27 05:20:21.481 appintentsnltrainingprocessor[3387:15372] Parsing options for appintentsnltrainingprocessor
+2026-12-27 05:20:21.482 appintentsnltrainingprocessor[3387:15372] Starting AppIntents SSU YAML Generation
+2026-12-27 05:20:21.487 appintentsnltrainingprocessor[3387:15372] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app
+
+Validate /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-validationUtility /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /usr/bin/touch -c /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app
+
+Ld /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/UITests normal (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/dd/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/dd/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftmodule @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/UITests
+
+ProcessInfoPlistFile /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/Info.plist /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/UITests/Info.plist (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-infoPlistUtility /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/UITests/Info.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/ProductTypeInfoPlistAdditions.plist -o /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/Info.plist
+
+CopySwiftLibs /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/UITests --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/Frameworks --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/PlugIns --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/SystemExtensions --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.49inUk/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.49inUk/Metal.xctoolchain --module-name UITests --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 18.0 --bundle-identifier com.slingandslide.check.UITests --output /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/UITests --dependency-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests_dependency_info.dat --stringsdata-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.SwiftFileList --metadata-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests.DependencyMetadataFileList --static-metadata-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-27 05:20:21.852 appintentsmetadataprocessor[3393:15395] Starting appintentsmetadataprocessor export
+2026-12-27 05:20:21.853 appintentsmetadataprocessor[3393:15395] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/Info.plist --temp-dir-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/ssu --bundle-id com.slingandslide.check.UITests --product-path /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest --extracted-metadata-path /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/Metadata.appintents --metadata-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests.DependencyMetadataFileList --source-file /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/Info.plist --archive-ssu-assets
+2026-12-27 05:20:21.872 appintentsnltrainingprocessor[3394:15396] Parsing options for appintentsnltrainingprocessor
+2026-12-27 05:20:21.872 appintentsnltrainingprocessor[3394:15396] Starting AppIntents SSU YAML Generation
+2026-12-27 05:20:21.872 appintentsnltrainingprocessor[3394:15396] No AppShortcuts found - Skipping.
+
+MkDir /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app
+
+CopyAndPreserveArchs /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/UITests-Runner (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/UITests-Runner -extract arm64
+
+CopyPlistFile /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Info.plist /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME UITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.slingandslide.check.UITests.xctrunner --macro-expansion TESTPRODUCTNAME UITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.slingandslide.check.UITests --copy-value UIDeviceFamily /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/Info.plist --outdir /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app -- /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PkgInfo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest
+
+Touch /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /usr/bin/touch -c /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest
+
+2026-12-27 05:22:32.978552+0000 UITests-Runner[4441:19987] [Default] Running tests...
+objc[4441]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10bb8c310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10af18398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-27 05:22:42.094.
+Test Suite 'UITests.xctest' started at 2026-12-27 05:22:42.095.
+Test Suite 'Check' started at 2026-12-27 05:22:42.095.
+Test Case '-[UITests.Check testType]' started.
+    t =     0.00s Start Test at 2026-12-27 05:22:42.096
+    t =     0.72s Set Up
+STEP 1798348962.818 == open /play/?fast
+    t =     0.72s Opening default application for URL http://localhost:8000/play/?fast
+    t =     0.91s     Wait for com.apple.mobilesafari to idle
+    t =     1.00s Wait for com.apple.mobilesafari to become Running Foreground
+    t =     4.54s Checking existence of `"Continue" Button`
+    t =     5.98s Checking existence of `"Not Now" Button`
+    t =    11.43s Find the Application 'com.apple.mobilesafari'
+    t =    12.40s Find the WebView (First Match)
+STEP 1798348974.580 == app (0.0, 0.0, 402.0, 874.0) page (0.0, 0.0, 402.0, 874.0)
+STEP 1798348988.249 == tap 201,373
+    t =    26.46s Tap Application 'com.apple.mobilesafari'[0.00, 0.00] -> (201.0, 373.0)
+    t =    26.46s     Wait for com.apple.mobilesafari to idle
+    t =    26.66s     Find the Application 'com.apple.mobilesafari'
+    t =    27.04s     Check for interrupting elements affecting "Safari" Application
+    t =    27.31s     Synthesize event
+    t =    27.34s         Find the Application 'com.apple.mobilesafari'
+    t =    27.51s         Find the Application 'com.apple.mobilesafari'
+    t =    27.78s         Find the Application 'com.apple.mobilesafari'
+    t =    28.42s     Wait for com.apple.mobilesafari to idle
+STEP 1798348993.537 == fbt: typing in fbt window 402x714 seen 402 377 123 1 scrolled 3200
+    t =    32.23s Type 'Hello' into Application 'com.apple.mobilesafari'
+    t =    32.23s     Wait for com.apple.mobilesafari to idle
+    t =    32.24s     Find the Application 'com.apple.mobilesafari'
+    t =    32.49s     Check for interrupting elements affecting "Safari" Application
+    t =    32.63s     Synthesize event
+    t =    33.23s     Wait for com.apple.mobilesafari to idle
+    t =    36.02s Type '
+second line
+third...' into Application 'com.apple.mobilesafari'
+    t =    36.02s     Wait for com.apple.mobilesafari to idle
+    t =    36.07s     Find the Application 'com.apple.mobilesafari'
+    t =    36.52s     Check for interrupting elements affecting "Safari" Application
+    t =    36.75s     Synthesize event
+    t =    38.57s     Wait for com.apple.mobilesafari to idle
+STEP 1798349007.039 == closed: window 402x714 seen 402 714 0 1 scrolled 3200 picture -72 898
+STEP 1798349010.079 == no lbi
+    t =    48.53s Type 'Hello' into Application 'com.apple.mobilesafari'
+    t =    48.54s     Wait for com.apple.mobilesafari to idle
+    t =    48.55s     Find the Application 'com.apple.mobilesafari'
+    t =    48.91s     Check for interrupting elements affecting "Safari" Application
+    t =    49.10s     Synthesize event
+    t =    49.86s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    49.99s         Requesting snapshot of accessibility hierarchy for app with pid 4526
+    t =    56.01s         Requesting snapshot of accessibility hierarchy for app with pid 4526
+    t =    56.59s         Requesting snapshot of accessibility hierarchy for app with pid 4526
+    t =    63.36s         Requesting snapshot of accessibility hierarchy for app with pid 4526
+    t =    63.62s         Failed: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: Application, pid: 4526, label: 'Safari'
+  Window (Main)
+    Other
+      Other
+        Other
+          Other
+            Other
+              Other
+                Other
+                  Other
+                    Other, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=4A5185FF-8DE4-4745-8395-A2C6E3A75311&UsingLoweredBar=true&IsSecure=false&IsTabBarAvailable=false'
+                      Other
+                        Other
+                          ScrollView
+                            Other, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=A12EB477-F610-4B62-B0E5-7A6C868D81CB&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=4553'
+                              WebView, identifier: 'WebView'
+                                WebView
+                                  WebView
+                                    AX element pid: 4526, elementOrHash.elementID: 10188238526549801029.9999
+                                      AX element pid: 4553, elementOrHash.elementID: 4389131808.3
+                                        AX element pid: 4553, elementOrHash.elementID: 4447377728.4
+                                          AX element pid: 4553, elementOrHash.elementID: 4447377696.5
+                                            AX element pid: 4553, elementOrHash.elementID: 5242308064.37
+                                              AX element pid: 4553, elementOrHash.elementID: 5242309312.39
+                                              AX element pid: 4553, elementOrHash.elementID: 5242309408.40
+                                            AX element pid: 4553, elementOrHash.elementID: 5242308096.38
+                                              AX element pid: 4553, elementOrHash.elementID: 5242309792.41
+                                              AX element pid: 4553, elementOrHash.elementID: 5242309824.42
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376832.7
+                                              AX element pid: 4553, elementOrHash.elementID: 4447406272.33
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376768.8
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376736.9
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376672.10
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376640.11
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376608.12
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376448.13
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376384.14
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376352.15
+                                              AX element pid: 4553, elementOrHash.elementID: 4447408800.34
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376288.16
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376064.17
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375936.18
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375872.19
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375840.20
+                                              AX element pid: 4553, elementOrHash.elementID: 4447410080.35
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375776.21
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375552.22
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375424.23
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375360.24
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375328.25
+                                              AX element pid: 4553, elementOrHash.elementID: 4447411328.36
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375264.26
+                                            AX element pid: 4553, elementOrHash.elementID: 4447444992.27
+                                            AX element pid: 4553, elementOrHash.elementID: 4447445568.28
+                                            AX element pid: 4553, elementOrHash.elementID: 4447453120.29
+                                            AX element pid: 4553, elementOrHash.elementID: 4447393088.30
+                                            AX element pid: 4553, elementOrHash.elementID: 4447403936.31
+                                            AX element pid: 4553, elementOrHash.elementID: 4447403968.32
+                                            AX element pid: 4553, elementOrHash.elementID: 4447404800.56
+                                            AX element pid: 4553, elementOrHash.elementID: 4447408416.57
+                                            AX element pid: 4553, elementOrHash.elementID: 4447408160.58
+                                            AX element pid: 4553, elementOrHash.elementID: 4447414400.59
+                                            AX element pid: 4553, elementOrHash.elementID: 4447405312.60
+                                              AX element pid: 4553, elementOrHash.elementID: 5242349216.71
+                                            AX element pid: 4553, elementOrHash.elementID: 4447404736.61
+                                            AX element pid: 4553, elementOrHash.elementID: 4447420224.62
+                                            AX element pid: 4553, elementOrHash.elementID: 4447410496.63
+                                            AX element pid: 4553, elementOrHash.elementID: 4447419776.64
+                                            AX element pid: 4553, elementOrHash.elementID: 4447419712.65
+                                            AX element pid: 4553, elementOrHash.elementID: 4447420064.66
+                                            AX element pid: 4553, elementOrHash.elementID: 4447418816.67
+                                            AX element pid: 4553, elementOrHash.elementID: 4447416960.68
+                                              AX element pid: 4553, elementOrHash.elementID: 5242353792.72
+                                            AX element pid: 4553, elementOrHash.elementID: 4447420320.69
+                                              AX element pid: 4553, elementOrHash.elementID: 5242354944.73
+                                            AX element pid: 4553, elementOrHash.elementID: 4447417344.70
+                                              AX element pid: 4553, elementOrHash.elementID: 5242353248.74
+Element debug description:
+Attributes: Application, 0x117c7b5c0, pid: 4526, label: 'Safari'
+Element subtree:
+ →Application, 0x117c7b5c0, pid: 4526, label: 'Safari'
+    Window (Main), 0x117c7b480, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x117c7bc00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x117c7b700, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x117c7bd40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x117c7be80, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x117c7b840, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x117c7b980, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x117c7bac0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x117c7b200, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x117c7a800, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x117c78000, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=4A5185FF-8DE4-4745-8395-A2C6E3A75311&UsingLoweredBar=true&IsSecure=false&IsTabBarAvailable=false'
+                        Other, 0x117c78140, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x117c78640, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x117c78280, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x117c78500, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x117c78780, {{0.0, 0.0}, {402.0, 49.0}}
+                            Other, 0x117c788c0, {{0.0, 0.0}, {402.0, 62.0}}
+                            ScrollView, 0x117c78a00, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x117c78b40, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=A12EB477-F610-4B62-B0E5-7A6C868D81CB&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=4553'
+                                WebView, 0x117c78c80, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'WebView'
+                                  WebView, 0x117c78dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x117c78f00, {{0.0, 0.0}, {402.0, 62.0}}
+                                    Other, 0x117c79040, {{0.0, 0.0}, {402.0, 874.0}}
+                                    WebView, 0x117c79180, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x117c79540, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x117c79680, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x117c79400, {{0.0, -3061.0}, {402.0, 874.0}}
+                                            Other, 0x117c792c0, {{0.0, -3061.0}, {402.0, 60000.0}}, label: 'Play Sling & Slide Free Online: Slingshot Launch Game', Focused
+                                              Other, 0x117c797c0, {{12.0, 70.0}, {98.0, 28.0}}, Focused
+                                                Image, 0x117c79900, {{17.0, 74.0}, {23.0, 23.0}}, label: '🪙', Focused
+                                                StaticText, 0x117c79a40, {{44.0, 73.0}, {55.0, 20.0}}, label: '12,480', value:  12,480, Focused
+                                              Other, 0x117c7b0c0, {{313.0, 70.0}, {78.0, 28.0}}, Focused
+                                                Image, 0x117c7b340, {{318.0, 74.0}, {24.0, 23.0}}, label: '💎', Focused
+                                                StaticText, 0x117c7ad00, {{345.0, 73.0}, {34.0, 20.0}}, label: '340', value:  340, Focused
+                                              Other, 0x117c7af80, {{81.0, 388.0}, {240.0, 50.0}}, Focused
+                                                StaticText, 0x117c7ae40, {{81.0, 388.0}, {240.0, 50.0}}, label: 'TAP TO PLAY', value: TAP TO PLAY, Focused
+                                              Button, 0x117c7a940, {{12.0, 108.0}, {66.0, 94.0}}, label: '📜 Quests Daily', Focused
+                                              Button, 0x117c7abc0, {{12.0, 213.0}, {66.0, 95.0}}, label: '🏆 Best 12630 m', Focused
+                                              Button, 0x117c7aa80, {{324.0, 108.0}, {66.0, 69.0}}, label: '🏅 Awards 13', Focused
+                                              Button, 0x117c783c0, {{324.0, 189.0}, {66.0, 69.0}}, label: '⚙️ Settings', Focused
+                                              Button, 0x117c59040, {{324.0, 270.0}, {66.0, 34.0}}, label: 'Feedback', Focused
+                                              StaticText, 0x117c58140, {{23.0, 463.0}, {64.0, 20.0}}, label: 'Slingshot', value: Slingshot, Focused
+                                              StaticText, 0x117c597c0, {{104.0, 464.0}, {15.0, 18.0}}, label: '14', value: 14, Focused
+                                              Other, 0x10725ed00, {{20.0, 492.0}, {105.0, 65.0}}, Focused
+                                                Image, 0x10725ef80, {{47.0, 499.0}, {51.0, 51.0}}, label: '🏹', Focused
+                                              StaticText, 0x10725f0c0, {{31.0, 562.0}, {83.0, 32.0}}, label: 'Launch power: 33.11', value: Launch power: 33.11, Focused
+                                              Button, 0x10725f200, {{20.0, 615.0}, {105.0, 52.0}}, label: 'UPGRADE 🪙 450', Focused
+                                              StaticText, 0x10725ee40, {{151.0, 463.0}, {32.0, 20.0}}, label: 'Ride', value: Ride, Focused
+                                              StaticText, 0x10725f340, {{235.0, 464.0}, {10.0, 18.0}}, label: '0', value: 0, Focused
+                                              Other, 0x10725f480, {{148.0, 492.0}, {106.0, 65.0}}, Focused
+                                                Image, 0x10725f700, {{176.0, 499.0}, {50.0, 51.0}}, label: '🥏', Focused
+                                              StaticText, 0x10725f5c0, {{169.0, 570.0}, {64.0, 17.0}}, label: 'Glide: x1.82', value: Glide: x1.82, Focused
+                                              Button, 0x10725f840, {{148.0, 615.0}, {106.0, 52.0}}, label: 'UPGRADE 🪙 20', Focused
+                                              StaticText, 0x10725fac0, {{280.0, 463.0}, {52.0, 20.0}}, label: 'Income', value: Income, Focused
+                                              StaticText, 0x10725f980, {{365.0, 464.0}, {8.0, 18.0}}, label: '9', value: 9, Focused
+                                              Other, 0x10725fd40, {{277.0, 492.0}, {106.0, 65.0}}, Focused
+                                                Image, 0x10725fc00, {{304.0, 499.0}, {51.0, 51.0}}, label: '🪙', Focused
+                                              StaticText, 0x10725fe80, {{281.0, 570.0}, {98.0, 17.0}}, label: 'Coin bonus: x2.56', value: Coin bonus: x2.56, Focused
+                                              Button, 0x10a3d8280, {{277.0, 615.0}, {106.0, 52.0}}, label: 'UPGRADE 🪙 245', Focused
+                                              Button, 0x10a3daf80, {{8.0, 702.0}, {74.0, 65.0}}, label: '🎁 Prizes', Focused
+                                              Button, 0x10a3d8500, {{86.0, 702.0}, {74.0, 65.0}}, label: '🏠 Garage', Focused
+                                              Button, 0x10a3d8140, {{164.0, 702.0}, {74.0, 65.0}}, label: '🌟 Skills 11', Focused
+                                              Button, 0x10a3db200, {{242.0, 702.0}, {74.0, 65.0}}, label: '📊 Records', Focused
+                                              Button, 0x10a3d8640, {{320.0, 702.0}, {74.0, 65.0}}, label: '🛒 Shop', Focused
+                                              Other, 0x10a3db700, {{0.0, 62.0}, {402.0, 714.0}}, Focused
+                                              Image, 0x10a3db0c0, {{30.0, 232.0}, {29.0, 30.0}}, label: '🏆', Focused
+                                              StaticText, 0x10a3db340, {{58.0, 232.0}, {171.0, 30.0}}, label: 'Global Rankings', value:  Global Rankings, Focused
+                                              Button, 0x10a3d88c0, {{339.0, 227.0}, {39.0, 39.0}}, label: '✕', Focused
+                                              Other, 0x10a3d8780, {{24.0, 297.0}, {189.0, 41.0}}, Focused
+                                                StaticText, 0x10a3db480, {{24.0, 297.0}, {172.0, 40.0}}, label: 'Sign in to post your scores and keep your progress', value: Sign in to post yo..., Focused
+                                              StaticText, 0x10a3d8000, {{220.0, 310.0}, {158.0, 16.0}}, label: 'Google sign-in is coming soon.', value: Google sign-in is ..., Focused
+                                              Button, 0x10a3d8dc0, {{24.0, 361.0}, {113.0, 37.0}}, label: '🏁 Distance', Focused
+                                              Button, 0x10a3db5c0, {{144.0, 361.0}, {114.0, 37.0}}, label: '⭐ Score', Focused
+                                              Button, 0x10a3da440, {{265.0, 361.0}, {113.0, 37.0}}, label: '🚀 Height', Focused
+                                              Button, 0x10a3d8b40, {{24.0, 414.0}, {113.0, 36.0}}, label: 'Today', Focused
+                                              Button, 0x10a3d9180, {{144.0, 414.0}, {114.0, 36.0}}, label: 'This month', Focused
+                                              Button, 0x10a3dad00, {{265.0, 414.0}, {113.0, 36.0}}, label: 'All-time', Focused
+                                              Other, 0x10a3dabc0, {{26.0, 461.0}, {351.0, 18.0}}, Focused
+                                                StaticText, 0x10a3dae40, {{26.0, 461.0}, {113.0, 18.0}}, label: 'Your best: 12,630 m', value: Your best: 12,630 m, Focused
+                                              Other, 0x10a3da580, {{24.0, 494.0}, {355.0, 16.0}}, Focused
+                                                StaticText, 0x10a3da6c0, {{135.0, 494.0}, {132.0, 16.0}}, label: 'Could not load rankings.', value: Could not load ran..., Focused
+                                              Other, 0x10a3d8c80, {{24.0, 580.0}, {355.0, 31.0}}, Focused
+                                                StaticText, 0x10a3daa80, {{24.0, 580.0}, {354.0, 31.0}}, label: 'All-time hall of fame — records never reset. Sign in with Google to post your scores.', value: All-time hall of f..., Focused
+                                    Other, 0x10a3d8a00, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x10a3da800, {{0.0, 776.0}, {402.0, 98.0}}
+                              Other, 0x10a3da1c0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x117cd4000, {{59.0, 868.0}, {284.0, 3.0}}
+                              Other, 0x117cd4140, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x117cd4280, {{59.0, 868.0}, {284.0, 3.0}}
+                        Other, 0x117cd43c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'CapsuleViewController'
+                          Other, 0x117cd4500, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x117cd4640, {{0.0, 776.0}, {402.0, 98.0}}
+                              Other, 0x117cd4780, {{0.0, 776.0}, {402.0, 98.0}}
+                                Other, 0x117cd48c0, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x117cd4a00, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x117cd4b40, {{0.0, 776.0}, {402.0, 98.0}}
+                                      Other, 0x117cd4c80, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x117cd4dc0, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x117cd4f00, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x117cd5040, {{34.0, 792.0}, {48.0, 48.0}}
+                              Other, 0x117cd5180, {{34.0, 792.0}, {48.0, 48.0}}
+                                Button, 0x117cd52c0, {{34.0, 792.0}, {48.0, 48.0}}, identifier: 'BackButton', label: 'Back', Disabled
+                            Other, 0x117cd5400, {{90.0, 792.0}, {222.0, 48.0}}
+                              Other, 0x117cd5540, {{90.0, 792.0}, {222.0, 48.0}}
+                                Other, 0x117cd5680, {{90.0, 792.0}, {222.0, 48.0}}
+                                  Other, 0x117cd57c0, {{90.0, 792.0}, {222.0, 48.0}}, identifier: 'CapsuleNavigationBar?isSelected=true&isDistractionControlOverlayUp=false', Selected
+                                    Button, 0x117cd5900, {{94.0, 796.0}, {40.0, 40.0}}, identifier: 'PageFormatMenuButton', label: 'Page Menu'
+                                      StaticText, 0x117cd5a40, {{94.0, 796.0}, {0.0, 0.0}}
+                                    TextField, 0x117cd5b80, {{165.7, 806.0}, {71.0, 20.3}}, identifier: 'TabBarItemTitle', label: 'Address', value: ‎localhost
+                                    Button, 0x117cd5cc0, {{281.3, 805.7}, {17.7, 21.0}}, identifier: 'ReloadButton', label: 'refresh'
+                            Other, 0x117cd5e00, {{320.0, 792.0}, {48.0, 48.0}}
+                              Other, 0x117cd5f40, {{320.0, 792.0}, {48.0, 48.0}}
+                                Button, 0x117cd6080, {{320.0, 792.0}, {48.0, 48.0}}, identifier: 'MoreMenuButton', label: 'More'
+                  Other, 0x117cd61c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x117cd6300, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x117cd6440, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x117cd6580, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x117cd66c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x117cd6800, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+        Popover, 0x117cd6940, {{72.0, 593.0}, {320.0, 199.3}}
+          Image, 0x117cd6a80, {{-78.0, 443.0}, {620.0, 486.3}}
+          Other, 0x117cd6bc0, {{72.0, 593.0}, {320.0, 199.3}}
+            Other, 0x117cd6d00, {{72.0, 593.0}, {320.0, 199.3}}
+              Other, 0x117cd6e40, {{72.0, 593.0}, {320.0, 199.3}}
+                Other, 0x117cd6f80, {{72.0, 593.0}, {320.0, 199.3}}
+                  Other, 0x117cd70c0, {{72.0, 593.0}, {320.0, 199.3}}
+                    Other, 0x117cd7200, {{72.0, 593.0}, {320.0, 199.3}}
+                      Other, 0x117cd7340, {{72.0, 593.0}, {0.0, 0.0}}
+                        Other, 0x117cd7480, {{72.0, 593.0}, {320.0, 199.3}}
+                          Other, 0x117cd75c0, {{72.0, 593.0}, {320.0, 199.3}}
+                            Other, 0x117cd7700, {{72.0, 593.0}, {320.0, 199.3}}
+                              Other, 0x117cd7840, {{72.0, 593.0}, {320.0, 199.3}}
+            Other, 0x117cd7980, {{72.0, 593.0}, {320.0, 199.3}}
+              Other, 0x117cd7ac0, {{72.0, 593.0}, {320.0, 199.3}}
+                Other, 0x117cd7c00, {{72.0, 593.0}, {320.0, 199.3}}
+                  Other, 0x117cd7d40, {{72.0, 593.0}, {320.0, 199.3}}
+                    Other, 0x117cd7e80, {{72.0, 593.2}, {320.0, 199.3}}, identifier: 'TipView'
+                      ScrollView, 0x117e40000, {{72.0, 593.0}, {320.0, 199.3}}
+                        Other, 0x117e40140, {{72.0, 593.3}, {320.0, 186.0}}
+                          StaticText, 0x117e40280, {{152.0, 611.2}, {184.7, 64.3}}, label: 'View Bookmarks, Share Menu, and Open Tabs'
+                          StaticText, 0x117e403c0, {{152.0, 679.6}, {218.0, 78.0}}, label: 'You can now view these items in the  menu.
+You can change this at any time in Safari settings.'
+                        Other, 0x117e40500, {{359.0, 627.0}, {30.0, 124.2}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                          Other, 0x117e40640, {{386.0, 629.8}, {3.0, 118.3}}
+                        Other, 0x117e40780, {{359.0, 627.0}, {30.0, 124.2}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                          Other, 0x117e408c0, {{386.0, 629.8}, {3.0, 118.3}}
+                      Button, 0x117e40a00, {{351.7, 607.0}, {26.0, 26.0}}, identifier: 'xmark.circle.fill', label: 'Close'
+    Window, 0x117e40b40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x117e40c80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x117e40dc0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x117c7b5c0, pid: 4526, label: 'Safari'
+Query chain:
+ →Find: Application 'com.apple.mobilesafari'
+  Output: {
+    Application, 0x117e40f00, pid: 4526, label: 'Safari'
+  }
+
+    t =    74.16s         Requesting snapshot of accessibility hierarchy for app with pid 4526
+    t =    74.50s     Wait for com.apple.mobilesafari to idle
+    t =    75.52s     Retrying `Type 'Hello' into Application 'com.apple.mobilesafari'` (attempt #2)
+    t =    75.52s         Wait for com.apple.mobilesafari to idle
+    t =    75.54s         Find the Application 'com.apple.mobilesafari'
+    t =    75.66s         Check for interrupting elements affecting "Safari" Application
+    t =    75.88s         Synthesize event
+    t =    76.74s             Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    76.90s             Requesting snapshot of accessibility hierarchy for app with pid 4526
+    t =    81.18s             Requesting snapshot of accessibility hierarchy for app with pid 4526
+    t =    81.41s             Requesting snapshot of accessibility hierarchy for app with pid 4526
+    t =    83.73s             Requesting snapshot of accessibility hierarchy for app with pid 4526
+    t =    84.05s             Failed: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: Application, pid: 4526, label: 'Safari'
+  Window (Main)
+    Other
+      Other
+        Other
+          Other
+            Other
+              Other
+                Other
+                  Other
+                    Other, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=4A5185FF-8DE4-4745-8395-A2C6E3A75311&UsingLoweredBar=true&IsSecure=false&IsTabBarAvailable=false'
+                      Other
+                        Other
+                          ScrollView
+                            Other, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=A12EB477-F610-4B62-B0E5-7A6C868D81CB&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=4553'
+                              WebView, identifier: 'WebView'
+                                WebView
+                                  WebView
+                                    AX element pid: 4526, elementOrHash.elementID: 10188238526549801029.9999
+                                      AX element pid: 4553, elementOrHash.elementID: 4389131808.3
+                                        AX element pid: 4553, elementOrHash.elementID: 4447377728.4
+                                          AX element pid: 4553, elementOrHash.elementID: 4447377696.5
+                                            AX element pid: 4553, elementOrHash.elementID: 5242308064.37
+                                              AX element pid: 4553, elementOrHash.elementID: 5242309312.39
+                                              AX element pid: 4553, elementOrHash.elementID: 5242309408.40
+                                            AX element pid: 4553, elementOrHash.elementID: 5242308096.38
+                                              AX element pid: 4553, elementOrHash.elementID: 5242309792.41
+                                              AX element pid: 4553, elementOrHash.elementID: 5242309824.42
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376832.7
+                                              AX element pid: 4553, elementOrHash.elementID: 4447406272.33
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376768.8
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376736.9
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376672.10
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376640.11
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376608.12
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376448.13
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376384.14
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376352.15
+                                              AX element pid: 4553, elementOrHash.elementID: 4447408800.34
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376288.16
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376064.17
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375936.18
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375872.19
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375840.20
+                                              AX element pid: 4553, elementOrHash.elementID: 4447410080.35
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375776.21
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375552.22
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375424.23
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375360.24
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375328.25
+                                              AX element pid: 4553, elementOrHash.elementID: 4447411328.36
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375264.26
+                                            AX element pid: 4553, elementOrHash.elementID: 4447444992.27
+                                            AX element pid: 4553, elementOrHash.elementID: 4447445568.28
+                                            AX element pid: 4553, elementOrHash.elementID: 4447453120.29
+                                            AX element pid: 4553, elementOrHash.elementID: 4447393088.30
+                                            AX element pid: 4553, elementOrHash.elementID: 4447403936.31
+                                            AX element pid: 4553, elementOrHash.elementID: 4447403968.32
+                                            AX element pid: 4553, elementOrHash.elementID: 4447404800.56
+                                            AX element pid: 4553, elementOrHash.elementID: 4447408416.57
+                                            AX element pid: 4553, elementOrHash.elementID: 4447408160.58
+                                            AX element pid: 4553, elementOrHash.elementID: 4447414400.59
+                                            AX element pid: 4553, elementOrHash.elementID: 4447405312.60
+                                              AX element pid: 4553, elementOrHash.elementID: 5242349216.71
+                                            AX element pid: 4553, elementOrHash.elementID: 4447404736.61
+                                            AX element pid: 4553, elementOrHash.elementID: 5242313280.75
+                                            AX element pid: 4553, elementOrHash.elementID: 5242317184.76
+                                            AX element pid: 4553, elementOrHash.elementID: 5242315488.77
+                                            AX element pid: 4553, elementOrHash.elementID: 5242319488.78
+                                            AX element pid: 4553, elementOrHash.elementID: 5242322592.79
+                                            AX element pid: 4553, elementOrHash.elementID: 5242321792.80
+                                            AX element pid: 4553, elementOrHash.elementID: 4447416960.68
+                                              AX element pid: 4553, elementOrHash.elementID: 5242308480.82
+                                            AX element pid: 4553, elementOrHash.elementID: 5242314880.81
+                                              AX element pid: 4553, elementOrHash.elementID: 5242316192.83
+                                            AX element pid: 4553, elementOrHash.elementID: 4447417344.70
+                                              AX element pid: 4553, elementOrHash.elementID: 5242322176.84
+Element debug description:
+Attributes: Application, 0x10a3da440, pid: 4526, label: 'Safari'
+Element subtree:
+ →Application, 0x10a3da440, pid: 4526, label: 'Safari'
+    Window (Main), 0x10a3d8b40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10a3dad00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10a3d9180, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10a3dabc0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10a3dae40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10a3da580, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10a3daa80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10a3da6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10a3d8c80, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10a3d8a00, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10a3da800, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=4A5185FF-8DE4-4745-8395-A2C6E3A75311&UsingLoweredBar=true&IsSecure=false&IsTabBarAvailable=false'
+                        Other, 0x10a3da1c0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10a3d8640, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x10a3db700, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x10a3db200, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x10a3d8500, {{0.0, 0.0}, {402.0, 49.0}}
+                            Other, 0x10a3daf80, {{0.0, 0.0}, {402.0, 62.0}}
+                            ScrollView, 0x10a3d8280, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10a3da080, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=A12EB477-F610-4B62-B0E5-7A6C868D81CB&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=4553'
+                                WebView, 0x10a3d9cc0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'WebView'
+                                  WebView, 0x10a3da300, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x10a3d9f40, {{0.0, 0.0}, {402.0, 62.0}}
+                                    Other, 0x10a3d9e00, {{0.0, 0.0}, {402.0, 874.0}}
+                                    WebView, 0x10a3d9a40, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x10a3d9b80, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x10a3d9680, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x10a3d9900, {{0.0, -3061.0}, {402.0, 874.0}}
+                                            Other, 0x10a3d97c0, {{0.0, -3061.0}, {402.0, 60000.0}}, label: 'Play Sling & Slide Free Online: Slingshot Launch Game', Focused
+                                              Other, 0x10a3d9540, {{12.0, 70.0}, {98.0, 28.0}}, Focused
+                                                Image, 0x10a3d92c0, {{17.0, 74.0}, {23.0, 23.0}}, label: '🪙', Focused
+                                                StaticText, 0x10a3d9400, {{44.0, 73.0}, {55.0, 20.0}}, label: '12,480', value:  12,480, Focused
+                                              Other, 0x10a3dbe80, {{313.0, 70.0}, {78.0, 28.0}}, Focused
+                                                Image, 0x10a3d8f00, {{318.0, 74.0}, {24.0, 23.0}}, label: '💎', Focused
+                                                StaticText, 0x10a3da940, {{345.0, 73.0}, {34.0, 20.0}}, label: '340', value:  340, Focused
+                                              Other, 0x10a3d8dc0, {{78.0, 387.0}, {246.0, 52.0}}, Focused
+                                                StaticText, 0x10a3db5c0, {{76.0, 387.0}, {250.0, 52.0}}, label: 'TAP TO PLAY', value: TAP TO PLAY, Focused
+                                              Button, 0x10a3db480, {{12.0, 108.0}, {66.0, 94.0}}, label: '📜 Quests Daily', Focused
+                                              Button, 0x10a3d8000, {{12.0, 213.0}, {66.0, 95.0}}, label: '🏆 Best 12630 m', Focused
+                                              Button, 0x10a3d8780, {{324.0, 108.0}, {66.0, 69.0}}, label: '🏅 Awards 13', Focused
+                                              Button, 0x10a3db0c0, {{324.0, 189.0}, {66.0, 69.0}}, label: '⚙️ Settings', Focused
+                                              Button, 0x10a3d88c0, {{324.0, 270.0}, {66.0, 34.0}}, label: 'Feedback', Focused
+                                              StaticText, 0x10a3db340, {{23.0, 463.0}, {64.0, 20.0}}, label: 'Slingshot', value: Slingshot, Focused
+                                              StaticText, 0x10a3d8140, {{104.0, 464.0}, {15.0, 18.0}}, label: '14', value: 14, Focused
+                                              Other, 0x117cd5e00, {{20.0, 492.0}, {105.0, 65.0}}, Focused
+                                                Image, 0x1189fb480, {{47.0, 499.0}, {51.0, 51.0}}, label: '🏹', Focused
+                                              StaticText, 0x1189faf80, {{31.0, 562.0}, {83.0, 32.0}}, label: 'Launch power: 33.11', value: Launch power: 33.11, Focused
+                                              Button, 0x1189fb340, {{20.0, 615.0}, {105.0, 52.0}}, label: 'UPGRADE 🪙 450', Focused
+                                              StaticText, 0x1189fb5c0, {{151.0, 463.0}, {32.0, 20.0}}, label: 'Ride', value: Ride, Focused
+                                              StaticText, 0x1189fb700, {{235.0, 464.0}, {10.0, 18.0}}, label: '0', value: 0, Focused
+                                              Other, 0x1189fb840, {{148.0, 492.0}, {106.0, 65.0}}, Focused
+                                                Image, 0x1189fb980, {{176.0, 499.0}, {50.0, 51.0}}, label: '🥏', Focused
+                                              StaticText, 0x1189fbac0, {{169.0, 570.0}, {64.0, 17.0}}, label: 'Glide: x1.82', value: Glide: x1.82, Focused
+                                              Button, 0x1189fbc00, {{148.0, 615.0}, {106.0, 52.0}}, label: 'UPGRADE 🪙 20', Focused
+                                              StaticText, 0x1189fbd40, {{280.0, 463.0}, {52.0, 20.0}}, label: 'Income', value: Income, Focused
+                                              StaticText, 0x1189fbe80, {{365.0, 464.0}, {8.0, 18.0}}, label: '9', value: 9, Focused
+                                              Other, 0x1189fae40, {{277.0, 492.0}, {106.0, 65.0}}, Focused
+                                                Image, 0x1189fad00, {{304.0, 499.0}, {51.0, 51.0}}, label: '🪙', Focused
+                                              StaticText, 0x1189faa80, {{281.0, 570.0}, {98.0, 17.0}}, label: 'Coin bonus: x2.56', value: Coin bonus: x2.56, Focused
+                                              Button, 0x1189fabc0, {{277.0, 615.0}, {106.0, 52.0}}, label: 'UPGRADE 🪙 245', Focused
+                                              Button, 0x1189fa940, {{8.0, 702.0}, {74.0, 65.0}}, label: '🎁 Prizes', Focused
+                                              Button, 0x1189fa580, {{86.0, 702.0}, {74.0, 65.0}}, label: '🏠 Garage', Focused
+                                              Button, 0x1189fa440, {{164.0, 702.0}, {74.0, 65.0}}, label: '🌟 Skills 11', Focused
+                                              Button, 0x1189fa1c0, {{242.0, 702.0}, {74.0, 65.0}}, label: '📊 Records', Focused
+                                              Button, 0x1189f9b80, {{320.0, 702.0}, {74.0, 65.0}}, label: '🛒 Shop', Focused
+                                              Other, 0x1189f9a40, {{0.0, 62.0}, {402.0, 714.0}}, Focused
+                                              Image, 0x1189f9900, {{30.0, 232.0}, {29.0, 30.0}}, label: '🏆', Focused
+                                              StaticText, 0x1189f8dc0, {{58.0, 232.0}, {171.0, 30.0}}, label: 'Global Rankings', value:  Global Rankings, Focused
+                                              Button, 0x1189f9e00, {{339.0, 227.0}, {39.0, 39.0}}, label: '✕', Focused
+                                              Other, 0x1189f9cc0, {{24.0, 297.0}, {189.0, 41.0}}, Focused
+                                                StaticText, 0x1189f9f40, {{24.0, 297.0}, {172.0, 40.0}}, label: 'Sign in to post your scores and keep your progress', value: Sign in to post yo..., Focused
+                                              StaticText, 0x1189fa080, {{220.0, 310.0}, {158.0, 16.0}}, label: 'Google sign-in is coming soon.', value: Google sign-in is ..., Focused
+                                              Button, 0x1189fa6c0, {{24.0, 361.0}, {113.0, 37.0}}, label: '🏁 Distance', Focused
+                                              Button, 0x1189fa800, {{144.0, 361.0}, {114.0, 37.0}}, label: '⭐ Score', Focused
+                                              Button, 0x1189fb0c0, {{265.0, 361.0}, {113.0, 37.0}}, label: '🚀 Height', Focused
+                                              Button, 0x1189fb200, {{24.0, 414.0}, {113.0, 36.0}}, label: 'Today', Focused
+                                              Button, 0x1189f8b40, {{144.0, 414.0}, {114.0, 36.0}}, label: 'This month', Focused
+                                              Button, 0x1189f8c80, {{265.0, 414.0}, {113.0, 36.0}}, label: 'All-time', Focused
+                                              Other, 0x1189f9040, {{26.0, 461.0}, {351.0, 18.0}}, Focused
+                                                StaticText, 0x1189f8f00, {{26.0, 461.0}, {113.0, 18.0}}, label: 'Your best: 12,630 m', value: Your best: 12,630 m, Focused
+                                              Other, 0x1189f92c0, {{24.0, 494.0}, {355.0, 16.0}}, Focused
+                                                StaticText, 0x1189f9180, {{135.0, 494.0}, {132.0, 16.0}}, label: 'Could not load rankings.', value: Could not load ran..., Focused
+                                              Other, 0x1189f9400, {{24.0, 580.0}, {355.0, 31.0}}, Focused
+                                                StaticText, 0x1189f97c0, {{24.0, 580.0}, {354.0, 31.0}}, label: 'All-time hall of fame — records never reset. Sign in with Google to post your scores.', value: All-time hall of f..., Focused
+                                    Other, 0x1189f9540, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x1189f9680, {{0.0, 776.0}, {402.0, 98.0}}
+                              Other, 0x1189fa300, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x118a08000, {{59.0, 868.0}, {284.0, 3.0}}
+                              Other, 0x118a08140, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x118a08280, {{59.0, 868.0}, {284.0, 3.0}}
+                        Other, 0x118a083c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'CapsuleViewController'
+                          Other, 0x118a08500, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x118a08640, {{0.0, 776.0}, {402.0, 98.0}}
+                              Other, 0x118a08780, {{0.0, 776.0}, {402.0, 98.0}}
+                                Other, 0x118a088c0, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x118a08a00, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x118a08b40, {{0.0, 776.0}, {402.0, 98.0}}
+                                      Other, 0x118a08c80, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x118a08dc0, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x118a08f00, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x118a09040, {{34.0, 792.0}, {48.0, 48.0}}
+                              Other, 0x118a09180, {{34.0, 792.0}, {48.0, 48.0}}
+                                Button, 0x118a092c0, {{34.0, 792.0}, {48.0, 48.0}}, identifier: 'BackButton', label: 'Back', Disabled
+                            Other, 0x118a09400, {{90.0, 792.0}, {222.0, 48.0}}
+                              Other, 0x118a09540, {{90.0, 792.0}, {222.0, 48.0}}
+                                Other, 0x118a09680, {{90.0, 792.0}, {222.0, 48.0}}
+                                  Other, 0x118a097c0, {{90.0, 792.0}, {222.0, 48.0}}, identifier: 'CapsuleNavigationBar?isSelected=true&isDistractionControlOverlayUp=false', Selected
+                                    Button, 0x118a09900, {{94.0, 796.0}, {40.0, 40.0}}, identifier: 'PageFormatMenuButton', label: 'Page Menu'
+                                      StaticText, 0x118a09a40, {{94.0, 796.0}, {0.0, 0.0}}
+                                    TextField, 0x118a09b80, {{165.7, 806.0}, {71.0, 20.3}}, identifier: 'TabBarItemTitle', label: 'Address', value: ‎localhost
+                                    Button, 0x118a09cc0, {{281.3, 805.7}, {17.7, 21.0}}, identifier: 'ReloadButton', label: 'refresh'
+                            Other, 0x118a09e00, {{320.0, 792.0}, {48.0, 48.0}}
+                              Other, 0x118a09f40, {{320.0, 792.0}, {48.0, 48.0}}
+                                Button, 0x118a0a080, {{320.0, 792.0}, {48.0, 48.0}}, identifier: 'MoreMenuButton', label: 'More'
+                  Other, 0x118a0a1c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x118a0a300, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x118a0a440, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x118a0a580, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x118a0a6c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x118a0a800, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+        Popover, 0x118a0a940, {{72.0, 593.0}, {320.0, 199.3}}
+          Image, 0x118a0aa80, {{-78.0, 443.0}, {620.0, 486.3}}
+          Other, 0x118a0abc0, {{72.0, 593.0}, {320.0, 199.3}}
+            Other, 0x118a0ad00, {{72.0, 593.0}, {320.0, 199.3}}
+              Other, 0x118a0ae40, {{72.0, 593.0}, {320.0, 199.3}}
+                Other, 0x118a0af80, {{72.0, 593.0}, {320.0, 199.3}}
+                  Other, 0x118a0b0c0, {{72.0, 593.0}, {320.0, 199.3}}
+                    Other, 0x118a0b200, {{72.0, 593.0}, {320.0, 199.3}}
+                      Other, 0x118a0b340, {{72.0, 593.0}, {0.0, 0.0}}
+                        Other, 0x118a0b480, {{72.0, 593.0}, {320.0, 199.3}}
+                          Other, 0x118a0b5c0, {{72.0, 593.0}, {320.0, 199.3}}
+                            Other, 0x118a0b700, {{72.0, 593.0}, {320.0, 199.3}}
+                              Other, 0x118a0b840, {{72.0, 593.0}, {320.0, 199.3}}
+            Other, 0x118a0b980, {{72.0, 593.0}, {320.0, 199.3}}
+              Other, 0x118a0bac0, {{72.0, 593.0}, {320.0, 199.3}}
+                Other, 0x118a0bc00, {{72.0, 593.0}, {320.0, 199.3}}
+                  Other, 0x118a0bd40, {{72.0, 593.0}, {320.0, 199.3}}
+                    Other, 0x118a0be80, {{72.0, 593.2}, {320.0, 199.3}}, identifier: 'TipView'
+                      ScrollView, 0x118a00000, {{72.0, 593.0}, {320.0, 199.3}}
+                        Other, 0x118a00140, {{72.0, 593.3}, {320.0, 186.0}}
+                          StaticText, 0x118a00280, {{152.0, 611.2}, {184.7, 64.3}}, label: 'View Bookmarks, Share Menu, and Open Tabs'
+                          StaticText, 0x118a003c0, {{152.0, 679.6}, {218.0, 78.0}}, label: 'You can now view these items in the  menu.
+You can change this at any time in Safari settings.'
+                        Other, 0x118a00500, {{359.0, 627.0}, {30.0, 124.2}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                          Other, 0x118a00640, {{386.0, 629.8}, {3.0, 118.3}}
+                        Other, 0x118a00780, {{359.0, 627.0}, {30.0, 124.2}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                          Other, 0x118a008c0, {{386.0, 629.8}, {3.0, 118.3}}
+                      Button, 0x118a00a00, {{351.7, 607.0}, {26.0, 26.0}}, identifier: 'xmark.circle.fill', label: 'Close'
+    Window, 0x118a00b40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x118a00c80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x118a00dc0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10a3da440, pid: 4526, label: 'Safari'
+Query chain:
+ →Find: Application 'com.apple.mobilesafari'
+  Output: {
+    Application, 0x118a00f00, pid: 4526, label: 'Safari'
+  }
+
+    t =    85.47s             Requesting snapshot of accessibility hierarchy for app with pid 4526
+    t =    86.01s         Wait for com.apple.mobilesafari to idle
+    t =    87.04s     Retrying `Type 'Hello' into Application 'com.apple.mobilesafari'` (attempt #3)
+    t =    87.05s         Wait for com.apple.mobilesafari to idle
+    t =    87.06s         Find the Application 'com.apple.mobilesafari'
+    t =    87.17s         Check for interrupting elements affecting "Safari" Application
+    t =    87.39s         Synthesize event
+    t =    88.04s             Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    88.27s             Requesting snapshot of accessibility hierarchy for app with pid 4526
+    t =    93.75s             Requesting snapshot of accessibility hierarchy for app with pid 4526
+    t =    94.14s             Requesting snapshot of accessibility hierarchy for app with pid 4526
+    t =    99.85s             Requesting snapshot of accessibility hierarchy for app with pid 4526
+    t =   100.43s             Failed: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: Application, pid: 4526, label: 'Safari'
+  Window (Main)
+    Other
+      Other
+        Other
+          Other
+            Other
+              Other
+                Other
+                  Other
+                    Other, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=4A5185FF-8DE4-4745-8395-A2C6E3A75311&UsingLoweredBar=true&IsSecure=false&IsTabBarAvailable=false'
+                      Other
+                        Other
+                          ScrollView
+                            Other, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=A12EB477-F610-4B62-B0E5-7A6C868D81CB&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=4553'
+                              WebView, identifier: 'WebView'
+                                WebView
+                                  WebView
+                                    AX element pid: 4526, elementOrHash.elementID: 10188238526549801029.9999
+                                      AX element pid: 4553, elementOrHash.elementID: 4389131808.3
+                                        AX element pid: 4553, elementOrHash.elementID: 4447377728.4
+                                          AX element pid: 4553, elementOrHash.elementID: 4447377696.5
+                                            AX element pid: 4553, elementOrHash.elementID: 5242308064.37
+                                              AX element pid: 4553, elementOrHash.elementID: 5242309312.39
+                                              AX element pid: 4553, elementOrHash.elementID: 5242309408.40
+                                            AX element pid: 4553, elementOrHash.elementID: 5242308096.38
+                                              AX element pid: 4553, elementOrHash.elementID: 5242309792.41
+                                              AX element pid: 4553, elementOrHash.elementID: 5242309824.42
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376832.7
+                                              AX element pid: 4553, elementOrHash.elementID: 4447406272.33
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376768.8
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376736.9
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376672.10
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376640.11
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376608.12
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376448.13
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376384.14
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376352.15
+                                              AX element pid: 4553, elementOrHash.elementID: 4447408800.34
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376288.16
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376064.17
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375936.18
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375872.19
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375840.20
+                                              AX element pid: 4553, elementOrHash.elementID: 4447410080.35
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375776.21
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375552.22
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375424.23
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375360.24
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375328.25
+                                              AX element pid: 4553, elementOrHash.elementID: 4447411328.36
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375264.26
+                                            AX element pid: 4553, elementOrHash.elementID: 4447444992.27
+                                            AX element pid: 4553, elementOrHash.elementID: 4447445568.28
+                                            AX element pid: 4553, elementOrHash.elementID: 4447453120.29
+                                            AX element pid: 4553, elementOrHash.elementID: 4447393088.30
+                                            AX element pid: 4553, elementOrHash.elementID: 4447403936.31
+                                            AX element pid: 4553, elementOrHash.elementID: 4447403968.32
+                                            AX element pid: 4553, elementOrHash.elementID: 4447404800.56
+                                            AX element pid: 4553, elementOrHash.elementID: 4447408416.57
+                                            AX element pid: 4553, elementOrHash.elementID: 4447408160.58
+                                            AX element pid: 4553, elementOrHash.elementID: 4447414400.59
+                                            AX element pid: 4553, elementOrHash.elementID: 4447405312.60
+                                              AX element pid: 4553, elementOrHash.elementID: 5242349216.71
+                                            AX element pid: 4553, elementOrHash.elementID: 4447404736.61
+                                            AX element pid: 4553, elementOrHash.elementID: 5242313280.75
+                                            AX element pid: 4553, elementOrHash.elementID: 5242317184.76
+                                            AX element pid: 4553, elementOrHash.elementID: 5242315488.77
+                                            AX element pid: 4553, elementOrHash.elementID: 5242319488.78
+                                            AX element pid: 4553, elementOrHash.elementID: 5242322592.79
+                                            AX element pid: 4553, elementOrHash.elementID: 5242321792.80
+                                            AX element pid: 4553, elementOrHash.elementID: 4447416960.68
+                                              AX element pid: 4553, elementOrHash.elementID: 5242308480.82
+                                            AX element pid: 4553, elementOrHash.elementID: 5242314880.81
+                                              AX element pid: 4553, elementOrHash.elementID: 5242316192.83
+                                            AX element pid: 4553, elementOrHash.elementID: 4447417344.70
+                                              AX element pid: 4553, elementOrHash.elementID: 5242322176.84
+Element debug description:
+Attributes: Application, 0x10a3d8280, pid: 4526, label: 'Safari'
+Element subtree:
+ →Application, 0x10a3d8280, pid: 4526, label: 'Safari'
+    Window (Main), 0x10a3d8640, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10a3dae40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10a3da080, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10a3daa80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10a3da580, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10a3da800, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10a3da6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10a3da1c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10a3d8c80, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10a3d8a00, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10a3da440, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=4A5185FF-8DE4-4745-8395-A2C6E3A75311&UsingLoweredBar=true&IsSecure=false&IsTabBarAvailable=false'
+                        Other, 0x10a3d8b40, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10a3d88c0, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x10a3db0c0, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x10a3db340, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x10a3dabc0, {{0.0, 0.0}, {402.0, 49.0}}
+                            Other, 0x10a3d8000, {{0.0, 0.0}, {402.0, 62.0}}
+                            ScrollView, 0x10a3d8780, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10a3d8dc0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=A12EB477-F610-4B62-B0E5-7A6C868D81CB&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=4553'
+                                WebView, 0x10a3db480, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'WebView'
+                                  WebView, 0x10a3dbe80, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x10a3d8f00, {{0.0, 0.0}, {402.0, 62.0}}
+                                    Other, 0x10a3dad00, {{0.0, 0.0}, {402.0, 874.0}}
+                                    WebView, 0x10a3db200, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x10a3d8500, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x10a3daf80, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x10a3db700, {{0.0, -3061.0}, {402.0, 874.0}}
+                                            Other, 0x10a3d9f40, {{0.0, -3061.0}, {402.0, 60000.0}}, label: 'Play Sling & Slide Free Online: Slingshot Launch Game', Focused
+                                              Other, 0x10a3d9e00, {{12.0, 70.0}, {98.0, 28.0}}, Focused
+                                                Image, 0x10a3d92c0, {{17.0, 74.0}, {23.0, 23.0}}, label: '🪙', Focused
+                                                StaticText, 0x10a3d9400, {{44.0, 73.0}, {55.0, 20.0}}, label: '12,480', value:  12,480, Focused
+                                              Other, 0x10a3da940, {{313.0, 70.0}, {78.0, 28.0}}, Focused
+                                                Image, 0x10a3d9540, {{318.0, 74.0}, {24.0, 23.0}}, label: '💎', Focused
+                                                StaticText, 0x10a3db5c0, {{345.0, 73.0}, {34.0, 20.0}}, label: '340', value:  340, Focused
+                                              Other, 0x10a3d9680, {{78.0, 387.0}, {246.0, 52.0}}, Focused
+                                                StaticText, 0x10a3d9900, {{80.0, 388.0}, {242.0, 50.0}}, label: 'TAP TO PLAY', value: TAP TO PLAY, Focused
+                                              Button, 0x10a3d9b80, {{12.0, 108.0}, {66.0, 94.0}}, label: '📜 Quests Daily', Focused
+                                              Button, 0x10a3d97c0, {{12.0, 213.0}, {66.0, 95.0}}, label: '🏆 Best 12630 m', Focused
+                                              Button, 0x10a3d8140, {{324.0, 108.0}, {66.0, 69.0}}, label: '🏅 Awards 13', Focused
+                                              Button, 0x10a3d9cc0, {{324.0, 189.0}, {66.0, 69.0}}, label: '⚙️ Settings', Focused
+                                              Button, 0x10a3d9a40, {{324.0, 270.0}, {66.0, 34.0}}, label: 'Feedback', Focused
+                                              StaticText, 0x10a3da300, {{23.0, 463.0}, {64.0, 20.0}}, label: 'Slingshot', value: Slingshot, Focused
+                                              StaticText, 0x10a3d9180, {{104.0, 464.0}, {15.0, 18.0}}, label: '14', value: 14, Focused
+                                              Other, 0x118a09e00, {{20.0, 492.0}, {105.0, 65.0}}, Focused
+                                                Image, 0x117c7b480, {{47.0, 499.0}, {51.0, 51.0}}, label: '🏹', Focused
+                                              StaticText, 0x117c7af80, {{31.0, 562.0}, {83.0, 32.0}}, label: 'Launch power: 33.11', value: Launch power: 33.11, Focused
+                                              Button, 0x117c7b340, {{20.0, 615.0}, {105.0, 52.0}}, label: 'UPGRADE 🪙 450', Focused
+                                              StaticText, 0x117c7b5c0, {{151.0, 463.0}, {32.0, 20.0}}, label: 'Ride', value: Ride, Focused
+                                              StaticText, 0x117c7b700, {{235.0, 464.0}, {10.0, 18.0}}, label: '0', value: 0, Focused
+                                              Other, 0x117c7b840, {{148.0, 492.0}, {106.0, 65.0}}, Focused
+                                                Image, 0x117c7b980, {{176.0, 499.0}, {50.0, 51.0}}, label: '🥏', Focused
+                                              StaticText, 0x117c7bac0, {{169.0, 570.0}, {64.0, 17.0}}, label: 'Glide: x1.82', value: Glide: x1.82, Focused
+                                              Button, 0x117c7bc00, {{148.0, 615.0}, {106.0, 52.0}}, label: 'UPGRADE 🪙 20', Focused
+                                              StaticText, 0x117c7bd40, {{280.0, 463.0}, {52.0, 20.0}}, label: 'Income', value: Income, Focused
+                                              StaticText, 0x117c7be80, {{365.0, 464.0}, {8.0, 18.0}}, label: '9', value: 9, Focused
+                                              Other, 0x117c7ae40, {{277.0, 492.0}, {106.0, 65.0}}, Focused
+                                                Image, 0x117c7ad00, {{304.0, 499.0}, {51.0, 51.0}}, label: '🪙', Focused
+                                              StaticText, 0x117c7aa80, {{281.0, 570.0}, {98.0, 17.0}}, label: 'Coin bonus: x2.56', value: Coin bonus: x2.56, Focused
+                                              Button, 0x117c7abc0, {{277.0, 615.0}, {106.0, 52.0}}, label: 'UPGRADE 🪙 245', Focused
+                                              Button, 0x117c7a940, {{8.0, 702.0}, {74.0, 65.0}}, label: '🎁 Prizes', Focused
+                                              Button, 0x117c7a580, {{86.0, 702.0}, {74.0, 65.0}}, label: '🏠 Garage', Focused
+                                              Button, 0x117c7a440, {{164.0, 702.0}, {74.0, 65.0}}, label: '🌟 Skills 11', Focused
+                                              Button, 0x117c7a1c0, {{242.0, 702.0}, {74.0, 65.0}}, label: '📊 Records', Focused
+                                              Button, 0x117c79b80, {{320.0, 702.0}, {74.0, 65.0}}, label: '🛒 Shop', Focused
+                                              Other, 0x117c79a40, {{0.0, 62.0}, {402.0, 714.0}}, Focused
+                                              Image, 0x117c79900, {{30.0, 232.0}, {29.0, 30.0}}, label: '🏆', Focused
+                                              StaticText, 0x117c78dc0, {{58.0, 232.0}, {171.0, 30.0}}, label: 'Global Rankings', value:  Global Rankings, Focused
+                                              Button, 0x117c79e00, {{339.0, 227.0}, {39.0, 39.0}}, label: '✕', Focused
+                                              Other, 0x117c79cc0, {{24.0, 297.0}, {189.0, 41.0}}, Focused
+                                                StaticText, 0x117c79f40, {{24.0, 297.0}, {172.0, 40.0}}, label: 'Sign in to post your scores and keep your progress', value: Sign in to post yo..., Focused
+                                              StaticText, 0x117c7a080, {{220.0, 310.0}, {158.0, 16.0}}, label: 'Google sign-in is coming soon.', value: Google sign-in is ..., Focused
+                                              Button, 0x117c7a6c0, {{24.0, 361.0}, {113.0, 37.0}}, label: '🏁 Distance', Focused
+                                              Button, 0x117c7a800, {{144.0, 361.0}, {114.0, 37.0}}, label: '⭐ Score', Focused
+                                              Button, 0x117c7b0c0, {{265.0, 361.0}, {113.0, 37.0}}, label: '🚀 Height', Focused
+                                              Button, 0x117c7b200, {{24.0, 414.0}, {113.0, 36.0}}, label: 'Today', Focused
+                                              Button, 0x117c78b40, {{144.0, 414.0}, {114.0, 36.0}}, label: 'This month', Focused
+                                              Button, 0x117c78c80, {{265.0, 414.0}, {113.0, 36.0}}, label: 'All-time', Focused
+                                              Other, 0x117c79040, {{26.0, 461.0}, {351.0, 18.0}}, Focused
+                                                StaticText, 0x117c78f00, {{26.0, 461.0}, {113.0, 18.0}}, label: 'Your best: 12,630 m', value: Your best: 12,630 m, Focused
+                                              Other, 0x117c792c0, {{24.0, 494.0}, {355.0, 16.0}}, Focused
+                                                StaticText, 0x117c79180, {{135.0, 494.0}, {132.0, 16.0}}, label: 'Could not load rankings.', value: Could not load ran..., Focused
+                                              Other, 0x117c79400, {{24.0, 580.0}, {355.0, 31.0}}, Focused
+                                                StaticText, 0x117c797c0, {{24.0, 580.0}, {354.0, 31.0}}, label: 'All-time hall of fame — records never reset. Sign in with Google to post your scores.', value: All-time hall of f..., Focused
+                                    Other, 0x117c79540, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x117c79680, {{0.0, 776.0}, {402.0, 98.0}}
+                              Other, 0x117c7a300, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x1189f4000, {{59.0, 868.0}, {284.0, 3.0}}
+                              Other, 0x1189f4140, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x1189f4280, {{59.0, 868.0}, {284.0, 3.0}}
+                        Other, 0x1189f43c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'CapsuleViewController'
+                          Other, 0x1189f4500, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x1189f4640, {{0.0, 776.0}, {402.0, 98.0}}
+                              Other, 0x1189f4780, {{0.0, 776.0}, {402.0, 98.0}}
+                                Other, 0x1189f48c0, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x1189f4a00, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x1189f4b40, {{0.0, 776.0}, {402.0, 98.0}}
+                                      Other, 0x1189f4c80, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x1189f4dc0, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x1189f4f00, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x1189f5040, {{34.0, 792.0}, {48.0, 48.0}}
+                              Other, 0x1189f5180, {{34.0, 792.0}, {48.0, 48.0}}
+                                Button, 0x1189f52c0, {{34.0, 792.0}, {48.0, 48.0}}, identifier: 'BackButton', label: 'Back', Disabled
+                            Other, 0x1189f5400, {{90.0, 792.0}, {222.0, 48.0}}
+                              Other, 0x1189f5540, {{90.0, 792.0}, {222.0, 48.0}}
+                                Other, 0x1189f5680, {{90.0, 792.0}, {222.0, 48.0}}
+                                  Other, 0x1189f57c0, {{90.0, 792.0}, {222.0, 48.0}}, identifier: 'CapsuleNavigationBar?isSelected=true&isDistractionControlOverlayUp=false', Selected
+                                    Button, 0x1189f5900, {{94.0, 796.0}, {40.0, 40.0}}, identifier: 'PageFormatMenuButton', label: 'Page Menu'
+                                      StaticText, 0x1189f5a40, {{94.0, 796.0}, {0.0, 0.0}}
+                                    TextField, 0x1189f5b80, {{165.7, 806.0}, {71.0, 20.3}}, identifier: 'TabBarItemTitle', label: 'Address', value: ‎localhost
+                                    Button, 0x1189f5cc0, {{281.3, 805.7}, {17.7, 21.0}}, identifier: 'ReloadButton', label: 'refresh'
+                            Other, 0x1189f5e00, {{320.0, 792.0}, {48.0, 48.0}}
+                              Other, 0x1189f5f40, {{320.0, 792.0}, {48.0, 48.0}}
+                                Button, 0x1189f6080, {{320.0, 792.0}, {48.0, 48.0}}, identifier: 'MoreMenuButton', label: 'More'
+                  Other, 0x1189f61c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1189f6300, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1189f6440, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1189f6580, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1189f66c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1189f6800, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+        Popover, 0x1189f6940, {{72.0, 593.0}, {320.0, 199.3}}
+          Image, 0x1189f6a80, {{-78.0, 443.0}, {620.0, 486.3}}
+          Other, 0x1189f6bc0, {{72.0, 593.0}, {320.0, 199.3}}
+            Other, 0x1189f6d00, {{72.0, 593.0}, {320.0, 199.3}}
+              Other, 0x1189f6e40, {{72.0, 593.0}, {320.0, 199.3}}
+                Other, 0x1189f6f80, {{72.0, 593.0}, {320.0, 199.3}}
+                  Other, 0x1189f70c0, {{72.0, 593.0}, {320.0, 199.3}}
+                    Other, 0x1189f7200, {{72.0, 593.0}, {320.0, 199.3}}
+                      Other, 0x1189f7340, {{72.0, 593.0}, {0.0, 0.0}}
+                        Other, 0x1189f7480, {{72.0, 593.0}, {320.0, 199.3}}
+                          Other, 0x1189f75c0, {{72.0, 593.0}, {320.0, 199.3}}
+                            Other, 0x1189f7700, {{72.0, 593.0}, {320.0, 199.3}}
+                              Other, 0x1189f7840, {{72.0, 593.0}, {320.0, 199.3}}
+            Other, 0x1189f7980, {{72.0, 593.0}, {320.0, 199.3}}
+              Other, 0x1189f7ac0, {{72.0, 593.0}, {320.0, 199.3}}
+                Other, 0x1189f7c00, {{72.0, 593.0}, {320.0, 199.3}}
+                  Other, 0x1189f7d40, {{72.0, 593.0}, {320.0, 199.3}}
+                    Other, 0x1189f7e80, {{72.0, 593.2}, {320.0, 199.3}}, identifier: 'TipView'
+                      ScrollView, 0x117cd4000, {{72.0, 593.0}, {320.0, 199.3}}
+                        Other, 0x117cd4140, {{72.0, 593.3}, {320.0, 186.0}}
+                          StaticText, 0x117cd4280, {{152.0, 611.2}, {184.7, 64.3}}, label: 'View Bookmarks, Share Menu, and Open Tabs'
+                          StaticText, 0x117cd43c0, {{152.0, 679.6}, {218.0, 78.0}}, label: 'You can now view these items in the  menu.
+You can change this at any time in Safari settings.'
+                        Other, 0x117cd4500, {{359.0, 627.0}, {30.0, 124.2}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                          Other, 0x117cd4640, {{386.0, 629.8}, {3.0, 118.3}}
+                        Other, 0x117cd4780, {{359.0, 627.0}, {30.0, 124.2}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                          Other, 0x117cd48c0, {{386.0, 629.8}, {3.0, 118.3}}
+                      Button, 0x117cd4a00, {{351.7, 607.0}, {26.0, 26.0}}, identifier: 'xmark.circle.fill', label: 'Close'
+    Window, 0x117cd4b40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x117cd4c80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x117cd4dc0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10a3d8280, pid: 4526, label: 'Safari'
+Query chain:
+ →Find: Application 'com.apple.mobilesafari'
+  Output: {
+    Application, 0x117cd4f00, pid: 4526, label: 'Safari'
+  }
+
+    t =   114.32s             Requesting snapshot of accessibility hierarchy for app with pid 4526
+    t =   114.73s         Wait for com.apple.mobilesafari to idle
+    t =   114.98s     Requesting snapshot of accessibility hierarchy for app with pid 4526
+/Users/runner/work/slingandslide-site/slingandslide-site/ios-check/UITests/Check.swift:96: error: -[UITests.Check testType] : Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: Application, pid: 4526, label: 'Safari'
+  Window (Main)
+    Other
+      Other
+        Other
+          Other
+            Other
+              Other
+                Other
+                  Other
+                    Other, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=4A5185FF-8DE4-4745-8395-A2C6E3A75311&UsingLoweredBar=true&IsSecure=false&IsTabBarAvailable=false'
+                      Other
+                        Other
+                          ScrollView
+                            Other, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=A12EB477-F610-4B62-B0E5-7A6C868D81CB&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=4553'
+                              WebView, identifier: 'WebView'
+                                WebView
+                                  WebView
+                                    AX element pid: 4526, elementOrHash.elementID: 10188238526549801029.9999
+                                      AX element pid: 4553, elementOrHash.elementID: 4389131808.3
+                                        AX element pid: 4553, elementOrHash.elementID: 4447377728.4
+                                          AX element pid: 4553, elementOrHash.elementID: 4447377696.5
+                                            AX element pid: 4553, elementOrHash.elementID: 5242308064.37
+                                              AX element pid: 4553, elementOrHash.elementID: 5242309312.39
+                                              AX element pid: 4553, elementOrHash.elementID: 5242309408.40
+                                            AX element pid: 4553, elementOrHash.elementID: 5242308096.38
+                                              AX element pid: 4553, elementOrHash.elementID: 5242309792.41
+                                              AX element pid: 4553, elementOrHash.elementID: 5242309824.42
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376832.7
+                                              AX element pid: 4553, elementOrHash.elementID: 4447406272.33
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376768.8
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376736.9
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376672.10
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376640.11
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376608.12
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376448.13
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376384.14
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376352.15
+                                              AX element pid: 4553, elementOrHash.elementID: 4447408800.34
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376288.16
+                                            AX element pid: 4553, elementOrHash.elementID: 4447376064.17
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375936.18
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375872.19
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375840.20
+                                              AX element pid: 4553, elementOrHash.elementID: 4447410080.35
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375776.21
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375552.22
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375424.23
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375360.24
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375328.25
+                                              AX element pid: 4553, elementOrHash.elementID: 4447411328.36
+                                            AX element pid: 4553, elementOrHash.elementID: 4447375264.26
+                                            AX element pid: 4553, elementOrHash.elementID: 4447444992.27
+                                            AX element pid: 4553, elementOrHash.elementID: 4447445568.28
+                                            AX element pid: 4553, elementOrHash.elementID: 4447453120.29
+                                            AX element pid: 4553, elementOrHash.elementID: 4447393088.30
+                                            AX element pid: 4553, elementOrHash.elementID: 4447403936.31
+                                            AX element pid: 4553, elementOrHash.elementID: 4447403968.32
+                                            AX element pid: 4553, elementOrHash.elementID: 4447404800.56
+                                            AX element pid: 4553, elementOrHash.elementID: 4447408416.57
+                                            AX element pid: 4553, elementOrHash.elementID: 4447408160.58
+                                            AX element pid: 4553, elementOrHash.elementID: 4447414400.59
+                                            AX element pid: 4553, elementOrHash.elementID: 4447405312.60
+                                              AX element pid: 4553, elementOrHash.elementID: 5242349216.71
+                                            AX element pid: 4553, elementOrHash.elementID: 4447404736.61
+                                            AX element pid: 4553, elementOrHash.elementID: 5242313280.75
+                                            AX element pid: 4553, elementOrHash.elementID: 5242317184.76
+                                            AX element pid: 4553, elementOrHash.elementID: 5242315488.77
+                                            AX element pid: 4553, elementOrHash.elementID: 5242319488.78
+                                            AX element pid: 4553, elementOrHash.elementID: 5242322592.79
+                                            AX element pid: 4553, elementOrHash.elementID: 5242321792.80
+                                            AX element pid: 4553, elementOrHash.elementID: 4447416960.68
+                                              AX element pid: 4553, elementOrHash.elementID: 5242308480.82
+                                            AX element pid: 4553, elementOrHash.elementID: 5242314880.81
+                                              AX element pid: 4553, elementOrHash.elementID: 5242316192.83
+                                            AX element pid: 4553, elementOrHash.elementID: 4447417344.70
+                                              AX element pid: 4553, elementOrHash.elementID: 5242322176.84
+Element debug description:
+Attributes: Application, 0x10a3d8280, pid: 4526, label: 'Safari'
+Element subtree:
+ →Application, 0x10a3d8280, pid: 4526, label: 'Safari'
+    Window (Main), 0x10a3d8640, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10a3dae40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10a3da080, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10a3daa80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10a3da580, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10a3da800, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10a3da6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10a3da1c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10a3d8c80, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10a3d8a00, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10a3da440, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=4A5185FF-8DE4-4745-8395-A2C6E3A75311&UsingLoweredBar=true&IsSecure=false&IsTabBarAvailable=false'
+                        Other, 0x10a3d8b40, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10a3d88c0, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x10a3db0c0, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x10a3db340, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x10a3dabc0, {{0.0, 0.0}, {402.0, 49.0}}
+                            Other, 0x10a3d8000, {{0.0, 0.0}, {402.0, 62.0}}
+                            ScrollView, 0x10a3d8780, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10a3d8dc0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=A12EB477-F610-4B62-B0E5-7A6C868D81CB&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=4553'
+                                WebView, 0x10a3db480, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'WebView'
+                                  WebView, 0x10a3dbe80, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x10a3d8f00, {{0.0, 0.0}, {402.0, 62.0}}
+                                    Other, 0x10a3dad00, {{0.0, 0.0}, {402.0, 874.0}}
+                                    WebView, 0x10a3db200, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x10a3d8500, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x10a3daf80, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x10a3db700, {{0.0, -3061.0}, {402.0, 874.0}}
+                                            Other, 0x10a3d9f40, {{0.0, -3061.0}, {402.0, 60000.0}}, label: 'Play Sling & Slide Free Online: Slingshot Launch Game', Focused
+                                              Other, 0x10a3d9e00, {{12.0, 70.0}, {98.0, 28.0}}, Focused
+                                                Image, 0x10a3d92c0, {{17.0, 74.0}, {23.0, 23.0}}, label: '🪙', Focused
+                                                StaticText, 0x10a3d9400, {{44.0, 73.0}, {55.0, 20.0}}, label: '12,480', value:  12,480, Focused
+                                              Other, 0x10a3da940, {{313.0, 70.0}, {78.0, 28.0}}, Focused
+                                                Image, 0x10a3d9540, {{318.0, 74.0}, {24.0, 23.0}}, label: '💎', Focused
+                                                StaticText, 0x10a3db5c0, {{345.0, 73.0}, {34.0, 20.0}}, label: '340', value:  340, Focused
+                                              Other, 0x10a3d9680, {{78.0, 387.0}, {246.0, 52.0}}, Focused
+                                                StaticText, 0x10a3d9900, {{80.0, 388.0}, {242.0, 50.0}}, label: 'TAP TO PLAY', value: TAP TO PLAY, Focused
+                                              Button, 0x10a3d9b80, {{12.0, 108.0}, {66.0, 94.0}}, label: '📜 Quests Daily', Focused
+                                              Button, 0x10a3d97c0, {{12.0, 213.0}, {66.0, 95.0}}, label: '🏆 Best 12630 m', Focused
+                                              Button, 0x10a3d8140, {{324.0, 108.0}, {66.0, 69.0}}, label: '🏅 Awards 13', Focused
+                                              Button, 0x10a3d9cc0, {{324.0, 189.0}, {66.0, 69.0}}, label: '⚙️ Settings', Focused
+                                              Button, 0x10a3d9a40, {{324.0, 270.0}, {66.0, 34.0}}, label: 'Feedback', Focused
+                                              StaticText, 0x10a3da300, {{23.0, 463.0}, {64.0, 20.0}}, label: 'Slingshot', value: Slingshot, Focused
+                                              StaticText, 0x10a3d9180, {{104.0, 464.0}, {15.0, 18.0}}, label: '14', value: 14, Focused
+                                              Other, 0x118a09e00, {{20.0, 492.0}, {105.0, 65.0}}, Focused
+                                                Image, 0x117c7b480, {{47.0, 499.0}, {51.0, 51.0}}, label: '🏹', Focused
+                                              StaticText, 0x117c7af80, {{31.0, 562.0}, {83.0, 32.0}}, label: 'Launch power: 33.11', value: Launch power: 33.11, Focused
+                                              Button, 0x117c7b340, {{20.0, 615.0}, {105.0, 52.0}}, label: 'UPGRADE 🪙 450', Focused
+                                              StaticText, 0x117c7b5c0, {{151.0, 463.0}, {32.0, 20.0}}, label: 'Ride', value: Ride, Focused
+                                              StaticText, 0x117c7b700, {{235.0, 464.0}, {10.0, 18.0}}, label: '0', value: 0, Focused
+                                              Other, 0x117c7b840, {{148.0, 492.0}, {106.0, 65.0}}, Focused
+                                                Image, 0x117c7b980, {{176.0, 499.0}, {50.0, 51.0}}, label: '🥏', Focused
+                                              StaticText, 0x117c7bac0, {{169.0, 570.0}, {64.0, 17.0}}, label: 'Glide: x1.82', value: Glide: x1.82, Focused
+                                              Button, 0x117c7bc00, {{148.0, 615.0}, {106.0, 52.0}}, label: 'UPGRADE 🪙 20', Focused
+                                              StaticText, 0x117c7bd40, {{280.0, 463.0}, {52.0, 20.0}}, label: 'Income', value: Income, Focused
+                                              StaticText, 0x117c7be80, {{365.0, 464.0}, {8.0, 18.0}}, label: '9', value: 9, Focused
+                                              Other, 0x117c7ae40, {{277.0, 492.0}, {106.0, 65.0}}, Focused
+                                                Image, 0x117c7ad00, {{304.0, 499.0}, {51.0, 51.0}}, label: '🪙', Focused
+                                              StaticText, 0x117c7aa80, {{281.0, 570.0}, {98.0, 17.0}}, label: 'Coin bonus: x2.56', value: Coin bonus: x2.56, Focused
+                                              Button, 0x117c7abc0, {{277.0, 615.0}, {106.0, 52.0}}, label: 'UPGRADE 🪙 245', Focused
+                                              Button, 0x117c7a940, {{8.0, 702.0}, {74.0, 65.0}}, label: '🎁 Prizes', Focused
+                                              Button, 0x117c7a580, {{86.0, 702.0}, {74.0, 65.0}}, label: '🏠 Garage', Focused
+                                              Button, 0x117c7a440, {{164.0, 702.0}, {74.0, 65.0}}, label: '🌟 Skills 11', Focused
+                                              Button, 0x117c7a1c0, {{242.0, 702.0}, {74.0, 65.0}}, label: '📊 Records', Focused
+                                              Button, 0x117c79b80, {{320.0, 702.0}, {74.0, 65.0}}, label: '🛒 Shop', Focused
+                                              Other, 0x117c79a40, {{0.0, 62.0}, {402.0, 714.0}}, Focused
+                                              Image, 0x117c79900, {{30.0, 232.0}, {29.0, 30.0}}, label: '🏆', Focused
+                                              StaticText, 0x117c78dc0, {{58.0, 232.0}, {171.0, 30.0}}, label: 'Global Rankings', value:  Global Rankings, Focused
+                                              Button, 0x117c79e00, {{339.0, 227.0}, {39.0, 39.0}}, label: '✕', Focused
+                                              Other, 0x117c79cc0, {{24.0, 297.0}, {189.0, 41.0}}, Focused
+                                                StaticText, 0x117c79f40, {{24.0, 297.0}, {172.0, 40.0}}, label: 'Sign in to post your scores and keep your progress', value: Sign in to post yo..., Focused
+                                              StaticText, 0x117c7a080, {{220.0, 310.0}, {158.0, 16.0}}, label: 'Google sign-in is coming soon.', value: Google sign-in is ..., Focused
+                                              Button, 0x117c7a6c0, {{24.0, 361.0}, {113.0, 37.0}}, label: '🏁 Distance', Focused
+                                              Button, 0x117c7a800, {{144.0, 361.0}, {114.0, 37.0}}, label: '⭐ Score', Focused
+                                              Button, 0x117c7b0c0, {{265.0, 361.0}, {113.0, 37.0}}, label: '🚀 Height', Focused
+                                              Button, 0x117c7b200, {{24.0, 414.0}, {113.0, 36.0}}, label: 'Today', Focused
+                                              Button, 0x117c78b40, {{144.0, 414.0}, {114.0, 36.0}}, label: 'This month', Focused
+                                              Button, 0x117c78c80, {{265.0, 414.0}, {113.0, 36.0}}, label: 'All-time', Focused
+                                              Other, 0x117c79040, {{26.0, 461.0}, {351.0, 18.0}}, Focused
+                                                StaticText, 0x117c78f00, {{26.0, 461.0}, {113.0, 18.0}}, label: 'Your best: 12,630 m', value: Your best: 12,630 m, Focused
+                                              Other, 0x117c792c0, {{24.0, 494.0}, {355.0, 16.0}}, Focused
+                                                StaticText, 0x117c79180, {{135.0, 494.0}, {132.0, 16.0}}, label: 'Could not load rankings.', value: Could not load ran..., Focused
+                                              Other, 0x117c79400, {{24.0, 580.0}, {355.0, 31.0}}, Focused
+                                                StaticText, 0x117c797c0, {{24.0, 580.0}, {354.0, 31.0}}, label: 'All-time hall of fame — records never reset. Sign in with Google to post your scores.', value: All-time hall of f..., Focused
+                                    Other, 0x117c79540, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x117c79680, {{0.0, 776.0}, {402.0, 98.0}}
+                              Other, 0x117c7a300, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x1189f4000, {{59.0, 868.0}, {284.0, 3.0}}
+                              Other, 0x1189f4140, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x1189f4280, {{59.0, 868.0}, {284.0, 3.0}}
+                        Other, 0x1189f43c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'CapsuleViewController'
+                          Other, 0x1189f4500, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x1189f4640, {{0.0, 776.0}, {402.0, 98.0}}
+                              Other, 0x1189f4780, {{0.0, 776.0}, {402.0, 98.0}}
+                                Other, 0x1189f48c0, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x1189f4a00, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x1189f4b40, {{0.0, 776.0}, {402.0, 98.0}}
+                                      Other, 0x1189f4c80, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x1189f4dc0, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x1189f4f00, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x1189f5040, {{34.0, 792.0}, {48.0, 48.0}}
+                              Other, 0x1189f5180, {{34.0, 792.0}, {48.0, 48.0}}
+                                Button, 0x1189f52c0, {{34.0, 792.0}, {48.0, 48.0}}, identifier: 'BackButton', label: 'Back', Disabled
+                            Other, 0x1189f5400, {{90.0, 792.0}, {222.0, 48.0}}
+                              Other, 0x1189f5540, {{90.0, 792.0}, {222.0, 48.0}}
+                                Other, 0x1189f5680, {{90.0, 792.0}, {222.0, 48.0}}
+                                  Other, 0x1189f57c0, {{90.0, 792.0}, {222.0, 48.0}}, identifier: 'CapsuleNavigationBar?isSelected=true&isDistractionControlOverlayUp=false', Selected
+                                    Button, 0x1189f5900, {{94.0, 796.0}, {40.0, 40.0}}, identifier: 'PageFormatMenuButton', label: 'Page Menu'
+                                      StaticText, 0x1189f5a40, {{94.0, 796.0}, {0.0, 0.0}}
+                                    TextField, 0x1189f5b80, {{165.7, 806.0}, {71.0, 20.3}}, identifier: 'TabBarItemTitle', label: 'Address', value: ‎localhost
+                                    Button, 0x1189f5cc0, {{281.3, 805.7}, {17.7, 21.0}}, identifier: 'ReloadButton', label: 'refresh'
+                            Other, 0x1189f5e00, {{320.0, 792.0}, {48.0, 48.0}}
+                              Other, 0x1189f5f40, {{320.0, 792.0}, {48.0, 48.0}}
+                                Button, 0x1189f6080, {{320.0, 792.0}, {48.0, 48.0}}, identifier: 'MoreMenuButton', label: 'More'
+                  Other, 0x1189f61c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1189f6300, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1189f6440, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1189f6580, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1189f66c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1189f6800, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+        Popover, 0x1189f6940, {{72.0, 593.0}, {320.0, 199.3}}
+          Image, 0x1189f6a80, {{-78.0, 443.0}, {620.0, 486.3}}
+          Other, 0x1189f6bc0, {{72.0, 593.0}, {320.0, 199.3}}
+            Other, 0x1189f6d00, {{72.0, 593.0}, {320.0, 199.3}}
+              Other, 0x1189f6e40, {{72.0, 593.0}, {320.0, 199.3}}
+                Other, 0x1189f6f80, {{72.0, 593.0}, {320.0, 199.3}}
+                  Other, 0x1189f70c0, {{72.0, 593.0}, {320.0, 199.3}}
+                    Other, 0x1189f7200, {{72.0, 593.0}, {320.0, 199.3}}
+                      Other, 0x1189f7340, {{72.0, 593.0}, {0.0, 0.0}}
+                        Other, 0x1189f7480, {{72.0, 593.0}, {320.0, 199.3}}
+                          Other, 0x1189f75c0, {{72.0, 593.0}, {320.0, 199.3}}
+                            Other, 0x1189f7700, {{72.0, 593.0}, {320.0, 199.3}}
+                              Other, 0x1189f7840, {{72.0, 593.0}, {320.0, 199.3}}
+            Other, 0x1189f7980, {{72.0, 593.0}, {320.0, 199.3}}
+              Other, 0x1189f7ac0, {{72.0, 593.0}, {320.0, 199.3}}
+                Other, 0x1189f7c00, {{72.0, 593.0}, {320.0, 199.3}}
+                  Other, 0x1189f7d40, {{72.0, 593.0}, {320.0, 199.3}}
+                    Other, 0x1189f7e80, {{72.0, 593.2}, {320.0, 199.3}}, identifier: 'TipView'
+                      ScrollView, 0x117cd4000, {{72.0, 593.0}, {320.0, 199.3}}
+                        Other, 0x117cd4140, {{72.0, 593.3}, {320.0, 186.0}}
+                          StaticText, 0x117cd4280, {{152.0, 611.2}, {184.7, 64.3}}, label: 'View Bookmarks, Share Menu, and Open Tabs'
+                          StaticText, 0x117cd43c0, {{152.0, 679.6}, {218.0, 78.0}}, label: 'You can now view these items in the  menu.
+You can change this at any time in Safari settings.'
+                        Other, 0x117cd4500, {{359.0, 627.0}, {30.0, 124.2}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                          Other, 0x117cd4640, {{386.0, 629.8}, {3.0, 118.3}}
+                        Other, 0x117cd4780, {{359.0, 627.0}, {30.0, 124.2}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                          Other, 0x117cd48c0, {{386.0, 629.8}, {3.0, 118.3}}
+                      Button, 0x117cd4a00, {{351.7, 607.0}, {26.0, 26.0}}, identifier: 'xmark.circle.fill', label: 'Close'
+    Window, 0x117cd4b40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x117cd4c80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x117cd4dc0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10a3d8280, pid: 4526, label: 'Safari'
+Query chain:
+ →Find: Application 'com.apple.mobilesafari'
+  Output: {
+    Application, 0x117cd4f00, pid: 4526, label: 'Safari'
+  }
+
+    t =   754.22s Tear Down
+Test Case '-[UITests.Check testType]' failed (764.053 seconds).
+2026-12-27 05:35:26.165217+0000 UITests-Runner[4441:19987] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-27 05:35:26.285174+0000 UITests-Runner[4441:36774] [Default] Received confirmation that IDE processed remaining outgoing messages
