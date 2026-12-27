@@ -1,0 +1,26 @@
+k for interrupting elements affecting "Safari" Application
+    t =   134.68s         Wait for com.apple.springboard to idle
+    t =   134.71s     Synthesize event
+    t =   134.72s         Find the Application 'com.apple.mobilesafari'
+    t =   134.75s         Find the Application 'com.apple.mobilesafari'
+    t =   134.79s         Find the Application 'com.apple.mobilesafari'
+    t =   135.10s     Wait for com.apple.mobilesafari to idle
+STEP 1798340152.393 == full screen 1
+    t =   137.37s Tear Down
+Test Case '-[UITests.Check testPad]' passed (137.691 seconds).
+Test Suite 'Check' passed at 2026-12-27 02:55:52.715.
+	 Executed 1 test, with 0 failures (0 unexpected) in 137.691 (137.694) seconds
+Test Suite 'UITests.xctest' passed at 2026-12-27 02:55:52.716.
+	 Executed 1 test, with 0 failures (0 unexpected) in 137.691 (137.695) seconds
+Test Suite 'Selected tests' passed at 2026-12-27 02:55:52.716.
+	 Executed 1 test, with 0 failures (0 unexpected) in 137.691 (137.696) seconds
+2026-12-27 02:55:55.268 xcodebuild[2542:12780] [MT] IDETestOperationsObserverDebug: 181.733 elapsed -- Testing started completed.
+2026-12-27 02:55:55.268 xcodebuild[2542:12780] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 02:55:55.268 xcodebuild[2542:12780] [MT] IDETestOperationsObserverDebug: 181.733 sec, +181.733 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-Check-2026.12.27_02-51-13-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

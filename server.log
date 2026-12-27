@@ -1,0 +1,62 @@
+1798340036.426 PAGE /ios-check/proto.html?fs
+1798340066.434 LOADED /ios-check/proto.html?fs Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15 touch 5 api true,true enabled true,true
+1798340076.610 SIZE {"svh":1094,"lvh":1123,"dvh":1094,"vh":1123,"pc":1094,"sat":0,"sab":20,"in":"820x1094","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1094 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798340121.196 TOUCH pointerdown 410,504
+1798340121.660 TOUCH pointerup 410,504
+1798340121.956 SIZE {"svh":1180,"lvh":1180,"dvh":1094,"vh":1180,"pc":1094,"sat":32,"sab":20,"in":"820x1094","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1094 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798340121.956 FS ok
+1798340121.957 FULL fullscreenchange true
+1798340121.957 SIZE {"svh":1180,"lvh":1180,"dvh":1180,"vh":1180,"pc":1180,"sat":32,"sab":20,"in":"820x1180","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1180 0 1","fs":true,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798340122.120 SIZE {"svh":1180,"lvh":1180,"dvh":1180,"vh":1180,"pc":1180,"sat":32,"sab":28,"in":"820x1180","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1180 0 1","fs":true,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798340125.949 TOUCH pointerdown 410,531
+1798340126.862 FULL fullscreenchange false
+1798340127.028 SIZE {"svh":1094,"lvh":1123,"dvh":1094,"vh":1123,"pc":1094,"sat":0,"sab":20,"in":"820x1094","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1094 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798340127.110 SIZE {"svh":1180,"lvh":1180,"dvh":1180,"vh":1180,"pc":1180,"sat":32,"sab":28,"in":"820x1180","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1180 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798340127.110 TOUCH pointercancel 410,691
+1798340127.257 SIZE {"svh":1094,"lvh":1123,"dvh":1180,"vh":1123,"pc":1180,"sat":32,"sab":28,"in":"820x1180","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1180 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798340130.123 TOUCH pointerdown 410,504
+1798340130.480 TOUCH pointerup 410,504
+1798340130.534 SIZE {"svh":1180,"lvh":1180,"dvh":1094,"vh":1180,"pc":1094,"sat":32,"sab":20,"in":"820x1094","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1094 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798340130.821 FS ok
+1798340130.826 FULL fullscreenchange true
+1798340130.828 SIZE {"svh":1180,"lvh":1180,"dvh":1180,"vh":1180,"pc":1180,"sat":32,"sab":20,"in":"820x1180","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1180 0 1","fs":true,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798340130.836 SIZE {"svh":1180,"lvh":1180,"dvh":1180,"vh":1180,"pc":1180,"sat":32,"sab":28,"in":"820x1180","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1180 0 1","fs":true,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798340134.119 TOUCH pointerdown 410,472
+1798340135.453 TOUCH pointerup 410,590
+1798340135.838 SIZE {"svh":1094,"lvh":1123,"dvh":1180,"vh":1123,"pc":1180,"sat":32,"sab":28,"in":"820x1180","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1180 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798340135.838 FULL fullscreenchange false
+1798340136.017 SIZE {"svh":1094,"lvh":1123,"dvh":1094,"vh":1123,"pc":1094,"sat":0,"sab":20,"in":"820x1094","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1094 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798340138.428 TOUCH pointerdown 410,504
+1798340138.557 TOUCH pointerup 410,504
+1798340138.773 SIZE {"svh":1180,"lvh":1180,"dvh":1094,"vh":1180,"pc":1094,"sat":32,"sab":20,"in":"820x1094","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1094 0 1","fs":false,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798340138.782 FS ok
+1798340138.791 FULL fullscreenchange true
+1798340138.813 SIZE {"svh":1180,"lvh":1180,"dvh":1180,"vh":1180,"pc":1180,"sat":32,"sab":28,"in":"820x1180","out":"820x1180","scr":"820x1180 avail 1180 top 0","sy":0,"vv":"820 1180 0 1","fs":true,"sa":false,"str":0,"cov":"","pz":false,"edge":"","pic":"","err":""}
+1798340142.258 TOUCH pointerdown 246,944
+1798340142.321 TOUCH pointerup 246,944
+1798340142.784 TOUCH pointerdown 271,944
+1798340142.856 TOUCH pointerup 271,944
+1798340144.486 TOUCH pointerdown 295,944
+1798340144.554 TOUCH pointerup 295,944
+1798340144.934 TOUCH pointerdown 320,944
+1798340145.001 TOUCH pointerup 320,944
+1798340145.440 TOUCH pointerdown 345,944
+1798340145.519 TOUCH pointerup 345,944
+1798340145.936 TOUCH pointerdown 369,944
+1798340146.000 TOUCH pointerup 369,944
+1798340146.437 TOUCH pointerdown 394,944
+1798340146.509 TOUCH pointerup 394,944
+1798340146.923 TOUCH pointerdown 418,944
+1798340146.987 TOUCH pointerup 418,944
+1798340147.369 TOUCH pointerdown 443,944
+1798340147.450 TOUCH pointerup 443,944
+1798340147.852 TOUCH pointerdown 468,944
+1798340147.923 TOUCH pointerup 468,944
+1798340148.394 TOUCH pointerdown 492,944
+1798340148.435 TOUCH pointerup 492,944
+1798340148.909 TOUCH pointerdown 517,944
+1798340148.968 TOUCH pointerup 517,944
+1798340149.372 TOUCH pointerdown 541,944
+1798340149.434 TOUCH pointerup 541,944
+1798340149.868 TOUCH pointerdown 566,944
+1798340149.934 TOUCH pointerup 566,944
