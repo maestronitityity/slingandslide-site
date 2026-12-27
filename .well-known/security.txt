@@ -1,0 +1,6 @@
+# Security contact for Sling & Slide (slingandslide.com)
+# If you've found a security or privacy issue, please tell us before disclosing it publicly.
+Contact: mailto:slingandslide@gmail.com
+Expires: 2027-12-27T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://slingandslide.com/.well-known/security.txt
