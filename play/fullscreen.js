@@ -9,6 +9,8 @@
 //                           come back during a run it pauses and asks again.
 //   iPad                    its browsers allow full screen, but pulling a finger down, which is how the slingshot works,
 //                           throws the page out of it again. The bars are thin there, so the game just fills the window.
+//                           Safari there also shows the page behind its bars and behind the clock. So the picture is drawn a
+//                           little taller than the window and reaches from the top edge of the screen to the bottom edge.
 //   Home Screen, F11        already full screen: nothing to do.
 //
 // Where bars can't be folded away at all (browsers inside other apps), the game never insists: it moves Jump and Rocket out of
@@ -53,7 +55,9 @@
 @media (prefers-reduced-motion:reduce){#fsc .up *{animation:none;opacity:1}}
 html.fsw #pzm{visibility:hidden}
 html.fsp{overflow:visible;height:auto;scrollbar-width:none;overscroll-behavior:none}html.fsp::-webkit-scrollbar{display:none}html.fsp body{overflow:visible;height:auto}html.fsp body>canvas{position:fixed;left:0;top:0}
-html.fsp.fsw,html.fsp.fsw body,html.fsw #fsc{touch-action:pan-y}#fspad{height:0}html.fsp #fspad{height:60000px}`; d.head.appendChild(look);
+html.fsp.fsw,html.fsp.fsw body,html.fsw #fsc{touch-action:pan-y}#fspad{height:0}html.fsp #fspad{height:60000px}
+html.fse.nu.fsm,html.fse.nu.fsm body{background:var(--card)}html.fse #menu{position:absolute;top:var(--fsy,0);bottom:auto;height:100dvh}html.fse.nu #menu .tabs{position:relative}html.fse.nu #menu .tabs::after{content:'';position:absolute;left:0;right:0;top:100%;height:160px;background:inherit;pointer-events:none}
+html.fse #fsc{box-shadow:0 0 0 160px rgba(10,40,84,.8)}html.fse.nu :is(#pick,#pzm,#rsum,#dlm,#fbm,#udm,#cfm,#lbm .lbbg,#gcp .gcbg,#acm .ssbg){box-shadow:0 0 0 160px var(--dim)}`; d.head.appendChild(look);
   const SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 10H5v11h14V10h-2"/></svg>', V = '<svg class="v" viewBox="0 0 68 28"><path d="M6 23 34 6l28 17"/></svg>';
   const shape = '<rect x="21" y="3" width="15" height="48" rx="7.5"/><rect x="33.5" y="28" width="13.5" height="30" rx="6.7"/><rect x="44.5" y="31" width="12.5" height="28" rx="6.2"/><rect x="20.5" y="38" width="36.5" height="37" rx="15"/><rect x="8" y="35" width="13.5" height="31" rx="6.7" transform="rotate(-30 15 50)"/>';
   const HAND = `<svg class="h" viewBox="0 0 64 80" aria-hidden="true"><g fill="#13294a" stroke="#13294a" stroke-width="8" stroke-linejoin="round">${shape}</g><g fill="#fff6e4">${shape}</g><path d="M34.7 43v7M46 45v6" stroke="#d9c39a" stroke-width="2.6" stroke-linecap="round"/></svg>`;
@@ -106,29 +110,57 @@ html.fsp.fsw,html.fsp.fsw body,html.fsw #fsc{touch-action:pan-y}#fspad{height:0}
   const best = {}, px = () => innerHeight * S(); // the height a swipe has led to, upright and sideways: that is what this window can do
   const folded = () => { const m = best[wide()], t = told(); return m ? px() > m - 12 : t ? innerHeight > t : false; };
   let open = false, off = false, mine = false, fingers = 0, y0 = 0, s0 = 0, h0 = 0, tries = 0, touches = 0, since = 0, last = 0, moved = 0, still = 0, lastH = 0, out = 0;
-  const pad = d.createElement('div'); pad.id = 'fspad'; d.body.appendChild(pad);
-  function start() {
-    open = true; tries = touches = since = still = 0; h0 = px(); const g = d.querySelector('body>canvas'); if (g && d.body.firstElementChild !== g) d.body.prepend(g); // first in the page: it stays behind the menus once it is fixed
-    el.classList.add('fsp', 'fsw'); cover('swipe');
-    if (scrollY < 1500 || scrollY > 40000) scrollTo(0, 3000); // away from the top, where a finger moving down would reload the page
+  const pad = d.createElement('div'); pad.id = 'fspad'; d.body.appendChild(pad); const pic = R.domElement; try { history.scrollRestoration = 'manual'; } catch (_) {}
+  Object.defineProperty(window, '__vpY', { get: () => scrollY }); // (index.html) the page may stay where it is
+  function scrolls() { // the page can be scrolled from now on, away from its top: a finger moving down there would reload it
+    if (d.body.firstElementChild !== pic) d.body.prepend(pic); // first in the page: it stays behind the menus, now that it is placed
+    el.classList.add('fsp'); if (scrollY < 1500 || scrollY > 40000) scrollTo(0, 3000);
   }
-  function done() {
-    open = false; const y = scrollY; el.classList.remove('fsw'); uncover(); scrollTo(0, y); window.__vpY = y; // the page stays scrolled, and now holds still
-    if (mine) { mine = false; try { gameResume(); } catch (_) {} }
+
+  // The picture behind the bars and the clock (Safari from iOS 26). It has to lie in the page: next to anything fixed to the
+  // window Safari paints a plain colour there, and goes on painting it for as long as that thing exists. So the picture is only
+  // ever fixed under the cover, which is what Safari then looks at, and which goes away, and the menu lies in the page too. E: how much is drawn above and below the window
+  let E = null, slid = -1e9; const reach = +(/Version\/(\d+)/.exec(ua) || [])[1] >= 26 && /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPT\//.test(ua);
+  const foot = d.createElement('i'); foot.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding-bottom:env(safe-area-inset-bottom,0px)'; el.appendChild(foot);
+  const lay = () => { pic.style.position = open ? '' : 'absolute'; pic.style.top = open ? '' : scrollY - (E ? E.t : 0) + 'px'; el.style.setProperty('--fsy', scrollY + 'px'); };
+  function measure() { // above the window: the clock (72 at most), and the address bar if it is up there (130). Below it: the bar, or nothing where the window ends with the screen
+    const m = Math.round(tall() - innerHeight), low = foot.offsetHeight > 0, up = low || large.offsetHeight > tall() - 70; E = null;
+    if (!open && m > 7 && m < 300) E = { t: Math.min(m, up ? 130 : 72), b: low ? 0 : Math.min(Math.max(0, m - 20), 112), fix, y: (v) => (E.b - E.t + v * innerHeight) / (innerHeight + E.t + E.b) };
+    window.__edge = E; lay();
   }
+  const redraw = () => dispatchEvent(new Event('resize')); // the game lays itself out again
+  function fix(c) { // a camera made for the window: the same view, with more above and below
+    if (!E) return; const h = innerHeight, H = h + E.t + E.b, k = h / H, o = (E.b - E.t) / H, m = c.projectionMatrix.elements;
+    for (let i = 0; i < 16; i += 4) m[i + 1] = m[i + 1] * k + m[i + 3] * o; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+  }
+  addEventListener('scroll', () => { slid = now(); }, { passive: true });
+  if (reach) {
+    const size = R.setSize, view = cam.updateProjectionMatrix, V = THREE.Vector3.prototype, at = V.project;
+    R.setSize = (a, h, c) => size.call(R, a, E && h === innerHeight ? h + E.t + E.b : h, c);
+    cam.updateProjectionMatrix = function () { view.call(this); fix(this); };
+    V.project = function (c) { at.call(this, c); if (E && c === cam) this.y = (this.y * (innerHeight + E.t + E.b) + E.t - E.b) / innerHeight; return this; }; // the game asks for places in the window
+    addEventListener('resize', measure, true); addEventListener('scroll', lay, { passive: true });
+    el.classList.add('fse'); scrolls(); redraw();
+  }
+
+  function start() { open = true; tries = touches = since = still = 0; h0 = px(); scrolls(); el.classList.add('fsw'); cover('swipe'); if (reach) redraw(); }
+  function closeIt() { open = false; el.classList.remove('fsw'); if (reach) redraw(); uncover(); scrollTo(0, scrollY); } // the page stays scrolled, and now holds still
+  function done() { closeIt(); if (mine) { mine = false; try { gameResume(); } catch (_) {} } }
   const giveUp = () => { off = true; done(); };
   const T = (e) => { moved = now(); fingers = e.touches.length; if (!open) return;
     if (e.type === 'touchstart' && fingers === 1) { y0 = e.touches[0].clientY; s0 = scrollY; }
     if (e.type !== 'touchstart' && !fingers) { last = moved; touches++; const c = e.changedTouches[0]; if ((c && y0 - c.clientY > 50) || scrollY - s0 > 60) since = last; } };
   for (const t of ['touchstart', 'touchend', 'touchcancel']) addEventListener(t, T, { capture: true, passive: true }); addEventListener('touchmove', () => { moved = now(); }, { capture: true, passive: true });
+  let tint = -1;
   function step() {
-    const s = state(), need = (s === 'idle' || s === 'run' || s === 'count') && !(s === 'run' && held() && !mine), h = px();
-    if (!open) { out = !off && need && !folded() ? out + 1 : 0; if (out < (s === 'idle' ? 2 : 3)) return; out = 0; start(); }
+    const s = state(), menu = s === 'menu' ? 1 : 0; if (reach && menu !== tint) { tint = menu; el.classList.toggle('fsm', !!menu); } // (the page's own colour is what Safari paints below the menu)
+    const need = (s === 'idle' || s === 'run' || s === 'count') && !(s === 'run' && held() && !mine), h = px();
+    if (!open) { if (reach && !fingers && scrollY < 1500) scrolls(); out = !off && need && !folded() ? out + 1 : 0; if (out < (s === 'idle' ? 2 : 3)) return; out = 0; start(); }
     if (s === 'run' && !held()) { try { gamePause(); mine = held(); } catch (_) {} }
-    if (!need && !mine) { open = false; el.classList.remove('fsw'); uncover(); return; } // back in the menu
+    if (!need && !(mine && s === 'run')) { mine = false; return closeIt(); } // the run is over
     if (fingers && now() - moved > 2500) fingers = 0; // a lift that was never reported
     still = !fingers && h === lastH ? still + 1 : 0; lastH = h; if (still < 2) return; // a finger is down, or the bars are still moving
-    if (folded() || (since && h > h0 + 12)) { best[wide()] = h; return done(); }
+    if (folded() || (since && h > h0 + 12)) { if (now() - slid < 130 && now() - last < 900) return scrollTo(0, scrollY); /* let the page come to rest first */ best[wide()] = h; return done(); }
     if (since && now() - since > 1100) { since = 0; const t = told(); if (t && innerHeight > t) { best[wide()] = h; return done(); } if (++tries >= (t ? 2 : 1)) giveUp(); } else if (!since && touches >= 6 && now() - last > 1100) giveUp();
   }
   setInterval(step, 120);

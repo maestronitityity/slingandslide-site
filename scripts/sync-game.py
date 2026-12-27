@@ -19,7 +19,7 @@ HEAD_NEW = ('<title>Play Sling &amp; Slide Free Online: Slingshot Launch Game</t
             '<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">'
             '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">'
             '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" '
-            'content="Sling &amp; Slide"><meta name="theme-color" content="#2f8fe8">')
+            'content="Sling &amp; Slide"><meta name="theme-color" content="#8fc6f2">')
 LAST_SCRIPT = '<script src="rankings.js"></script>'
 
 src = Path(sys.argv[1] if len(sys.argv) > 1 else '../sling-and-slide/www').resolve()

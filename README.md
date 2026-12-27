@@ -4,7 +4,7 @@ Public site for the Sling & Slide game, served by GitHub Pages:
 
 - `index.html`: home page (App Store marketing URL). Its pictures and script are in `assets/home/`; the page is put together in the private repo (`store/web/front`), so change it there
 - `blog/`: one article per update, with its pictures in `assets/blog/`. Also made in the private repo (`store/web/blog`)
-- `play/`: the game in the browser, refreshed with `scripts/sync-game.py`
+- `play/`: the game in the browser, refreshed with `scripts/sync-game.py`. `play/web.js` (sign-in, shop, keyboard) and `play/fullscreen.js` (full screen on every device, explained at its top) belong to the website only
 - `privacy.html`: privacy policy (App Store / TestFlight privacy policy URL)
 - `support.html`: support page (App Store support URL)
 - the text file with the long name: lets us tell search engines about new pages (IndexNow)
