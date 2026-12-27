@@ -1,0 +1,202 @@
+1798337666.626 == open /play/
+1798337706.156 PAGE /play/
+1798337706.360 LOADED /play/ Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 touch 5 api false,false enabled ,
+1798337708.664 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 678 0 1","fs":false,"sa":false,"st":"menu","jb":"off","rb":"off","ui":1,"gp":0,"jl":0,"str":0,"hold":false,"cov":"","pz":false}
+1798337714.298 == app (0.0, 0.0, 402.0, 874.0) page (0.0, 118.0, 402.0, 678.0)
+1798337722.011 == tap 201,393
+1798337724.135 TOUCH pointerdown 201,275
+1798337724.393 TOUCH pointerup 201,275
+1798337725.609 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 678 0 1","fs":false,"sa":false,"st":"idle","jb":"off","rb":"off","ui":1,"gp":0,"jl":0,"str":0,"hold":false,"cov":"","pz":false}
+1798337726.058 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3000,"vv":"402 678 0 1","fs":false,"sa":false,"st":"idle","jb":"off","rb":"off","ui":1,"gp":0,"jl":0,"str":0,"hold":false,"cov":"Swipe up to play Your browser's bars fol","pz":false}
+1798337727.808 == cover: Swipe up to play Your browser's bars fol
+1798337727.808 == drag 201,576 to 201,262
+1798337734.992 TOUCH pointercancel 0,0
+1798337736.116 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3200,"vv":"402 678 0 1","fs":false,"sa":false,"st":"idle","jb":"off","rb":"off","ui":1,"gp":0,"jl":0,"str":0,"hold":false,"cov":"Swipe up to play Your browser's bars fol","pz":false}
+1798337736.283 TOUCH pointerdown 201,459
+1798337736.365 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"idle","jb":"off","rb":"off","ui":1,"gp":0,"jl":0,"str":0,"hold":false,"cov":"Swipe up to play Your browser's bars fol","pz":false}
+1798337736.692 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"idle","jb":"off","rb":"off","ui":1,"gp":0,"jl":0,"str":0,"hold":false,"cov":"","pz":false}
+1798337738.069 == folded true cover: 
+1798337738.760 == drag 201,437 to 201,681
+1798337738.760 == the slingshot
+1798337742.173 TOUCH pointerdown 201,357
+1798337743.594 TOUCH pointerup 201,602
+1798337744.841 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"12 566 110 664","rb":"119 580 189 650","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798337747.542 == folded true
+1798337747.899 == drag 221,629 to 341,629
+1798337747.899 == steer
+1798337748.250 TOUCH pointerdown 221,549
+1798337748.412 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"12 566 110 664","rb":"119 580 189 650","ui":1,"gp":0,"jl":2,"str":0.1,"hold":true,"cov":"","pz":false}
+1798337748.586 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"12 566 110 664","rb":"119 580 189 650","ui":1,"gp":0,"jl":2,"str":0.8,"hold":true,"cov":"","pz":false}
+1798337748.707 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"12 566 110 664","rb":"119 580 189 650","ui":1,"gp":0,"jl":2,"str":1,"hold":true,"cov":"","pz":false}
+1798337750.337 TOUCH pointerup 342,549
+1798337750.394 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"12 566 110 664","rb":"119 580 189 650","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798337754.910 == jump at (61.0, 695.0)
+1798337754.911 == tap 61,695
+1798337790.261 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"12 566 110 664","rb":"119 580 189 650","ui":1,"gp":0,"jl":1,"str":0,"hold":false,"cov":"","pz":false}
+1798337790.481 == jumps left 2
+1798337790.487 == drag 61,695 to 191,695
+1798337790.487 == slide from the jump button
+1798337790.878 TOUCH pointerup 61,615
+1798337790.906 TOUCH pointerdown 61,615
+1798337790.971 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"12 566 110 664","rb":"119 580 189 650","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798337791.561 TOUCH pointerdown 61,615
+1798337791.653 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"15 573 107 665","rb":"119 580 189 650","ui":1,"gp":0,"jl":1,"str":0,"hold":false,"cov":"","pz":false}
+1798337791.741 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"15 573 107 665","rb":"119 580 189 650","ui":1,"gp":0,"jl":1,"str":0.2,"hold":true,"cov":"","pz":false}
+1798337791.908 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"15 573 107 665","rb":"119 580 189 650","ui":1,"gp":0,"jl":1,"str":0.8,"hold":true,"cov":"","pz":false}
+1798337792.095 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"15 573 107 665","rb":"119 580 189 650","ui":1,"gp":0,"jl":1,"str":1,"hold":true,"cov":"","pz":false}
+1798337793.438 TOUCH pointerup 191,615
+1798337793.476 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"12 566 110 664","rb":"119 580 189 650","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798337794.037 == jumps left 2
+1798337794.037 == taps down to the bottom edge
+1798337794.038 == tap 201,804
+1798337795.580 TOUCH pointerdown 201,724
+1798337795.604 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"12 566 110 664","rb":"119 580 189 650","ui":1,"gp":0,"jl":2,"str":0,"hold":true,"cov":"","pz":false}
+1798337795.771 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"12 566 110 664","rb":"119 580 189 650","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798337795.794 TOUCH pointerup 201,724
+1798337797.054 == tap 201,819
+1798337798.697 TOUCH pointerdown 201,739
+1798337798.702 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"12 566 110 664","rb":"119 580 189 650","ui":1,"gp":0,"jl":2,"str":0,"hold":true,"cov":"","pz":false}
+1798337798.703 TOUCH pointerup 201,739
+1798337799.717 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"12 566 110 664","rb":"119 580 189 650","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798337800.206 == tap 201,832
+1798337801.226 TOUCH pointerdown 201,752
+1798337801.347 TOUCH pointerup 201,752
+1798337802.884 == tap 201,844
+1798337803.812 TOUCH pointerdown 201,764
+1798337803.877 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"12 566 110 664","rb":"119 580 189 650","ui":1,"gp":0,"jl":2,"str":0,"hold":true,"cov":"","pz":false}
+1798337803.880 TOUCH pointerup 201,764
+1798337804.076 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"12 566 110 664","rb":"119 580 189 650","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798337805.442 == tap 201,854
+1798337807.198 TOUCH pointerdown 201,774
+1798337807.225 TOUCH pointerup 201,774
+1798337808.379 == tap 201,864
+1798337809.738 TOUCH pointerdown 201,784
+1798337809.743 TOUCH pointerup 201,784
+1798337811.195 == tap 201,870
+1798337812.429 TOUCH pointerdown 201,790
+1798337812.519 TOUCH pointerup 201,790
+1798337815.002 == from the left edge
+1798337815.002 == the bars did not come back
+1798337815.003 == drag 2,524 to 230,524
+1798337818.326 TOUCH pointerdown 2,444
+1798337818.480 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"12 566 110 664","rb":"119 580 189 650","ui":1,"gp":0,"jl":2,"str":1,"hold":true,"cov":"","pz":false}
+1798337818.528 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"12 566 110 664","rb":"119 580 189 650","ui":1,"gp":0,"jl":2,"str":0.4,"hold":true,"cov":"","pz":false}
+1798337818.848 TOUCH pointerup 230,444
+1798337818.853 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"run","jb":"12 566 110 664","rb":"119 580 189 650","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798337821.336 == stayed
+1798337821.860 == the menu, bars folded
+1798337823.508 JS ok gPause=0;end()
+1798337823.760 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"over","jb":"off","rb":"off","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798337825.771 SIZE {"svh":794,"lvh":794,"dvh":794,"vh":794,"pc":794,"sat":0,"sab":34,"in":"402x794","out":"402x794","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 794 0 1","fs":false,"sa":false,"st":"menu","jb":"off","rb":"off","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798337827.222 == tap 201,393
+1798337827.845 TOUCH pointerdown 201,313
+1798337827.927 TOUCH pointerup 201,313
+1798337830.439 == folded true
+1798337830.439 == tap 120,794
+1798337834.530 TOUCH pointerdown 121,714
+1798337834.556 TOUCH pointerup 121,714
+1798337836.223 == tab tap 80 from the bottom: folded true
+1798337836.223 == tap 120,814
+1798337836.772 TOUCH pointerdown 121,734
+1798337836.955 TOUCH pointerup 121,734
+1798337838.566 == tab tap 60 from the bottom: folded true
+1798337838.566 == tap 120,829
+1798337840.657 TOUCH pointerdown 121,749
+1798337840.661 TOUCH pointerup 121,749
+1798337842.194 == tab tap 45 from the bottom: folded true
+1798337842.194 == tap 120,844
+1798337844.007 TOUCH pointerdown 121,764
+1798337844.211 TOUCH pointerup 121,764
+1798337845.808 == tab tap 30 from the bottom: folded true
+1798337845.809 == tap 120,856
+1798337849.461 TOUCH pointerup 121,776
+1798337849.682 TOUCH pointerdown 121,776
+1798337849.855 == tab tap 18 from the bottom: folded true
+1798337850.657 == open /play/
+1798337921.117 PAGE /play/
+1798337921.658 LOADED /play/ Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 touch 5 api false,false enabled ,
+1798337923.155 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":0,"vv":"402 678 0 1","fs":false,"sa":false,"st":"menu","jb":"off","rb":"off","ui":1,"gp":0,"jl":0,"str":0,"hold":false,"cov":"","pz":false}
+1798337924.562 == app (0.0, 0.0, 402.0, 874.0) page (0.0, 118.0, 402.0, 678.0)
+1798337931.900 == tap 201,393
+1798337932.858 TOUCH pointerdown 201,275
+1798337932.859 TOUCH pointerup 201,275
+1798337934.426 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3000,"vv":"402 678 0 1","fs":false,"sa":false,"st":"idle","jb":"off","rb":"off","ui":1,"gp":0,"jl":0,"str":0,"hold":false,"cov":"Swipe up to play Your browser's bars fol","pz":false}
+1798337936.585 == cover: Swipe up to play Your browser's bars fol
+1798337936.585 == drag 201,576 to 201,262
+1798337942.162 TOUCH pointerdown 201,459
+1798337942.575 TOUCH pointercancel 0,0
+1798337942.657 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3200,"vv":"402 678 0 1","fs":false,"sa":false,"st":"idle","jb":"off","rb":"off","ui":1,"gp":0,"jl":0,"str":0,"hold":false,"cov":"Swipe up to play Your browser's bars fol","pz":false}
+1798337944.513 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"idle","jb":"off","rb":"off","ui":1,"gp":0,"jl":0,"str":0,"hold":false,"cov":"Swipe up to play Your browser's bars fol","pz":false}
+1798337944.644 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"idle","jb":"off","rb":"off","ui":1,"gp":0,"jl":0,"str":0,"hold":false,"cov":"","pz":false}
+1798337946.252 == folded true cover: 
+1798337947.127 == drag 201,437 to 201,681
+1798337947.127 == the slingshot
+1798337996.996 TOUCH pointerdown 201,319
+1798337998.290 TOUCH pointerup 201,564
+1798337998.309 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"run","jb":"off","rb":"off","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798337998.527 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"run","jb":"12 526 99 613","rb":"108 538 171 601","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798338001.008 == folded true
+1798338001.453 == drag 221,629 to 341,629
+1798338001.453 == steer
+1798338003.080 TOUCH pointerdown 221,511
+1798338003.223 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"run","jb":"12 526 99 613","rb":"108 538 171 601","ui":1,"gp":0,"jl":2,"str":0,"hold":true,"cov":"","pz":false}
+1798338003.339 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"run","jb":"12 526 99 613","rb":"108 538 171 601","ui":1,"gp":0,"jl":2,"str":0.5,"hold":true,"cov":"","pz":false}
+1798338003.497 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"run","jb":"12 526 99 613","rb":"108 538 171 601","ui":1,"gp":0,"jl":2,"str":1,"hold":true,"cov":"","pz":false}
+1798338005.124 TOUCH pointerup 342,511
+1798338005.178 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"run","jb":"12 526 99 613","rb":"108 538 171 601","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798338005.717 == jump at (55.5, 687.5)
+1798338005.717 == tap 55,687
+1798338006.108 TOUCH pointerdown 56,570
+1798338006.111 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"run","jb":"12 526 99 613","rb":"108 538 171 601","ui":1,"gp":0,"jl":1,"str":0,"hold":false,"cov":"","pz":false}
+1798338006.173 TOUCH pointerup 56,570
+1798338007.030 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"run","jb":"12 526 99 613","rb":"108 538 171 601","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798338007.173 == drag 55,687 to 185,687
+1798338007.173 == jumps left 2
+1798338007.173 == slide from the jump button
+1798338009.079 TOUCH pointerdown 56,570
+1798338009.189 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"run","jb":"12 536 93 617","rb":"108 538 171 601","ui":1,"gp":0,"jl":1,"str":0,"hold":false,"cov":"","pz":false}
+1798338009.424 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"run","jb":"12 536 93 617","rb":"108 538 171 601","ui":1,"gp":0,"jl":1,"str":0.5,"hold":true,"cov":"","pz":false}
+1798338009.628 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"run","jb":"12 536 93 617","rb":"108 538 171 601","ui":1,"gp":0,"jl":1,"str":1,"hold":true,"cov":"","pz":false}
+1798338010.464 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"run","jb":"12 536 93 617","rb":"108 538 171 601","ui":1,"gp":0,"jl":2,"str":1,"hold":true,"cov":"","pz":false}
+1798338010.877 TOUCH pointerup 186,570
+1798338010.913 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"run","jb":"12 528 98 614","rb":"108 538 171 601","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798338011.064 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"run","jb":"12 526 99 613","rb":"108 538 171 601","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798338011.569 == jumps left 2
+1798338011.569 == tap 201,804
+1798338011.569 == taps down to the bottom edge
+1798338014.102 == tap 201,819
+1798338016.462 == tap 201,832
+1798338018.415 == tap 201,844
+1798338020.774 == tap 201,854
+1798338023.313 == tap 201,864
+1798338025.438 == tap 201,870
+1798338028.417 == from the left edge
+1798338028.417 == the bars did not come back
+1798338028.418 == drag 2,524 to 230,524
+1798338030.213 TOUCH pointerdown 2,406
+1798338030.239 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"run","jb":"12 526 99 613","rb":"108 538 171 601","ui":1,"gp":0,"jl":2,"str":0.4,"hold":true,"cov":"","pz":false}
+1798338030.427 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"run","jb":"12 526 99 613","rb":"108 538 171 601","ui":1,"gp":0,"jl":2,"str":1,"hold":true,"cov":"","pz":false}
+1798338031.029 TOUCH pointerup 230,406
+1798338031.036 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"run","jb":"12 526 99 613","rb":"108 538 171 601","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798338033.336 == stayed
+1798338033.632 == the menu, bars folded
+1798338034.959 JS ok gPause=0;end()
+1798338034.960 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"over","jb":"12 526 99 613","rb":"108 538 171 601","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798338037.708 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"over","jb":"off","rb":"off","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798338037.776 SIZE {"svh":678,"lvh":678,"dvh":678,"vh":678,"pc":678,"sat":0,"sab":0,"in":"402x678","out":"402x678","scr":"402x874 avail 874 top 0","sy":3400,"vv":"402 678 0 1","fs":false,"sa":false,"st":"menu","jb":"off","rb":"off","ui":1,"gp":0,"jl":2,"str":0,"hold":false,"cov":"","pz":false}
+1798338038.605 == tap 201,393
+1798338039.263 TOUCH pointerdown 201,275
+1798338039.302 TOUCH pointerup 201,275
+1798338042.239 == folded true
+1798338042.239 == tap 120,794
+1798338043.523 TOUCH pointerdown 121,676
+1798338043.524 TOUCH pointerup 121,676
+1798338045.172 == tab tap 80 from the bottom: folded true
+1798338045.172 == tap 120,814
+1798338047.656 == tab tap 60 from the bottom: folded true
+1798338047.657 == tap 120,829
+1798338050.145 == tab tap 45 from the bottom: folded true
+1798338050.145 == tap 120,844
+1798338053.404 == tab tap 30 from the bottom: folded true
+1798338053.405 == tap 120,856
+1798338057.375 == tab tap 18 from the bottom: folded true

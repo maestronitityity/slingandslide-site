@@ -1,0 +1,1053 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project ios-check/Check.xcodeproj -scheme Check -destination id=7FB67B06-6FB5-4764-A1CB-73F67A2B7DC2 "-only-testing:UITests/Check/testApps" -derivedDataPath /tmp/dd -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:7FB67B06-6FB5-4764-A1CB-73F67A2B7DC2, OS:26.5, name:check }
+{ platform:iOS Simulator, arch:x86_64, id:7FB67B06-6FB5-4764-A1CB-73F67A2B7DC2, OS:26.5, name:check }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'UITests' in project 'Check'
+        ➜ Explicit dependency on target 'Host' in project 'Check'
+    Target 'Host' in project 'Check' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 778f6cf65740571cabdb72697e83c218
+Build description path: /tmp/dd/Build/Intermediates.noindex/XCBuildData/778f6cf65740571cabdb72697e83c218.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Check.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex
+
+CreateBuildDirectory /tmp/dd/Build/Products
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Products
+
+CreateBuildDirectory /tmp/dd/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Check-61e9995a59d85d352bae91a3d4c89a38-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Check.xcodeproj
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Check-61e9995a59d85d352bae91a3d4c89a38-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests.hmap (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests.DependencyStaticMetadataFileList (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests.DependencyMetadataFileList (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-project-headers.hmap (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-own-target-headers.hmap (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-generated-files.hmap (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-all-target-headers.hmap (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-all-non-framework-target-headers.hmap (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/ProductTypeInfoPlistAdditions.plist (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests_const_extract_protocols.json (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.SwiftFileList (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.SwiftFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.SwiftConstValuesFileList (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.LinkFileList (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.LinkFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-OutputFileMap.json (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftConstValuesFileList (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.LinkFileList (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.LinkFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.hmap (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyStaticMetadataFileList (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyMetadataFileList (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-non-framework-target-headers.hmap (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-DebugDylibPath-normal-arm64.txt (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-DebugDylibInstallName-normal-arm64.txt (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest
+
+MkDir /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app
+
+Ld /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/__preview.dylib normal (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/tmp/dd/Build/Products/Debug-iphonesimulator -F/tmp/dd/Build/Products/Debug-iphonesimulator -install_name @rpath/Host.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_dependency_info.dat -o /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/__preview.dylib
+
+ProcessInfoPlistFile /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Info.plist /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Host/Info.plist (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-infoPlistUtility /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Host/Info.plist -producttype com.apple.product-type.application -genpkginfo /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Info.plist
+
+SwiftDriver Host normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Host -Onone @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -F /tmp/dd/Build/Products/Debug-iphonesimulator -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h -working-directory /Users/runner/work/slingandslide-site/slingandslide-site/ios-check -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_stddef-B8MKV6G4X8QGM2KA31XLRW4H7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_float-4U0K5KED6USVLJF2N883IA1UM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/SwiftShims-C23EZFKUR14EOIXGRD6NCJW4N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/ptrauth-EO90QZH9PM0TDUI0FUJXGU5UM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_stdarg-268EQEQZDUD6V3CEHKTODWLXF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_AvailabilityInternal-44L0B0FR5EUSER9KJ1YUG7YFR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/DeveloperToolsSupport-5Y332BQTZ0WV8NXKDNDT5A95P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_SwiftConcurrencyShims-YSGBX46BN2KNFK5XJLVGHB3P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_stdbool-8XLNB4HG7FAAO8XBX8B9FPFK7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/ptrcheck-EIUDL08BRHIWW03PEZTDRRMIH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_DarwinFoundation1-3KHRXPI6H0WNO32LF29G9Z7R2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_DarwinFoundation2-3F2XYU46081BJMJ1Q5QW0YZQK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_limits-BDP5YWZCPH2T7XWND9YMOWNB6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/sys_types-5U2CLS0UQ17VEY0DIRWRUZQE7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_stdint-68IZ5UYJ39PPPIM8I92GWDYBI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_tgmath-7V83RHJ9P51ZSWZEETYX9UJQJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_stdatomic-3U4TP3CYIKT3DGQ6C967195ZA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_DarwinFoundation3-8VFVIWB6NNQOBQXATW5W7OPCY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_intrinsics-A0QG0WCELP0QVK6G4J0TFE1OD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_inttypes-4KYSC572LVTDGW0COLBYPF9OG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Darwin-7HISZVUYAFRL0OR65Y5D3RSUA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/simd-1DV7TJOT382OXT87MSZHYWID.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/MachO-7TITKNIPA2NZEFNLPK5A13A7M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/ObjectiveC-D285FDLIJM3XF8J47DXJAM6GZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Spatial-5VHQOBB1WAY80KM1JGH0R6KF6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/os_object-9L0H1CZGF4QQ6ZB2LZJB8H75U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/os_workgroup-8ZVIVCF37VB9WY5P1GK7IXGJM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Dispatch-9L6RDQCFZ625XFP425PYL5Y1H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/XPC-LB2R402ZGFFKRQGQMA0FRDP5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/dnssd-50LRBXJSSFWK8P2PNBOVKJ6F1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreFoundation-CH1C5B6NX9YE1LDP4R2L15I48.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/os-8OACVNA2I68STD7AVTZVL6ACG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CFNetwork-BXWVPPJ8KPUEVO5VBLLEHXD5Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreGraphics-7ZOX92HNO5W4D82RWB634OR6E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Security-9GUXF41TIDMY34ZL9F1HXSLMZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Foundation-6OFEHI7AYTI1J5FGAW31RXR06.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreText-CCX2C0GCMQC9KGVWFCEVXR553.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/ImageIO-28XRQ7EG427KNQEAG64HUSZ4E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Network-CPEWKD99S0IVBCLLUCM31JLZ3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/UniformTypeIdentifiers-73UAY5YVA43RAMMZ3GAJLF5KZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/OSLog-5IG8M4FS1QEFQ91GVHMQJE7DW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/UserNotifications-5ZRBPG9H0U1RFTJ7M6CIJ2Z66.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Accessibility-AD8RGAFMS58TJAZKV6NGTKRSP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Symbols-2L5RUQE3NSQ0V89MV2FIQAD2T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/DataDetection-5VNG3WGFZOM3J353D49QGVLAF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/OpenGLES-7HLDUNTQF3TD8T88REDM3G2J9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/UIUtilities-EIS2FGADA6T45THJYQ1CB3D2X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/IOSurface-5NLDO0A7K5NA6SICV56JTOK51.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/FileProvider-8217HDDZR0DFEVBKC8GXK4672.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreTransferable-E58LD4DJZ2WM2QQW285K57LK7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Metal-6731IE3Y0QR8SYUBUUKBM1X3G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreVideo-79CI0TRNF1BOCXRJ875GJRKJI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreImage-9HTNHHW6R002DSHY4XAZ68VM4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/QuartzCore-4O2VN3DQ70EDT8QL8EU5XLL1B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/SwiftUICore-CC854WK625ZRBJ8DYW2JD4D4V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/UIKit-6K6JQOW6S77WDPES0D7IJ31O5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/WebKit-CVQNMERJWU8NX02Q6AFMR3FY0.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Host (in target 'Host' from project 'Check')
+
+SwiftCompile normal arm64 /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Host/App.swift (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    
+
+SwiftCompile normal arm64 Compiling\ App.swift /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Host/App.swift (in target 'Host' from project 'Check')
+SwiftCompile normal arm64 /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/Host/App.swift (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Host (in target 'Host' from project 'Check')
+
+SwiftDriver\ Compilation\ Requirements Host normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Host -Onone @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -F /tmp/dd/Build/Products/Debug-iphonesimulator -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h -working-directory /Users/runner/work/slingandslide-site/slingandslide-site/ios-check -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources/Host-Swift.h /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-swiftHeaderTool -arch arm64 /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h -o /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources/Host-Swift.h
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftdoc (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftdoc /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.abi.json (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.abi.json /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftsourceinfo (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftsourceinfo /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriver UITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name UITests -Onone @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-Swift.h -working-directory /Users/runner/work/slingandslide-site/slingandslide-site/ios-check -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-DJ7Q1EPX6XQEHX0XM5ZCEBUKC.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-I9GKARSR93K0.swiftmodule
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-2PBZ9MKQH6E58BZGMEGRRGSIV.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-2JIJHPYIF30RD.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ UITests (in target 'UITests' from project 'Check')
+
+SwiftCompile normal arm64 /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/UITests/Check.swift (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    
+
+SwiftCompile normal arm64 Compiling\ Check.swift /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/UITests/Check.swift (in target 'UITests' from project 'Check')
+
+SwiftCompile normal arm64 /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/UITests/Check.swift (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for UITests (in target 'UITests' from project 'Check')
+
+SwiftDriver\ Compilation\ Requirements UITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name UITests -Onone @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-Swift.h -working-directory /Users/runner/work/slingandslide-site/slingandslide-site/ios-check -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources/UITests-Swift.h /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-Swift.h (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-swiftHeaderTool -arch arm64 /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-Swift.h -o /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources/UITests-Swift.h
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftmodule (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftmodule /tmp/dd/Build/Products/Debug-iphonesimulator/UITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftdoc (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftdoc /tmp/dd/Build/Products/Debug-iphonesimulator/UITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.abi.json (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.abi.json /tmp/dd/Build/Products/Debug-iphonesimulator/UITests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftsourceinfo (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftsourceinfo /tmp/dd/Build/Products/Debug-iphonesimulator/UITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Check.swift (in target 'UITests' from project 'Check')
+
+SwiftDriver\ Compilation UITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name UITests -Onone @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-Swift.h -working-directory /Users/runner/work/slingandslide-site/slingandslide-site/ios-check -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling App.swift (in target 'Host' from project 'Check')
+
+SwiftDriver\ Compilation Host normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Host -Onone @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -F /tmp/dd/Build/Products/Debug-iphonesimulator -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h -working-directory /Users/runner/work/slingandslide-site/slingandslide-site/ios-check -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib normal (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/dd/Build/Products/Debug-iphonesimulator -F/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/dd/Build/Products/Debug-iphonesimulator -filelist /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.LinkFileList -install_name @rpath/Host.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib
+
+ConstructStubExecutorLinkFileList /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-ExecutorLinkFileList-normal-arm64.txt (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    construct-stub-executor-link-file-list /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Host' from project 'Check')
+
+Ld /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host normal (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/tmp/dd/Build/Products/Debug-iphonesimulator -F/tmp/dd/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-ExecutorLinkFileList-normal-arm64.txt /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib -o /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host
+
+CopySwiftLibs /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Frameworks --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/PlugIns --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/SystemExtensions --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.3r4hfV/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.3r4hfV/Metal.xctoolchain --module-name Host --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 18.0 --bundle-identifier com.slingandslide.check.Host --output /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host --dependency-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_dependency_info.dat --stringsdata-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList --metadata-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyMetadataFileList --static-metadata-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-27 02:13:18.396 appintentsmetadataprocessor[6015:23081] Starting appintentsmetadataprocessor export
+2026-12-27 02:13:18.452 appintentsmetadataprocessor[6015:23081] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Info.plist --temp-dir-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/ssu --bundle-id com.slingandslide.check.Host --product-path /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app --extracted-metadata-path /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Metadata.appintents --metadata-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyMetadataFileList --source-file /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Info.plist --archive-ssu-assets
+2026-12-27 02:13:18.510 appintentsnltrainingprocessor[6018:23087] Parsing options for appintentsnltrainingprocessor
+2026-12-27 02:13:18.511 appintentsnltrainingprocessor[6018:23087] Starting AppIntents SSU YAML Generation
+2026-12-27 02:13:18.516 appintentsnltrainingprocessor[6018:23087] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app
+
+Validate /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-validationUtility /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /usr/bin/touch -c /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app
+
+Ld /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/UITests normal (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/dd/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/dd/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.swiftmodule @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/UITests
+
+ProcessInfoPlistFile /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/Info.plist /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/UITests/Info.plist (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-infoPlistUtility /Users/runner/work/slingandslide-site/slingandslide-site/ios-check/UITests/Info.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/ProductTypeInfoPlistAdditions.plist -o /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/Info.plist
+
+CopySwiftLibs /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/UITests --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/Frameworks --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/PlugIns --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/SystemExtensions --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.3r4hfV/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.3r4hfV/Metal.xctoolchain --module-name UITests --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 18.0 --bundle-identifier com.slingandslide.check.UITests --output /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/UITests --dependency-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests_dependency_info.dat --stringsdata-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.SwiftFileList --metadata-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests.DependencyMetadataFileList --static-metadata-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/Objects-normal/arm64/UITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-27 02:13:18.896 appintentsmetadataprocessor[6022:23098] Starting appintentsmetadataprocessor export
+2026-12-27 02:13:18.897 appintentsmetadataprocessor[6022:23098] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/Info.plist --temp-dir-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/ssu --bundle-id com.slingandslide.check.UITests --product-path /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest --extracted-metadata-path /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/Metadata.appintents --metadata-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/UITests.build/UITests.DependencyMetadataFileList --source-file /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/Info.plist --archive-ssu-assets
+2026-12-27 02:13:18.920 appintentsnltrainingprocessor[6023:23099] Parsing options for appintentsnltrainingprocessor
+2026-12-27 02:13:18.921 appintentsnltrainingprocessor[6023:23099] Starting AppIntents SSU YAML Generation
+2026-12-27 02:13:18.921 appintentsnltrainingprocessor[6023:23099] No AppShortcuts found - Skipping.
+
+MkDir /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app
+
+CopyPlistFile /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Info.plist /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME UITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.slingandslide.check.UITests.xctrunner --macro-expansion TESTPRODUCTNAME UITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.slingandslide.check.UITests --copy-value UIDeviceFamily /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest/Info.plist --outdir /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app -- /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+CopyAndPreserveArchs /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/UITests-Runner (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/UITests-Runner -extract arm64
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PkgInfo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/Frameworks
+
+RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    builtin-RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest
+
+Touch /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest (in target 'UITests' from project 'Check')
+    cd /Users/runner/work/slingandslide-site/slingandslide-site/ios-check
+    /usr/bin/touch -c /tmp/dd/Build/Products/Debug-iphonesimulator/UITests-Runner.app/PlugIns/UITests.xctest
+
+2026-12-27 02:14:16.496957+0000 UITests-Runner[7170:26507] [Default] Running tests...
+objc[7170]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105d64310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x105cc8398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-27 02:14:25.595.
+Test Suite 'UITests.xctest' started at 2026-12-27 02:14:25.596.
+Test Suite 'Check' started at 2026-12-27 02:14:25.597.
+Test Case '-[UITests.Check testApps]' started.
+    t =     0.00s Start Test at 2026-12-27 02:14:25.598
+    t =     1.03s Set Up
+STEP 1798337666.626 == open /play/
+    t =     1.03s Open com.slingandslide.check.Host
+    t =     1.03s     Launch com.slingandslide.check.Host
+2026-12-27 02:14:29.985 xcodebuild[3202:15631] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-27 02:14:29.986 xcodebuild[3202:15631] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    35.66s         Setting up automation session
+    t =    35.95s         Wait for com.slingandslide.check.Host to idle
+    t =    42.86s Find the Target Application 'com.slingandslide.check.Host'
+    t =    48.57s Find the WebView (First Match)
+STEP 1798337714.298 == app (0.0, 0.0, 402.0, 874.0) page (0.0, 118.0, 402.0, 678.0)
+STEP 1798337722.011 == tap 201,393
+    t =    56.46s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 393.3)
+    t =    56.47s     Wait for com.slingandslide.check.Host to idle
+    t =    56.62s     Find the Target Application 'com.slingandslide.check.Host'
+    t =    57.01s     Check for interrupting elements affecting "Host" Application
+    t =    57.37s     Synthesize event
+    t =    57.43s         Find the Target Application 'com.slingandslide.check.Host'
+    t =    57.54s         Find the Target Application 'com.slingandslide.check.Host'
+    t =    57.86s         Find the Target Application 'com.slingandslide.check.Host'
+    t =    58.57s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337727.808 == cover: Swipe up to play Your browser's bars fol
+STEP 1798337727.808 == drag 201,576 to 201,262
+    t =    62.21s Press Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 576.8) for 0.1 seconds, then drag to Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 262.2) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    62.22s     Wait for com.slingandslide.check.Host to idle
+    t =    62.29s     Find the Target Application 'com.slingandslide.check.Host'
+    t =    62.80s     Check for interrupting elements affecting "Host" Application
+    t =    63.16s     Synthesize event
+    t =    63.23s         Find the Target Application 'com.slingandslide.check.Host'
+    t =    63.38s         Find the Target Application 'com.slingandslide.check.Host'
+    t =    63.97s         Find the Target Application 'com.slingandslide.check.Host'
+    t =    65.23s         Find the Target Application 'com.slingandslide.check.Host'
+    t =    67.87s         Find the Target Application 'com.slingandslide.check.Host'
+    t =    69.94s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337738.069 == folded true cover: 
+STEP 1798337738.760 == the slingshot
+STEP 1798337738.760 == drag 201,437 to 201,681
+    t =    73.16s Press Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 437.0) for 0.1 seconds, then drag to Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 681.7) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =    73.17s     Wait for com.slingandslide.check.Host to idle
+    t =    73.24s     Find the Target Application 'com.slingandslide.check.Host'
+    t =    75.13s     Check for interrupting elements affecting "Host" Application
+    t =    76.02s     Synthesize event
+    t =    76.05s         Find the Target Application 'com.slingandslide.check.Host'
+    t =    76.10s         Find the Target Application 'com.slingandslide.check.Host'
+    t =    76.15s         Find the Target Application 'com.slingandslide.check.Host'
+    t =    76.19s         Find the Target Application 'com.slingandslide.check.Host'
+    t =    76.28s         Find the Target Application 'com.slingandslide.check.Host'
+    t =    78.31s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337747.542 == folded true
+STEP 1798337747.899 == steer
+STEP 1798337747.899 == drag 221,629 to 341,629
+    t =    82.30s Press Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (221.1, 629.3) for 0.1 seconds, then drag to Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (341.7, 629.3) with velocity of 250.00 pixels per second, and then hold for 1.5 seconds 
+    t =    82.30s     Wait for com.slingandslide.check.Host to idle
+    t =    82.31s     Find the Target Application 'com.slingandslide.check.Host'
+    t =    82.37s     Check for interrupting elements affecting "Host" Application
+    t =    82.44s     Synthesize event
+    t =    82.44s         Find the Target Application 'com.slingandslide.check.Host'
+    t =    82.48s         Find the Target Application 'com.slingandslide.check.Host'
+    t =    82.52s         Find the Target Application 'com.slingandslide.check.Host'
+    t =    82.54s         Find the Target Application 'com.slingandslide.check.Host'
+    t =    82.57s         Find the Target Application 'com.slingandslide.check.Host'
+    t =    84.90s     Wait for com.slingandslide.check.Host to idle
+    t =    85.98s Find the WebView (First Match)
+STEP 1798337754.910 == jump at (61.0, 695.0)
+STEP 1798337754.911 == tap 61,695
+    t =    89.32s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (61.0, 695.0)
+    t =    89.34s     Wait for com.slingandslide.check.Host to idle
+    t =    89.75s     Find the Target Application 'com.slingandslide.check.Host'
+    t =    97.42s     Check for interrupting elements affecting "Host" Application
+    t =   123.24s     Synthesize event
+    t =   123.30s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   123.38s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   123.61s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   124.04s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337790.481 == jumps left 2
+STEP 1798337790.487 == slide from the jump button
+STEP 1798337790.487 == drag 61,695 to 191,695
+    t =   124.89s Press Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (61.0, 695.0) for 0.1 seconds, then drag to Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (191.0, 695.0) with velocity of 250.00 pixels per second, and then hold for 1.2 seconds 
+    t =   124.89s     Wait for com.slingandslide.check.Host to idle
+    t =   124.92s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   125.05s     Check for interrupting elements affecting "Host" Application
+    t =   125.37s     Synthesize event
+    t =   125.38s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   125.51s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   125.63s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   125.70s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   125.78s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   127.92s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337794.037 == jumps left 2
+STEP 1798337794.037 == taps down to the bottom edge
+STEP 1798337794.038 == tap 201,804
+    t =   128.44s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 804.0)
+    t =   128.44s     Wait for com.slingandslide.check.Host to idle
+    t =   128.45s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   128.64s     Check for interrupting elements affecting "Host" Application
+    t =   128.94s     Synthesize event
+    t =   128.97s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   129.11s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   129.43s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   130.13s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337797.054 == tap 201,819
+    t =   131.46s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 819.0)
+    t =   131.46s     Wait for com.slingandslide.check.Host to idle
+    t =   131.47s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   131.76s     Check for interrupting elements affecting "Host" Application
+    t =   132.11s     Synthesize event
+    t =   132.23s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   132.51s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   132.91s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   133.29s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337800.206 == tap 201,832
+    t =   134.61s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 832.0)
+    t =   134.61s     Wait for com.slingandslide.check.Host to idle
+    t =   134.64s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   135.05s     Check for interrupting elements affecting "Host" Application
+    t =   135.34s     Synthesize event
+    t =   135.35s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   135.42s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   135.54s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   135.89s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337802.884 == tap 201,844
+    t =   137.29s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 844.0)
+    t =   137.29s     Wait for com.slingandslide.check.Host to idle
+    t =   137.29s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   137.66s     Check for interrupting elements affecting "Host" Application
+    t =   137.71s     Synthesize event
+    t =   137.73s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   137.91s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   137.99s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   138.45s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337805.442 == tap 201,854
+    t =   139.86s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 854.0)
+    t =   139.88s     Wait for com.slingandslide.check.Host to idle
+    t =   139.90s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   140.24s     Check for interrupting elements affecting "Host" Application
+    t =   140.47s     Synthesize event
+    t =   140.53s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   140.59s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   140.87s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   141.40s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337808.379 == tap 201,864
+    t =   142.79s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 864.0)
+    t =   142.80s     Wait for com.slingandslide.check.Host to idle
+    t =   142.85s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   143.36s     Check for interrupting elements affecting "Host" Application
+    t =   143.61s     Synthesize event
+    t =   143.62s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   143.73s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   143.78s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   144.22s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337811.195 == tap 201,870
+    t =   145.65s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 870.0)
+    t =   145.70s     Wait for com.slingandslide.check.Host to idle
+    t =   145.75s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   146.29s     Check for interrupting elements affecting "Host" Application
+    t =   146.53s     Synthesize event
+    t =   146.54s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   146.63s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   146.72s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   147.09s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337815.002 == the bars did not come back
+STEP 1798337815.002 == from the left edge
+STEP 1798337815.003 == drag 2,524 to 230,524
+    t =   149.42s Press Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (2.0, 524.4) for 0.1 seconds, then drag to Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (230.0, 524.4) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   149.51s     Wait for com.slingandslide.check.Host to idle
+    t =   149.56s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   151.00s     Check for interrupting elements affecting "Host" Application
+    t =   151.36s     Synthesize event
+    t =   151.36s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   151.38s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   151.44s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   151.75s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   152.04s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   153.22s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337821.336 == stayed
+STEP 1798337821.860 == the menu, bars folded
+STEP 1798337827.222 == tap 201,393
+    t =   161.63s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 393.3)
+    t =   161.64s     Wait for com.slingandslide.check.Host to idle
+    t =   161.66s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   161.80s     Check for interrupting elements affecting "Host" Application
+    t =   161.92s     Synthesize event
+    t =   161.94s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   161.99s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   162.08s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   162.45s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337830.439 == folded true
+STEP 1798337830.439 == tap 120,794
+    t =   164.84s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (120.6, 794.0)
+    t =   164.84s     Wait for com.slingandslide.check.Host to idle
+    t =   164.90s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   165.35s     Check for interrupting elements affecting "Host" Application
+    t =   166.21s     Synthesize event
+    t =   166.27s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   166.63s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   167.60s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   169.10s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337836.223 == tab tap 80 from the bottom: folded true
+STEP 1798337836.223 == tap 120,814
+    t =   170.63s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (120.6, 814.0)
+    t =   170.63s     Wait for com.slingandslide.check.Host to idle
+    t =   170.64s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   170.76s     Check for interrupting elements affecting "Host" Application
+    t =   170.84s     Synthesize event
+    t =   170.85s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   170.91s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   170.98s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   171.41s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337838.566 == tab tap 60 from the bottom: folded true
+STEP 1798337838.566 == tap 120,829
+    t =   172.97s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (120.6, 829.0)
+    t =   173.09s     Wait for com.slingandslide.check.Host to idle
+    t =   173.13s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   173.41s     Check for interrupting elements affecting "Host" Application
+    t =   173.55s     Synthesize event
+    t =   173.68s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   174.01s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   174.23s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   174.89s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337842.194 == tab tap 45 from the bottom: folded true
+STEP 1798337842.194 == tap 120,844
+    t =   176.60s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (120.6, 844.0)
+    t =   176.60s     Wait for com.slingandslide.check.Host to idle
+    t =   176.61s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   176.88s     Check for interrupting elements affecting "Host" Application
+    t =   177.21s     Synthesize event
+    t =   177.37s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   177.74s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   178.15s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   178.63s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337845.808 == tab tap 30 from the bottom: folded true
+STEP 1798337845.809 == tap 120,856
+    t =   180.21s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (120.6, 856.0)
+    t =   180.22s     Wait for com.slingandslide.check.Host to idle
+    t =   180.26s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   181.13s     Check for interrupting elements affecting "Host" Application
+    t =   181.56s     Synthesize event
+    t =   181.63s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   181.85s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   182.09s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   182.68s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337849.855 == tab tap 18 from the bottom: folded true
+STEP 1798337850.657 == open /play/
+    t =   185.07s Open com.slingandslide.check.Host
+    t =   185.10s     Launch com.slingandslide.check.Host
+    t =   185.10s         Terminate com.slingandslide.check.Host:7813
+2026-12-27 02:18:33.770 xcodebuild[3202:15631] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-27 02:18:33.771 xcodebuild[3202:15631] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   252.63s         Setting up automation session
+    t =   253.08s         Wait for com.slingandslide.check.Host to idle
+    t =   258.22s Find the Target Application 'com.slingandslide.check.Host'
+    t =   258.88s Find the WebView (First Match)
+STEP 1798337924.562 == app (0.0, 0.0, 402.0, 874.0) page (0.0, 118.0, 402.0, 678.0)
+STEP 1798337931.900 == tap 201,393
+    t =   266.31s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 393.3)
+    t =   266.31s     Wait for com.slingandslide.check.Host to idle
+    t =   266.31s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   266.48s     Check for interrupting elements affecting "Host" Application
+    t =   266.70s     Synthesize event
+    t =   266.72s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   266.77s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   266.91s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   267.45s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337936.585 == cover: Swipe up to play Your browser's bars fol
+STEP 1798337936.585 == drag 201,576 to 201,262
+    t =   270.99s Press Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 576.8) for 0.1 seconds, then drag to Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 262.2) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   270.99s     Wait for com.slingandslide.check.Host to idle
+    t =   271.00s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   271.93s     Check for interrupting elements affecting "Host" Application
+    t =   273.07s     Synthesize event
+    t =   273.22s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   273.87s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   275.26s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   275.45s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   276.27s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   277.37s     Wait for com.slingandslide.check.Host to idle
+STEP 1798337946.252 == folded true cover: 
+STEP 1798337947.127 == the slingshot
+STEP 1798337947.127 == drag 201,437 to 201,681
+    t =   281.53s Press Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 437.0) for 0.1 seconds, then drag to Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 681.7) with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t =   281.56s     Wait for com.slingandslide.check.Host to idle
+    t =   281.60s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   313.16s         Find the Target Application 'com.slingandslide.check.Host' (retry 1)
+    t =   328.26s     Check for interrupting elements affecting "Host" Application
+    t =   329.16s     Synthesize event
+    t =   329.18s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   329.21s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   330.10s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   330.32s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   331.03s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   332.87s     Wait for com.slingandslide.check.Host to idle
+STEP 1798338001.008 == folded true
+STEP 1798338001.453 == steer
+STEP 1798338001.453 == drag 221,629 to 341,629
+    t =   335.86s Press Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (221.1, 629.3) for 0.1 seconds, then drag to Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (341.7, 629.3) with velocity of 250.00 pixels per second, and then hold for 1.5 seconds 
+    t =   335.86s     Wait for com.slingandslide.check.Host to idle
+    t =   335.87s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   336.06s     Check for interrupting elements affecting "Host" Application
+    t =   337.05s     Synthesize event
+    t =   337.06s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   337.25s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   337.31s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   337.37s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   337.41s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   339.73s     Wait for com.slingandslide.check.Host to idle
+    t =   340.06s Find the WebView (First Match)
+STEP 1798338005.717 == jump at (55.5, 687.5)
+STEP 1798338005.717 == tap 55,687
+    t =   340.12s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (55.5, 687.5)
+    t =   340.12s     Wait for com.slingandslide.check.Host to idle
+    t =   340.13s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   340.22s     Check for interrupting elements affecting "Host" Application
+    t =   340.31s     Synthesize event
+    t =   340.32s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   340.35s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   340.41s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   340.75s     Wait for com.slingandslide.check.Host to idle
+STEP 1798338007.173 == jumps left 2
+STEP 1798338007.173 == slide from the jump button
+STEP 1798338007.173 == drag 55,687 to 185,687
+    t =   341.58s Press Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (55.5, 687.5) for 0.1 seconds, then drag to Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (185.5, 687.5) with velocity of 250.00 pixels per second, and then hold for 1.2 seconds 
+    t =   341.58s     Wait for com.slingandslide.check.Host to idle
+    t =   341.59s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   341.91s     Check for interrupting elements affecting "Host" Application
+    t =   342.25s     Synthesize event
+    t =   342.27s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   342.44s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   342.70s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   342.82s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   343.12s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   345.46s     Wait for com.slingandslide.check.Host to idle
+STEP 1798338011.569 == jumps left 2
+STEP 1798338011.569 == taps down to the bottom edge
+STEP 1798338011.569 == tap 201,804
+    t =   345.97s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 804.0)
+    t =   345.97s     Wait for com.slingandslide.check.Host to idle
+    t =   345.98s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   346.11s     Check for interrupting elements affecting "Host" Application
+    t =   346.38s     Synthesize event
+    t =   346.41s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   346.51s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   346.68s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   347.19s     Wait for com.slingandslide.check.Host to idle
+STEP 1798338014.102 == tap 201,819
+    t =   348.51s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 819.0)
+    t =   348.51s     Wait for com.slingandslide.check.Host to idle
+    t =   348.51s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   348.69s     Check for interrupting elements affecting "Host" Application
+    t =   348.86s     Synthesize event
+    t =   348.87s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   348.94s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   349.14s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   349.54s     Wait for com.slingandslide.check.Host to idle
+STEP 1798338016.462 == tap 201,832
+    t =   350.87s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 832.0)
+    t =   350.87s     Wait for com.slingandslide.check.Host to idle
+    t =   350.88s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   350.95s     Check for interrupting elements affecting "Host" Application
+    t =   350.99s     Synthesize event
+    t =   351.00s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   351.06s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   351.15s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   351.50s     Wait for com.slingandslide.check.Host to idle
+STEP 1798338018.415 == tap 201,844
+    t =   352.82s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 844.0)
+    t =   352.83s     Wait for com.slingandslide.check.Host to idle
+    t =   352.85s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   352.95s     Check for interrupting elements affecting "Host" Application
+    t =   353.04s     Synthesize event
+    t =   353.05s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   353.14s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   353.23s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   353.86s     Wait for com.slingandslide.check.Host to idle
+STEP 1798338020.774 == tap 201,854
+    t =   355.18s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 854.0)
+    t =   355.18s     Wait for com.slingandslide.check.Host to idle
+    t =   355.19s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   355.30s     Check for interrupting elements affecting "Host" Application
+    t =   355.66s     Synthesize event
+    t =   355.68s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   355.81s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   355.87s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   356.41s     Wait for com.slingandslide.check.Host to idle
+STEP 1798338023.313 == tap 201,864
+    t =   357.72s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 864.0)
+    t =   357.72s     Wait for com.slingandslide.check.Host to idle
+    t =   357.73s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   357.87s     Check for interrupting elements affecting "Host" Application
+    t =   358.12s     Synthesize event
+    t =   358.12s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   358.15s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   358.20s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   358.53s     Wait for com.slingandslide.check.Host to idle
+STEP 1798338025.438 == tap 201,870
+    t =   359.84s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 870.0)
+    t =   359.84s     Wait for com.slingandslide.check.Host to idle
+    t =   359.87s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   360.01s     Check for interrupting elements affecting "Host" Application
+    t =   360.23s     Synthesize event
+    t =   360.24s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   360.32s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   360.60s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   361.01s     Wait for com.slingandslide.check.Host to idle
+STEP 1798338028.417 == the bars did not come back
+STEP 1798338028.417 == from the left edge
+STEP 1798338028.418 == drag 2,524 to 230,524
+    t =   362.82s Press Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (2.0, 524.4) for 0.1 seconds, then drag to Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (230.0, 524.4) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   362.82s     Wait for com.slingandslide.check.Host to idle
+    t =   362.84s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   363.10s     Check for interrupting elements affecting "Host" Application
+    t =   363.48s     Synthesize event
+    t =   363.51s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   363.76s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   363.95s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   364.02s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   364.15s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   365.22s     Wait for com.slingandslide.check.Host to idle
+STEP 1798338033.336 == stayed
+STEP 1798338033.632 == the menu, bars folded
+STEP 1798338038.605 == tap 201,393
+    t =   373.01s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (201.0, 393.3)
+    t =   373.01s     Wait for com.slingandslide.check.Host to idle
+    t =   373.02s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   373.16s     Check for interrupting elements affecting "Host" Application
+    t =   373.24s     Synthesize event
+    t =   373.29s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   373.34s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   373.45s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   373.84s     Wait for com.slingandslide.check.Host to idle
+STEP 1798338042.239 == folded true
+STEP 1798338042.239 == tap 120,794
+    t =   376.64s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (120.6, 794.0)
+    t =   376.65s     Wait for com.slingandslide.check.Host to idle
+    t =   376.90s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   377.29s     Check for interrupting elements affecting "Host" Application
+    t =   377.38s     Synthesize event
+    t =   377.38s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   377.54s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   377.60s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   378.05s     Wait for com.slingandslide.check.Host to idle
+STEP 1798338045.172 == tab tap 80 from the bottom: folded true
+STEP 1798338045.172 == tap 120,814
+    t =   379.58s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (120.6, 814.0)
+    t =   379.58s     Wait for com.slingandslide.check.Host to idle
+    t =   379.64s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   379.73s     Check for interrupting elements affecting "Host" Application
+    t =   379.82s     Synthesize event
+    t =   379.90s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   379.97s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   380.13s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   380.53s     Wait for com.slingandslide.check.Host to idle
+STEP 1798338047.656 == tab tap 60 from the bottom: folded true
+STEP 1798338047.657 == tap 120,829
+    t =   382.06s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (120.6, 829.0)
+    t =   382.06s     Wait for com.slingandslide.check.Host to idle
+    t =   382.09s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   382.25s     Check for interrupting elements affecting "Host" Application
+    t =   382.32s     Synthesize event
+    t =   382.34s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   382.38s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   382.65s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   383.02s     Wait for com.slingandslide.check.Host to idle
+STEP 1798338050.145 == tab tap 45 from the bottom: folded true
+STEP 1798338050.145 == tap 120,844
+    t =   384.55s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (120.6, 844.0)
+    t =   384.55s     Wait for com.slingandslide.check.Host to idle
+    t =   384.56s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   384.84s     Check for interrupting elements affecting "Host" Application
+    t =   385.15s     Synthesize event
+    t =   385.25s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   385.56s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   385.74s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   386.28s     Wait for com.slingandslide.check.Host to idle
+STEP 1798338053.404 == tab tap 30 from the bottom: folded true
+STEP 1798338053.405 == tap 120,856
+    t =   387.81s Tap Target Application 'com.slingandslide.check.Host'[0.00, 0.00] -> (120.6, 856.0)
+    t =   387.81s     Wait for com.slingandslide.check.Host to idle
+    t =   387.85s     Find the Target Application 'com.slingandslide.check.Host'
+    t =   388.06s     Check for interrupting elements affecting "Host" Application
+    t =   388.62s     Synthesize event
+    t =   388.81s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   389.23s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   389.41s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   389.99s     Wait for com.slingandslide.check.Host to idle
+STEP 1798338057.375 == tab tap 18 from the bottom: folded true
+    t =   392.48s Tear Down
+Test Case '-[UITests.Check testApps]' passed (410.014 seconds).
+Test Suite 'Check' passed at 2026-12-27 02:21:15.677.
+	 Executed 1 test, with 0 failures (0 unexpected) in 410.014 (410.080) seconds
+Test Suite 'UITests.xctest' passed at 2026-12-27 02:21:15.712.
+	 Executed 1 test, with 0 failures (0 unexpected) in 410.014 (410.115) seconds
+Test Suite 'Selected tests' passed at 2026-12-27 02:21:15.713.
+	 Executed 1 test, with 0 failures (0 unexpected) in 410.014 (410.117) seconds
+2026-12-27 02:21:32.826867+0000 UITests-Runner[7170:33506] [Default] Xcode took 14.39 seconds to acknowledge that testing finished.
+2026-12-27 02:21:33.665 xcodebuild[3202:15631] [MT] IDETestOperationsObserverDebug: 494.595 elapsed -- Testing started completed.
+2026-12-27 02:21:33.665 xcodebuild[3202:15631] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 02:21:33.665 xcodebuild[3202:15631] [MT] IDETestOperationsObserverDebug: 494.595 sec, +494.595 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-Check-2026.12.27_02-12-13-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

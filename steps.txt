@@ -1,0 +1,84 @@
+1798337666.626 == open /play/
+1798337714.298 == app (0.0, 0.0, 402.0, 874.0) page (0.0, 118.0, 402.0, 678.0)
+1798337722.011 == tap 201,393
+1798337727.808 == cover: Swipe up to play Your browser's bars fol
+1798337727.808 == drag 201,576 to 201,262
+1798337738.069 == folded true cover: 
+1798337738.760 == the slingshot
+1798337738.760 == drag 201,437 to 201,681
+1798337747.542 == folded true
+1798337747.899 == steer
+1798337747.899 == drag 221,629 to 341,629
+1798337754.910 == jump at (61.0, 695.0)
+1798337754.911 == tap 61,695
+1798337790.481 == jumps left 2
+1798337790.487 == slide from the jump button
+1798337790.487 == drag 61,695 to 191,695
+1798337794.037 == jumps left 2
+1798337794.037 == taps down to the bottom edge
+1798337794.038 == tap 201,804
+1798337797.054 == tap 201,819
+1798337800.206 == tap 201,832
+1798337802.884 == tap 201,844
+1798337805.442 == tap 201,854
+1798337808.379 == tap 201,864
+1798337811.195 == tap 201,870
+1798337815.002 == the bars did not come back
+1798337815.002 == from the left edge
+1798337815.003 == drag 2,524 to 230,524
+1798337821.336 == stayed
+1798337821.860 == the menu, bars folded
+1798337827.222 == tap 201,393
+1798337830.439 == folded true
+1798337830.439 == tap 120,794
+1798337836.223 == tab tap 80 from the bottom: folded true
+1798337836.223 == tap 120,814
+1798337838.566 == tab tap 60 from the bottom: folded true
+1798337838.566 == tap 120,829
+1798337842.194 == tab tap 45 from the bottom: folded true
+1798337842.194 == tap 120,844
+1798337845.808 == tab tap 30 from the bottom: folded true
+1798337845.809 == tap 120,856
+1798337849.855 == tab tap 18 from the bottom: folded true
+1798337850.657 == open /play/
+1798337924.562 == app (0.0, 0.0, 402.0, 874.0) page (0.0, 118.0, 402.0, 678.0)
+1798337931.900 == tap 201,393
+1798337936.585 == cover: Swipe up to play Your browser's bars fol
+1798337936.585 == drag 201,576 to 201,262
+1798337946.252 == folded true cover: 
+1798337947.127 == the slingshot
+1798337947.127 == drag 201,437 to 201,681
+1798338001.008 == folded true
+1798338001.453 == steer
+1798338001.453 == drag 221,629 to 341,629
+1798338005.717 == jump at (55.5, 687.5)
+1798338005.717 == tap 55,687
+1798338007.173 == jumps left 2
+1798338007.173 == slide from the jump button
+1798338007.173 == drag 55,687 to 185,687
+1798338011.569 == jumps left 2
+1798338011.569 == taps down to the bottom edge
+1798338011.569 == tap 201,804
+1798338014.102 == tap 201,819
+1798338016.462 == tap 201,832
+1798338018.415 == tap 201,844
+1798338020.774 == tap 201,854
+1798338023.313 == tap 201,864
+1798338025.438 == tap 201,870
+1798338028.417 == the bars did not come back
+1798338028.417 == from the left edge
+1798338028.418 == drag 2,524 to 230,524
+1798338033.336 == stayed
+1798338033.632 == the menu, bars folded
+1798338038.605 == tap 201,393
+1798338042.239 == folded true
+1798338042.239 == tap 120,794
+1798338045.172 == tab tap 80 from the bottom: folded true
+1798338045.172 == tap 120,814
+1798338047.656 == tab tap 60 from the bottom: folded true
+1798338047.657 == tap 120,829
+1798338050.145 == tab tap 45 from the bottom: folded true
+1798338050.145 == tap 120,844
+1798338053.404 == tab tap 30 from the bottom: folded true
+1798338053.405 == tap 120,856
+1798338057.375 == tab tap 18 from the bottom: folded true

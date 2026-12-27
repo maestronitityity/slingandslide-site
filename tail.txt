@@ -1,0 +1,24 @@
+ Application 'com.slingandslide.check.Host'
+    t =   389.23s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   389.41s         Find the Target Application 'com.slingandslide.check.Host'
+    t =   389.99s     Wait for com.slingandslide.check.Host to idle
+STEP 1798338057.375 == tab tap 18 from the bottom: folded true
+    t =   392.48s Tear Down
+Test Case '-[UITests.Check testApps]' passed (410.014 seconds).
+Test Suite 'Check' passed at 2026-12-27 02:21:15.677.
+	 Executed 1 test, with 0 failures (0 unexpected) in 410.014 (410.080) seconds
+Test Suite 'UITests.xctest' passed at 2026-12-27 02:21:15.712.
+	 Executed 1 test, with 0 failures (0 unexpected) in 410.014 (410.115) seconds
+Test Suite 'Selected tests' passed at 2026-12-27 02:21:15.713.
+	 Executed 1 test, with 0 failures (0 unexpected) in 410.014 (410.117) seconds
+2026-12-27 02:21:32.826867+0000 UITests-Runner[7170:33506] [Default] Xcode took 14.39 seconds to acknowledge that testing finished.
+2026-12-27 02:21:33.665 xcodebuild[3202:15631] [MT] IDETestOperationsObserverDebug: 494.595 elapsed -- Testing started completed.
+2026-12-27 02:21:33.665 xcodebuild[3202:15631] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 02:21:33.665 xcodebuild[3202:15631] [MT] IDETestOperationsObserverDebug: 494.595 sec, +494.595 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-Check-2026.12.27_02-12-13-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
