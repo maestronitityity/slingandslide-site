@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: edges, test: testEdges, device: iPhone-16-Pro }
+          - { name: compact, test: testDefault, device: iPhone-16-Pro }
           - { name: top, test: testTop, device: iPhone-16-Pro }
     steps:
       - uses: actions/checkout@v5

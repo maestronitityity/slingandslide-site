@@ -56,19 +56,21 @@ import XCTest
     say("taps at the top"); for y in [110.0, 95, 82, 70, 58] { tap(W / 2, y); rest(1.2); if !folded() { say("BARS BACK after a tap \(Int(y)) from the top"); break } }; shot("\(tag)-top")
   }
 
+  /// the swipe the game asks for, until its cover is gone
+  func swipe() { for k in 1...4 { drag(W / 2, H * 0.62, W / 2, H * 0.28); if until("cover gone", 14, { val("cov").isEmpty }) { rest(1.5); say("SWIPED, try \(k): window \(val("in")) edge \(val("edge")) picture \(val("pic"))"); return } } }
   func game(_ tag: String) {
-    open("/play/"); state("menu", 60); rest(7); shot("\(tag)-menu"); tap(W / 2, H * 0.45); state("idle"); rest(1.5); shot("\(tag)-gate"); say("cover: \(val("cov"))")
-    drag(W / 2, H * 0.66, W / 2, H * 0.3); rest(2); say("folded \(folded()) cover: \(val("cov"))"); shot("\(tag)-idle")
-    if !val("cov").isEmpty { say("swiping once more"); drag(W / 2, H * 0.66, W / 2, H * 0.25); rest(2.5); say("folded \(folded()) cover: \(val("cov"))"); shot("\(tag)-idle2") }
-    say("the slingshot"); drag(W / 2, H * 0.5, W / 2, H * 0.78, .slow, hold: 0.4); state("run"); rest(2.5); say("folded \(folded())"); shot("\(tag)-run")
-    say("steer"); drag(W * 0.55, H * 0.72, W * 0.85, H * 0.72, .slow, hold: 1.5); shot("\(tag)-steer")
-    if let b = button("jb") { say("jump at \(b)"); tap(b.0, b.1); rest(0.8); say("jumps left \(val("jl"))"); say("slide from the jump button"); drag(b.0, b.1, b.0 + 130, b.1, .slow, hold: 1.2); rest(0.5); say("jumps left \(val("jl"))") }
-    say("taps down to the bottom edge"); for y in [70.0, 30] { tap(W / 2, H - y); if until("bars back", 7, { !val("cov").isEmpty }) { say("BARS BACK after a tap \(Int(y)) from the bottom, paused \(val("gp"))"); break } }; shot("\(tag)-bars")
-    if val("cov").isEmpty { say("the bars did not come back") } else { drag(W / 2, H * 0.66, W / 2, H * 0.3); rest(1.6); shot("\(tag)-count"); state("run", 25); rest(1); say("folded \(folded()) cover: \(val("cov")) paused \(val("gp"))"); shot("\(tag)-goes-on") }
-    say("from the left edge"); let c = count("LOADED "); drag(2, H * 0.6, 230, H * 0.6); rest(2.5); say(count("LOADED ") > c ? "WENT BACK to another page" : "stayed"); shot("\(tag)-edge")
-    say("the menu, bars folded"); js("gPause=0;end()"); rest(3); shot("\(tag)-over"); tap(W / 2, H * 0.45); state("menu", 25); rest(2); shot("\(tag)-menu-folded"); say("folded \(folded())")
-    for y in [100.0, 80, 66] { tap(W * 0.3, H - y); rest(2.5); say("tab tap \(Int(y)) from the bottom: folded \(folded())") }; shot("\(tag)-menu-tabs")
+    open("/play/"); state("menu", 90); rest(9); shot("\(tag)-menu"); say("window \(val("in")) edge \(val("edge")) picture \(val("pic"))")
+    tap(W / 2, H * 0.45); state("idle", 30); until("cover", 15) { !val("cov").isEmpty }; rest(1); shot("\(tag)-gate"); swipe(); shot("\(tag)-idle")
+    say("the slingshot"); drag(W / 2, H * 0.5, W / 2, H * 0.78, .slow, hold: 0.4); state("run", 30); rest(3); shot("\(tag)-run"); say("window \(val("in")) edge \(val("edge")) picture \(val("pic")) cover \(val("cov"))")
+    say("steer"); drag(W * 0.55, H * 0.72, W * 0.85, H * 0.72, .slow, hold: 1.2)
+    say("pause"); js("gamePause()"); rest(1.5); shot("\(tag)-paused"); js("gameResume()"); state("run", 25)
+    say("the folded bar is tapped"); let y = val("lvh") == "874" ? 76.0 : H - 30; tap(W / 2, y); if until("bars back", 14, { !val("cov").isEmpty }) { rest(1); shot("\(tag)-bars"); say("paused \(val("gp"))"); swipe(); state("run", 30); rest(2); shot("\(tag)-goes-on"); say("window \(val("in")) edge \(val("edge")) picture \(val("pic")) paused \(val("gp"))") }
+    say("from the left edge"); let c = count("LOADED "); drag(2, H * 0.6, 230, H * 0.6); rest(2.5); say(count("LOADED ") > c ? "WENT BACK to another page" : "stayed"); shot("\(tag)-later")
+    js("window.__instantEnd=1;gPause=0;end()"); rest(4); shot("\(tag)-over"); tap(W / 2, H * 0.5); state("menu", 25); rest(3); shot("\(tag)-menu-after")
+    for (n, a, z) in [("quests", "qShow(0)", "lbHide()"), ("settings", "toggleSet()", "toggleSet()"), ("prizes", "setTab('gacha')", ""), ("shop", "setTab('shop')", "setTab('garage')")] { js(a); rest(3); shot("\(tag)-\(n)"); if !z.isEmpty { js(z); rest(1) } }
+    tap(W * 0.3, H - (val("lvh") == "874" ? 40 : 95)); rest(2.5); shot("\(tag)-tab-tapped"); say("window \(val("in")) errors \(val("err"))")
   }
+
   /// what is seen behind the folded bars
   func edges(_ tag: String) {
     for q in ["plain", "theme", "theme-hud", "theme-btn", "theme-bar", "theme-fixed"] { open("/ios-check/edge.html?\(q)"); drag(W / 2, H * 0.62, W / 2, H * 0.3); until("painted", 12) { log().contains(" \(q)\n") && log().contains("PAINTED") }; rest(2); say("folded \(folded())"); shot("\(tag)-\(q)") }
@@ -76,9 +78,9 @@ import XCTest
   }
   func turned(_ tag: String) { say("sideways"); XCUIDevice.shared.orientation = .landscapeLeft; rest(3); let f = app.frame; W = f.width; H = f.height; shot("\(tag)-side-menu"); tap(W / 2, H * 0.4); rest(2); shot("\(tag)-side-gate"); drag(W / 2, H * 0.75, W / 2, H * 0.2); rest(2.5); shot("\(tag)-side-idle"); XCUIDevice.shared.orientation = .portrait; rest(3); shot("\(tag)-upright") }
 
-  func testDefault() { proto("a"); game("game"); turned("game") }
-  func testTop() { layout("Top"); proto("a"); game("game"); turned("game") }
-  func testBottom() { layout("Bottom"); proto("a"); game("game") }
+  func testDefault() { game("game"); turned("game") }
+  func testTop() { layout("Top"); game("game") }
+  func testBottom() { layout("Bottom"); game("game") }
   func testEdges() { edges("compact"); layout("Top"); edges("top") }
   func testApps() { app = host; mode = "chrome"; game("chrome"); mode = "inapp"; n = 40; game("inapp") }
   func testPad() {
