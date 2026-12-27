@@ -121,9 +121,9 @@ html.fse.nu #menu .tabs{position:relative}html.fse.nu #menu .tabs::after{content
   let E = null; const reach = +(/Version\/(\d+)/.exec(ua) || [])[1] >= 26 && /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPT\//.test(ua);
   const foot = d.createElement('i'); foot.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding-bottom:env(safe-area-inset-bottom,0px)'; el.appendChild(foot);
   const lay = () => { pic.style.position = E ? 'absolute' : ''; pic.style.top = E ? scrollY - E.t + 'px' : ''; };
-  function measure() { // above the window: the clock (72 at most), and the address bar if it is up there. Below it: the rest, or nothing where the window ends with the screen
+  function measure() { // above the window: the clock (72 at most), and the address bar if it is up there (130). Below it: the bar, or nothing where the window ends with the screen
     const m = Math.round(tall() - innerHeight), low = foot.offsetHeight > 0, up = low || large.offsetHeight > tall() - 70; E = null;
-    if (reach && !open && m > 7 && m < 300) E = { t: up ? m : Math.min(m, 72), b: low ? 0 : Math.max(0, m - 20), fix, y: (v) => (E.b - E.t + v * innerHeight) / (innerHeight + E.t + E.b) };
+    if (reach && !open && m > 7 && m < 300) E = { t: Math.min(m, up ? 130 : 72), b: low ? 0 : Math.min(Math.max(0, m - 20), 112), fix, y: (v) => (E.b - E.t + v * innerHeight) / (innerHeight + E.t + E.b) };
     window.__edge = E; lay();
   }
   const redraw = () => dispatchEvent(new Event('resize')); // the game lays itself out again

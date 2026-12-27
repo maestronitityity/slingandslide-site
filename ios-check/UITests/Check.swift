@@ -28,9 +28,11 @@ import XCTest
   func button(_ k: String) -> (Double, Double)? { let p = val(k).split(separator: " ").compactMap { Double($0) }; guard p.count == 4 else { return nil }; let w = app.webViews.firstMatch.frame; return (w.minX + (p[0] + p[2]) / 2, w.minY + (p[1] + p[3]) / 2) }
 
   func open(_ path: String) {
-    say("open \(path)"); let c = count("LOADED ")
-    if app === host { host.launchArguments = ["-page", base + path, "-bars", mode]; host.launch() } else { XCUIDevice.shared.system.open(URL(string: base + path)!); _ = safari.wait(for: .runningForeground, timeout: 40) }
-    if !until("loaded", 45, { count("LOADED ") > c }) { shot("not-loaded") }
+    for k in 1...4 {
+      say("open \(path)"); let c = count("LOADED ")
+      if app === host { host.launchArguments = ["-page", base + path, "-bars", mode]; host.launch() } else { XCUIDevice.shared.system.open(URL(string: base + path)!); _ = safari.wait(for: .runningForeground, timeout: 60) }
+      if until("loaded", 75, { count("LOADED ") > c }) { break }; shot("not-loaded-\(k)")
+    }
     rest(2); if app === safari { for l in ["Continue", "Not Now"] { let b = safari.buttons[l].firstMatch; if b.exists && b.isHittable { say("closing a sheet: \(l)"); b.tap(); rest(1) } } }
     let f = app.frame; W = f.width; H = f.height; say("app \(f) page \(app.webViews.firstMatch.frame)")
   }
@@ -59,7 +61,7 @@ import XCTest
   /// the swipe the game asks for, until its cover is gone
   func swipe() { for k in 1...4 { drag(W / 2, H * 0.62, W / 2, H * 0.28); if until("cover gone", 14, { val("cov").isEmpty }) { rest(1.5); say("SWIPED, try \(k): window \(val("in")) edge \(val("edge")) picture \(val("pic"))"); return } } }
   func game(_ tag: String) {
-    open("/play/"); state("menu", 90); rest(9); shot("\(tag)-menu"); say("window \(val("in")) edge \(val("edge")) picture \(val("pic"))")
+    open("/play/?fast"); state("menu", 90); rest(6); shot("\(tag)-menu"); say("window \(val("in")) edge \(val("edge")) picture \(val("pic"))")
     tap(W / 2, H * 0.45); state("idle", 30); until("cover", 15) { !val("cov").isEmpty }; rest(1); shot("\(tag)-gate"); swipe(); shot("\(tag)-idle")
     say("the slingshot"); drag(W / 2, H * 0.5, W / 2, H * 0.78, .slow, hold: 0.4); state("run", 30); rest(3); shot("\(tag)-run"); say("window \(val("in")) edge \(val("edge")) picture \(val("pic")) cover \(val("cov"))")
     say("steer"); drag(W * 0.55, H * 0.72, W * 0.85, H * 0.72, .slow, hold: 1.2)

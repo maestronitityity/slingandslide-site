@@ -9,6 +9,7 @@ for r in $RT; do UDID=$(xcrun simctl create check "com.apple.CoreSimulator.SimDe
 [ -n "$UDID" ] || { echo "no such device"; xcrun simctl list devices; exit 1; }
 xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b > "$OUT/boot.log" 2>&1; xcrun simctl spawn "$UDID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
 python3 ios-check/server.py 8000 > "$OUT/server.log" 2>&1 & 
+(sleep 3; xcrun simctl openurl "$UDID" "http://localhost:8000/ios-check/proto.html?warm") & # Safari takes its time at the first start
 wait %1; tail -1 "$OUT/brew.log"; (cd ios-check && xcodegen --quiet)
 TEST_RUNNER_OUT="$OUT" xcodebuild test -project ios-check/Check.xcodeproj -scheme Check -destination "id=$UDID" -only-testing:"UITests/Check/$TEST" -derivedDataPath /tmp/dd -parallel-testing-enabled NO > "$OUT/xcodebuild.log" 2>&1; echo "exit $?"
 xcrun simctl spawn "$UDID" defaults read com.apple.mobilesafari > "$OUT/safari-defaults.txt" 2>&1
