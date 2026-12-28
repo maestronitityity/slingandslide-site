@@ -29,8 +29,9 @@ export const ITEMS = {
   p4: { name: '6,500 Diamonds', aud: 4999, gems: 6500, coins: 0 },
   p5: { name: '14,000 Diamonds', aud: 9999, gems: 14000, coins: 0 },
   starter: { name: 'Starter Pack', aud: 299, gems: 200, coins: 10000, once: true },
-  // Special deals: a Legendary character or ride the player doesn't have yet. The game draws it and shows the odds before anybody pays
-  legend: { name: 'Surprise Legendary', aud: 100, gems: 0, coins: 0, legend: 1 },
+  // Special deals: a Legendary character or ride the player doesn't have yet. The game draws it and shows the odds before anybody pays.
+  // The first one costs A$1; every next one is a product of its own and a little dearer (the game knows which one is due).
+  ...Object.fromEntries([['legend', 100], ['legend2', 200], ['legend3', 300], ['legend4', 400], ['legend5', 500]].map(([id, aud]) => [id, { name: 'Surprise Legendary', aud, gems: 0, coins: 0, legend: 1, not: ['BR', 'BE'] }])),
 };
 
 const ALLOWED_ORIGINS = [
@@ -131,10 +132,13 @@ const reward = (itemId) => {
   return { item: itemId, gems: it.gems, coins: it.coins, once: !!it.once, name: it.name, ...(it.legend ? { legend: it.legend } : {}) };
 };
 
+// Paid surprises are banned in Brazil and in Belgium: not offered and not sold there
+const banned = (req, it) => !!it.not && it.not.includes((req.cf && req.cf.country) || '');
+
 async function checkout(req, env, h) {
   const b = await readJson(req);
   const it = Object.hasOwn(ITEMS, b.item) && ITEMS[b.item];
-  if (!it) return json({ error: 'unknown_item' }, 400, h);
+  if (!it || banned(req, it)) return json({ error: 'unknown_item' }, 400, h);
   if (!DEVICE_RE.test(b.device || '')) return json({ error: 'bad_device' }, 400, h);
   const base = env.SITE_URL || SITE, zone = zoneOf(req);
   // b.world: somebody in Australia whose card is from another country (the game asks for it after such a card was turned down)
@@ -355,7 +359,7 @@ export default {
       if (ACCOUNT_PATHS.includes(pathname)) return await account(req, env, ctx, h, pathname);
       if (!env.STRIPE_KEY) return json({ error: 'not_configured' }, 503, h);
       if (m === 'GET' && pathname === '/config') {
-        const items = Object.fromEntries(Object.entries(ITEMS).map(([k, v]) => [k, { aud: v.aud }]));
+        const items = Object.fromEntries(Object.entries(ITEMS).filter(([, v]) => !banned(req, v)).map(([k, v]) => [k, { aud: v.aud }]));
         return json({ mode: modeOf(env.STRIPE_KEY), currency: 'aud', countries: COUNTRIES, zone: zoneOf(req), items, google: env.GOOGLE_CLIENT_ID || null, accounts: !!env.HUB }, 200, h);
       }
       if (m === 'POST' && pathname === '/checkout') return await checkout(req, env, h);

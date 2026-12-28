@@ -63,7 +63,7 @@
     save.wp.push(id); if (save.wp.length > 50) save.wp = save.wp.slice(-50);
     save.gems += rw.gems | 0; save.coins += rw.coins | 0;
     if (rw.once) save.st1 = true;
-    for (let i = Math.min(5, rw.legend | 0); i > 0; i--) dealGive(); // Special deals: drawn, kept and shown by the game
+    for (let i = Math.min(5, rw.legend | 0); i > 0; i--) dealGive(rw.item); // Special deals: drawn, kept and shown by the game
     persist();
     try { fxOk = 1; } catch (_) {}
     return true;
@@ -103,7 +103,7 @@
   async function buy(item) {
     if (!shopOn) return toApp();
     if (busy) return;
-    const say = (m) => (item === 'legend' && document.getElementById('lbm') ? dealShow(m) : sayShop(m)); // in the window the player is looking at
+    const say = (m) => (/^legend/.test(item) && document.getElementById('lbm') ? dealShow(m) : sayShop(m)); // in the window the player is looking at
     if (ls.get('ss_dev') !== device) return say("This browser isn't saving anything for the game, so a purchase couldn't be kept. Please allow cookies for this site or use another browser.");
     busy = true; say('Opening secure checkout…');
     try {
@@ -119,9 +119,9 @@
   }
 
   window.IAP = {
-    native: false, web: true, ready: true, busy: false, starterPrice: 'In app', dealPrice: null, // no price, no Deals button
+    native: false, web: true, ready: true, busy: false, starterPrice: 'In app', deals: {}, // no price, no Deals button
     buy: (i) => buy(ITEM_OF[i]),
-    buyDeal: () => buy('legend'),
+    buyDeal: () => buy(dealId()),
     restore: () => (API ? claimAll('restore') : toApp()),
   };
   try { PACKS.forEach((p) => { p[1] = 'In app'; }); } catch (_) {}
@@ -151,7 +151,7 @@
         shopOn = true; if (/^(home|world|none)$/.test(c.zone)) zone = c.zone;
         try { PACKS.forEach((p, i) => { const it = c.items[ITEM_OF[i]]; if (it) p[1] = money(it.aud); }); } catch (_) {}
         if (c.items.starter) window.IAP.starterPrice = money(c.items.starter.aud);
-        if (c.items.legend && typeof dealGive === 'function') window.IAP.dealPrice = money(c.items.legend.aud);
+        if (typeof DEALS !== 'undefined') for (const [id] of DEALS) if (c.items[id]) window.IAP.deals[id] = money(c.items[id].aud);
         redraw();
       }
     }).catch(() => {}).then(() => {
