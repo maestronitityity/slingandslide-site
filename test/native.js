@@ -51,7 +51,8 @@
   const PRE = 'com.slingandslide.game.';
   const PACK_IDS = PACKS.map((p) => PRE + 'gems' + p[0]); // gems80 … gems14000
   const STARTER_ID = PRE + 'starter';
-  const ALL_IDS = [...PACK_IDS, STARTER_ID];
+  const LEGEND_ID = PRE + 'legend'; // Special deals: a surprise Legendary, can be bought again and again
+  const ALL_IDS = [...PACK_IDS, STARTER_ID, LEGEND_ID];
   const LB_ALL_TIME = 'best_distance';
   // every run posts its distance and its score to all-time, weekly and daily boards (no hourly boards)
   const LB_DISTANCE = ['best_distance', 'weekly_distance', 'daily_distance'];
@@ -90,6 +91,8 @@
         save.st1 = true;
         msg = 'Starter Pack: +200 💎 +10,000 🪙';
       }
+    } else if (productId === LEGEND_ID) {
+      dealGive(); // draws it, keeps it and shows it (after a run, if one is going on)
     } else {
       return false; // unknown product: leave the transaction alone
     }
@@ -200,7 +203,7 @@
   }
 
   // ---- In-app purchases ----------------------------------------------------
-  const IAP = (window.IAP = { native: true, ready: false, busy: false, starterPrice: null });
+  const IAP = (window.IAP = { native: true, ready: false, busy: false, starterPrice: null, dealPrice: null });
 
   NP.configure({ autoFinishTransactions: false }).catch(() => {});
 
@@ -221,13 +224,15 @@
         const i = PACK_IDS.indexOf(p.identifier);
         if (i >= 0 && p.priceString) PACKS[i][1] = p.priceString;
         if (p.identifier === STARTER_ID && p.priceString) IAP.starterPrice = p.priceString;
+        if (p.identifier === LEGEND_ID && p.priceString) IAP.dealPrice = p.priceString; // without a price there is no Deals button
       }
       IAP.ready = true;
-      try { if (st === 'menu' && tab === 'shop') showMenu(lastMsg); } catch (_) {}
+      try { if (st === 'menu' && (tab === 'shop' || tab === 'garage')) showMenu(lastMsg); } catch (_) {}
     })
     .catch(() => {});
 
-  IAP.buy = async (productId) => {
+  // tell: where a problem is shown (the Shop's own line, unless a window says otherwise)
+  IAP.buy = async (productId, tell = say) => {
     if (IAP.busy) return;
     IAP.busy = true;
     try {
@@ -244,7 +249,7 @@
       }
     } catch (e) {
       const m = errText(e);
-      if (!/cancel/i.test(m)) say('Purchase didn’t go through: ' + m);
+      if (!/cancel/i.test(m)) tell('Purchase didn’t go through: ' + m);
     } finally {
       IAP.busy = false;
     }
@@ -276,6 +281,8 @@
   // Route the shop's buttons to the real store.
   window.testBuy = (i) => IAP.buy(PACK_IDS[i]);
   window.buyStarter = () => { if (!save.st1) IAP.buy(STARTER_ID); };
+  IAP.buyDeal = () => IAP.buy(LEGEND_ID, (m) => { if (document.getElementById('lbm')) dealShow(m); else say(m); });
+  try { if (st === 'menu') showMenu(lastMsg); } catch (_) {} // the page was drawn before it knew that real prices are coming
 
   const offline = () => { try { return !!offPlay; } catch (_) { return false; } };
 

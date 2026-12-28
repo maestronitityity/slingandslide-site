@@ -26,12 +26,16 @@
     use = (id) => { quiet(); save.own[id] = Math.max(1, save.own[id] | 0); equip(id); setTab('garage'); draw(); },
     grid = (t) => { const g = document.createElement('div'); g.className = 'g'; for (const it of ITEMS.filter((i) => i.t === t)) { const q = document.createElement('button'), m = new Image(); m.src = 'icons/m_' + it.id + '.webp'; m.alt = q.title = it.n; q.append(m); q.style.borderColor = RAR[it.r].c; if (save.char === it.id || save.dev === it.id) q.className = 's'; q.onclick = () => use(it.id); g.append(q); } return g; },
     prize = (r, n) => { p.classList.remove('on'); quiet(); setTab('gacha'); const L = ITEMS.filter((i) => r == null || i.r === r); lastRoll = []; for (let i = 0; i < n; i++) lastRoll.push({ it: L[Math.random() * L.length | 0], nw: 1, rf: 0 }); gmPlay(n); };
+  // the Special deals window as someone without any Legendary sees it, or someone who has them all
+  const deal = (all) => { quiet(); for (const i of LEG) if (all) save.own[i.id] = Math.max(1, save.own[i.id] | 0); else delete save.own[i.id]; if (!save.own[save.char]) save.char = 'chick'; if (!save.own[save.dev]) save.dev = 'lid'; recalcMods(); persist(); dress(); setTab('garage'); close(); dealShow(); };
   // what is new in this version, ready to try
   const news = () => row('Try what is new', [
     btn('Start as a new player', 0, () => __testSave(1)), btn('My own save again', 0, () => __testSave(0)),
     btn('Free gift waiting', 0, () => { save.dg = 0; persist(); quiet(); setTab('garage'); close(); }), btn('90 diamonds', 0, () => { save.gems = 90; persist(); quiet(); setTab('garage'); close(); }),
     btn('3 skill points, no skills', 0, () => { save.sk = {}; save.sp = 3; persist(); quiet(); setTab('skills'); close(); }),
-    btn('Birds', 0, () => { goTo(13, 120000); inv = 1; nextBird = dist + 60; })]);
+    btn('Deal: no Legendaries yet', 0, () => deal(0)), btn('Deal: I have all 16', 0, () => deal(1)),
+    btn('Hear a song change', 0, () => { const e = end; end = 1; goTo(0); end = e; }), // 400 m before Autumn Hills
+    btn('Birds', 0, () => { goTo(13, 200000); inv = 1; nextBird = dist + 5; })]); // three to five at once
   const head = (h) => { const t = document.createElement('h4'); t.textContent = h; return t; };
   function draw() {
     const x = document.createElement('div'); x.className = 'bx'; const h = document.createElement('h3'), i = document.createElement('p'); h.textContent = 'Test page for version 1.2.0'; i.textContent = 'This page has a save of its own, which started as a copy of yours, and no rankings. Nothing here changes the real game.' + (L.ok ? '' : ' (This browser is too old for the enhanced look, so it shows the classic one.)'); x.append(h, i);
@@ -75,7 +79,7 @@
     if (!two && L.cls > 0 && !err) try { sessionStorage.setItem(SK, JSON.stringify({ out })); location.reload(); return; } catch (_) {} // older chips: two more measurements without edge smoothing, which needs a fresh page
     let model = ''; try { if (navigator.userAgentData) model = (await navigator.userAgentData.getHighEntropyValues(['model'])).model || ''; } catch (_) {} if (!model) model = (/\(([^)]*)\)/.exec(navigator.userAgent) || ['', ''])[1];
     const pad = (t, n) => (t + ' '.repeat(n)).slice(0, n), line = (r) => r.w != null ? pad(r.n, 19) + 'longest wait ' + r.w + ' ms' : pad(r.n, 19) + pad(r.f + ' (' + r.s + ')', 10) + pad(r.j.toFixed(1), 6) + (r.g ? r.g.toFixed(1) : '-') + (r.q != null ? '  sharp ' + r.p + '%' : '') + (r.h ? ' (interrupted)' : ''), k = out.findIndex((r) => r.n === 'Meadow'), e = out.findIndex((r) => r.n === 'no shadows');
-    const txt = pad('', 19) + 'fps(low)  ms    gpu ms\n' + out.map((r, i) => (i === k ? '- full sharpness\n' : i === e ? '- Meadow without...\n' : '') + line(r)).join('\n') + '\n' + [model, innerWidth + '×' + innerHeight + ' ×' + (+devicePixelRatio.toFixed(2)), L.chip].filter(Boolean).join(' · ') + (window.__openMs ? '\nopened in ' + (window.__openMs / 1000).toFixed(1) + ' s' : '') + (err ? '\n' + err : '') + '\n1.2.0, 28 Dec 18:30';
+    const txt = pad('', 19) + 'fps(low)  ms    gpu ms\n' + out.map((r, i) => (i === k ? '- full sharpness\n' : i === e ? '- Meadow without...\n' : '') + line(r)).join('\n') + '\n' + [model, innerWidth + '×' + innerHeight + ' ×' + (+devicePixelRatio.toFixed(2)), L.chip].filter(Boolean).join(' · ') + (window.__openMs ? '\nopened in ' + (window.__openMs / 1000).toFixed(1) + ' s' : '') + (err ? '\n' + err : '') + '\n1.2.0, 28 Dec 21:41';
     const x = document.createElement('div'); x.className = 'bx'; const h = document.createElement('h3'), i = document.createElement('p'), r = document.createElement('pre'), c = document.createElement('button'), o = document.createElement('button'); h.textContent = 'Speed test result'; i.textContent = 'Take a screenshot of this, or tap Copy and paste it into the chat.'; r.textContent = txt; c.className = 'sp'; c.textContent = 'Copy result'; c.onclick = async () => { try { await navigator.clipboard.writeText(txt); c.textContent = 'Copied'; } catch (_) { c.textContent = 'Please take a screenshot'; } }; o.className = 'go'; o.textContent = 'Back to the game'; o.onclick = close; x.append(h, i, r, c, o); p.replaceChildren(x); p.classList.add('on'); window.__speed = txt;
   }
   p.addEventListener('pointerdown', (e) => { if (e.target === p) close(); }); b.onclick = open;

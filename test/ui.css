@@ -34,10 +34,9 @@ html.nu #menu{padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 0;font-fami
 html.nu #hud{text-shadow:none}
 html.nu #hud #m div{background:rgba(28,41,71,.58);border-radius:14px;padding:3px 11px 3px 5px;font:400 17px/21px var(--big)}
 html.nu #hud #m .ico{width:23px;height:23px;vertical-align:-6px;margin:-2px 4px -2px 0}
-html.nu body.inmenu #hud #m div:first-child{left:12px;top:calc(env(safe-area-inset-top,0px) + 8px)}
 html.nu #hud{padding-right:12px}
 html.nu #menu .ct{font:400 42px/1 var(--big);letter-spacing:.6px;text-shadow:var(--out)}
-html.nu #menu .side{gap:12px;top:calc(env(safe-area-inset-top,0px) + 46px)!important}
+html.nu #menu .side{gap:12px;top:calc(env(safe-area-inset-top,0px) + 46px)!important}html.nu #menu .side.l{gap:10px;top:calc(env(safe-area-inset-top,0px) + 10px)!important}
 html.nu #menu .side.l{left:12px}html.nu #menu .side.r{right:12px}
 html.nu #menu .sb{width:66px;background:var(--card)!important;color:var(--ink);border-radius:18px;padding:7px 2px 8px;box-shadow:0 5px 0 var(--edge)!important;text-shadow:none!important;transition:none}
 html.nu #menu .sb:active{transform:translateY(4px)!important;box-shadow:0 1px 0 var(--edge)!important;filter:none!important}
@@ -119,7 +118,7 @@ html.nu #menu .gd2{color:var(--ink2);font:500 12px/1.3 var(--txt);opacity:1}
 /* ---- windows: Quests, Awards, Rankings ---- */
 html.nu #lbm{color:var(--ink);font-family:var(--txt)}
 html.nu #lbm .lbbg{background:var(--dim)}
-html.nu #lbm .lbp{box-sizing:border-box;width:min(94vw,410px);max-height:84vh;background:var(--sh)!important;border-radius:26px;padding:0 12px 12px;box-shadow:0 7px 0 var(--edge)!important;animation:nuin .2s ease-out;overflow:hidden}
+html.nu #lbm .lbp.sdl{max-height:94vh}html.nu #lbm .lbp{box-sizing:border-box;width:min(94vw,410px);max-height:84vh;background:var(--sh)!important;border-radius:26px;padding:0 12px 12px;box-shadow:0 7px 0 var(--edge)!important;animation:nuin .2s ease-out;overflow:hidden}
 html.nu #lbm .lbh{margin:0 -12px;padding:12px 12px 12px 18px;background:linear-gradient(180deg,var(--ha),var(--hb));color:#fff}
 html.nu #lbm .lbh b{font:400 24px/1.1 var(--big);text-shadow:0 2px 0 rgba(10,50,110,.35)}
 html.nu #lbm .lbh button{width:38px;height:38px;padding:0;border-radius:13px;font-size:17px;--e:var(--we2)}
@@ -130,6 +129,10 @@ html.nu #lbm .lbs{font:500 13px/1.35 var(--txt);color:var(--ink2);opacity:1;marg
 html.nu #lbm .lbl{overscroll-behavior:contain;margin:0 -12px;padding:0 12px 6px}
 html.nu #lbm .lbl .gh{font:400 17px/1.2 var(--big)!important;opacity:1!important;margin:14px 2px 8px!important}
 html.nu #lbm .lbl .gh:first-child{margin-top:4px!important}
+html.nu #lbm .sdc{border-radius:20px;margin:12px 0 8px}html.nu #lbm .sdt{font:400 30px/1.05 var(--big);text-shadow:var(--out)}html.nu #lbm .sdx{font:600 15px/1.3 var(--txt)}html.nu #lbm .sdo{font:600 13px/1.35 var(--txt)}html.nu #lbm .sdg i>:first-child{transform:scale(1.2)}
+html.nu #lbm .sdn{font:500 13px/1.35 var(--txt);color:var(--ink2);opacity:1}
+html.nu #lbm button.sdb,html.nu #gm .gmbtns .gmb.eq.eq.eq{--a:#8fe666;--b:#43b63f;--e:#24803a;--f:#fff;--s:0 2px 0 rgba(10,70,20,.4);--hi:rgba(255,255,255,.5)}html.nu #lbm button.sdb{font:400 25px/1.1 var(--big);border-radius:17px;padding:12px 10px 14px;box-shadow:inset 0 2.5px 0 var(--hi),0 5px 0 var(--e)!important}
+html.nu #lbm button.sdb:disabled{--a:#ffe2a8;--b:#f6c67c;--e:#b9762a;--f:#8a5620;--s:none;filter:none;opacity:1}
 html.nu #lbm .qr{background:var(--row)!important;border:0;box-shadow:none;border-radius:17px;padding:11px 11px 12px 13px;margin-bottom:8px;gap:6px 11px;grid-template-columns:1fr 86px;content-visibility:auto;contain-intrinsic-size:auto 76px}
 html.nu #lbm .qr.bonus{background:var(--inf)!important}
 html.nu #lbm .qr.cl{opacity:.6}
@@ -255,7 +258,9 @@ html.nu #menu .tn.tp::after,html.nu body.tut-sk #menu [data-k=ndv]::after,html.n
 @media(max-width:350px){html.nu #menu .ch{font-size:13.5px}html.nu #menu .tb{font-size:11.5px}html.nu #menu .st{font-size:11.5px}html.nu #lbm .qr{grid-template-columns:1fr 76px}}
 @media(max-height:760px){html.nu .rsr{padding:4px 12px;font-size:14.5px}html.nu .rsr b{font-size:16px}html.nu .rst{font-size:26px}html.nu .rsarea{margin:1px 0 7px}html.nu .rsrec{margin-top:8px}}
 @media(max-height:680px){html.nu #menu .ct{font-size:35px}html.nu #menu .mid{padding-bottom:12px}html.nu .rsbox{padding:11px 12px 12px}html.nu .rspb{font-size:16px;padding:4px 10px 5px;margin-bottom:5px}html.nu .rst{font-size:23px}html.nu .rsr{padding:2px 11px;margin-top:3px;font-size:14px}html.nu .rsr b{font-size:15px}html.nu .rsrec{margin-top:6px;font-size:12.5px}html.nu .rsrec div{margin-top:3px}html.nu .rsq{font-size:12.5px!important;margin-top:4px!important}html.nu .rsgo{margin-top:8px!important}html.nu .rsg{padding:6px 6px 8px}html.nu .rsg span{font-size:20px!important;line-height:1.1!important}html.nu .rstap{margin-top:8px!important}}
-@media(max-height:620px){html.nu #menu .card .ic{font-size:30px;padding:3px 0;margin:4px 0 3px}html.nu #menu .card{padding:7px 7px 9px}html.nu #menu .pips{margin-bottom:7px}html.nu #menu .card button{padding:4px 0 6px}html.nu #menu .side{gap:9px;top:calc(env(safe-area-inset-top,0px) + 42px)!important}html.nu #menu .sb{width:58px;padding:4px 2px 6px;border-radius:15px}html.nu #menu .sb span{font-size:24px;line-height:27px;height:27px}html.nu #menu .sb small{font-size:12px;margin-top:1px}html.nu #menu .sb b{margin:4px 4px 0;padding:3px 1px;font-size:10.5px}html.nu #menu .sb.sbfb{padding:7px 2px 8px;font-size:12px}
+@media(max-height:720px){html.nu #menu .side.l{gap:7px}html.nu #menu .side.l .sb{padding:4px 2px 6px}html.nu #menu .side.l .sb span{font-size:26px;line-height:29px;height:29px}html.nu #menu .side.l .sb b{margin:4px 4px 0;padding:3px 1px}}
+@media(max-height:620px){html.nu #lbm .sdc{margin-top:9px;padding-bottom:13px}html.nu #lbm .sdt{font-size:26px}html.nu #lbm .sdx{font-size:14px}html.nu #lbm .sdo{font-size:12px}html.nu #lbm .sdb{margin-top:8px;padding:9px 10px 11px;font-size:22px}}
+@media(max-height:620px){html.nu #menu .card .ic{font-size:30px;padding:3px 0;margin:4px 0 3px}html.nu #menu .card{padding:7px 7px 9px}html.nu #menu .pips{margin-bottom:7px}html.nu #menu .card button{padding:4px 0 6px}html.nu #menu .side{gap:9px;top:calc(env(safe-area-inset-top,0px) + 42px)!important}html.nu #menu .side.l{gap:7px}html.nu #menu .sb{width:58px;padding:4px 2px 6px;border-radius:15px}html.nu #menu .sb span{font-size:24px;line-height:27px;height:27px}html.nu #menu .sb small{font-size:12px;margin-top:1px}html.nu #menu .sb b{margin:4px 4px 0;padding:3px 1px;font-size:10.5px}html.nu #menu .sb.sbfb{padding:7px 2px 8px;font-size:12px}
  html.nu #menu .ct{font-size:30px}html.nu #menu .mid{padding-bottom:11px}html.nu #menu .panel{max-height:54vh}html.nu #pick h2{font-size:34px}html.nu #pick .pc{padding:9px 13px 10px}html.nu #pick .pc .e{width:48px;height:48px;line-height:48px;font-size:34px}}
 @media(max-height:620px){html.nu #gm .gmrev .nm{font-size:25px}html.nu #gm .gmrev .jk{font-size:13.5px;margin-top:2px}html.nu #gm .gmrev .rk{font-size:13px}html.nu #gm .gmrev .tg{font-size:11px;padding:2px 9px;margin-top:3px}html.nu #gm .gmst{padding:5px 12px 6px;margin-top:4px;border-radius:14px}html.nu #gm .gmst>div{font-size:12px;line-height:1.2}}
 /* tablets and computers: cards, sheets and tabs stay together in the middle instead of stretching across the screen */
