@@ -2535,7 +2535,7 @@ c.a*=a;gl_FragColor=vec4(c.rgb*c.a,c.a);}` }, blend)))); hS.add(hM);
   }
   const hP = { j: -1e9, r: -1e9, p: -1e9 };
   // ---- messages: each is drawn once onto a small picture of its own when it appears, then only moved and scaled
-  const LBS = { sp: [22, 13], dp: [28, 0], ab: [27, 15], sk: [32, 16], nb: [33, 16], lv: [40, 18], cd: [150, 0] }, hL = {}, hImg = new Map();
+  const LBS = { sp: [22, 13], dp: [28, 0], ab: [27, 15], sk: [32, 16], nb: [33, 16], lv: [40, 18], cd: [150, 0], bu: [56, 20] }, hL = {}, hImg = new Map();
   const imgOf = (e) => { let i = hImg.get(e); if (!i) { i = new Image(); i.src = 'icons/' + (ICO[e] || ICO[e + '\uFE0F']) + '.webp'; hImg.set(e, i); } return i; };
   const runs = (s) => { const o = []; let b = ''; s = String(s).replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'); for (const ch of s.replace(/\uFE0F/g, '')) { if (window.ICO && ch.codePointAt(0) > 0x2000 && (ICO[ch] || ICO[ch + '\uFE0F'])) { if (b) o.push(b); b = ''; o.push([ch]); } else b += ch; } if (b) o.push(b); return o; };
   HUD.say = (id, t, s, c, secs, again) => {
@@ -2553,13 +2553,13 @@ c.a*=a;gl_FragColor=vec4(c.rgb*c.a,c.a);}` }, blend)))); hS.add(hM);
   function labels(dt, W, H, live) {
     const top = hSafe.t, up = (k) => { const L = hL[k]; return L && L.t < L.d; }; let yB = top + 100; // big messages stack downwards, so two at once never cover each other, and wide ones start below the shield counter
     const clear_ = (L, y) => hShN >= 0 && W / 2 - L.hw < 82 && y - L.hh < top + 147 ? top + 147 + L.hh : y;
-    for (const id of ['ab', 'nb', 'sk', 'lv', 'sp', 'dp', 'cd']) {
-      const L = hL[id]; if (!L) continue; const vis = live && L.t < L.d; L.m.visible = vis; if (!vis) { if (L.t < L.d && st !== 'pick') L.t += dt; /* while you choose a power-up, messages wait */ continue; }
+    for (const id of ['ab', 'nb', 'sk', 'lv', 'sp', 'dp', 'cd', 'bu']) { // bu: blown up. It has the middle of the screen to itself
+      const L = hL[id]; if (!L) continue; const vis = live && L.t < L.d && (id === 'bu' || !up('bu')); L.m.visible = vis; if (!vis) { if (L.t < L.d && st !== 'pick') L.t += dt; /* while you choose a power-up, messages wait */ continue; }
       L.t += dt; const t = L.t, r = L.d - t; let s = 1, a = 1, y = 0;
       if (id === 'sp') { s = t < .16 ? mix(.8, 1.1, t / .16) : t < .33 ? mix(1.1, 1, (t - .16) / .17) : 1; a = Math.min(1, t / .14, r / .22); y = clear_(L, yB > top + 101 ? yB + 14 : top + 106) + (t < .16 ? 8 * (1 - t / .16) : r < .22 ? -14 * (1 - r / .22) : 0); }
       else if (id === 'dp') { const u = t / L.d; s = mix(.75, 1.15, u); a = 1 - u * u; y = H * .385 - 46 * u; }
       else if (id === 'cd') { s = t < .24 ? mix(1.7, 1, sstep(0, 1, t / .24)) : 1; a = Math.min(1, t / .16, r / .12); y = H * .5; }
-      else { s = cel(t); if (r < .32) { const u = 1 - r / .32; s = u < .35 ? mix(1, 1.1, u / .35) : mix(1.1, .3, (u - .35) / .65); a = 1 - sstep(.35, 1, u); } else a = Math.min(1, t / .16); y = clear_(L, Math.max(H * (id === 'ab' ? .158 : id === 'nb' ? .19 : id === 'sk' ? .29 : .40), yB + L.hh + 3)); yB = y + L.hh; }
+      else { s = cel(t); if (r < .32) { const u = 1 - r / .32; s = u < .35 ? mix(1, 1.1, u / .35) : mix(1.1, .3, (u - .35) / .65); a = 1 - sstep(.35, 1, u); } else a = Math.min(1, t / .16); y = id === 'bu' ? H * .46 : clear_(L, Math.max(H * (id === 'ab' ? .158 : id === 'nb' ? .19 : id === 'sk' ? .29 : .40), yB + L.hh + 3)); yB = y + L.hh; }
       const u = L.m.material.uniforms; u.r.value.set(W / 2, y, L.hw * s, L.hh * s); u.a.value = clamp(a, 0, 1);
     }
   }

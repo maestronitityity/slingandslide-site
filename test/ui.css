@@ -130,6 +130,7 @@ html.nu #lbm .lbl{overscroll-behavior:contain;margin:0 -12px;padding:0 12px 6px}
 html.nu #lbm .lbl .gh{font:400 17px/1.2 var(--big)!important;opacity:1!important;margin:14px 2px 8px!important}
 html.nu #lbm .lbl .gh:first-child{margin-top:4px!important}
 html.nu #lbm .sdc{border-radius:20px;margin:12px 0 8px}html.nu #lbm .sdt{font:400 30px/1.05 var(--big);text-shadow:var(--out)}html.nu #lbm .sdx{font:600 15px/1.3 var(--txt)}html.nu #lbm .sdo{font:600 13px/1.35 var(--txt)}html.nu #lbm .sdg i>:first-child{transform:scale(1.2)}
+html.nu #lbm .sd1{font:400 14px/1.2 var(--big);letter-spacing:.2px;padding:5px 11px 6px;border-radius:13px}
 html.nu #lbm .sdn{font:500 13px/1.35 var(--txt);color:var(--ink2);opacity:1}
 html.nu #lbm button.sdb,html.nu #gm .gmbtns .gmb.eq.eq.eq{--a:#8fe666;--b:#43b63f;--e:#24803a;--f:#fff;--s:0 2px 0 rgba(10,70,20,.4);--hi:rgba(255,255,255,.5)}html.nu #lbm button.sdb{font:400 25px/1.1 var(--big);border-radius:17px;padding:12px 10px 14px;box-shadow:inset 0 2.5px 0 var(--hi),0 5px 0 var(--e)!important}
 html.nu #lbm button.sdb:disabled{--a:#ffe2a8;--b:#f6c67c;--e:#b9762a;--f:#8a5620;--s:none;filter:none;opacity:1}
@@ -191,6 +192,7 @@ html.nu #pzm button{font-size:23px!important;padding:14px 0 15px!important;borde
 html.nu #tut,html.nu #up{box-sizing:border-box}html.nu #tut{background:var(--sh)!important;border:0!important;color:var(--ink);border-radius:22px;padding:14px 17px 15px;box-shadow:0 6px 0 var(--edge);font-family:var(--txt)}
 html.nu #tut .tt{font:400 20px/1.2 var(--big);color:var(--ink)}html.nu #tut .tx{font:500 15px/1.4 var(--txt)}html.nu #tut .tx b{color:var(--lnk);font-weight:600}
 html.nu #tut .tg i{background:var(--line)}html.nu #tut .tg i::after{background:#ffc32a}html.nu #tut .tg span{color:var(--amb);font:600 13.5px var(--txt)}html.nu #tut .tb{font-size:16px!important;padding:9px 28px 10px;margin-top:12px}
+html.nu #cg .cgt{font:400 33px/1.08 var(--big);color:#ffdf4d;text-shadow:var(--out)}html.nu #cg .cgt small{font:400 19px/1.25 var(--big);margin-top:8px}
 html.nu #tutbk{background:rgba(15,25,52,.42)}
 
 /* ---- end of a run ---- */

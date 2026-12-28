@@ -51,8 +51,9 @@
   const PRE = 'com.slingandslide.game.';
   const PACK_IDS = PACKS.map((p) => PRE + 'gems' + p[0]); // gems80 … gems14000
   const STARTER_ID = PRE + 'starter';
-  const LEGEND_ID = PRE + 'legend'; // Special deals: a surprise Legendary, can be bought again and again
-  const ALL_IDS = [...PACK_IDS, STARTER_ID, LEGEND_ID];
+  const DEAL_IDS = DEALS.map((d) => PRE + d[0]); // Special deals: a surprise Legendary, a little dearer every time
+  const ONCE = [STARTER_ID, DEAL_IDS[0]]; // the store sells these once per account; everything else can be bought again
+  const ALL_IDS = [...PACK_IDS, STARTER_ID, ...DEAL_IDS];
   const LB_ALL_TIME = 'best_distance';
   // every run posts its distance and its score to all-time, weekly and daily boards (no hourly boards)
   const LB_DISTANCE = ['best_distance', 'weekly_distance', 'daily_distance'];
@@ -91,8 +92,9 @@
         save.st1 = true;
         msg = 'Starter Pack: +200 💎 +10,000 🪙';
       }
-    } else if (productId === LEGEND_ID) {
-      dealGive(); // draws it, keeps it and shows it (after a run, if one is going on)
+    } else if (DEAL_IDS.includes(productId)) {
+      const k = DEAL_IDS.indexOf(productId);
+      if (k || !(save.dn | 0)) dealGive(DEALS[k][0]); // draws it, keeps it and shows it (after a run, if one is going on)
     } else {
       return false; // unknown product: leave the transaction alone
     }
@@ -109,9 +111,9 @@
       if (platform === 'ios') {
         await NP.finishTransaction({ transactionId: tx.transactionId });
       } else if (tx.purchaseToken) {
-        // Google Play: diamond packs are consumed so they can be bought again;
-        // the one-time Starter Pack is acknowledged instead.
-        if (tx.productIdentifier === STARTER_ID) await NP.acknowledgePurchase({ purchaseToken: tx.purchaseToken });
+        // Google Play: diamond packs and deals are consumed so they can be bought again;
+        // the Starter Pack and the first deal are acknowledged instead: once per account.
+        if (ONCE.includes(tx.productIdentifier)) await NP.acknowledgePurchase({ purchaseToken: tx.purchaseToken });
         else await NP.consumePurchase({ purchaseToken: tx.purchaseToken });
       }
     } catch (_) {}
@@ -203,7 +205,7 @@
   }
 
   // ---- In-app purchases ----------------------------------------------------
-  const IAP = (window.IAP = { native: true, ready: false, busy: false, starterPrice: null, dealPrice: null });
+  const IAP = (window.IAP = { native: true, ready: false, busy: false, starterPrice: null, deals: {} });
 
   NP.configure({ autoFinishTransactions: false }).catch(() => {});
 
@@ -224,12 +226,16 @@
         const i = PACK_IDS.indexOf(p.identifier);
         if (i >= 0 && p.priceString) PACKS[i][1] = p.priceString;
         if (p.identifier === STARTER_ID && p.priceString) IAP.starterPrice = p.priceString;
-        if (p.identifier === LEGEND_ID && p.priceString) IAP.dealPrice = p.priceString; // without a price there is no Deals button
+        const k = DEAL_IDS.indexOf(p.identifier);
+        if (k >= 0 && p.priceString) IAP.deals[DEALS[k][0]] = p.priceString; // without a price there is no Deals button
       }
       IAP.ready = true;
       try { if (st === 'menu' && (tab === 'shop' || tab === 'garage')) showMenu(lastMsg); } catch (_) {}
     })
     .catch(() => {});
+
+  const owned = async () => ((await NP.getPurchases({ productType: 'inapp', onlyCurrentEntitlements: true })).purchases || []).filter((t) => t && !t.revocationDate).map((t) => t.productIdentifier);
+  const owns = (id) => owned().then((l) => l.includes(id), () => false);
 
   // tell: where a problem is shown (the Shop's own line, unless a window says otherwise)
   IAP.buy = async (productId, tell = say) => {
@@ -240,7 +246,7 @@
         productIdentifier: productId,
         productType: 'inapp',
         quantity: 1,
-        isConsumable: productId !== STARTER_ID,
+        isConsumable: !ONCE.includes(productId),
         autoAcknowledgePurchases: false,
       });
       if (tx && tx.productIdentifier) {
@@ -249,28 +255,33 @@
       }
     } catch (e) {
       const m = errText(e);
-      if (!/cancel/i.test(m)) tell('Purchase didn’t go through: ' + m);
+      if (/cancel/i.test(m)) return;
+      // the first deal was bought before with this account, but this save doesn't know it (a new phone, or progress was reset): it is given, nothing is charged
+      if (productId === DEAL_IDS[0] && !(save.dn | 0) && (await owns(productId))) { dealGive(DEALS[0][0]); return; }
+      tell('Purchase didn’t go through: ' + m);
     } finally {
       IAP.busy = false;
     }
   };
 
-  // Apple requires a way to restore one-time purchases (the Starter Pack).
+  // Apple requires a way to restore one-time purchases (the Starter Pack and the first deal).
   IAP.restore = async () => {
     if (IAP.busy) return;
     IAP.busy = true;
     say('Restoring purchases…');
     try {
       await NP.restorePurchases();
-      const { purchases } = await NP.getPurchases({ productType: 'inapp', onlyCurrentEntitlements: true });
-      const owned = (purchases || []).some((t) => t.productIdentifier === STARTER_ID && !t.revocationDate);
-      if (owned && !save.st1) {
+      const have = await owned(), back = [];
+      if (have.includes(STARTER_ID) && !save.st1) {
         save.st1 = true;
         persist();
-        say('Starter Pack restored');
-      } else {
-        say(owned ? 'Purchases are up to date' : 'Nothing to restore');
+        back.push('Starter Pack');
       }
+      if (have.includes(DEAL_IDS[0]) && !(save.dn | 0)) {
+        dealGive(DEALS[0][0]);
+        back.push('Surprise Legendary');
+      }
+      say(back.length ? back.join(' and ') + ' restored' : ONCE.some((id) => have.includes(id)) ? 'Purchases are up to date' : 'Nothing to restore');
     } catch (e) {
       say('Restore failed: ' + errText(e));
     } finally {
@@ -281,7 +292,7 @@
   // Route the shop's buttons to the real store.
   window.testBuy = (i) => IAP.buy(PACK_IDS[i]);
   window.buyStarter = () => { if (!save.st1) IAP.buy(STARTER_ID); };
-  IAP.buyDeal = () => IAP.buy(LEGEND_ID, (m) => { if (document.getElementById('lbm')) dealShow(m); else say(m); });
+  IAP.buyDeal = () => IAP.buy(PRE + dealId(), (m) => { if (document.getElementById('lbm')) dealShow(m); else say(m); });
   try { if (st === 'menu') showMenu(lastMsg); } catch (_) {} // the page was drawn before it knew that real prices are coming
 
   const offline = () => { try { return !!offPlay; } catch (_) { return false; } };
