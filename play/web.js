@@ -63,7 +63,7 @@
     save.wp.push(id); if (save.wp.length > 50) save.wp = save.wp.slice(-50);
     save.gems += rw.gems | 0; save.coins += rw.coins | 0;
     if (rw.once) save.st1 = true;
-    for (let i = Math.min(5, rw.legend | 0); i > 0; i--) dealGive(rw.item); // Special deals: drawn, kept and shown by the game
+    if (rw.deal && typeof dealGive === 'function') dealGive(rw.item); // Special deals: drawn, kept and shown by the game
     persist();
     try { fxOk = 1; } catch (_) {}
     return true;
@@ -103,7 +103,7 @@
   async function buy(item) {
     if (!shopOn) return toApp();
     if (busy) return;
-    const say = (m) => (/^legend/.test(item) && document.getElementById('lbm') ? dealShow(m) : sayShop(m)); // in the window the player is looking at
+    const say = (m) => (/^(legend|mythic)/.test(item) && document.getElementById('lbm') ? dealShow(m) : sayShop(m)); // in the window the player is looking at
     if (ls.get('ss_dev') !== device) return say("This browser isn't saving anything for the game, so a purchase couldn't be kept. Please allow cookies for this site or use another browser.");
     busy = true; say('Opening secure checkout…');
     try {
