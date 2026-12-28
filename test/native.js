@@ -51,7 +51,7 @@
   const PRE = 'com.slingandslide.game.';
   const PACK_IDS = PACKS.map((p) => PRE + 'gems' + p[0]); // gems80 … gems14000
   const STARTER_ID = PRE + 'starter';
-  const DEAL_IDS = DEALS.map((d) => PRE + d[0]); // Special deals: a surprise Legendary, a little dearer every time
+  const DEAL_IDS = DEALS.map((d) => PRE + d[0]); // Special deals: surprise Legendaries, then surprise Mythics (the ladder is in the game: DEALS)
   const ONCE = [STARTER_ID, DEAL_IDS[0]]; // the store sells these once per account; everything else can be bought again
   const ALL_IDS = [...PACK_IDS, STARTER_ID, ...DEAL_IDS];
   const LB_ALL_TIME = 'best_distance';

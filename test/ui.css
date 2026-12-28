@@ -275,7 +275,8 @@ html.nu .ip{width:auto;height:1.32em;vertical-align:-.30em}
 html.nu #menu .ge .ip,html.nu #menu .gc>span .ip,html.nu #gcp .gce .ip{height:1.36em;vertical-align:middle}
 html.nu #gm .chip .ip{width:44px;height:44px}html.nu #gm .chip b{display:none}
 html.nu #gm .gmrow.sum{bottom:auto;top:46%;transform:translate(-50%,-50%);grid-template-columns:repeat(8,1fr);width:min(94vw,470px);gap:12px 8px;animation:g3sum .5s both}
-html.nu #gm .gmrow.sum .chip{grid-column:span 2}html.nu #gm .gmrow.sum .chip:nth-child(1),html.nu #gm .gmrow.sum .chip:nth-child(8){grid-column:2/span 2}
+html.nu #gm .gmrow.sum .chip{grid-column:span 2}
+html.nu #gm .gmrow.sum.few{display:flex;gap:14px}html.nu #gm .gmrow.sum.few .chip{flex:0 0 min(27vw,124px)}html.nu #gm .gmrow.sum .chip:nth-child(1),html.nu #gm .gmrow.sum .chip:nth-child(8){grid-column:2/span 2}
 @media(min-width:600px){html.nu #gm .gmrow.sum{grid-template-columns:repeat(5,1fr);width:min(94vw,640px)}html.nu #gm .gmrow.sum .chip:nth-child(n){grid-column:auto}}
 @media(max-width:359px){html.nu #gm .gmrow.sum{grid-template-columns:repeat(6,1fr)}html.nu #gm .gmrow.sum .chip:nth-child(n){grid-column:span 2}html.nu #gm .gmrow.sum .chip:nth-child(10){grid-column:3/span 2}}
 @keyframes g3sum{from{opacity:0;transform:translate(-50%,-46%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%)}}
