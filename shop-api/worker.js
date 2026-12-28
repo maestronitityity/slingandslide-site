@@ -29,6 +29,8 @@ export const ITEMS = {
   p4: { name: '6,500 Diamonds', aud: 4999, gems: 6500, coins: 0 },
   p5: { name: '14,000 Diamonds', aud: 9999, gems: 14000, coins: 0 },
   starter: { name: 'Starter Pack', aud: 299, gems: 200, coins: 10000, once: true },
+  // Special deals: a Legendary character or ride the player doesn't have yet. The game draws it and shows the odds before anybody pays
+  legend: { name: 'Surprise Legendary', aud: 100, gems: 0, coins: 0, legend: 1 },
 };
 
 const ALLOWED_ORIGINS = [
@@ -126,7 +128,7 @@ async function stripe(env, method, path, params, version = '2024-06-20') {
 
 const reward = (itemId) => {
   const it = ITEMS[itemId];
-  return { item: itemId, gems: it.gems, coins: it.coins, once: !!it.once, name: it.name };
+  return { item: itemId, gems: it.gems, coins: it.coins, once: !!it.once, name: it.name, ...(it.legend ? { legend: it.legend } : {}) };
 };
 
 async function checkout(req, env, h) {

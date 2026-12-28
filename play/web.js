@@ -32,12 +32,13 @@
     ls.set('ss_dev', device);
   }
 
-  const say = (msg, open) => {
+  const sayShop = (msg, open) => {
     try {
       smsg = msg;
       if (st === 'menu') { if (open) tab = 'shop'; showMenu(lastMsg); }
     } catch (_) {}
   };
+  const say = sayShop;
   // Where the server sees this player: 'home' (Australia), 'world' (the other checkout) or 'none' (only Australian cards)
   let zone = 'home', shopOn = false, busy = false;
   const money = (c) => (zone === 'home' ? '$' : 'A$') + (c / 100).toFixed(2);
@@ -62,6 +63,7 @@
     save.wp.push(id); if (save.wp.length > 50) save.wp = save.wp.slice(-50);
     save.gems += rw.gems | 0; save.coins += rw.coins | 0;
     if (rw.once) save.st1 = true;
+    for (let i = Math.min(5, rw.legend | 0); i > 0; i--) dealGive(); // Special deals: drawn, kept and shown by the game
     persist();
     try { fxOk = 1; } catch (_) {}
     return true;
@@ -92,7 +94,7 @@
     if (again && ++tries < 30) setTimeout(claimAll, Math.min(tries * 10, 120) * 1000, 'again');
     if (got.length) {
       const g = got.reduce((a, r) => a + (r.gems | 0), 0), c = got.reduce((a, r) => a + (r.coins | 0), 0);
-      say('Thank you! +' + g.toLocaleString() + ' 💎' + (c ? ' +' + c.toLocaleString() + ' 🪙' : ''), true);
+      say('Thank you!' + (g ? ' +' + g.toLocaleString() + ' 💎' : '') + (c ? ' +' + c.toLocaleString() + ' 🪙' : ''), true);
     } else if (notes.length) say(notes[0], true);
     else if (fromReturn === 'restore') say('All your web purchases are already added', true);
     else if (fromReturn === 'cancel') say("Checkout cancelled. You haven't been charged.", true);
@@ -101,6 +103,7 @@
   async function buy(item) {
     if (!shopOn) return toApp();
     if (busy) return;
+    const say = (m) => (item === 'legend' && document.getElementById('lbm') ? dealShow(m) : sayShop(m)); // in the window the player is looking at
     if (ls.get('ss_dev') !== device) return say("This browser isn't saving anything for the game, so a purchase couldn't be kept. Please allow cookies for this site or use another browser.");
     busy = true; say('Opening secure checkout…');
     try {
@@ -116,8 +119,9 @@
   }
 
   window.IAP = {
-    native: false, web: true, ready: true, busy: false, starterPrice: 'In app',
+    native: false, web: true, ready: true, busy: false, starterPrice: 'In app', dealPrice: null, // no price, no Deals button
     buy: (i) => buy(ITEM_OF[i]),
+    buyDeal: () => buy('legend'),
     restore: () => (API ? claimAll('restore') : toApp()),
   };
   try { PACKS.forEach((p) => { p[1] = 'In app'; }); } catch (_) {}
@@ -129,7 +133,7 @@
     const how = { home: 'AUD', world: 'Australian dollars', none: 'AUD, Australian cards' }[zone];
     return shopOn ? h.replace('<div class=gh>Diamonds</div>', `<div class=gh>Diamonds · ${how}</div>`) : h;
   };
-  const redraw = () => { try { if (st === 'menu' && tab === 'shop') showMenu(lastMsg); } catch (_) {} };
+  const redraw = () => { try { if (st === 'menu' && (tab === 'shop' || tab === 'garage')) showMenu(lastMsg); } catch (_) {} };
   redraw();
 
   // Returning from Stripe Checkout
@@ -147,6 +151,7 @@
         shopOn = true; if (/^(home|world|none)$/.test(c.zone)) zone = c.zone;
         try { PACKS.forEach((p, i) => { const it = c.items[ITEM_OF[i]]; if (it) p[1] = money(it.aud); }); } catch (_) {}
         if (c.items.starter) window.IAP.starterPrice = money(c.items.starter.aud);
+        if (c.items.legend && typeof dealGive === 'function') window.IAP.dealPrice = money(c.items.legend.aud);
         redraw();
       }
     }).catch(() => {}).then(() => {
