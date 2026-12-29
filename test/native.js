@@ -235,6 +235,11 @@
     })
     .catch(() => {});
 
+  // The country of the player's store account (two letters on Android, three on iOS). In some countries the prize machine is switched off (setCC in index.html).
+  // Asked again when the app comes back, because it can be changed in the phone's settings
+  const country = () => NP.getStorefront().then((s) => setCC(s && s.countryCode), () => {});
+  country(); C.registerPlugin('App').addListener('appStateChange', (s) => { if (s && s.isActive) country(); }).catch(() => {});
+
   const owned = async () => ((await NP.getPurchases({ productType: 'inapp', onlyCurrentEntitlements: true })).purchases || []).filter((t) => t && !t.revocationDate).map((t) => t.productIdentifier);
   const owns = (id) => owned().then((l) => l.includes(id), () => false);
 

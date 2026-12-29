@@ -3159,12 +3159,12 @@ void main(){vec3 N=normalize(n),V=normalize(cameraPosition-w);float nv=abs(dot(N
     else do { const q = late.shift(); if (q) try { R.compile(cpOf(q[0], q[1]), cam); } catch (_) {} } while (late.length && more());
     if (P.length !== n && ranN) canRun(); return late.length + pxW.length ? 1 : 0;
   }
-  /* The opening: while the start picture is there (bootGo in index.html waits for LK.busy), nothing is drawn yet; the shaders are made, and in the time in between already some of the
-     models. The first picture comes when everything is ready, or after 2.6 seconds */
+  /* The opening: while its animation is moving (bootGo in index.html waits for LK.busy), nothing is drawn yet; the shaders are made, and in the time in between already some of the
+     models. The first picture comes when everything is ready, or after 2.6 seconds, but not before a quiet moment of the animation (bootCalm in index.html) */
   let opSt = 0, opT = 0; LK.busy = () => LK.on && opSt < 2;
   function opening(now) {
     if (opSt === 2) return false; if (!opSt) { opSt = 1; opT = now; if (!$('boot') || window.__noOpen) { opSt = 2; return false; } } const m = shaderStep(PX && !pxLost ? 24 : 60); LK.openN = (LK.openN || 0) + 1;
-    if (m && now - opT < 2600) { const t0 = performance.now(); while (PX && todo.length && performance.now() - t0 < 8) pool(todo.pop()); return true; } opSt = 2; LK.openMs = Math.round(now - opT); return false;
+    if (!m && !LK.openMs) LK.openMs = Math.round(now - opT); if (m && now - opT < 2600 || window.bootCalm && !bootCalm() && now - opT < 4000) { const t0 = performance.now(); while (PX && todo.length && performance.now() - t0 < 8) pool(todo.pop()); return true; } opSt = 2; LK.openMs = LK.openMs || Math.round(now - opT); return false;
   }
 
   /* ================= SWITCHING AND DRAWING ================= */

@@ -105,7 +105,7 @@ html.nu #menu .sc.off{opacity:.72}
 html.nu #menu .tst{background:var(--bad);color:var(--badf);border-radius:12px;font:600 11.5px/1.3 var(--txt);padding:7px 10px}
 html.nu #menu .panel>button[style]{background:var(--row)!important;color:var(--ink)!important;box-shadow:0 4px 0 var(--edge)!important;font:400 14px var(--big)!important;border-radius:13px!important}
 /* prizes */
-html.nu #menu .gbtns{gap:10px;margin:13px 0 9px}html.nu #menu .gb{font-size:19px;padding:10px 4px 11px}html.nu #menu .gb b{font:400 16px/1.2 var(--big);opacity:1;margin-top:1px}
+html.nu #menu .gbtns{gap:10px;margin:13px 0 9px}html.nu #menu .gno{margin:13px 0 9px;padding:13px 14px 16px;border-radius:18px;background:var(--row)}html.nu #menu .gno b{font:400 17px/1.25 var(--big)}html.nu #menu .gno span{font:500 14px/1.35 var(--txt);color:var(--ink2);opacity:1;margin:5px 0 11px}html.nu #menu .gb{font-size:19px;padding:10px 4px 11px}html.nu #menu .gb b{font:400 16px/1.2 var(--big);opacity:1;margin-top:1px}
 html.nu #menu .godds{color:var(--lnk);font:600 13px var(--txt);text-shadow:none;margin-top:4px}
 html.nu #menu .geqc{background:var(--row);color:var(--ink);border-width:3px;border-radius:18px;padding:8px 4px 9px}html.nu #menu .geqc .ge{font-size:40px}html.nu #menu .geqc b{font:400 16px/1.2 var(--big)}html.nu #menu .geqc small{font:600 11.5px/1.2 var(--txt);color:var(--ink2)!important}
 html.nu #menu .ggrid{gap:8px}
