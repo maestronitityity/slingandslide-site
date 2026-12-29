@@ -52,6 +52,7 @@ html.nu #menu .card:active{transform:none!important}
 html.nu #menu .ch{font:400 16px/1.1 var(--big);padding:0 1px 0 3px}
 html.nu #menu .ch em{background:var(--row2);color:var(--ink2);border-radius:12px;font:400 14px/1 var(--big)}
 html.nu #menu .card .ic{border-radius:14px;margin:7px 0 6px;padding:7px 0;font-size:42px;line-height:1.2;background:var(--t1)}
+html.nu #menu .card .ic .ico{height:1.4em;width:1.4em;margin:-.13em 0}
 html.nu #menu .card:nth-child(2) .ic{background:var(--t2)}html.nu #menu .card:nth-child(3) .ic{background:var(--t3)}
 html.nu #menu .st{font:500 12.5px/1.25 var(--txt);color:var(--ink2);opacity:1}
 html.nu #menu .pips{gap:3px;margin-bottom:9px}
@@ -131,6 +132,7 @@ html.nu #lbm .lbl .gh{font:400 17px/1.2 var(--big)!important;opacity:1!important
 html.nu #lbm .lbl .gh:first-child{margin-top:4px!important}
 html.nu #lbm .sdc{border-radius:20px;margin:12px 0 8px}html.nu #lbm .sdt{font:400 30px/1.05 var(--big);text-shadow:var(--out)}html.nu #lbm .sdx{font:600 15px/1.3 var(--txt)}html.nu #lbm .sdo{font:600 13px/1.35 var(--txt)}html.nu #lbm .sdg i>:first-child{transform:scale(1.2)}
 html.nu #lbm .sd1{font:400 14px/1.2 var(--big);letter-spacing:.2px;padding:5px 11px 6px;border-radius:13px}
+html.nu #lbm .sdi>div{background:var(--row);color:var(--ink);padding:9px 8px 10px}html.nu #lbm .sdi b{font:400 17px/1.15 var(--big)}html.nu #lbm .sdi small{font:500 12.5px/1.3 var(--txt);color:var(--ink2);opacity:1}html.nu #lbm .i2 .ad,html.nu #lbm .i2 .dsv{font-size:12.5px}html.nu #lbm .chs .sdg i>:first-child{transform:scale(1.08)}
 html.nu #lbm .sdn{font:500 13px/1.35 var(--txt);color:var(--ink2);opacity:1}
 html.nu #lbm button.sdb,html.nu #gm .gmbtns .gmb.eq.eq.eq{--a:#8fe666;--b:#43b63f;--e:#24803a;--f:#fff;--s:0 2px 0 rgba(10,70,20,.4);--hi:rgba(255,255,255,.5)}html.nu #lbm button.sdb{font:400 25px/1.1 var(--big);border-radius:17px;padding:12px 10px 14px;box-shadow:inset 0 2.5px 0 var(--hi),0 5px 0 var(--e)!important}
 html.nu #lbm button.sdb:disabled{--a:#ffe2a8;--b:#f6c67c;--e:#b9762a;--f:#8a5620;--s:none;filter:none;opacity:1}
