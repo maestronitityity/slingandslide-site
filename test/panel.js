@@ -21,17 +21,17 @@
     if (k > 13) { cam.position.y += 101; y = Hf(d) + 101; gr = false; vy = 10; vx = 48; cloudCheck(); if (k === 15) { spRoadN = spN - 1; y = skH(d) + 101; gr = false; spaceStep(1 / 60); } }
   };
   let spN = 10; const space = (n) => { spN = n; goTo(15); spN = 10; };
-  // the clouds at one time of their day (0 morning, .46 sunset, .7 night): a little further along the first road, where there is something to land on
-  const cloudAt = (u, then) => { goTo(14); if (!sky || spc) return; while (!skDy.length) skMore(skEnd + 200); const r = skDy[0], k0 = skI; let q = r.a + u * (r.b - r.a), x = null; skMore(q + 300); for (let i = 0; i < 400 && x == null; i++, q += 1) for (const l of [0, 1, -1, 2, -2, 3, -3]) if ([0, 6, 12].every((z) => onDeck(q + z, l * LW))) { x = l * LW; break; } skI = k0; if (x == null) return; d = lastD = q; px = x; y = skH(d) + 5; vy = 0; vx = 42; gr = false; L.snap = L.snapAir = 1; cam.position.y = y + 5; ly = y + 1.5; if (then) then(q, x); };
+  // the clouds at one time of their day (0 morning, .46 sunset, .7 night): somewhere on the first two roads, where there is something to land on
+  const cloudAt = (u, then) => { goTo(14); if (!sky || spc) return; let p = 0; while (p < .998 && dayW(p) < u) p += .002; const h = p < .5 ? 0 : 1; while (skDy.length <= h) skMore(skEnd + 200); const r = skDy[h], k0 = skI; let q = r.a + (p * 2 - h) * (r.b - r.a), x = null; skMore(q + 300); for (let i = 0; i < 400 && x == null; i++, q += 1) for (const l of [0, 1, -1, 2, -2, 3, -3]) if ([0, 6, 12].every((z) => onDeck(q + z, l * LW))) { x = l * LW; break; } skI = k0; if (x == null) return; d = lastD = q; px = x; y = skH(d) + 5; vy = 0; vx = 42; gr = false; L.snap = L.snapAir = 1; cam.position.y = y + 5; ly = y + 1.5; if (then) then(q, x); };
   const gold = () => cloudAt(.04, (q0, x0) => { const k0 = skI; for (let q = q0 + 45; q < q0 + 260; q++) for (const l of [0, 1, -1, 2, -2, 3, -3]) { const x = Math.max(-3, Math.min(3, Math.round(x0 / LW) + l)) * LW; if ([-3, 0, 3].every((z) => onDeck(q + z, x))) { skI = k0; gpAdd(q, x); return; } } skI = k0; });
   const knock = () => { space(5); setTimeout(() => { if (st !== 'run' || !spc) return; inv = 0; const s = window.shUse; window.shUse = () => 0; try { hzHit('a', rider.position.x, rider.position.y, rider.position.z); } finally { window.shUse = s; } }, 1800); };
   // the slingshot as weak as a new player's, or strong: standing at it, ready to pull
-  const sling1 = (n) => { quiet(); save.sl = n; save.ck = Math.round(n * .7); recalcMods(); persist(); close(); play(); };
+  const sling1 = (n) => { quiet(); save.sl = n; save.ck = Math.round(n * .7); if (!n) { save.char = 'chick'; save.dev = 'lid'; dress(); } recalcMods(); persist(); close(); play(); };
   const btn = (t, on, f) => { const q = document.createElement('button'); q.textContent = t; if (on) q.className = 's'; q.onclick = f; return q; }, row = (h, a) => { const t = document.createElement('h4'), r = document.createElement('div'); t.textContent = h; r.className = 'r'; r.append(...a); return [t, r]; };
   // pick any character or ride, and see any prize being opened, without owning or paying for anything (this page has a save of its own)
   const quiet = () => { paused = 0; try { gameResume(1); } catch (_) {} gPause = 0; if (sky) { exitSky(); skFall = 0; } if (st !== 'menu') { $('pick').style.display = 'none'; enterMenu(''); } },
     use = (id) => { quiet(); save.own[id] = Math.max(1, save.own[id] | 0); equip(id); setTab('garage'); draw(); },
-    grid = (t) => { const g = document.createElement('div'); g.className = 'g'; for (const it of ITEMS.filter((i) => i.t === t)) { const q = document.createElement('button'), m = new Image(); m.src = 'icons/m_' + it.id + '.webp'; m.alt = q.title = it.n; q.append(m); q.style.borderColor = RAR[it.r].c; if (save.char === it.id || save.dev === it.id) q.className = 's'; q.onclick = () => use(it.id); g.append(q); } return g; },
+    grid = (t) => { const g = document.createElement('div'); g.className = 'g'; for (const it of ITEMS.filter((i) => Array.isArray(t) ? t.includes(i.id) : i.t === t)) { const q = document.createElement('button'), m = new Image(); m.src = 'icons/m_' + it.id + '.webp'; m.alt = q.title = it.n; q.append(m); q.style.borderColor = RAR[it.r].c; if (save.char === it.id || save.dev === it.id) q.className = 's'; q.onclick = () => use(it.id); g.append(q); } return g; },
     prize = (r, n) => { p.classList.remove('on'); quiet(); setTab('gacha'); const L = ITEMS.filter((i) => r == null || i.r === r); lastRoll = []; for (let i = 0; i < n; i++) lastRoll.push({ it: L[Math.random() * L.length | 0], nw: 1, rf: 0 }); gmPlay(n); };
   // the Special deals from the first one on, without any Legendary or Mythic, or from the Mythics on
   const deal = (n) => { quiet(); save.dn = n; for (const i of ITEMS) if (i.r > (n ? 4 : 3)) delete save.own[i.id]; if (!save.own[save.char]) save.char = 'chick'; if (!save.own[save.dev]) save.dev = 'lid'; recalcMods(); persist(); dress(); setTab('garage'); close(); dealShow(); };
@@ -39,18 +39,23 @@
   const first = () => { quiet(); Object.assign(save, { runs: 1, sk: {}, sp: 3, lvl: Math.max(1, save.lvl | 0), gd: 0 }); recalcMods(); persist(); setTab('garage'); close(); };
   // caught by a meteor
   const boom = () => { goTo(1); setTimeout(() => { if (st === 'run') fbDie(); }, 900); };
+  // the awards for dodging: one step away from the first of each kind, or some ready to claim
+  const DODGE = ['b10', 'm10', 'r5', 'u1', 's1', 'sb1', 'p5'], near = () => { quiet(); for (const a of ACH) if (a.k === 'o' || a.k === 'p') { delete save.ach[a.id]; delete save.ach[a.id + 'c']; } save.ct = { b: 9, m: 9, a: 4 }; persist(); setTab('garage'); close(); achShow(); },
+    ready = () => { near(); lbHide(); for (const id of DODGE) save.ach[id] = 1; save.ct = { b: 37, m: 41, a: 8, u: 2, s: 1, v: 6, r: 7 }; persist(); setTab('garage'); achShow(); };
+  const PICKS = ['ninja', 'paladin', 'wolf', 'walrus', 'stag', 'golem', 'phoenix', 'unicorn', 'angel', 'reaper', 'hover', 'ship', 'moon', 'racer', 'scarab', 'comet', 'rainbow'];
   // what is new in this version, ready to try
-  const news = () => [...row('New this time', [
-    btn('Slingshot of a new player', 0, () => sling1(0)), btn('Strong slingshot', 0, () => sling1(30)),
-    btn('Sunset in the clouds', 0, () => cloudAt(.34)), btn('Night in the clouds', 0, () => cloudAt(.64)), btn('Gold plate', 0, gold),
-    btn('Space from Road 1', 0, () => space(1)), btn('Road 5: rocks', 0, () => space(5)), btn('Road 10: UFOs too', 0, () => space(10)), btn('Road 16: both at once', 0, () => space(16)), btn('Hit in Space', 0, knock),
-    btn('Deals from the start', 0, () => deal(0)), btn('Deals: the Mythics', 0, () => deal(2)), btn('First steps', 0, first)]),
+  const news = () => [head('Your 17 picks: tap one to use it'), grid(PICKS), ...row('New this time', [
+    btn('Sunset in the clouds', 0, () => cloudAt(.31)), btn('Night in the clouds', 0, () => cloudAt(.64)), btn('Gold plate', 0, gold),
+    btn('Awards: some to claim', 0, ready), btn('Awards: one dodge away', 0, near), btn('Space Road 5: rocks', 0, () => space(5)), btn('Space Road 10: UFOs too', 0, () => space(10)), btn('Birds', 0, () => { goTo(13, 200000); inv = 1; nextBird = dist + 5; }), // three to five at once
+    btn('Free 5 gems waiting', 0, () => { save.dg = 0; persist(); quiet(); setTab('shop'); close(); })]),
   ...row('From the rounds before', [
-    btn('Start as a new player', 0, () => __testSave(1)), btn('My own save again', 0, () => __testSave(0)),
-    btn('Free gift waiting', 0, () => { save.dg = 0; persist(); quiet(); setTab('garage'); close(); }), btn('90 diamonds', 0, () => { save.gems = 90; persist(); quiet(); setTab('garage'); close(); }),
+    btn('Start as a new player', 0, () => __testSave(1)), btn('My own save again', 0, () => __testSave(0)), btn('First steps', 0, first),
+    btn('Slingshot of a new player', 0, () => sling1(0)), btn('Strong slingshot', 0, () => sling1(30)),
+    btn('Space from Road 1', 0, () => space(1)), btn('Road 16: both at once', 0, () => space(16)), btn('Hit in Space', 0, knock),
+    btn('Deals from the start', 0, () => deal(0)), btn('Deals: the Mythics', 0, () => deal(2)),
+    btn('90 diamonds', 0, () => { save.gems = 90; persist(); quiet(); setTab('garage'); close(); }),
     btn('3 skill points, no skills', 0, () => { save.sk = {}; save.sp = 3; persist(); quiet(); setTab('skills'); close(); }), btn('Blown up', 0, boom),
-    btn('Hear a song change', 0, () => { const e = end; end = 1; goTo(0); end = e; }), // 400 m before Autumn Hills
-    btn('Birds', 0, () => { goTo(13, 200000); inv = 1; nextBird = dist + 5; })])]; // three to five at once
+    btn('Hear a song change', 0, () => { const e = end; end = 1; goTo(0); end = e; })])]; // 400 m before Autumn Hills
   const head = (h) => { const t = document.createElement('h4'); t.textContent = h; return t; };
   function draw() {
     const x = document.createElement('div'); x.className = 'bx'; const h = document.createElement('h3'), i = document.createElement('p'); h.textContent = 'Test page for version 1.2.0'; i.textContent = 'This page has a save of its own, which started as a copy of yours, and no rankings. Nothing here changes the real game.' + (L.ok ? '' : ' (This browser is too old for the enhanced look, so it shows the classic one.)'); x.append(h, i);
@@ -94,7 +99,7 @@
     if (!two && L.cls > 0 && !err) try { sessionStorage.setItem(SK, JSON.stringify({ out })); location.reload(); return; } catch (_) {} // older chips: two more measurements without edge smoothing, which needs a fresh page
     let model = ''; try { if (navigator.userAgentData) model = (await navigator.userAgentData.getHighEntropyValues(['model'])).model || ''; } catch (_) {} if (!model) model = (/\(([^)]*)\)/.exec(navigator.userAgent) || ['', ''])[1];
     const pad = (t, n) => (t + ' '.repeat(n)).slice(0, n), line = (r) => r.w != null ? pad(r.n, 19) + 'longest wait ' + r.w + ' ms' : pad(r.n, 19) + pad(r.f + ' (' + r.s + ')', 10) + pad(r.j.toFixed(1), 6) + (r.g ? r.g.toFixed(1) : '-') + (r.q != null ? '  sharp ' + r.p + '%' : '') + (r.h ? ' (interrupted)' : ''), k = out.findIndex((r) => r.n === 'Meadow'), e = out.findIndex((r) => r.n === 'no shadows');
-    const txt = pad('', 19) + 'fps(low)  ms    gpu ms\n' + out.map((r, i) => (i === k ? '- full sharpness\n' : i === e ? '- Meadow without...\n' : '') + line(r)).join('\n') + '\n' + [model, innerWidth + '×' + innerHeight + ' ×' + (+devicePixelRatio.toFixed(2)), L.chip].filter(Boolean).join(' · ') + (window.__openMs ? '\nopened in ' + (window.__openMs / 1000).toFixed(1) + ' s' : '') + (err ? '\n' + err : '') + '\n1.2.0, 29 Dec 04:05';
+    const txt = pad('', 19) + 'fps(low)  ms    gpu ms\n' + out.map((r, i) => (i === k ? '- full sharpness\n' : i === e ? '- Meadow without...\n' : '') + line(r)).join('\n') + '\n' + [model, innerWidth + '×' + innerHeight + ' ×' + (+devicePixelRatio.toFixed(2)), L.chip].filter(Boolean).join(' · ') + (window.__openMs ? '\nopened in ' + (window.__openMs / 1000).toFixed(1) + ' s' : '') + (err ? '\n' + err : '') + '\n1.2.0, 29 Dec 15:01';
     const x = document.createElement('div'); x.className = 'bx'; const h = document.createElement('h3'), i = document.createElement('p'), r = document.createElement('pre'), c = document.createElement('button'), o = document.createElement('button'); h.textContent = 'Speed test result'; i.textContent = 'Take a screenshot of this, or tap Copy and paste it into the chat.'; r.textContent = txt; c.className = 'sp'; c.textContent = 'Copy result'; c.onclick = async () => { try { await navigator.clipboard.writeText(txt); c.textContent = 'Copied'; } catch (_) { c.textContent = 'Please take a screenshot'; } }; o.className = 'go'; o.textContent = 'Back to the game'; o.onclick = close; x.append(h, i, r, c, o); p.replaceChildren(x); p.classList.add('on'); window.__speed = txt;
   }
   p.addEventListener('pointerdown', (e) => { if (e.target === p) close(); }); b.onclick = open;
