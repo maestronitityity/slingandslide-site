@@ -11,6 +11,6 @@
     // for the panel: a brand-new player, or a fresh copy of the real save
     window.__testSave = (fresh) => { P.setItem = () => {}; /* the running game must not save over it */ for (const k of Object.keys(L)) if (k.startsWith(X)) D.call(L, k); if (fresh) W.call(L, X + 'new', '1'); location.reload(); };
   } catch (_) {}
-  window.__noDaily = 1; window.__lookTest = 1;
+  window.__lookTest = 1; // (the What's new window and the login reward come here as in the real game)
   try { if (sessionStorage.getItem('looktest-speed')) window.__noAA = 1; } catch (_) {} // second part of the speed test: no edge smoothing
 })();

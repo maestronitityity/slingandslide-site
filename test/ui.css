@@ -16,13 +16,13 @@ html.nu body,html.nu button,html.nu input,html.nu textarea{font-family:var(--txt
 
 
 /* ---- buttons: a bright face, a light upper edge and a thick lower edge that goes in when you press ---- */
-html.nu :is(#menu .pl,#menu .gb,#menu .card button,#menu .sc u,#menu .skb,#menu .skrs,#lbm button,#tut .tb,.rsg,#pzm button,#gcp .gcq,#dlm .dls,#fbm .fbs,#udm button,#cfm .cfb button,#gm .gmb,#setm .spb2,#setm .sreset,#pick .pc){
+html.nu :is(#menu .pl,#menu .gb,#menu .card button,#menu .sc u,#menu .skb,#menu .skrs,#lbm button,#tut .tb,.rsg,#pzm button,#gcp .gcq,#dlm .dls,#wnm .wnx,#fbm .fbs,#udm button,#cfm .cfb button,#gm .gmb,#setm .spb2,#setm .sreset,#pick .pc){
  background:linear-gradient(180deg,var(--a),var(--b))!important;color:var(--f)!important;border:0!important;border-radius:16px;font:400 17px/1.15 var(--big);letter-spacing:.2px;text-shadow:var(--s)!important;
  box-shadow:inset 0 2.5px 0 var(--hi),0 5px 0 var(--e)!important;transition:none;filter:none;position:relative;overflow:visible}
-html.nu :is(#menu .pl,#menu .gb,#menu .card button,#menu .skb,#menu .skrs,#lbm button,#tut .tb,.rsg,#pzm button,#gcp .gcq,#dlm .dls,#fbm .fbs,#udm button,#cfm .cfb button,#gm .gmb,#setm .spb2,#setm .sreset,#pick .pc):active{
+html.nu :is(#menu .pl,#menu .gb,#menu .card button,#menu .skb,#menu .skrs,#lbm button,#tut .tb,.rsg,#pzm button,#gcp .gcq,#dlm .dls,#wnm .wnx,#fbm .fbs,#udm button,#cfm .cfb button,#gm .gmb,#setm .spb2,#setm .sreset,#pick .pc):active{
  transform:translateY(4px)!important;box-shadow:inset 0 2.5px 0 var(--hi),0 1px 0 var(--e)!important;filter:none!important}
 html.nu :is(#menu .pl,#menu .gb,#menu .card button,#menu .sc u):after{display:none!important}
-html.nu :is(#menu .skb,#lbm .qr .qc.go,.rsg.s,#dlm .dls,#gm .gmb:not(.ag)){--a:#ffe886;--b:#ffc32a;--e:#cf8608;--f:#573400;--s:none;--hi:rgba(255,255,255,.5)}
+html.nu :is(#menu .skb,#lbm .qr .qc.go,.rsg.s,#dlm .dls,#wnm .wnx,#gm .gmb:not(.ag)){--a:#ffe886;--b:#ffc32a;--e:#cf8608;--f:#573400;--s:none;--hi:rgba(255,255,255,.5)}
 html.nu :is(#menu .gb.ten,#menu .card.gemc button,#gm .gmb.ag,.rsg.p){--a:#d8a0ff;--b:#a058f3;--e:#7030bb;--s:0 1.5px 0 rgba(60,16,110,.35)}
 html.nu :is(#lbm .lbn button,#setm .sreset,#menu .sc u){--a:#80caff;--b:#3b96f5;--e:#1e69bb;--s:0 1.5px 0 rgba(10,50,110,.35);--hi:rgba(255,255,255,.5)}
 html.nu :is(#lbm button,#menu .skrs,#setm .spb2,#pzm .end,#cfm .no,#udm .udo,#pick .pc){--a:var(--wa);--b:var(--wb);--e:var(--we);--f:var(--ink);--s:none;--hi:var(--wh)}
@@ -99,7 +99,7 @@ html.nu #menu .skb{font-size:14px;padding:9px 12px 10px;border-radius:14px}html.
 html.nu #menu .sgrid{gap:9px}
 html.nu #menu .sc{background:var(--row)!important;color:var(--ink);border-radius:17px;padding:9px 6px 11px;box-shadow:0 4px 0 var(--edge)!important;text-shadow:none!important;transition:none}
 html.nu #menu .sc:active{transform:translateY(3px)!important;box-shadow:0 1px 0 var(--edge)!important;filter:none!important}
-html.nu #menu .sc span{font-size:28px}html.nu #menu .sc b{font:400 15px/1.2 var(--big)}html.nu #menu .sc small{font:600 10px/1.2 var(--txt);color:var(--ink2);opacity:1;min-height:12px}
+html.nu #menu .sc span{font-size:28px}html.nu #menu .sc .gpk{height:88px;margin:-4px 0 1px}html.nu #menu .sc b{font:400 15px/1.2 var(--big)}html.nu #menu .sc small{font:600 10px/1.2 var(--txt);color:var(--ink2);opacity:1;min-height:12px}
 html.nu #menu .sc u{font-size:15px;padding:5px 0 6px;border-radius:11px;margin-top:5px;box-shadow:inset 0 2px 0 var(--hi),0 3px 0 var(--e)!important}
 html.nu #menu .sc.off{opacity:.72}
 html.nu #menu .tst{background:var(--bad);color:var(--badf);border-radius:12px;font:600 11.5px/1.3 var(--txt);padding:7px 10px}
@@ -217,6 +217,9 @@ html.nu #gcp .gcq{font-size:20px;padding:12px 38px 13px;margin-top:14px}
 html.nu #gcp .odr,html.nu #gcp .odn{background:var(--row);border-radius:13px;font:500 13.5px/1.4 var(--txt)}html.nu #gcp .odr{font:400 15px var(--big);color:var(--ink)!important}html.nu #gcp .odi{opacity:1;font:500 13px var(--txt)}
 html.nu #dlm,html.nu #fbm,html.nu #udm,html.nu #cfm{background:var(--dim)}
 html.nu :is(#dlm .dlp,#fbm .fbp,#udm .udp,#cfm .cfp){background:var(--sh);color:var(--ink);border-radius:28px;box-shadow:0 7px 0 var(--edge);font-family:var(--txt);animation:nuin .2s ease-out}
+html.nu #wnm{background:var(--dim)}html.nu #wnm .wnp{background:var(--sh);color:var(--ink);border-radius:28px;box-shadow:0 7px 0 var(--edge);font-family:var(--txt);padding:13px 13px 17px;animation:nuin .2s ease-out}html.nu #wnm .wnh{border-radius:20px;color:#fff}html.nu #wnm .wnr{font:400 13.5px/1.2 var(--big);letter-spacing:.4px;padding:4px 12px 5px;border-radius:13px}
+html.nu #wnm h3{font:400 clamp(20px,6.6vw,27px)/1.08 var(--big);text-shadow:var(--out);margin:7px 0 6px;white-space:nowrap}html.nu #wnm .wnh p{font:600 14px/1.25 var(--txt);text-shadow:0 1px 0 #9a4a05,0 0 6px rgba(154,74,5,.5)}html.nu #wnm .wnt{font:400 17px/1.15 var(--big);margin:8px 3px 5px}html.nu #wnm .wnt span{font:600 13.5px/1.2 var(--txt);color:var(--ink2);opacity:1}
+html.nu #wnm .wni{border-width:2.5px;border-radius:13px;background:var(--row)}html.nu #wnm .wni.on{box-shadow:0 0 0 3px var(--ink)}html.nu #wnm .wns{background:var(--row);border-radius:18px}html.nu #wnm .wns b{font:400 17.5px/1.15 var(--big)}html.nu #wnm .wns small{font:500 13.5px/1.3 var(--txt);color:var(--ink2);opacity:1}html.nu #wnm .wnx{font-size:21px;padding:12px 13px 13px;border-radius:18px;margin-top:9px}
 html.nu #dlm .dlp{padding:19px 16px 22px}html.nu #dlm h3,html.nu #udm h3{font:400 27px/1.15 var(--big)}html.nu #dlm p,html.nu #udm p{font:500 15px/1.4 var(--txt);color:var(--ink2);opacity:1;margin:6px 0 15px}
 html.nu #dlm .dlt{background:var(--row);border-radius:16px;padding:9px 2px 8px;font:600 13px/1.3 var(--txt)}html.nu #dlm .dlt b{font:400 19px/1.35 var(--big)}html.nu #dlm .dlt small{font:600 10.5px var(--txt);opacity:1;color:var(--ink2)}
 html.nu #dlm .dlt.now{background:linear-gradient(180deg,#ffe886,#ffc32a);color:#573400;box-shadow:0 4px 0 #cf8608}html.nu #dlm .dlt.now small{color:#573400}

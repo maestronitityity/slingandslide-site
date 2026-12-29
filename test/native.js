@@ -52,7 +52,7 @@
   const PACK_IDS = PACKS.map((p) => PRE + 'gems' + p[0]); // gems80 … gems14000
   const STARTER_ID = PRE + 'starter';
   const DEAL_IDS = DEALS.map((d) => PRE + d[0]); // Special deals: surprise Legendaries, then surprise Mythics (the ladder is in the game: DEALS)
-  const ONCE = [STARTER_ID, DEAL_IDS[0]]; // the store sells these once per account; everything else can be bought again
+  const ONCE = [STARTER_ID, ...DEAL_IDS]; // the store sells these once per account; the diamond packs can be bought again
   const ALL_IDS = [...PACK_IDS, STARTER_ID, ...DEAL_IDS];
   const LB_ALL_TIME = 'best_distance';
   // every run posts its distance and its score to all-time, weekly and daily boards (no hourly boards)
@@ -94,7 +94,7 @@
       }
     } else if (DEAL_IDS.includes(productId)) {
       const k = DEAL_IDS.indexOf(productId);
-      if (k || !(save.dn | 0)) dealGive(DEALS[k][0]); // draws it, keeps it and shows it (after a run, if one is going on)
+      if (k >= (save.dn | 0)) dealGive(DEALS[k][0]); // draws it, keeps it and shows it (after a run, if one is going on). A step this save has already had is never given twice
     } else {
       return false; // unknown product: leave the transaction alone
     }
@@ -111,8 +111,8 @@
       if (platform === 'ios') {
         await NP.finishTransaction({ transactionId: tx.transactionId });
       } else if (tx.purchaseToken) {
-        // Google Play: diamond packs and deals are consumed so they can be bought again;
-        // the Starter Pack and the first deal are acknowledged instead: once per account.
+        // Google Play: diamond packs are consumed so they can be bought again;
+        // the Starter Pack and the Special deals are acknowledged instead: once per account.
         if (ONCE.includes(tx.productIdentifier)) await NP.acknowledgePurchase({ purchaseToken: tx.purchaseToken });
         else await NP.consumePurchase({ purchaseToken: tx.purchaseToken });
       }
@@ -188,6 +188,7 @@
       try {
         const rs = $('rsum');
         if ($('udm')) { AppP.minimizeApp().catch(() => AppP.exitApp()); return; }
+        if ($('wnm')) { wnClose(); return; }
         if (rs) { if (!rs.classList.contains('out')) { rs.classList.add('out'); setTimeout(() => rs.remove(), 300); } return; }
         if ($('gm')) { gmClose(); return; }
         if ($('lbm')) { lbHide(); return; }
@@ -256,15 +257,15 @@
     } catch (e) {
       const m = errText(e);
       if (/cancel/i.test(m)) return;
-      // the first deal was bought before with this account, but this save doesn't know it (a new phone, or progress was reset): it is given, nothing is charged
-      if (productId === DEAL_IDS[0] && !(save.dn | 0) && (await owns(productId))) { dealGive(DEALS[0][0]); return; }
+      // this deal was bought before with this account, but this save doesn't know it (a new phone, or progress was reset): it is given, nothing is charged
+      const k = DEAL_IDS.indexOf(productId); if (k >= (save.dn | 0) && k >= 0 && (await owns(productId))) { dealGive(DEALS[k][0]); return; }
       tell('Purchase didn’t go through: ' + m);
     } finally {
       IAP.busy = false;
     }
   };
 
-  // Apple requires a way to restore one-time purchases (the Starter Pack and the first deal).
+  // Apple requires a way to restore one-time purchases (the Starter Pack and the Special deals).
   IAP.restore = async () => {
     if (IAP.busy) return;
     IAP.busy = true;
@@ -277,10 +278,7 @@
         persist();
         back.push('Starter Pack');
       }
-      if (have.includes(DEAL_IDS[0]) && !(save.dn | 0)) {
-        dealGive(DEALS[0][0]);
-        back.push('Surprise Legendary');
-      }
+      DEAL_IDS.forEach((id, k) => { if (!have.includes(id) || k < (save.dn | 0)) return; dealGive(DEALS[k][0]); back.push(dealName(DEALS[k])); });
       say(back.length ? back.join(' and ') + ' restored' : ONCE.some((id) => have.includes(id)) ? 'Purchases are up to date' : 'Nothing to restore');
     } catch (e) {
       say('Restore failed: ' + errText(e));

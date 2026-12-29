@@ -367,39 +367,62 @@ void main(){float i=position.z,T=4.7+i*2.3,q=UT/T+i*.37,c=floor(q),u=fract(q)*T/
   const tC = new C3(); function lookTo(L, t) { const c = (a, h) => a.lerp(tC.set(h), t), n = (k, v) => { cur[k] += (v - cur[k]) * t; }; cur.sun.lerp(vA.fromArray(L.sun), t); c(cur.sc, L.sc); n('si', L.si); c(cur.hs, L.hs); c(cur.hg, L.hg); n('hi', L.hi); c(cur.top, L.top); c(cur.hor, L.hor); c(cur.bot, L.bot == null ? L.hor : L.bot); c(cur.gl, L.gl); n('shoot', L.shoot || 0); n('sk', L.sd ? 1 : 0); if (L.sd) { n('sdx', L.sd[0]); n('sdy', L.sd[1]); } n('f0', L.fog[0]); n('f1', L.fog[1]); n('ex', L.ex); n('star', L.star || 0); n('aur', L.aur || 0); c(cur.dust, L.dust); }
 
   /* ================= MODEL KIT: small soft-edged block models (trees, houses, fences...), built from a few shapes and merged ================= */
-  function chamfer(w, h, d, ch) { // box with its edges cut off, so they catch the light
-    const X = w / 2, Y = h / 2, Z = d / 2, c = Math.min(ch, X * .9, Y * .9, Z * .9), P = []; const q = (a, b, e, f) => P.push(...a, ...b, ...e, ...a, ...e, ...f), t = (a, b, e) => P.push(...a, ...b, ...e);
-    const x = X - c, y = Y - c, z = Z - c;
+  /* Box with its edges cut off, so they catch the light: always the same 44 triangles. Which corner lies where is worked out once (CHP: for every corner, its side along
+     x, y and z, as a place in the table V: out, a little less, on either side), after that a box is only a matter of filling in its measures */
+  const CHP = (() => {
+    const X = 1, Y = 1, Z = 1, x = 2, y = 2, z = 2, P = []; const q = (a, b, e, f) => P.push(...a, ...b, ...e, ...a, ...e, ...f), t = (a, b, e) => P.push(...a, ...b, ...e);
     q([-x, -y, Z], [x, -y, Z], [x, y, Z], [-x, y, Z]); q([x, -y, -Z], [-x, -y, -Z], [-x, y, -Z], [x, y, -Z]); q([X, -y, z], [X, -y, -z], [X, y, -z], [X, y, z]); q([-X, -y, -z], [-X, -y, z], [-X, y, z], [-X, y, -z]); q([-x, Y, z], [x, Y, z], [x, Y, -z], [-x, Y, -z]); q([-x, -Y, -z], [x, -Y, -z], [x, -Y, z], [-x, -Y, z]);
     q([x, -y, Z], [X, -y, z], [X, y, z], [x, y, Z]); q([-X, -y, z], [-x, -y, Z], [-x, y, Z], [-X, y, z]); q([X, -y, -z], [x, -y, -Z], [x, y, -Z], [X, y, -z]); q([-x, -y, -Z], [-X, -y, -z], [-X, y, -z], [-x, y, -Z]);
     q([-x, y, Z], [x, y, Z], [x, Y, z], [-x, Y, z]); q([x, y, -Z], [-x, y, -Z], [-x, Y, -z], [x, Y, -z]); q([X, y, z], [X, y, -z], [x, Y, -z], [x, Y, z]); q([-X, y, -z], [-X, y, z], [-x, Y, z], [-x, Y, -z]);
     q([-x, -Y, z], [x, -Y, z], [x, -y, Z], [-x, -y, Z]); q([x, -Y, -z], [-x, -Y, -z], [-x, -y, -Z], [x, -y, -Z]); q([x, -Y, z], [x, -Y, -z], [X, -y, -z], [X, -y, z]); q([-x, -Y, -z], [-x, -Y, z], [-X, -y, z], [-X, -y, -z]);
     t([x, y, Z], [X, y, z], [x, Y, z]); t([-X, y, z], [-x, y, Z], [-x, Y, z]); t([X, y, -z], [x, y, -Z], [x, Y, -z]); t([-x, y, -Z], [-X, y, -z], [-x, Y, -z]); t([X, -y, z], [x, -y, Z], [x, -Y, z]); t([-x, -y, Z], [-X, -y, z], [-x, -Y, z]); t([x, -y, -Z], [X, -y, -z], [x, -Y, -z]); t([-X, -y, -z], [-x, -y, -Z], [-x, -Y, -z]);
-    return P;
+    return Uint8Array.from(P, (k, i) => i % 3 * 4 + (k === 1 ? 0 : k === 2 ? 1 : k === -1 ? 2 : 3));
+  })();
+  function chamfer(w, h, d, ch) {
+    const X = w / 2, Y = h / 2, Z = d / 2, c = Math.min(ch, X * .9, Y * .9, Z * .9), n = CHP.length, P = new Float64Array(n), V = [X, X - c, -X, -(X - c), Y, Y - c, -Y, -(Y - c), Z, Z - c, -Z, -(Z - c)];
+    for (let i = 0; i < n; i++) P[i] = V[CHP[i]]; return P;
   }
   const mE = new T.Euler(), mQ = new T.Quaternion(), mM = new T.Matrix4(), mP = new V3(), mS = new V3(1, 1, 1);
+  // loose triangles of a cylinder (top, side, bottom) and of a ball made of 20 faces, each cut into four d times. Balls are only scaled copies of one another
+  function cylV(r1, r0, h, n) {
+    const m = n * 6 + (r1 > 0 ? n * 3 : 0) + (r0 > 0 ? n * 3 : 0), V = new Float64Array(m * 3), H2 = h / 2; let o = 0; const at = (r, y, i) => { const a = i / n * TAU; V[o++] = Math.fround(r * Math.sin(a)); V[o++] = Math.fround(y); V[o++] = Math.fround(r * Math.cos(a)); };
+    for (let i = 0; i < n; i++) { at(r1, H2, i); at(r0, -H2, i); at(r1, H2, i + 1); at(r0, -H2, i); at(r0, -H2, i + 1); at(r1, H2, i + 1); }
+    if (r1 > 0) for (let i = 0; i < n; i++) { at(r1, H2, i); at(r1, H2, i + 1); at(0, H2, 0); } if (r0 > 0) for (let i = 0; i < n; i++) { at(r0, -H2, i + 1); at(r0, -H2, i); at(0, -H2, 0); } return V;
+  }
+  const BALL = new Map(), ballV = (d) => { let v = BALL.get(d); if (!v) { const g = new T.IcosahedronGeometry(1, d); BALL.set(d, v = Float64Array.from(g.attributes.position.array)); g.dispose(); } return v; };
+  // room to work in: the same blocks again and again (a second kit at the same time gets some of its own)
+  const mkRoom = () => ({ P: new Float64Array(9e3), C: new Float64Array(9e3), F: new Float64Array(15e3) }), OUT = { n: 0 }; let roomK = mkRoom();
+  const outRoom = (n) => { if (OUT.n >= n) return OUT; const m = Math.max(3e3, Math.ceil(n * 1.3)); return Object.assign(OUT, { n: m, NN: new Float32Array(m * 3), oQ: new Float64Array(m * 3), oN: new Float32Array(m * 3), N8: new Int8Array(m * 4), oC: new Uint8Array(m * 4), oF: new Uint8Array(m * 4), ix: new Uint32Array(m) }); };
   function kit() {
-    const P = [], C = [], F = [], K = { n: 0 };
+    const rm = roomK || mkRoom(); roomK = null; let { P, C, F } = rm, n = 0; const K = { n: 0 }; // n: corners so far
+    const room = (k) => { if ((n + k) * 3 <= P.length) return; const m = Math.max(P.length * 2, (n + k) * 3), up = (a, l) => { const b = new Float64Array(l); b.set(a); return b; }; rm.P = P = up(P, m); rm.C = C = up(C, m); rm.F = F = up(F, Math.ceil(m / 3) * 5); };
     // o: rx ry rz turn (out: tilt first, then turn, for things arranged in a circle); lo hi shade at the bottom / top; em how much it shines; sw how much it sways; ch edge cut; hx/hz taper
-    const put = (V, x, y, z, col, o = {}) => { mE.set(o.rx || 0, o.ry || 0, o.rz || 0, o.out ? 'YXZ' : 'XYZ'); mM.compose(mP.set(x, y, z), mQ.setFromEuler(mE), mS.set(o.sx || 1, o.sy || 1, o.sz || 1)); let a = 1e9, b = -1e9; for (let i = 1; i < V.length; i += 3) { a = Math.min(a, V[i]); b = Math.max(b, V[i]); } const lo = o.lo == null ? .74 : o.lo, hi = o.hi == null ? 1.06 : o.hi; pc.set(col); const cr = pc.r, cg = pc.g, cb = pc.b; for (let i = 0; i < V.length; i += 3) { const t = b > a ? (V[i + 1] - a) / (b - a) : 1, tp = o.tp ? 1 - o.tp * t : 1; vA.set(V[i] * tp, V[i + 1], V[i + 2] * tp).applyMatrix4(mM); P.push(vA.x, vA.y, vA.z); const k = o.em ? 1 : mix(lo, hi, t); C.push(cr * k, cg * k, cb * k); F.push(o.em || 0, o.sw || 0, o.t || col === 0xffffff ? 1 : 0, o.an || 0, o.gl || 0); } return K; };
-    const tris = (g) => { const q = g.index ? g.toNonIndexed() : g, a = Array.from(q.attributes.position.array); g.dispose(); return a; };
+    const put = (V, x, y, z, col, o = {}) => {
+      mE.set(o.rx || 0, o.ry || 0, o.rz || 0, o.out ? 'YXZ' : 'XYZ'); mM.compose(mP.set(x, y, z), mQ.setFromEuler(mE), mS.set(o.sx || 1, o.sy || 1, o.sz || 1)); const e = mM.elements, e0 = e[0], e1 = e[1], e2 = e[2], e4 = e[4], e5 = e[5], e6 = e[6], e8 = e[8], e9 = e[9], e10 = e[10], e12 = e[12], e13 = e[13], e14 = e[14], L = V.length;
+      let a = 1e9, b = -1e9; for (let i = 1; i < L; i += 3) { if (V[i] < a) a = V[i]; if (V[i] > b) b = V[i]; } const lo = o.lo == null ? .74 : o.lo, hi = o.hi == null ? 1.06 : o.hi, em = o.em || 0, sw = o.sw || 0, ti = o.t || col === 0xffffff ? 1 : 0, an = o.an || 0, gl = o.gl || 0, tq = o.tp || 0; pc.set(col); const cr = pc.r, cg = pc.g, cb = pc.b; room(L / 3);
+      for (let i = 0, q = n * 3, f = n * 5; i < L; i += 3, q += 3, f += 5) { const t = b > a ? (V[i + 1] - a) / (b - a) : 1, tp = tq ? 1 - tq * t : 1, vx = V[i] * tp, vy = V[i + 1], vz = V[i + 2] * tp, k = em ? 1 : lo + (hi - lo) * t; P[q] = e0 * vx + e4 * vy + e8 * vz + e12; P[q + 1] = e1 * vx + e5 * vy + e9 * vz + e13; P[q + 2] = e2 * vx + e6 * vy + e10 * vz + e14; C[q] = cr * k; C[q + 1] = cg * k; C[q + 2] = cb * k; F[f] = em; F[f + 1] = sw; F[f + 2] = ti; F[f + 3] = an; F[f + 4] = gl; }
+      n += L / 3; return K; };
+    const tris = (g) => { const q = g.index ? g.toNonIndexed() : g, a = Float64Array.from(q.attributes.position.array); g.dispose(); return a; };
     K.box = (w, h, d, x, y, z, c, o = {}) => put(o.ch === 0 ? tris(new T.BoxGeometry(w, h, d)) : chamfer(w, h, d, o.ch || Math.min(w, h, d) * .14), x, y, z, c, o);
-    K.cyl = (r0, r1, h, n, x, y, z, c, o) => put(tris(new T.CylinderGeometry(r1, r0, h, n, 1)), x, y, z, c, o);
-    K.cone = (r, h, n, x, y, z, c, o) => put(tris(new T.ConeGeometry(r, h, n)), x, y, z, c, o);
-    K.ball = (r, x, y, z, c, o = {}) => { const V = tris(new T.IcosahedronGeometry(r, o.d == null ? 1 : o.d)), s = o.seed || 1; for (let i = 0; i < V.length; i += 3) { const k = 1 + (o.j == null ? .12 : o.j) * Math.sin(V[i] * 7.1 / r + s) * Math.cos(V[i + 1] * 5.3 / r + s * 2) * Math.sin(V[i + 2] * 6.7 / r + s); V[i] *= k; V[i + 1] *= k; V[i + 2] *= k; } return put(V, x, y, z, c, o); };
+    K.cyl = (r0, r1, h, n, x, y, z, c, o) => put(cylV(r1, r0, h, n), x, y, z, c, o);
+    K.cone = (r, h, n, x, y, z, c, o) => put(cylV(0, r, h, n), x, y, z, c, o);
+    K.ball = (r, x, y, z, c, o = {}) => { const U1 = ballV(o.d == null ? 1 : o.d), V = new Float64Array(U1.length), s = o.seed || 1; for (let i = 0; i < V.length; i++) V[i] = Math.fround(U1[i] * r); for (let i = 0; i < V.length; i += 3) { const k = 1 + (o.j == null ? .12 : o.j) * Math.sin(V[i] * 7.1 / r + s) * Math.cos(V[i + 1] * 5.3 / r + s * 2) * Math.sin(V[i + 2] * 6.7 / r + s); V[i] *= k; V[i + 1] *= k; V[i + 2] *= k; } return put(V, x, y, z, c, o); };
     K.roof = (w, h, d, x, y, z, c, o) => { const X = w / 2, Z = d / 2, V = [-X, 0, Z, X, 0, Z, 0, h, Z, X, 0, -Z, -X, 0, -Z, 0, h, -Z, X, 0, Z, X, 0, -Z, 0, h, -Z, X, 0, Z, 0, h, -Z, 0, h, Z, -X, 0, -Z, -X, 0, Z, 0, h, Z, -X, 0, -Z, 0, h, Z, 0, h, -Z, -X, 0, -Z, X, 0, -Z, X, 0, Z, -X, 0, -Z, X, 0, Z, -X, 0, Z]; return put(V, x, y, z, c, o); };
     K.tri = (V, x, y, z, c, o) => put(V, x, y, z, c, o);
     K.shape = (g, x, y, z, c, o) => put(tris(g), x, y, z, c, o);
-    K.geo = () => { const g = new T.BufferGeometry(); K.n = P.length / 3; g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.computeVertexNormals(); return g; };
+    K.geo = () => { const g = new T.BufferGeometry(); K.n = n; g.setAttribute('position', new T.Float32BufferAttribute(P.subarray(0, n * 3), 3)); g.setAttribute('color', new T.Float32BufferAttribute(C.subarray(0, n * 3), 3)); g.computeVertexNormals(); roomK = rm; return g; };
     // for instanced drawing: small number formats, and the corners a flat face shares are stored once
     // aC: colour / 1.5, shine / 2; aF: sway / .3, takes the instance's tint, animated shine, gloss
     K.pack = (shape) => {
-      const n = P.length / 3, NN = new Float32Array(n * 3), oP = [], oN = [], oC = [], oF = [], ix = []; K.n = n; let m = 0;
-      for (let i = 0; i < n; i += 3) { const q = i * 3; let ax = P[q + 3] - P[q], ay = P[q + 4] - P[q + 1], az = P[q + 5] - P[q + 2], bx = P[q + 6] - P[q], by = P[q + 7] - P[q + 1], bz = P[q + 8] - P[q + 2], x = ay * bz - az * by, y = az * bx - ax * bz, z = ax * by - ay * bx; if (K.up) { const l0 = Math.hypot(x, y, z) || 1; x = x / l0 * .25; z = z / l0 * .25; y = 1; } const l = Math.hypot(x, y, z) || 1; for (let j = 0; j < 3; j++) { NN[q + j * 3] = x / l; NN[q + j * 3 + 1] = y / l; NN[q + j * 3 + 2] = z / l; } }
-      const same = (a, i) => { const p = a * 3, q = i * 3; if (Math.abs(oP[p] - P[q]) > 1e-4 || Math.abs(oP[p + 1] - P[q + 1]) > 1e-4 || Math.abs(oP[p + 2] - P[q + 2]) > 1e-4) return false; for (let k = 0; k < 3; k++) if (Math.abs(oN[p + k] - NN[q + k]) > .01 || Math.abs(oC[a * 4 + k] / 170 - C[q + k]) > .012) return false; const f = i * 5; return Math.abs(oC[a * 4 + 3] / 127.5 - F[f]) < .01 && Math.abs(oF[a * 4] / 850 - F[f + 1]) < .003; };
-      for (let i = 0; i < n; i++) { let hit = -1; for (let a = m - 1; a >= 0 && a > m - 7; a--) if (same(a, i)) { hit = a; break; } if (hit < 0) { hit = m++; oP.push(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]); oN.push(NN[i * 3], NN[i * 3 + 1], NN[i * 3 + 2]); for (let k = 0; k < 3; k++) oC.push(clamp(Math.round(C[i * 3 + k] * 170), 0, 255)); oC.push(clamp(Math.round(F[i * 5] * 127.5), 0, 255)); oF.push(clamp(Math.round(F[i * 5 + 1] * 850), 0, 255), F[i * 5 + 2] ? 255 : 0, clamp(Math.round(F[i * 5 + 3] * 255), 0, 255), clamp(Math.round(F[i * 5 + 4] * 255), 0, 255)); } ix.push(hit); }
-      const g = shape || new T.InstancedBufferGeometry(), N8 = new Int8Array(m * 4); for (let i = 0; i < m; i++) for (let k = 0; k < 3; k++) N8[i * 4 + k] = Math.round(oN[i * 3 + k] * 127);
-      g.setAttribute('position', new T.BufferAttribute(new Float32Array(oP), 3)); g.setAttribute('normal', new T.BufferAttribute(N8, 4, true)); g.setAttribute('aC', new T.BufferAttribute(new Uint8Array(oC), 4, true)); g.setAttribute('aF', new T.BufferAttribute(new Uint8Array(oF), 4, true)); g.setIndex(new T.BufferAttribute(m > 65535 ? new Uint32Array(ix) : new Uint16Array(ix), 1)); K.v = m; return g;
+      const { NN, oQ, oN, N8, oC, oF, ix } = outRoom(n), up = !!K.up; K.n = n; let m = 0;
+      for (let q = 0; q < n * 3; q += 9) { const ax = P[q + 3] - P[q], ay = P[q + 4] - P[q + 1], az = P[q + 5] - P[q + 2], bx = P[q + 6] - P[q], by = P[q + 7] - P[q + 1], bz = P[q + 8] - P[q + 2]; let x = ay * bz - az * by, y = az * bx - ax * bz, z = ax * by - ay * bx; if (up) { const l0 = Math.hypot(x, y, z) || 1; x = x / l0 * .25; z = z / l0 * .25; y = 1; } const l = Math.sqrt(x * x + y * y + z * z) || 1; for (let j = 0; j < 9; j += 3) { NN[q + j] = x / l; NN[q + j + 1] = y / l; NN[q + j + 2] = z / l; } }
+      for (let i = 0; i < n; i++) {
+        const q = i * 3, f = i * 5, x = P[q], y = P[q + 1], z = P[q + 2]; let hit = -1;
+        for (let a = m - 1; a >= 0 && a > m - 7; a--) { const p = a * 3, c = a * 4; if (Math.abs(oQ[p] - x) > 1e-4 || Math.abs(oQ[p + 1] - y) > 1e-4 || Math.abs(oQ[p + 2] - z) > 1e-4 || Math.abs(oN[p] - NN[q]) > .01 || Math.abs(oN[p + 1] - NN[q + 1]) > .01 || Math.abs(oN[p + 2] - NN[q + 2]) > .01 || Math.abs(oC[c] / 170 - C[q]) > .012 || Math.abs(oC[c + 1] / 170 - C[q + 1]) > .012 || Math.abs(oC[c + 2] / 170 - C[q + 2]) > .012 || !(Math.abs(oC[c + 3] / 127.5 - F[f]) < .01 && Math.abs(oF[c] / 850 - F[f + 1]) < .003)) continue; hit = a; break; }
+        if (hit < 0) { hit = m++; const p = hit * 3, c = hit * 4; oQ[p] = x; oQ[p + 1] = y; oQ[p + 2] = z; for (let k = 0; k < 3; k++) { oN[p + k] = NN[q + k]; N8[c + k] = Math.round(NN[q + k] * 127); oC[c + k] = clamp(Math.round(C[q + k] * 170), 0, 255); } oC[c + 3] = clamp(Math.round(F[f] * 127.5), 0, 255); oF[c] = clamp(Math.round(F[f + 1] * 850), 0, 255); oF[c + 1] = F[f + 2] ? 255 : 0; oF[c + 2] = clamp(Math.round(F[f + 3] * 255), 0, 255); oF[c + 3] = clamp(Math.round(F[f + 4] * 255), 0, 255); }
+        ix[i] = hit;
+      }
+      const g = shape || new T.InstancedBufferGeometry(); g.setAttribute('position', new T.BufferAttribute(Float32Array.from(oQ.subarray(0, m * 3)), 3)); g.setAttribute('normal', new T.BufferAttribute(N8.slice(0, m * 4), 4, true)); g.setAttribute('aC', new T.BufferAttribute(oC.slice(0, m * 4), 4, true)); g.setAttribute('aF', new T.BufferAttribute(oF.slice(0, m * 4), 4, true)); g.setIndex(new T.BufferAttribute(m > 65535 ? ix.slice(0, n) : Uint16Array.from(ix.subarray(0, n)), 1)); K.v = m; roomK = rm; return g;
     };
     return K;
   }
@@ -452,6 +475,11 @@ vec4 p=viewMatrix*vec4(w,1.);vLo=mix(lkTone(D*(mix(uHg,uHs,n.y*.5+.5)+uSc*(max(d
   function mv(p, x, y, z, q, s, col, par) { if (p.c >= p.D.cap) return; wr(p.A, p.c++ * 8, x, y, z, q.x, q.y, q.z, q.w, s, (typeof col === 'number' && col >= 0 ? tint6(col) : 262143) + (par ? Math.round(clamp(par, 0, 1) * 63) * 262144 : 0)); }
   function send(p) { p.dirty = 0; p.shown = p.c; p.m.geometry.instanceCount = p.c; if (p.c) { p.ib.updateRange.offset = 0; p.ib.updateRange.count = p.c * 8; p.ib.needsUpdate = true; } }
   let fNo = 0; function poolStep(all) { fNo++; for (const n in pools) { const p = pools[n]; if (p.dirty && (all || p.dyn || (fNo + p.k) % 3 === 0)) send(p); const vis = p.shown > 0 && !!p.D.sky === !!sky && !(LK.lvl > 4 && p.D.dbl) || p.shown > 0 && !!p.D.any; p.m.visible = vis; if (p.r) p.r.visible = vis; if (p.g) p.g.visible = vis; } }
+  /* ================= THE WORKSHOP =================
+     Everything that makes characters, rides and the parts of the prize machine (files 46 and 47) is this one function, from here to 47z. So it can work in two places:
+     right here, when a model is needed this very moment, and in the background (47z), where it holds up nothing. It must not use anything from outside but
+     what is handed in; build.sh checks that it can be read on its own */
+  const workshop = (T, V3, C3, V4, M4, TAU, clamp, mix, sstep, rng, G_LIGHT, G_SHV, G_SHT, G_RST, U, still) => {
 
   /* ================= HERO KIT: characters, rides and the prize machine =================
      Smooth, toy-like shapes with soft contact shading, shine and joints. A whole model is one draw: every corner knows which joint it hangs on,
@@ -1966,6 +1994,33 @@ c=mix(c,vC.rgb*1.62+.05,clamp(vC.a,0.,1.));c+=uW.z*vec3(1.);gl_FragColor=vec4(mi
       K.both((s) => [[-1.30, .10], [.05, .02], [1.30, .06]].forEach(([z, d], j) => [[0, 0, .54], [.30, -.03, .42], [-.26, -.03, .44], [.05, .13, .38]].forEach(([x, h, q], i) => K.blob(q, q * .74, q, s * (.66 + x), .10 + h + (z < -1 ? .08 : 0), z + x * .4, W, { n: 2, c2: j === 1 ? 0xffd0e6 : 0xcfc6ff, gy: .15, s: 5, oc: 0, ao: .4 })))); K.plate(star5(.26, .48), .10, 0, y(-1.62) + .06, -1.72, G, { em: .4, gl: .8, bv: .035, oc: 0, rx: -.25, c2: G2 }); stars(K, ST, [0xfff0a0, 0xffffff, 0xffd0f0]);
     };
   }
+    return { HERO, heroK, heroOf, heroMake, heroMany, heroPose };
+  };
+  const { HERO, heroK, heroOf, heroMake, heroMany, heroPose } = workshop(T, V3, C3, V4, M4, TAU, clamp, mix, sstep, rng, G_LIGHT, G_SHV, G_SHT, G_RST, U, still);
+  /* The background: a worker with three.js and a copy of the workshop. A character takes an older phone up to a seventh of a second to make, which used to stop the picture
+     when you put on another one or opened a prize. mdAsk orders a model, mdHas says whether it has arrived, mdGet hands it out (each one once). Nobody ever has to
+     wait: if it isn't there yet, or this browser can't do it, mdGet makes it here and now, as before */
+  const MD = LK.bg = { w: null, st: 0, got: new Map(), due: new Map(), n: 0, late: 0, err: '' }, mdKey = (id, o) => id + '|' + (o && o.q || 1) + '|' + (o && o.lvl || 0) + '|' + (o && o.fine ? 1 : 0);
+  function mdStart() {
+    if (MD.st || window.__noBg) return; MD.st = 1; const fail = (e) => { MD.err = String(e && e.message || e).slice(0, 200); MD.st = 3; if (MD.w) MD.w.terminate(); MD.w = null; MD.due.clear(); };
+    try {
+      const s = [...document.scripts].find((q) => /three[^/]*\.js/.test(q.src)); if (!s || typeof Worker !== 'function') return fail('no worker');
+      fetch(s.src).then((r) => r.ok ? r.text() : Promise.reject(new Error('no three.js'))).then((three) => {
+        const src = [three, `;const T=THREE,V3=T.Vector3,C3=T.Color,V4=T.Vector4,M4=T.Matrix4,TAU=Math.PI*2,clamp=${clamp},mix=${mix},sstep=${sstep},rng=${rng};`, `const shop=(${workshop})(T,V3,C3,V4,M4,TAU,clamp,mix,sstep,rng,'','','','',{},(m)=>m);`,
+          `onmessage=(e)=>{const{k,id,o}=e.data;try{const m=shop.heroOf(id,o),a=m.g.attributes,x={};for(const q in m.K)if(typeof m.K[q]!=='function'&&q!=='bones'&&q!=='bi')x[q]=m.K[q];const r={k,p:a.position.array,n:a.normal.array,c:a.aC.array,f:a.aF.array,i:m.g.index.array,bones:m.bones,bi:m.bi,em:m.em,lo:m.lo,hi:m.hi,tris:m.tris,seat:m.seat,K:x};postMessage(r,[r.p.buffer,r.n.buffer,r.c.buffer,r.f.buffer,r.i.buffer])}catch(q){postMessage({k,err:String(q)})}};postMessage({up:1});`];
+        const u = URL.createObjectURL(new Blob(src, { type: 'text/javascript' })), w = MD.w = new Worker(u); w.onerror = (e) => { e.preventDefault && e.preventDefault(); fail(e); };
+        w.onmessage = (e) => {
+          const d = e.data; if (d.up) { MD.st = 2; URL.revokeObjectURL(u); for (const [k, q] of MD.due) w.postMessage({ k, id: q[0], o: q[1] }); return; } if (d.err) return fail(d.err); if (!MD.due.delete(d.k)) return;
+          const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(d.p, 3)); g.setAttribute('normal', new T.BufferAttribute(d.n, 4, true)); g.setAttribute('aC', new T.BufferAttribute(d.c, 4, true)); g.setAttribute('aF', new T.BufferAttribute(d.f, 4, true)); g.setIndex(new T.BufferAttribute(d.i, 1));
+          MD.got.set(d.k, { g, bones: d.bones, bi: d.bi, em: d.em, lo: d.lo, hi: d.hi, tris: d.tris, seat: d.seat, K: d.K }); MD.n++; while (MD.got.size > 24) MD.got.delete(MD.got.keys().next().value); // what nobody came for
+        };
+      }).catch(fail);
+    } catch (e) { fail(e); }
+  }
+  const mdKnown = new Set(Object.keys(HERO)); // (models added later, in other files, exist only here)
+  const mdHas = (id, o) => MD.got.has(mdKey(id, o)), mdSoon = (id, o) => MD.due.has(mdKey(id, o)); // it is there; it is on its way
+  function mdAsk(id, o) { if (MD.st === 3 || window.__noBg || !mdKnown.has(id) || mdHas(id, o) || mdSoon(id, o)) return; if (!MD.st) mdStart(); if (MD.st === 3) return; const k = mdKey(id, o); MD.due.set(k, [id, o]); if (MD.st === 2) MD.w.postMessage({ k, id, o }); }
+  function mdGet(id, o) { const k = mdKey(id, o), m = MD.got.get(k); if (m) { MD.got.delete(k); return m; } if (MD.due.delete(k)) MD.late++; return heroOf(id, o); }
 
   /* ================= THE RIDER: character, ride, rocket pack and the feather wings of a jump =================
      The game keeps moving its own little figure (it is only hidden); these models stand in its place and add everything that lives:
@@ -2078,13 +2133,24 @@ c=mix(c,vC.rgb*1.62+.05,clamp(vC.a,0.,1.));c+=uW.z*vec3(1.);gl_FragColor=vec4(mi
   const heroAdd = (h) => { h.on = 1; S.add(h.m); RSc.add(h.s); if (h.gl) GS.add(h.gl); return h; }, heroDrop = (h) => { if (!h) return null; h.on = 0; S.remove(h.m); RSc.remove(h.s); if (h.gl) GS.remove(h.gl); return null; };
   const heroShow = (h, on) => { h.m.visible = h.s.visible = on; if (h.gl) h.gl.visible = on; };
   const hqR = CLS > 1 ? .72 : 1; // older chips ride with models of about half as many faces
-  function mkRig() { if (RG.p) return; RG.p = wire(heroMake(heroOf('pack', { q: hqR }))); RG.w = wire(heroMake(heroOf('wings', { q: hqR }))); mkBand(); }
+  function mkRig() { if (!BN.h) mkBand(); }
+  /* the rocket pack and the jump wings: nobody needs them before the first jump, so the background makes them (quietStep). Should they be wanted earlier, they are made at once.
+     want: now! → 1: there was something to do */
+  function rigMore(want) {
+    for (const [k, id] of [['p', 'pack'], ['w', 'wings']]) { if (RG[k]) continue; const o = { q: hqR }; if (!want && !mdHas(id, o)) { mdAsk(id, o); if (mdSoon(id, o)) return 1; } const h = RG[k] = wire(heroMake(mdGet(id, o))); heroShow(h, false); if (RG.c && RG.c.on) heroAdd(h); if (!want) return 1; } return 0;
+  }
   const lidLvl = () => save.ld >= 40 ? 2 : save.ld >= 15 ? 1 : 0;
   function rigScan() { // the game's own figure stays where it is, only unseen
     for (const m of RG.hid) m.layers.set(0); RG.hid.length = 0; const hide = (g) => g && g.traverse((m) => { if (m.isMesh && m !== shb) { m.layers.set(7); RG.hid.push(m); } }); hide(lidG); hide(chickG); hide(rkG); if (wingG) hide(wingG);
-    const c = ITM[save.char] ? save.char : 'chick', d1 = ITM[save.dev] ? save.dev : 'lid', dk = d1 + (d1 === 'lid' ? lidLvl() : '');
-    if (RG.cid !== c || !RG.c) { if (RG.c) { heroDrop(RG.c); RG.c.kill(); } RG.c = wire(heroMake(heroOf(c, { q: hqR }))); RG.c.jelly = c === 'jelly'; RG.cid = c; } if (RG.dk !== dk || !RG.d) { if (RG.d) { heroDrop(RG.d); RG.d.kill(); } RG.d = feet(wire(heroMake(heroOf(d1, { lvl: lidLvl(), q: hqR })))); RG.dk = dk; RG.did = d1; RG.c.k.fill(1); }
-    for (const h of [RG.d, RG.c, RG.p, RG.w]) if (!h.on) heroAdd(h); if (!BN.h.on) { BN.h.on = 1; S.add(BN.h.m); }
+    rigTake();
+  }
+  /* Another character or ride: the one you have stays until the new one has been made in the background, a moment later (making it here and now stops the picture on
+     older phones). The very first ones, and all of them as long as the background isn't up, are made at once */
+  function rigTake() {
+    const c = ITM[save.char] ? save.char : 'chick', d1 = ITM[save.dev] ? save.dev : 'lid', dk = d1 + (d1 === 'lid' ? lidLvl() : ''), oc = { q: hqR }, od = { lvl: lidLvl(), q: hqR }, now = (h, id, o) => !h || MD.st !== 2 || mdHas(id, o) || (mdAsk(id, o), !mdSoon(id, o)); RG.wait = 0;
+    if (RG.cid !== c || !RG.c) { if (!now(RG.c, c, oc)) RG.wait = 1; else { if (RG.c) { heroDrop(RG.c); RG.c.kill(); } RG.c = wire(heroMake(mdGet(c, oc))); RG.c.jelly = c === 'jelly'; RG.cid = c; } }
+    if (RG.dk !== dk || !RG.d) { if (!now(RG.d, d1, od)) RG.wait = 1; else { if (RG.d) { heroDrop(RG.d); RG.d.kill(); } RG.d = feet(wire(heroMake(mdGet(d1, od)))); RG.dk = dk; RG.did = d1; RG.c.k.fill(1); } }
+    for (const h of [RG.d, RG.c, RG.p, RG.w]) if (h && !h.on) heroAdd(h); if (!BN.h.on) { BN.h.on = 1; S.add(BN.h.m); }
   }
   // what the pose needs to know about the ride, a little smoothed
   function rigFeel(dt) {
@@ -2125,10 +2191,10 @@ c=mix(c,vC.rgb*1.62+.05,clamp(vC.a,0.,1.));c+=uW.z*vec3(1.);gl_FragColor=vec4(mi
     } g.position.needsUpdate = g.normal.needsUpdate = true;
   }
   function rigStep(dt) {
-    const a = lidG ? lidG.id : 0, b = chickG ? chickG.id : 0, r = rkG ? rkG.id : 0, w = wingG ? wingG.id : 0, k = a * 7 + b * 13 + r * 31 + w; if (k !== RG.g || !RG.c) { RG.g = k; rigScan(); }
+    const a = lidG ? lidG.id : 0, b = chickG ? chickG.id : 0, r = rkG ? rkG.id : 0, w = wingG ? wingG.id : 0, k = a * 7 + b * 13 + r * 31 + w; if (k !== RG.g || !RG.c) { RG.g = k; rigScan(); } else if (RG.wait) rigTake();
     rider.updateMatrixWorld(true); rigFeel(dt); flapStep(wingT > 0 && st === 'run', 1 - wingT, HS.dt); const on = rider.visible, wind = clamp(HS.w + HS.air * .25, 0, 1); heroStage(RG.c, RG.d, rest(), wind); heroShow(RG.c, on); heroShow(RG.d, on); bandStep(HS.dt);
-    const pk = !!rkG && on; heroShow(RG.p, pk); if (pk) { const f = RG.p.md.bi.f, q = (.85 + .35 * Math.sin(HS.t * 47) * Math.sin(HS.t * 31)) * (.9 + .4 * Math.min(1, rkT)); set3(RG.p.k, f, 1, 1, q); heroPose(RG.p, rgE.elements); RG.p.W.set(HS.t * 14 % (TAU * 100), 1, 0, 0); }
-    const wg = !!(wingG && wingG.visible) && on && !ownWings[RG.cid] && 1 - wingT < WEND + .24; heroShow(RG.w, wg); if (!wg) WG.o = 0; else { wingPose(1 - wingT, HS.dt); heroPose(RG.w, rgE.elements); RG.w.W.set(HS.t * 9.8 % (TAU * 100), .4, 0, 0); }
+    const pk = !!rkG && on; if (pk && !RG.p || !RG.w && wingG && wingG.visible) rigMore(1); if (RG.p) heroShow(RG.p, pk); if (pk) { const f = RG.p.md.bi.f, q = (.85 + .35 * Math.sin(HS.t * 47) * Math.sin(HS.t * 31)) * (.9 + .4 * Math.min(1, rkT)); set3(RG.p.k, f, 1, 1, q); heroPose(RG.p, rgE.elements); RG.p.W.set(HS.t * 14 % (TAU * 100), 1, 0, 0); }
+    const wg = !!(wingG && wingG.visible) && on && !ownWings[RG.cid] && 1 - wingT < WEND + .24; if (RG.w) heroShow(RG.w, wg); if (!wg) WG.o = 0; else { wingPose(1 - wingT, HS.dt); heroPose(RG.w, rgE.elements); RG.w.W.set(HS.t * 9.8 % (TAU * 100), .4, 0, 0); }
   }
   function rigOff() { for (const m of RG.hid) m.layers.set(0); RG.hid.length = 0; RG.g = 0; for (const h of [RG.c, RG.d, RG.p, RG.w]) heroDrop(h); BN.h.on = 0; S.remove(BN.h.m); }
   const itemPic = (it) => `<img class="ico ip" draggable=false alt="${it.n}" src="icons/m_${it.id}${it.id === 'lid' && lidLvl() ? lidLvl() : ''}.webp">`;
@@ -2139,7 +2205,7 @@ c=mix(c,vC.rgb*1.62+.05,clamp(vC.a,0.,1.));c+=uW.z*vec3(1.);gl_FragColor=vec4(mi
   LK.wings = () => { const own = !!ownWings[RG.cid], h = own ? RG.c : RG.w; if (!h || !h.on || !h.m.visible) return null; const P = h.md.g.attributes.position.array, F = h.md.g.attributes.aF.array, B = h.w, sel = !own ? /^[aht][LR]$/ : RG.cid === 'phoenix' ? /^a[LR]$/ : /^w[LR]$/, nm = h.md.bones.map((b) => sel.test(b.n) ? b.n.slice(-1) : ''); let r = 9, l = -9; for (let q = 0; q < P.length; q += 3) { const j = F[q / 3 * 4], n = nm[j]; if (!n) continue; const w = j * 12, x = B[w] * P[q] + B[w + 1] * P[q + 1] + B[w + 2] * P[q + 2] + B[w + 3]; if (n === 'R') r = Math.min(r, x); else l = Math.max(l, x); } return { r, l, up: WG.e, o: own ? null : WG.o }; }; // how far in the right and the left wing reach, and how high they are held
   LK.rider = () => ({ feet: RG.c && RG.c.md.bi.fL != null ? RG.c.k[RG.c.md.bi.fL * 3] : 1,  ch: RG.cid, rd: RG.did, up: RG.up || 0, hid: RG.hid.length, on: !!(RG.c && RG.c.on), pack: !!(RG.p && RG.p.on && RG.p.m.visible), wings: !!(RG.w && RG.w.on && RG.w.m.visible), band: !!(BN.h && BN.h.on && BN.h.m.visible) });
   // the menu lifts the picture so the whole ride can be seen above a panel: measured on what is really shown
-  const footY0 = window.riderFootY; window.riderFootY = () => { if (!LK.on || !RG.d) return footY0(); const L = RG.d.md, e = rider.matrixWorld.elements, rx = Math.max(-L.lo[0], L.hi[0]), rz = Math.max(-L.lo[2], L.hi[2]); let m = 0; for (let k = 0; k < 16; k++) { const a = k / 16 * TAU, x = Math.cos(a) * rx, z = Math.sin(a) * rz; rgV.set(e[0] * x + e[8] * z + e[12], e[13] + Math.min(0, L.lo[1]), e[2] * x + e[10] * z + e[14]).project(cam); m = Math.max(m, (1 - rgV.y) / 2 * innerHeight); } return m; };
+  const footY0 = window.riderFootY; window.riderFootY = () => { if (!LK.on || !RG.d) return footY0(); const L = RG.d.md, e = rider.matrixWorld.elements, rx = Math.max(-L.lo[0], L.hi[0]), rz = Math.max(-L.lo[2], L.hi[2]); let m = 0; for (let k = 0; k < 16; k++) { const a = k / 16 * TAU, x = Math.cos(a) * rx, z = Math.sin(a) * rz; rgV.set(e[0] * x + e[8] * z + e[12], e[13] + Math.min(0, L.lo[1]), e[2] * x + e[10] * z + e[14]).project(cam); m = Math.max(m, (1 - rgV.y) / 2 * VH); } return m; };
 
   /* ================= SCENERY MODELS =================
      Each entry builds one model (about 1 unit = 1 metre). r: room it needs, sh: casts a shadow, em: has parts that shine */
@@ -2401,6 +2467,8 @@ c=mix(c,vC.rgb*1.62+.05,clamp(vC.a,0.,1.));c+=uW.z*vec3(1.);gl_FragColor=vec4(mi
      None is ever under the road, and the blue sky is all round you. In Space the road tiles have glowing edges. */
   let roadM = null, roadG = null, cluM = null, cluE = null, cluR = null; const rdU = Object.assign({ uSp: { value: 0 }, uF: { value: new T.Vector2(90, 330) }, uN: { value: null } }, U), cluS = new V3(0, 1, 0), cluV = new V3(0, 1, 0), cluU = Object.assign({}, U, { top: skyU.top, hor: skyU.hor, bot: skyU.bot, gl: skyU.gl, mid: skyU.mid, um: skyU.um, uIn: { value: 1 }, uS: { value: cluS }, uV: { value: cluV }, cA: { value: new C3(.64, .80, .99) }, cB: { value: new C3(.88, .95, 1) }, cC: { value: new C3(1, .998, .985) }, rim: { value: 1 } }); // uS: where the clouds' light comes from, uV: where their rims shine
   // one cloud: overlapping round puffs with a flatter base. The parts of a puff hidden inside its neighbours are left out.
+  // a ball of 20 faces cut into four d times: its corners once each (U), and the three that every face uses (F)
+  const icoC = [], icoU = (d) => { if (icoC[d]) return icoC[d]; const g = new T.IcosahedronGeometry(1, d), V = g.attributes.position.array, U = [], F = [], at = new Map(); for (let i = 0; i < V.length; i += 3) { const k = Math.round(V[i] * 500) + ',' + Math.round(V[i + 1] * 500) + ',' + Math.round(V[i + 2] * 500); let j = at.get(k); if (j === undefined) { at.set(k, j = U.length / 3); U.push(V[i], V[i + 1], V[i + 2]); } F.push(j); } g.dispose(); return icoC[d] = { U, F }; };
   // nS is the direction a puff itself faces: towards its outline it fades away (vA), so clouds have soft, round edges and no corners
   function cumulus(seed, W, H, D, det, fluff, lite, O = {}) {
     const r = rng(seed), B = [], add = (x, y, z, q) => B.push([x, y, z, q, q > det[0] ? 3 : q > det[1] ? 2 : 1]); // large puffs are cut more finely
@@ -2409,9 +2477,18 @@ c=mix(c,vC.rgb*1.62+.05,clamp(vC.a,0.,1.));c+=uW.z*vec3(1.);gl_FragColor=vec4(mi
       for (let i = 1; i < n; i++) { const e = (q[i][2] + q[i - 1][2]) / 2; if (e < .55 || lite && i % 2) continue; add((q[i][0] + q[i - 1][0]) / 2, H * (.24 + .24 * e), (r() - .5) * D * .7 * e, H * (.18 + .24 * e) * (.85 + .3 * r())); if (r() < .8 && !lite) add((q[i][0] + q[i - 1][0]) / 2 + (r() - .5) * H * .4, H * .24 * e, (r() < .5 ? -1 : 1) * D * (.34 + .14 * r()) * e, H * (.18 + .17 * e)); }
       for (let i = 0, t = W > H * 1.7 ? 2 : 1; i < t; i++) add((t > 1 ? (i - .5) * W * .56 : 0) + (r() - .5) * W * .26, H * (.60 + .10 * r()), (r() - .5) * D * .3, H * (.27 + .11 * r())); }
     for (let i = 0, N0 = B.length; i < fluff; i++) { const b = B[(i * 7 + (r() * 3 | 0)) % N0], a = r() * TAU, e = .1 + r() * 1.2, q = b[3] * (.38 + .26 * r()), g = b[3] * (.90 - q / b[3] * .34); /* gentle bumps, not ears */ add(b[0] + Math.cos(a) * Math.cos(e) * g, Math.max(q * .4, b[1] + Math.sin(e) * g), b[2] + Math.sin(a) * Math.cos(e) * g, q); }
-    if (O.back) B.sort((a, b) => a[2] - b[2]); /* drawn without depth, from the back to the front: then every puff has to be whole */ const icos = [0, 1, 2, 3].map((k) => new T.IcosahedronGeometry(1, k).attributes.position.array), P = [], N = [], A = [], Q9 = [], ix = [], key = new Map(), FL = .42;
-    B.forEach((b, bi) => { key.clear(); const id = [], ico = icos[b[4]]; for (let i = 0; i < ico.length; i += 3) { const X = ico[i], Y = ico[i + 1], Z = ico[i + 2], k = Math.round(X * 500) + ',' + Math.round(Y * 500) + ',' + Math.round(Z * 500); let v = key.get(k); if (!v) { const w = 1 + .05 * Math.sin(X * 5 + bi) * Math.cos(Z * 6 + bi * 2); let x = b[0] + X * b[3] * w, y = b[1] + Y * b[3] * w, z = b[2] + Z * b[3] * w, cr = 1, hid = 0; for (let j = 0; j < B.length; j++) if (j !== bi) { const c = B[j], q = Math.hypot(x - c[0], y - c[1], z - c[2]) / c[3]; if (q < .95) hid = 1; cr = Math.min(cr, (q - .97) / .34); } const fl = y < 0 ? FL : 1, nl = Math.hypot(X, Y / fl, Z) || 1; y *= fl; let gx = x / W, gy = (y - H * .30) / H, gz = z / D; const l = Math.hypot(gx, gy, gz) || 1, nx = X + gx / l * .75, ny = Y + gy / l * .75, nz = Z + gz / l * .75, L = Math.hypot(nx, ny, nz) || 1; v = { p: [x, y, z], n: [nx / L, ny / L, nz / L], o: [X / nl, Y / fl / nl, Z / nl], a: [clamp(cr, 0, 1), clamp(y / H + .08, 0, 1)], hid, i: -1 }; key.set(k, v); } id.push(v); }
-      for (let i = 0; i < id.length; i += 3) { const q = [id[i], id[i + 1], id[i + 2]]; if (!O.back && q[0].hid && q[1].hid && q[2].hid || O.front && q[0].o[2] < -O.front && q[1].o[2] < -O.front && q[2].o[2] < -O.front) continue; for (const v of q) { if (v.i < 0) { v.i = P.length / 3; P.push(...v.p); N.push(Math.round(v.n[0] * 127), Math.round(v.n[1] * 127), Math.round(v.n[2] * 127), 0); Q9.push(Math.round(v.o[0] * 127), Math.round(v.o[1] * 127), Math.round(v.o[2] * 127), 0); A.push(Math.round(v.a[0] * 255), Math.round(v.a[1] * 255)); } ix.push(v.i); } } });
+    if (O.back) B.sort((a, b) => a[2] - b[2]); /* drawn without depth, from the back to the front: then every puff has to be whole */ const P = [], N = [], A = [], Q9 = [], ix = [], FL = .42;
+    B.forEach((b, bi) => {
+      const { U, F } = icoU(b[4]), id = new Array(U.length / 3), b0 = b[0], b1 = b[1], b2 = b[2], b3 = b[3];
+      for (let u = 0; u < id.length; u++) {
+        const X = U[u * 3], Y = U[u * 3 + 1], Z = U[u * 3 + 2], w = 1 + .05 * Math.sin(X * 5 + bi) * Math.cos(Z * 6 + bi * 2), x = b0 + X * b3 * w, z = b2 + Z * b3 * w; let y = b1 + Y * b3 * w, cr = 1, hid = 0;
+        for (let j = 0; j < B.length; j++) if (j !== bi) { const c = B[j], ex = x - c[0], ey = y - c[1], ez = z - c[2], d2 = ex * ex + ey * ey + ez * ez, c3 = c[3]; if (d2 > c3 * c3 * 1.7162) continue; /* (from 1.31 of its size on, a neighbour throws no shade) */ const q = Math.sqrt(d2) / c3; if (q < .95) hid = 1; const e = (q - .97) / .34; if (e < cr) cr = e; }
+        const fl = y < 0 ? FL : 1, nl = Math.sqrt(X * X + Y / fl * (Y / fl) + Z * Z) || 1; y *= fl; const gx = x / W, gy = (y - H * .30) / H, gz = z / D, l = Math.sqrt(gx * gx + gy * gy + gz * gz) || 1, nx = X + gx / l * .75, ny = Y + gy / l * .75, nz = Z + gz / l * .75, L = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+        id[u] = { x, y, z, n0: nx / L, n1: ny / L, n2: nz / L, o0: X / nl, o1: Y / fl / nl, o2: Z / nl, a0: clamp(cr, 0, 1), a1: clamp(y / H + .08, 0, 1), hid, i: -1 };
+      }
+      const use = (v) => { if (v.i < 0) { v.i = P.length / 3; P.push(v.x, v.y, v.z); N.push(Math.round(v.n0 * 127), Math.round(v.n1 * 127), Math.round(v.n2 * 127), 0); Q9.push(Math.round(v.o0 * 127), Math.round(v.o1 * 127), Math.round(v.o2 * 127), 0); A.push(Math.round(v.a0 * 255), Math.round(v.a1 * 255)); } ix.push(v.i); };
+      for (let i = 0; i < F.length; i += 3) { const p = id[F[i]], q = id[F[i + 1]], e = id[F[i + 2]]; if (!O.back && p.hid && q.hid && e.hid || O.front && p.o2 < -O.front && q.o2 < -O.front && e.o2 < -O.front) continue; use(p); use(q); use(e); }
+    });
     const g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(P), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(N), 4, true)); g.setAttribute('nS', new T.BufferAttribute(new Int8Array(Q9), 4, true)); g.setAttribute('aT', new T.BufferAttribute(new Uint8Array(A), 2, true)); g.setIndex(ix); return g;
   }
   // kind: 0 the solid middle of the near ones, 1 their soft edges (drawn after everything behind them), 2 the bank far away, all in one
@@ -2465,7 +2542,7 @@ vec3 w=o+lkRot(iB,position)*gw,n=normalize(lkRot(iB,normal)),V=cameraPosition-w;
   function cloudsGone() { if (cluQ) { for (const n of cluN) if (pools[n]) dyn(n); cluQ = 0; } cluds.clear(); cluD = -1e9; }
   // is a ball (centre x, y, z from the camera; radius R) in the picture?
   const inView = (x, y, z, R) => { const e = cam.matrixWorld.elements, P = cam.projectionMatrix.elements, D = -(e[8] * x + e[9] * y + e[10] * z); if (D < -R) return false; const a = Math.abs(e[0] * x + e[1] * y + e[2] * z), b = e[4] * x + e[5] * y + e[6] * z, kx = 1 / P[0], ky = 1 / P[5]; return a < D * kx * (1 + Math.abs(P[8])) + R * Math.sqrt(1 + kx * kx) && Math.abs(b) < D * ky * (1 + Math.abs(P[9])) + R * Math.sqrt(1 + ky * ky); };
-  function cloudField(on, all) {
+  function cloudField(on, all) { // all: how many new clouds may be placed in this picture
     if (!on) return cloudsGone(); if (cluD > -1e8 && (d < cluD - 40 || d > cluD + 400)) cloudsGone(); cluD = d; cloudsAdd(all);
     // only the clouds you can see are drawn
     const C = cam.position, G = []; for (const n of cluN) G.push(dyn(n)); cluQ = 1; for (const c of cluds.values()) if (c && inView(c.x - C.x, c.y - C.y, c.z - C.z, c.R)) { mQ.set(0, c.a, 0, c.b); mv(G[c.n], c.x, c.y, c.z, mQ, c.s); }
@@ -2475,7 +2552,7 @@ vec3 w=o+lkRot(iB,position)*gw,n=normalize(lkRot(iB,normal)),V=cameraPosition-w;
     let made = 0;
     for (let t = 0; t < CLR.length; t++) {
       const L = CLR[t], b0 = Math.floor((d - 34) / L.m), b1 = Math.floor((d + 300) / L.m); for (let b = b1; b >= b0; b--) for (const sd of [-1, 1]) {
-        const key = (b * 8 + t) * 2 + (sd > 0 ? 1 : 0); if (cluds.has(key)) continue; if (made >= (all ? 1e9 : 2)) return; const h = (n) => h1(b * 3 + (sd > 0 ? 1 : 0), L.u * 31 + n); if (h(1) > L.p) { cluds.set(key, null); continue; } made++;
+        const key = (b * 8 + t) * 2 + (sd > 0 ? 1 : 0); if (cluds.has(key)) continue; if (made >= all) return; const h = (n) => h1(b * 3 + (sd > 0 ? 1 : 0), L.u * 31 + n); if (h(1) > L.p) { cluds.set(key, null); continue; } made++;
         // a few places to try, each a little different, until one is clear of the road and of every other cloud
         const nm = L.k[h(6) * L.k.length | 0], H3 = CLH[nm]; let got = null; for (let e0 = 0; e0 < 7 && !got; e0++) {
           const f2 = (n) => (h(n) + e0 * .381966) % 1, dd = (b + .15 + .7 * f2(2)) * L.m, s = mix(L.s[0], L.s[1], h(3)) * (1 - e0 * .045), R0 = 17 * s, p = Pf(Math.max(1, dd)), C = Math.cos(p.t), Z = Math.sin(p.t); let X = mix(L.x[0], L.x[1], f2(4)), q = f2(5), Y = skH(dd) + (q < .5 ? mix(L.y[0], -4 - R0 * .3, q * 2) : mix(2, L.y[1], q * 2 - 1)), ok = 0, x, z;
@@ -2508,7 +2585,7 @@ void main(){vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));if(dot(n,cameraPosition-v
   const roads = new Map(); // road mesh -> what we added for it
   function roadAdd(m) {
     const g = m.geometry, P = g.attributes.position.array, n = P.length / 3; let old = null;
-    if (!g.attributes.rq) { const a = new Float32Array(n * 4); if (n % 4 === 0 && !g.attributes.normal) for (let i = 0; i < n; i += 4) { const D2 = (p, q) => Math.hypot(P[p * 3] - P[q * 3], P[p * 3 + 1] - P[q * 3 + 1], P[p * 3 + 2] - P[q * 3 + 2]), w = Math.max(.01, D2(i, i + 1)), l = Math.max(.01, D2(i, i + 3)); a.set([0, 0, w, l, w, 0, w, l, w, l, w, l, 0, l, w, l], i * 4); } else if (n % 6 === 0) for (let i = 0; i < n; i++) { const o = i % 6, q = i - o, w = Math.hypot(P[(q + 3) * 3] - P[q * 3], P[(q + 3) * 3 + 2] - P[q * 3 + 2]); a.set([o === 0 ? 0 : o === 1 ? .45 : o === 2 ? w - .45 : o === 3 ? w : .25, 50, w, 100], i * 4); } else for (let i = 0; i < n; i++) a.set([1, 1, 1, 1], i * 4); g.setAttribute('rq', new T.BufferAttribute(a, 4)); }
+    if (!g.attributes.rq) { const a = new Float32Array(n * 4); if (n % 4 === 0 && !g.attributes.normal) for (let i = 0; i < n; i += 4) { const k = i * 3, o = i * 4, x = P[k], y = P[k + 1], z = P[k + 2], e1 = x - P[k + 3], e2 = y - P[k + 4], e3 = z - P[k + 5], f1 = x - P[k + 9], f2 = y - P[k + 10], f3 = z - P[k + 11], w = Math.max(.01, Math.sqrt(e1 * e1 + e2 * e2 + e3 * e3)), l = Math.max(.01, Math.sqrt(f1 * f1 + f2 * f2 + f3 * f3)); a[o + 4] = a[o + 8] = w; a[o + 9] = a[o + 13] = l; a[o + 2] = a[o + 6] = a[o + 10] = a[o + 14] = w; a[o + 3] = a[o + 7] = a[o + 11] = a[o + 15] = l; } else if (n % 6 === 0) for (let i = 0; i < n; i++) { const o = i % 6, q = i - o, w = Math.hypot(P[(q + 3) * 3] - P[q * 3], P[(q + 3) * 3 + 2] - P[q * 3 + 2]); a.set([o === 0 ? 0 : o === 1 ? .45 : o === 2 ? w - .45 : o === 3 ? w : .25, 50, w, 100], i * 4); } else for (let i = 0; i < n; i++) a.set([1, 1, 1, 1], i * 4); g.setAttribute('rq', new T.BufferAttribute(a, 4)); }
     const r = { mat: m.material, g: still(new T.Mesh(g, roadG)) }; GS.add(r.g); m.material = roadM; m.matrixAutoUpdate = false;
     roads.set(m, r);
   }
@@ -2516,7 +2593,7 @@ void main(){vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));if(dot(n,cameraPosition-v
   function heights(inSp, t) {
     rdU.uSp.value = inSp ? 1 : 0; rdU.uF.value.set(inSp ? 150 : 90, inSp ? 420 : 340);
     for (const m of roads.keys()) if (m.parent !== S) roadDrop(m); for (const s of skS) if (s.m && !roads.has(s.m)) roadAdd(s.m);
-    const inC = !!sky && !inSp; if (!inC) cluR.visible = false; cloudField(inC, force); cluU.uIn.value = inC ? clamp(skCl * 1.6, force ? 1 : 0, 1) : 0;
+    const inC = !!sky && !inSp; if (!inC) cluR.visible = false; cloudField(inC, whole ? 1e9 : cluQ && cluds.size > 70 ? 2 : 14); cluU.uIn.value = inC ? clamp(skCl * 1.6, force ? 1 : 0, 1) : 0;
   }
 
   /* ================= DAY AND NIGHT IN THE CLOUDS =================
@@ -2661,7 +2738,7 @@ a*=1.-f*.7;gl_FragColor=vec4(c*a,a);}`, Object.assign({ side: T.DoubleSide, poly
       if (f.d < d + 110 && !f.u) for (let i = 0; i < 4; i++) { const w = Math.pow(Math.max(0, Math.sin(t * (1.5 + i * .23) + i * 2.4 + f.d)), 5); if (w < .03) continue; const a = i * 2.39996 + f.d, r = .9 + (i % 3) * .55; glint.add(P.x + Math.cos(a) * r, P.y + .42 + (i * .61) % .7, P.z + Math.sin(a) * r, .75, .9 * w, .78 * w, .45 * w, 1); } } }
   function actors(dt, t, inSp) {
     const lo = d - 20, hi = d + 154, grs = !sky && LK.opt.floor === 'lush' && LK.lvl < 5 && SCN[areaI(Math.max(0, d))].tuft[0] > .6, lift = grs ? .42 : .10, RK = [dyn('rockA'), dyn('rockB'), dyn('rockC'), dyn('rockD')], pd = dyn('pad'), xp = dyn('xp'); LK.lift = liftG = grs ? .40 : 0;
-    let gN = 0; for (const f of feats) { const m = f.m; gone(m); if (!m.visible || f.d < lo || f.d > hi) continue; const P = m.position; if (f.t === 'gold') { gN++; continue; } if (f.t === 'rock') mv(RK[m.id & 3], P.x, P.y, P.z, m.quaternion, m.scale.x, m.children[0].material.color.getHex()); else mv(pd, P.x, P.y + .10, P.z, m.quaternion, m.scale.x); }
+    let gN = 0; for (const f of feats) { const m = f.m; gone(m); if (!m.visible || f.d < lo || f.d > hi) continue; const P = m.position; if (f.t === 'gold') { gN++; continue; } if (f.t === 'rock') mv(RK[m.id & 3], P.x, P.y, P.z, m.quaternion, m.scale.x, m.userData.tint == null ? m.children[0].material.color.getHex() : m.userData.tint); else mv(pd, P.x, P.y + .10, P.z, m.quaternion, m.scale.x); }
     for (const g of gems) { const m = g.m; gone(m); if (g.d < lo || g.d > hi) continue; mv(xp, m.position.x, m.position.y, m.position.z, m.quaternion, Math.max(.001, m.scale.x)); }
     if (dms.length || jwN) { const J = { e: dyn('jewE'), r: dyn('jewR'), d: dyn('jewD') }; jwN = dms.length; for (const g of dms) { const m = g.m; gone(m); if (g.d < lo || g.d > hi) continue; const s = Math.max(.001, m.scale.x), P = m.position; mv(J[g.t] || J.e, P.x, P.y, P.z, m.quaternion, s); m.userData.sp.forEach((q, i) => { const c = q.material.color, o = q.material.opacity * .9; glint.add(P.x, P.y + (i ? .3 * s : 0), P.z, q.scale.x * s * .62, c.r * o, c.g * o, c.b * o, 1); }); } }
     // the coins and diamonds at the end of a run. They are drawn into the rider's shadow picture, so their shadows fall on the grass, the ride and you; without shadow pictures (lowest step) each has a faint soft one
@@ -2690,7 +2767,7 @@ a*=1.-f*.7;gl_FragColor=vec4(c*a,a);}`, Object.assign({ side: T.DoubleSide, poly
     if (rkG && once(rkG)) for (const f of rkG.userData.fl) f.layers.enable(GL);
     // slingshot and area gates
     { const p = dyn('sling'); gone(sling); if (!sky && d < 70 && sling.visible !== false) mv(p, sling.position.x, sling.position.y, sling.position.z, sling.quaternion, 1); }
-    for (const k in gates) { const g = gates[k]; gone(g); const near = !sky && g.visible && Math.abs(CH[k].d - d) < 165, n = gateK[k]; if (!near && !(pools[n] && pools[n].shown)) continue; const p = dyn(n); if (near) mv(p, g.position.x, g.children[0].position.y - 5, g.position.z, g.quaternion, 1); }
+    for (const k in gates) { const g = gates[k]; gone(g); const near = !sky && g.visible && Math.abs(CH[k].d - d) < 165, n = gateK[k]; if (!near && !(pools[n] && pools[n].shown)) continue; const p = dyn(n); if (near) mv(p, g.position.x, g.userData.y0 == null ? g.children[0].position.y - 5 : g.userData.y0, g.position.z, g.quaternion, 1); }
   }
   // the bang of a meteor: fire that turns to smoke, glowing chunks and flying dirt
   function blast(x, y0, z, k, A) {
@@ -2700,6 +2777,7 @@ a*=1.-f*.7;gl_FragColor=vec4(c*a,a);}`, Object.assign({ side: T.DoubleSide, poly
   function sendAll() { for (const b of twin) b.send(); }
   function actorsOn() { for (const b of twin) S.add(b.m); S.add(glass); for (const p of dust) gone(p.m); }
   function actorsOff() {
+    window.mdlAll(); // Classic needs the real models (see mdl in index.html)
     for (const b of twin) S.remove(b.m); S.remove(glass); for (const f of feats) back(f.m); for (const g of gems) back(g.m); for (const g of dms) back(g.m); for (const c of fnCoins) back(c.m); for (const b of bouls) back(b.g); for (const b of birds) { back(b.g); back(b.sh); } for (const f of fbs) { back(f.g); back(f.sh); } for (const r of hzR) back(r.g); if (hzU) back(hzU.g); for (const p of hzX) back(p.m); for (const p of dyDeb) back(p.m); for (const p of dust) back(p.m); back(sling); for (const k in gates) back(gates[k]);
     for (const r of rgs) { const b = r.m.userData.lkB; if (b) { const m = r.m.children[2].material; m.blending = b[0]; m.opacity = b[1]; m.color.setHex(b[2]); m.needsUpdate = true; delete r.m.userData.lkB; } }
   }
@@ -2759,9 +2837,10 @@ a*=1.-f*.7;gl_FragColor=vec4(c*a,a);}`, Object.assign({ side: T.DoubleSide, poly
      Distance, points, coins, the bar, the speed dial, Jump and Rocket, messages and confetti are drawn as part of the picture, in one go, from
      one sheet of letters and icons made at the start. So the page itself has nothing to redraw during a run (that is what slowed older phones
      down most). Jump, Rocket and Pause are still page buttons, only invisible: HUD draws what you see, exactly where they are. */
-  const HUD = window.HUD = { on: 0, n: 0 }, hS = shScene(), hC = new T.Camera(), HMAX = 640, HA = new Float32Array(HMAX * 20), EM = 56, AW = 1024; let hN = 0, hM = null, hIB = null, hTx = null, hCv = null, hX = null, hReady = 0;
+  const HUD = window.HUD = { on: 0, n: 0 }, hS = shScene(), hC = new T.Camera(), HMAX = 1100, HA = new Float32Array(HMAX * 20), EM = 56, AW = 1024; let hN = 0, hM = null, hIB = null, hTx = null, hCv = null, hX = null, hReady = 0;
   const hU = { tA: { value: null }, uW: { value: new V2(390, 844) }, uPx: { value: 2 } }, hG = [], hI = new Map(), hSafe = { t: 0, b: 0 }, hex = (h) => [(h >> 16 & 255) / 255, (h >> 8 & 255) / 255, (h & 255) / 255];
   const K = { w: hex(0xffffff), ink: hex(0x1c2947), sun: hex(0xffd84a), gold: hex(0xffe9a6), cy: hex(0x6fefff), cy2: hex(0x25b4ee), sky1: hex(0x8bd8ff), sky2: hex(0x2f8cff), sky3: hex(0x1b5fbd), or1: hex(0xffc65c), or2: hex(0xff7626), or3: hex(0xb4430f), cor: hex(0xff5a45), grn: hex(0x7dff8a), gr1: hex(0xb9c2d2), gr2: hex(0x77839b), gr3: hex(0x4c576f), fu: hex(0xffe27a), red: hex(0xff5a45) };
+  const MSGI = ['☁', '🌌', '👽', '☄️', '📈', '💨', '🌀', '❓', '🔥', '🐌', '🎁', '🏅', '✨', '💥']; // icons that only messages need
   // ---- the sheet: every letter (white shape + outline) and the icons
   function hSheet() {
     if (hCv) return; hCv = document.createElement('canvas'); hCv.width = hCv.height = AW; hX = hCv.getContext('2d'); hLetters();
@@ -2772,13 +2851,13 @@ a*=1.-f*.7;gl_FragColor=vec4(c*a,a);}`, Object.assign({ side: T.DoubleSide, poly
     pic('ast', (x) => { poly(x, [[-40, -9], [-24, -36], [8, -43], [36, -26], [44, 5], [28, 33], [-3, 43], [-34, 28]]); let g = x.createLinearGradient(-30, -40, 30, 40); g.addColorStop(0, '#dccbb6'); g.addColorStop(.5, '#a8927d'); g.addColorStop(1, '#67564a'); x.fillStyle = g; x.fill(); poly(x, [[-40, -9], [-24, -36], [8, -43], [36, -26], [10, -14], [-16, -2]]); x.fillStyle = 'rgba(255,246,228,.42)'; x.fill(); poly(x, [[44, 5], [28, 33], [-3, 43], [8, 20], [22, 6]]); x.fillStyle = 'rgba(50,36,34,.30)'; x.fill(); ell(x, 10, 15, 11.5, 9.5, '#5e4d42'); ell(x, 11, 17.5, 9.5, 7, '#8a7564'); ell(x, -19, 14, 7, 6, '#6b594c'); ell(x, -18.4, 15.4, 5.6, 4.4, '#94806e'); ell(x, 13, -25, 6.5, 4.6, '#87725f'); });
     pic('met', (x) => { const T1 = (w, a, c0, c1) => { const g = x.createLinearGradient(44, -46, -12, 14); g.addColorStop(0, c0); g.addColorStop(1, c1); x.fillStyle = g; x.beginPath(); x.moveTo(46, -47); x.quadraticCurveTo(26 + a, 4, -10 + w * .72, 14 + w * .72); x.lineTo(-10 - w * .72, 14 - w * .72); x.quadraticCurveTo(-2, -28 - a, 46, -47); x.fill(); }; T1(29, 0, 'rgba(255,90,30,.0)', '#ff5a22'); T1(20, -4, 'rgba(255,190,60,.0)', '#ffb030'); const g = x.createRadialGradient(-17, 7, 2, -11, 14, 29); g.addColorStop(0, '#fffbe6'); g.addColorStop(.34, '#ffe27a'); g.addColorStop(.68, '#ff9a2c'); g.addColorStop(1, '#f04a1c'); x.fillStyle = g; x.beginPath(); x.arc(-11, 14, 28, 0, 7); x.fill(); });
     pic('ptr', (x) => { x.beginPath(); x.moveTo(-18, -34); x.lineTo(32, 0); x.lineTo(-18, 34); x.quadraticCurveTo(-6, 0, -18, -34); x.closePath(); x.lineWidth = 22; x.strokeStyle = '#1c2947'; x.stroke(); const g = x.createLinearGradient(-18, 0, 32, 0); g.addColorStop(0, '#ff7a3c'); g.addColorStop(1, '#ffd84a'); x.lineWidth = 7; x.strokeStyle = g; x.stroke(); x.fillStyle = g; x.fill(); });
-    for (const e of ['🏆', '⭐', '🪙', '💎', '🪽', '🚀', '🔒', '🛡️', 'me']) cell(e);
-    for (const e of hI.keys()) if (!/^(ast|met|ptr|me)$/.test(e)) hIcon(e, e);
+    for (const e of ['🏆', '⭐', '🪙', '💎', '🪽', '🚀', '🔒', '🛡️', 'me', ...MSGI]) cell(e);
+    for (const e of hI.keys()) if (!/^(ast|met|ptr|me)$/.test(e) && !MSGI.includes(e)) hIcon(e, e); setTimeout(() => MSGI.forEach((e) => hIcon(e, e)), 700);
   }
-  function hIcon(k, e) { const c = hI.get(k), f = /^m_/.test(e) ? e : window.ICO && (ICO[e] || ICO[e + '\uFE0F']); if (!c || c.src === e) return; c.src = e; const put = (d) => { if (c.src !== e) return; hX.clearRect(c.x - 1, c.y - 1, 100, 100); d(); hTx.needsUpdate = true; }; if (!f) return put(() => { hX.font = '76px system-ui,sans-serif'; hX.textAlign = 'center'; hX.textBaseline = 'middle'; hX.fillStyle = '#fff'; hX.fillText(e, c.x + 49, c.y + 53); }); const im = new Image(); im.onload = () => put(() => hX.drawImage(im, c.x + 1, c.y + 1, 96, 96)); im.src = 'icons/' + f + '.webp'; }
+  function hIcon(k, e) { const c = hI.get(k), f = /^m_/.test(e) ? e : window.ICO && (ICO[e] || ICO[e + '\uFE0F']); if (!c || c.src === e) return; c.src = e; const put = (d) => { if (c.src !== e) return; hX.clearRect(c.x - 1, c.y - 1, 100, 100); d(); c.ok = 1; hTx.needsUpdate = true; }; if (!f) return put(() => { hX.font = '76px system-ui,sans-serif'; hX.textAlign = 'center'; hX.textBaseline = 'middle'; hX.fillStyle = '#fff'; hX.fillText(e, c.x + 49, c.y + 53); }); const im = new Image(); im.onload = () => put(() => hX.drawImage(im, c.x + 1, c.y + 1, 96, 96)); im.src = 'icons/' + f + '.webp'; }
   function hLetters() { // red: the letter, green: letter and outline
     const x = hX, F = EM + 'px "Lilita One",system-ui,sans-serif', M0 = 9, RH = 88; x.save(); x.globalCompositeOperation = 'source-over'; x.fillStyle = '#000'; x.fillRect(0, 0, AW, 464); x.font = F; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round'; x.lineWidth = 11; const cap = x.measureText('H').actualBoundingBoxAscent || EM * .7; let X = 0, Y = 0; x.globalCompositeOperation = 'lighter';
-    const S0 = ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]_abcdefghijklmnopqrstuvwxyz|×·▲←→'; for (const ch of S0) { const w = ch === '▲' ? 40 : x.measureText(ch).width, W = Math.ceil(w + M0 * 2); if (X + W > AW) { X = 0; Y += RH; } const bx = X + M0, by = Y + 62; if (ch === '▲') { x.beginPath(); x.moveTo(bx + w / 2, by - cap); x.lineTo(bx + w - 1, by); x.lineTo(bx + 1, by); x.closePath(); x.strokeStyle = '#0f0'; x.stroke(); x.fillStyle = '#ff0'; x.fill(); } else if (ch !== ' ') { x.strokeStyle = '#0f0'; x.strokeText(ch, bx, by); x.fillStyle = '#ff0'; x.fillText(ch, bx, by); }
+    const S0 = ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]_abcdefghijklmnopqrstuvwxyz|×·▲←→↑↓'; for (const ch of S0) { const w = ch === '▲' ? 40 : x.measureText(ch).width, W = Math.ceil(w + M0 * 2); if (X + W > AW) { X = 0; Y += RH; } const bx = X + M0, by = Y + 62; if (ch === '▲') { x.beginPath(); x.moveTo(bx + w / 2, by - cap); x.lineTo(bx + w - 1, by); x.lineTo(bx + 1, by); x.closePath(); x.strokeStyle = '#0f0'; x.stroke(); x.fillStyle = '#ff0'; x.fill(); } else if (ch !== ' ') { x.strokeStyle = '#0f0'; x.strokeText(ch, bx, by); x.fillStyle = '#ff0'; x.fillText(ch, bx, by); }
       hG[ch.charCodeAt(0)] = { w, hw: W / 2, hh: RH / 2 - 2, cx: w / 2, dy: Y + RH / 2 - (by - cap / 2), u0: X / AW, v0: (Y + 2) / AW, u1: (X + W) / AW, v1: (Y + RH - 2) / AW }; X += W; }
     x.restore(); hReady = 1;
   }
@@ -2804,24 +2883,43 @@ c.a*=a;gl_FragColor=vec4(c.rgb*c.a,c.a);}` }, blend)))); hS.add(hM);
     const pr = document.createElement('div'); pr.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)'; document.body.appendChild(pr); const safe = () => { const c = getComputedStyle(pr); hSafe.t = parseFloat(c.paddingTop) || 0; hSafe.b = parseFloat(c.paddingBottom) || 0; }; safe(); addEventListener('resize', () => { safe(); setTimeout(safe, 400); }); setInterval(safe, 700); // phones can be late with the height of the notch, and an iPhone's browser changes it when its bars fold
     // letters are drawn once the font is there (and at the latest after a moment, in the phone's own font)
     const go = () => { if (!hCv) hSheet(); else { hLetters(); hTx.needsUpdate = true; } }; let done = 0; try { document.fonts.load(EM + 'px "Lilita One"', 'A1').then(() => { done = 1; go(); }, go); } catch (_) {} setTimeout(() => { if (!done && !hCv) go(); }, 900);
-    setTimeout(() => { for (const e of '⭐💎🪙🏆🚀💨☁📈🎁🔒🛡🏅✨💥🔥🪽') if (ICO[e] || ICO[e + '\uFE0F']) imgOf(e); }, 700);
     for (const [id, k] of [['jb', 'j'], ['rb', 'r'], ['pzb', 'p']]) $(id).addEventListener('pointerdown', () => { hP[k] = performance.now(); }, true);
   }
   const hP = { j: -1e9, r: -1e9, p: -1e9 }, hzC = [1, 1, 1];
-  // ---- messages: each is drawn once onto a small picture of its own when it appears, then only moved and scaled
+  /* ---- messages. Those of a ride are written with the letters and icons of the sheet, like the numbers: nothing has to be painted and sent to the graphics chip in the middle of a ride.
+     The very big ones (3 2 1, BLOWN UP!) have a small picture each, painted in the menu (HUD.prep). The same way is used for a text the sheet has no letters for */
   const LBS = { sp: [22, 13], dp: [28, 0], ab: [27, 15], sk: [32, 16], nb: [33, 16], lv: [40, 18], cd: [150, 0], bu: [56, 20] }, hL = {}, hImg = new Map();
   const imgOf = (e) => { let i = hImg.get(e); if (!i) { i = new Image(); i.src = 'icons/' + (ICO[e] || ICO[e + '\uFE0F']) + '.webp'; hImg.set(e, i); } return i; };
   const runs = (s) => { const o = []; let b = ''; s = String(s).replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'); for (const ch of s.replace(/\uFE0F/g, '')) { if (window.ICO && ch.codePointAt(0) > 0x2000 && (ICO[ch] || ICO[ch + '\uFE0F'])) { if (b) o.push(b); b = ''; o.push([ch]); } else b += ch; } if (b) o.push(b); return o; };
+  const BIG = { cd: 1, bu: 1 }, hPre = new Map(), CHR = { '−': '-', '–': '-', '—': '-', '’': "'", '⬅': '←', '➡': '→', '⬆': '↑', '⬇': '↓' };
+  const glyphs = (s) => { // a text in pieces the sheet has: words and [icon]s; null if something is missing
+    const o = []; let b = ''; s = String(s).replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'); for (const c0 of s.replace(/\uFE0F/g, '')) { const ch = CHR[c0] || c0; if (ch.length === 1 && hG[ch.charCodeAt(0)]) { b += ch; continue; } const k = hI.has(ch) ? ch : ch + '\uFE0F', i = hI.get(k); if (!i || !i.ok) return null; if (b) o.push(b); b = ''; o.push([k]); } if (b) o.push(b); return o;
+  };
+  const gw = (R, z) => { let w = 0; for (const r of R) w += typeof r === 'string' ? tw(r, z) : z * 1.22; return w; };
+  function gline(R, z, w, x, y, col, a) { let X = x - w / 2; for (const r of R) { if (typeof r === 'string') { txt(r, X, y + z * .07, z, K.ink, 0, a, K.ink, 1); X = txt(r, X, y, z, col, 0, a, K.ink, 1); } else { icon(r[0], X + z * .61, y - z * .03, z * .57, a); X += z * 1.22; } } }
+  const mkLab = (id) => { const cv = document.createElement('canvas'); cv.width = cv.height = 8; const tx = new T.CanvasTexture(cv); tx.flipY = true; tx.premultiplyAlpha = true; tx.generateMipmaps = false; tx.minFilter = T.LinearFilter; return { id, cv, x: cv.getContext('2d'), tx, m: HUD.lab(tx), t: 9, d: 0 }; };
+  HUD.prep = () => { // paints one of the big ones ahead; 0: all done
+    if (!hM || !hReady) return 0; const P = [['cd', '3', '', '#ffffff'], ['cd', '2', '', '#ffffff'], ['cd', '1', '', '#ffffff'], ['bu', 'BLOWN UP!', 'Tap to continue', '#ffdf4d']]; for (const [id, t, s, c] of P) { const k = t + '|' + s + '|' + c; let L = hPre.get(k); if (L && L.w === VW && L.sent) continue; if (!L) hPre.set(k, L = mkLab(id)); if (L.key === k && L.w === VW) { L.sent = 1; try { R.initTexture(L.tx); } catch (_) {} return 1; } L.key = ''; L.sent = 0; paint(L, id, t, s, c, 0, 1); return 1; } return 0;
+  };
   HUD.say = (id, t, s, c, secs, again) => {
-    const D = LBS[id]; if (!D || !hM) return; const col = /color:\s*(#[0-9a-f]{3,8})/i.exec(String(t)), key = t + '|' + s + '|' + c; let L = hL[id]; if (!L) { const cv = document.createElement('canvas'); cv.width = cv.height = 8; const tx = new T.CanvasTexture(cv); tx.flipY = true; tx.premultiplyAlpha = true; tx.generateMipmaps = false; tx.minFilter = T.LinearFilter; L = hL[id] = { cv, x: cv.getContext('2d'), tx, m: HUD.lab(tx) }; }
+    const D = LBS[id]; if (!D || !hM) return; const key = t + '|' + s + '|' + c, was = hL[id]; if (!BIG[id]) {
+      const R1 = was && was.g && was.key === key && was.w === VW ? was.R1 : glyphs(t), R2 = R1 && (R1 === (was && was.R1) ? was.R2 : s ? glyphs(s) : []); if (R1 && R2) {
+        const L = was && was.g ? was : (was && (was.m.visible = false), hL[id] = { id, g: 1, m: { visible: false } }), mx = (VW - 22) / 1.12; L.t = 0; L.d = secs || 1; if (L.key === key && L.w === VW) return; L.key = key; L.w = VW; const col = /color:\s*#([0-9a-f]{6})/i.exec(String(t)) || /#([0-9a-f]{6})/i.exec(c || ''); L.col = col ? hex(parseInt(col[1], 16)) : K.w; L.R1 = R1; L.R2 = R2;
+        let z1 = D[0], z2 = D[1], w = gw(R1, z1); if (w > mx) z1 *= mx / w; w = R2.length ? gw(R2, z2) : 0; if (w > mx) z2 *= mx / w; L.z1 = z1; L.z2 = z2; L.w1 = gw(R1, z1); L.w2 = R2.length ? gw(R2, z2) : 0; L.hw = Math.ceil(Math.max(L.w1, L.w2) + z1 * .5 + 6) / 2; L.hh = Math.ceil(z1 * 1.36 + (R2.length ? z2 * 1.36 : 0) + 6) / 2; return;
+      }
+    } else if (hPre.has(key) && hPre.get(key).key === key && hPre.get(key).w === VW) { const L = hPre.get(key); if (was && was !== L) was.m.visible = false; hL[id] = L; L.t = 0; L.d = secs || 1; return; }
+    let L = was; if (!L || L.g || hPre.has(L.key)) { if (L) L.m.visible = false; L = hL[id] = mkLab(id); } paint(L, id, t, s, c, secs, again);
+  };
+  function paint(L, id, t, s, c, secs, again) {
+    const D = LBS[id], col = /color:\s*(#[0-9a-f]{3,8})/i.exec(String(t)), key = t + '|' + s + '|' + c;
     // an icon that hasn't arrived yet: draw the message again as soon as it has
-    if (!again) for (const r of runs(t).concat(s ? runs(s) : [])) if (typeof r !== 'string') { const i = imgOf(r[0]); if (!i.complete) i.addEventListener('load', () => { if (L.key === key && L.t < L.d) { const o = L.t; L.key = ''; HUD.say(id, t, s, c, secs, 1); L.t = o; } }, { once: true }); }
-    L.t = 0; L.d = secs || 1; L.id = id; if (L.key === key && L.w === innerWidth) return; L.key = key; L.w = innerWidth;
-    const x = L.x, Q = Math.min(2.4, Math.max(1.5, hU.uPx.value)), R1 = runs(t), R2 = s ? runs(s) : [], F = (z) => z + 'px "Lilita One",system-ui,sans-serif', wid = (R, z) => { x.font = F(z); return R.reduce((a, r) => a + (typeof r === 'string' ? x.measureText(r).width : z * 1.22), 0); }; let z1 = D[0], z2 = D[1]; const mx = (innerWidth - 22) / 1.12; { const w = wid(R1, z1); if (w > mx) z1 *= mx / w; const w2 = R2.length ? wid(R2, z2) : 0; if (w2 > mx) z2 *= mx / w2; }
+    if (!again) for (const r of runs(t).concat(s ? runs(s) : [])) if (typeof r !== 'string') { const i = imgOf(r[0]); if (!i.complete) i.addEventListener('load', () => { if (L.key === key && L.t < L.d) { const o = L.t; L.key = ''; paint(L, id, t, s, c, secs, 1); L.t = o; } }, { once: true }); }
+    L.t = 0; L.d = again && !secs ? 0 : secs || 1; L.id = id; if (L.key === key && L.w === VW) return; L.key = key; L.w = VW;
+    const x = L.x, Q = Math.min(2.4, Math.max(1.5, hU.uPx.value)), R1 = runs(t), R2 = s ? runs(s) : [], F = (z) => z + 'px "Lilita One",system-ui,sans-serif', wid = (R, z) => { x.font = F(z); return R.reduce((a, r) => a + (typeof r === 'string' ? x.measureText(r).width : z * 1.22), 0); }; let z1 = D[0], z2 = D[1]; const mx = (VW - 22) / 1.12; { const w = wid(R1, z1); if (w > mx) z1 *= mx / w; const w2 = R2.length ? wid(R2, z2) : 0; if (w2 > mx) z2 *= mx / w2; }
     const w1 = wid(R1, z1), w2 = R2.length ? wid(R2, z2) : 0, W = Math.ceil(Math.max(w1, w2) + z1 * .5 + 6), H1 = Math.ceil(z1 * 1.36 + (R2.length ? z2 * 1.36 : 0) + 6), cw = Math.ceil(W * Q), ch = Math.ceil(H1 * Q); if (L.cv.width !== cw || L.cv.height !== ch) { L.tx.dispose(); L.cv.width = cw; L.cv.height = ch; } else x.clearRect(0, 0, cw, ch); x.setTransform(Q, 0, 0, Q, 0, 0); x.lineJoin = 'round'; x.textBaseline = 'middle';
     const line = (R, z, w, y, fill) => { let X = (W - w) / 2; for (const r of R) { if (typeof r === 'string') { x.font = F(z); x.lineWidth = z * .24; x.strokeStyle = x.fillStyle = '#1c2947'; x.strokeText(r, X, y + z * .07); x.strokeText(r, X, y); x.fillStyle = fill; x.fillText(r, X, y); X += x.measureText(r).width; } else { const i = imgOf(r[0]); if (i.complete && i.naturalWidth) x.drawImage(i, X + z * .04, y - z * .60, z * 1.14, z * 1.14); X += z * 1.22; } } };
     line(R1, z1, w1, z1 * .68 + 2, col ? col[1] : c || '#fff'); if (R2.length) line(R2, z2, w2, z1 * 1.36 + z2 * .62, '#fff'); L.tx.needsUpdate = true; L.hw = W / 2; L.hh = H1 / 2;
-  };
+  }
   HUD.clear = () => { for (const k in hL) hL[k].d = 0; };
   const cel = (t) => t < .2 ? mix(.25, 1.22, t / .2) : t < .31 ? mix(1.22, .93, (t - .2) / .11) : t < .40 ? mix(.93, 1.04, (t - .31) / .09) : t < .5 ? mix(1.04, 1, (t - .40) / .1) : 1;
   function labels(dt, W, H, live) {
@@ -2834,6 +2932,7 @@ c.a*=a;gl_FragColor=vec4(c.rgb*c.a,c.a);}` }, blend)))); hS.add(hM);
       else if (id === 'dp') { const u = t / L.d; s = mix(.75, 1.15, u); a = 1 - u * u; y = H * .385 - 46 * u; }
       else if (id === 'cd') { s = t < .24 ? mix(1.7, 1, sstep(0, 1, t / .24)) : 1; a = Math.min(1, t / .16, r / .12); y = H * .5; }
       else { s = cel(t); if (r < .32) { const u = 1 - r / .32; s = u < .35 ? mix(1, 1.1, u / .35) : mix(1.1, .3, (u - .35) / .65); a = 1 - sstep(.35, 1, u); } else a = Math.min(1, t / .16); y = id === 'bu' ? H * .46 : clear_(L, Math.max(H * (id === 'ab' ? .158 : id === 'nb' ? .19 : id === 'sk' ? .29 : .40), yB + L.hh + 3)); yB = y + L.hh; }
+      if (L.g) { const q = clamp(a, 0, 1); L.m.visible = false; L.y = y; if (q > .004) { gline(L.R1, L.z1 * s, L.w1 * s, W / 2, y + (L.z1 * .68 + 2 - L.hh) * s, L.col, q); if (L.R2.length) gline(L.R2, L.z2 * s, L.w2 * s, W / 2, y + (L.z1 * 1.36 + L.z2 * .62 - L.hh) * s, K.w, q); } continue; }
       const u = L.m.material.uniforms; u.r.value.set(W / 2, y, L.hw * s, L.hh * s); u.a.value = clamp(a, 0, 1);
     }
   }
@@ -2841,8 +2940,9 @@ c.a*=a;gl_FragColor=vec4(c.rgb*c.a,c.a);}` }, blend)))); hS.add(hM);
   const RUNC = new Map(), cfc = (c) => { let v = RUNC.get(c); if (!v) RUNC.set(c, v = hex(parseInt(c.slice(1), 16))); return v; }; let hMe = '', hShow = 0, hShN = -1, hShT = 0, hPbA = 0, hPbF = 0, hPbL = 0;
   function pill(x, y, w, h, a) { box(x, y, w / 2, h / 2, h / 2, K.ink, a == null ? .52 : a); }
   function disc(x, y, R0, c1, c2, c3, pr, off) { const a = off ? .82 : 1; if (!pr) box(x, y + R0 * .115, R0, R0, R0, c3, a); box(x, y, R0, R0, R0, K.w, a); box(x, y, R0 - 3.4, R0 - 3.4, R0 - 3.4, c1, a, c2); box(x, y - R0 * .55, R0 * .56, R0 * .25, R0 * .25, K.w, off ? .12 : .26); }
+  const hFace = () => { const c = ITM[save.char] ? save.char : 'chick'; if (c !== hMe) { hMe = c; hIcon('me', 'm_' + c); } };
   function hudStep(dt, now) {
-    const W = innerWidth, H = innerHeight, run = st === 'run' || st === 'count' || st === 'pick', r3 = run || st === 'dying', idle = st === 'idle', top = hSafe.t, bot = hSafe.b; hN = 0; { const me = 'm_' + (ITM[save.char] ? save.char : 'chick'); if (me !== hMe) { hMe = me; hIcon('me', me); } } hU.uW.value.set(W, H); hU.uPx.value = R.domElement.width / W;
+    const W = VW, H = VH, run = st === 'run' || st === 'count' || st === 'pick', r3 = run || st === 'dying', idle = st === 'idle', top = hSafe.t, bot = hSafe.b; hN = 0; hFace(); hU.uW.value.set(W, H); hU.uPx.value = R.domElement.width / W;
     if (skFlash > .004) box(W / 2, H / 2, W / 2 + 2, H / 2 + 2, 0, K.w, Math.min(1, skFlash));
     if (r3 || idle || st === 'over') {
       const small = W < 350, px8 = 14;
@@ -2882,7 +2982,7 @@ c.a*=a;gl_FragColor=vec4(c.rgb*c.a,c.a);}` }, blend)))); hS.add(hM);
     labels(dt, W, H, (r3 || idle || st === 'over') && st !== 'pick');
     HUD.sh = hShN; HUD.pb = hPbA > .3 ? hPbL : null; HUD.n = hN; hM.visible = hN > 0; hM.geometry.instanceCount = hN; if (hN) { hIB.updateRange.offset = 0; hIB.updateRange.count = hN * 20; hIB.needsUpdate = true; }
   }
-  function hudDraw(dt, now) { if (!HUD.on || !hReady) return; hudStep(dt, now); hShow = hN > 0 || Object.values(hL).some((l) => l.m.visible); if (!hShow) return; const ac = R.autoClear, X = window.__edge; R.autoClear = false; R.setRenderTarget(null); if (X) R.setViewport(0, X.b, innerWidth, innerHeight); draw0(hS, hC); if (X) R.setViewport(0, 0, innerWidth, innerHeight + X.t + X.b); R.autoClear = ac; } // __edge: the browser version on iPhones draws a little more above and below the window
+  function hudDraw(dt, now) { if (!HUD.on || !hReady) return; hudStep(dt, now); hShow = hN > 0; for (const k in hL) if (hL[k].m.visible) hShow = 1; if (!hShow) return; const ac = R.autoClear, X = window.__edge; R.autoClear = false; R.setRenderTarget(null); if (X) R.setViewport(0, X.b, VW, VH); draw0(hS, hC); if (X) R.setViewport(0, 0, VW, VH + X.t + X.b); R.autoClear = ac; } // __edge: the browser version on iPhones draws a little more above and below the window
   // switched together with the look: Classic keeps the page display and menus exactly as they were
   function hudOn(on) {
     HUD.on = on ? 1 : 0; cvHud = on ? 1 : 0; document.documentElement.classList.toggle('nu', !!on); if (on) { if (!hM) mkHud(); $('skf').style.opacity = 0; if ($('hzw')) $('hzw').firstChild.style.display = 'none'; } else { hudHz = null; HUD.clear(); cfP.length = 0; window.__mh = window.__pt = null; }
@@ -2896,25 +2996,32 @@ c.a*=a;gl_FragColor=vec4(c.rgb*c.a,c.a);}` }, blend)))); hS.add(hM);
   const G3 = shScene(), G3s = shScene(), G3g = shScene(), g3cam = new T.PerspectiveCamera(32, 1, .3, 60), NCAP = 26, RC_ = .225, UPY = 10.5, gcA = new C3(), gcB = new C3(), gM1 = new M4(), gM2 = new M4(), gMm = new M4(), gQ = new T.Quaternion(), gQ2 = new T.Quaternion(), gV = new V3(), gV2 = new V3(), gE1 = new T.Euler(), ONE = new V3(1, 1, 1), YAX = new V3(0, 1, 0), RCOL = RAR.map((r, i) => new C3(i ? r.c : 0xa9bbd6));
   const CAPC = [0xff5d6c, 0xffa53a, 0xffd93d, 0x5fdc7a, 0x4ab4ff, 0xb06cff, 0xff8ecb, 0x3fd8cf].map((c) => new C3(c)); g3cam.matrixAutoUpdate = false;
   const bgU = { uA: { value: new C3(0x3b2a86) }, uB: { value: new C3(0x0c0926) }, uC: { value: new C3(1, 1, 1) }, uP: { value: new V4(0, .1, .5, 0) }, uQ: { value: new V4(1, 0, 0, 0) } };
-  // built in small steps while the menu is quiet, so the first roll starts without a hitch; whatever is missing by then is made at once
-  const gmMk = (id, md) => { const h = wire(heroMake(md || heroOf(id))); h.id = id; return h; }, gmAdd = (h) => { G3.add(h.m); G3s.add(h.s); if (h.gl) G3g.add(h.gl); return h; };
-  const gmTodo = [() => {
-    const tri = new T.BufferGeometry(); tri.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
-    const bg = still(new T.Mesh(tri, new T.ShaderMaterial({ uniforms: bgU, depthTest: false, depthWrite: false, fog: false, toneMapped: false, vertexShader: 'varying vec2 u;void main(){u=position.xy;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `uniform vec3 uA,uB,uC;uniform vec4 uP,uQ;varying vec2 u;
+  // backdrop, floor and glass: made here, so that their shaders are ready with all the others (warmUp in 90-main.js), long before the stage itself is built
+  const gmM = { bg: new T.ShaderMaterial({ uniforms: bgU, depthTest: false, depthWrite: false, fog: false, toneMapped: false, vertexShader: 'varying vec2 u;void main(){u=position.xy;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `uniform vec3 uA,uB,uC;uniform vec4 uP,uQ;varying vec2 u;
 float bm(vec2 p,float s){vec2 q=p-vec2(s*(.42+.35*uP.z),1.25),d=normalize(vec2(-s*(.30+.25*uP.z),-1.7));float t=dot(q,d),w=abs(q.x*d.y-q.y*d.x);return smoothstep(.10+.17*t,0.,w)*smoothstep(2.6,.2,t);}
 void main(){vec2 p0=vec2(u.x*uP.z,u.y),p=vec2(p0.x,p0.y-uP.w);float r=length(p);vec3 c=mix(uA,uB,smoothstep(.05,1.45,r));c+=(bm(p0,-1.)+bm(p0,1.))*uQ.x*vec3(.34,.28,.52);
 float a=atan(p.y,p.x),k=smoothstep(-.2,.45,sin(a*9.+uP.x*.42))*.65+smoothstep(.0,.6,sin(a*14.-uP.x*.30))*.35;k*=smoothstep(1.6,.1,r)*smoothstep(.02,.30,r);c+=uC*(k*uP.y*.52+exp(-r*r*4.)*uP.y*.42);
-c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/160.;gl_FragColor=vec4(c,1.);}` }))); bg.renderOrder = -10; G3.add(bg);
-    const fl = still(new T.Mesh(new T.CircleGeometry(12, 40).rotateX(-Math.PI / 2).translate(0, -.53, 0), new T.ShaderMaterial({ uniforms: Object.assign({}, U, bgU), transparent: true, depthWrite: false, fog: false, toneMapped: false, vertexShader: `${G_LIGHT}${G_SHV}varying vec3 vR,w;void main(){w=position;vR=lkRc(position+vec3(0.,.03,0.));gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`, fragmentShader: `${G_RST}uniform vec3 uC;varying vec3 vR,w;void main(){float r=length(w.xz),s=mix(.45,1.,lkRs(vR));vec3 c=mix(vec3(.42,.27,.82),vec3(.13,.09,.34),smoothstep(1.8,7.5,r))*s;c+=vec3(.55,.34,.75)*exp(-pow((r-2.75)*1.8,2.))*.55;gl_FragColor=vec4(c,smoothstep(11.,3.4,r));}` }))); fl.renderOrder = -9; G3.add(fl);
-  }, () => { GM.K = heroK('machine'); }, () => { GM.mach = gmAdd(gmMk('machine', GM.K.fin())); GM.K = null; }, () => { GM.pod = gmAdd(gmMk('podium')); }, () => { GM.ped = gmAdd(gmMk('ped')); GM.ped.Ti.w = GM.ped.md.bi.g; GM.gem = gmAdd(gmMk('gem')); }, () => { for (const k of ['capT', 'capB', 'spark', 'conf']) { const h = GM[k] = heroMany(heroOf(k), k === 'spark' ? 170 : k === 'conf' ? 130 : NCAP + 1); G3.add(h.m); if (k[0] === 'c' && k !== 'conf') { G3s.add(h.s); G3g.add(h.gl); } if (k === 'spark') G3g.add(h.gl); } for (const k of ['capT', 'capB']) { const h = GM[k + '1'] = heroMany(heroOf(k, { fine: 1 }), 1); G3.add(h.m); G3s.add(h.s); G3g.add(h.gl); } }, () => {
-    const gs = still(new T.Mesh(new T.SphereGeometry(1.19, 36, 24, 0, TAU, .30, 2.02).translate(0, 3.12, 0), new T.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, toneMapped: false, vertexShader: 'varying vec3 n,w;void main(){n=normalize(position-vec3(0.,3.12,0.));w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}', fragmentShader: `varying vec3 n,w;float bx(vec2 p,vec2 c,vec2 h,float s){vec2 d=abs(p-c)-h;return smoothstep(s,0.,max(d.x,d.y));}
-void main(){vec3 N=normalize(n),V=normalize(cameraPosition-w);float nv=abs(dot(N,V)),f=1.-nv;f=f*f*(.4+.6*f);float h=bx(N.xy+vec2(N.y*.18,0.),vec2(.50,.50),vec2(.10,.17),.09)+bx(N.xy+vec2(N.y*.18,0.),vec2(.72,.42),vec2(.035,.13),.06)*.8;h*=step(0.,-N.z);float b=smoothstep(.35,.0,abs(N.y+.62))*.10;gl_FragColor=vec4(mix(vec3(.66,.86,1.),vec3(1.),clamp(h,0.,1.)),clamp(.055+.72*f+b+h*.62,0.,.92));}` }))); gs.renderOrder = 5; G3.add(gs); GM.glass = gs;
-    GM.cap = []; for (let i = 0; i < NCAP; i++) { const a = i * 2.4, r = .25 + .55 * ((i * 7 % 11) / 11), y = -.5 + (i / NCAP) * 1.2; GM.cap.push({ p: new V3(Math.cos(a) * r, y, Math.sin(a) * r), o: new V3(Math.cos(a) * r, y, Math.sin(a) * r), q: new T.Quaternion().setFromEuler(new T.Euler(i, i * 2, i * 3)), c: CAPC[i % CAPC.length], k: 1 }); } }, () => { for (let i = 0; i < 150; i++) tumble(1 / 60, 0); GM.built = 1; }];
-  const gmBuild = () => { while (gmTodo.length) gmTodo.shift()(); };
+c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/160.;gl_FragColor=vec4(c,1.);}` }),
+    fl: new T.ShaderMaterial({ uniforms: Object.assign({}, U, bgU), transparent: true, depthWrite: false, fog: false, toneMapped: false, vertexShader: `${G_LIGHT}${G_SHV}varying vec3 vR,w;void main(){w=position;vR=lkRc(position+vec3(0.,.03,0.));gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`, fragmentShader: `${G_RST}uniform vec3 uC;varying vec3 vR,w;void main(){float r=length(w.xz),s=mix(.45,1.,lkRs(vR));vec3 c=mix(vec3(.42,.27,.82),vec3(.13,.09,.34),smoothstep(1.8,7.5,r))*s;c+=vec3(.55,.34,.75)*exp(-pow((r-2.75)*1.8,2.))*.55;gl_FragColor=vec4(c,smoothstep(11.,3.4,r));}` }),
+    gs: new T.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, toneMapped: false, vertexShader: 'varying vec3 n,w;void main(){n=normalize(position-vec3(0.,3.12,0.));w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}', fragmentShader: `varying vec3 n,w;float bx(vec2 p,vec2 c,vec2 h,float s){vec2 d=abs(p-c)-h;return smoothstep(s,0.,max(d.x,d.y));}
+void main(){vec3 N=normalize(n),V=normalize(cameraPosition-w);float nv=abs(dot(N,V)),f=1.-nv;f=f*f*(.4+.6*f);float h=bx(N.xy+vec2(N.y*.18,0.),vec2(.50,.50),vec2(.10,.17),.09)+bx(N.xy+vec2(N.y*.18,0.),vec2(.72,.42),vec2(.035,.13),.06)*.8;h*=step(0.,-N.z);float b=smoothstep(.35,.0,abs(N.y+.62))*.10;gl_FragColor=vec4(mix(vec3(.66,.86,1.),vec3(1.),clamp(h,0.,1.)),clamp(.055+.72*f+b+h*.62,0.,.92));}` }) };
+  // built in small steps while the menu is quiet, so the first roll starts without a hitch; whatever is missing by then is made at once
+  const gmMk = (id) => { const h = wire(heroMake(mdGet(id))); h.id = id; return h; }, gmAdd = (h) => { G3.add(h.m); G3s.add(h.s); if (h.gl) G3g.add(h.gl); return h; };
+  // [the models a step needs, the step]: the background makes them first, so that a step is only a matter of putting them on the stage
+  const gmTodo = [[[], () => {
+    const tri = new T.BufferGeometry(); tri.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
+    const bg = still(new T.Mesh(tri, gmM.bg)); bg.renderOrder = -10; G3.add(bg); }], [[], () => {
+    const fl = still(new T.Mesh(new T.CircleGeometry(12, 40).rotateX(-Math.PI / 2).translate(0, -.53, 0), gmM.fl)); fl.renderOrder = -9; G3.add(fl);
+  }], [[['machine']], () => { GM.mach = gmAdd(gmMk('machine')); }], [[['podium']], () => { GM.pod = gmAdd(gmMk('podium')); }], [[['ped']], () => { GM.ped = gmAdd(gmMk('ped')); GM.ped.Ti.w = GM.ped.md.bi.g; }], [[['gem']], () => { GM.gem = gmAdd(gmMk('gem')); }],
+  ...['capT', 'capB', 'spark', 'conf'].map((k) => [[[k]], () => { const h = GM[k] = heroMany(mdGet(k), k === 'spark' ? 170 : k === 'conf' ? 130 : NCAP + 1); G3.add(h.m); if (k[0] === 'c' && k !== 'conf') { G3s.add(h.s); G3g.add(h.gl); } if (k === 'spark') G3g.add(h.gl); }]),
+  ...['capT', 'capB'].map((k) => [[[k, { fine: 1 }]], () => { const h = GM[k + '1'] = heroMany(mdGet(k, { fine: 1 }), 1); G3.add(h.m); G3s.add(h.s); G3g.add(h.gl); }]), [[], () => {
+    const gs = still(new T.Mesh(new T.SphereGeometry(1.19, 36, 24, 0, TAU, .30, 2.02).translate(0, 3.12, 0), gmM.gs)); gs.renderOrder = 5; G3.add(gs); GM.glass = gs;
+    GM.cap = []; for (let i = 0; i < NCAP; i++) { const a = i * 2.4, r = .25 + .55 * ((i * 7 % 11) / 11), y = -.5 + (i / NCAP) * 1.2; GM.cap.push({ p: new V3(Math.cos(a) * r, y, Math.sin(a) * r), o: new V3(Math.cos(a) * r, y, Math.sin(a) * r), q: new T.Quaternion().setFromEuler(new T.Euler(i, i * 2, i * 3)), c: CAPC[i % CAPC.length], k: 1 }); } }], ...Array.from({ length: 10 }, (_, j) => [[], () => { for (let i = 0; i < 15; i++) tumble(1 / 60, 0); if (j === 9) GM.built = 1; }])]; // (the capsules settle in the dome)
+  const gmBuild = () => { while (gmTodo.length) gmTodo.shift()[1](); };
   // the same for the graphics chip: every program of the stage is made ready, one per step, and drawn once where nobody sees it
   let gmWarmL = null, gmPN = 0; function gmPrep() {
-    if (gmWarmL && !gmWarmL.length) return; if (++gmPN % (tab === 'gacha' ? 3 : 14) || (gmPN < 120 && tab !== 'gacha')) return;
-    if (gmTodo.length) return gmTodo.shift()(); if (!gmWarmL) { gmWarmL = []; for (const g of [G3, G3s, G3g]) { const seen = new Set(); g.traverse((o) => { const m = o.material; if (!m) return; const k = m.vertexShader + m.fragmentShader + (m.defines ? 1 : 0); if (seen.has(k)) return; seen.add(k); gmWarmL.push(() => { const q = new T.Scene(), x = new T.Mesh(o.geometry, m); q.add(x); R.compile(q, g3cam); }); }); gmWarmL.push(() => { const t = new T.WebGLRenderTarget(16, 16); try { R.setRenderTarget(t); draw0(g, g3cam); } finally { R.setRenderTarget(null); t.dispose(); } }); } return; }
+    if (gmWarmL && !gmWarmL.length) { GM.rdy = 1; return; } if (++gmPN % (tab === 'gacha' ? 2 : 9) || (gmPN < 45 && tab !== 'gacha')) return;
+    if (gmTodo.length) { for (const [id, o] of gmTodo[0][0]) if (!mdHas(id, o)) { mdAsk(id, o); if (mdSoon(id, o)) return; } return gmTodo.shift()[1](); } if (!gmWarmL) { gmWarmL = []; const cp = []; gmWarmL.push(() => { for (const f of cp) f(); }); /* (the programs are there already, this only hands them out) */ for (const g of [G3, G3s, G3g]) { const seen = new Set(); g.traverse((o) => { const m = o.material; if (!m) return; const k = m.vertexShader + m.fragmentShader + (m.defines ? 1 : 0); if (seen.has(k)) return; seen.add(k); cp.push(() => { const q = new T.Scene(), x = new T.Mesh(o.geometry, m); q.add(x); R.compile(q, g3cam); }); }); for (const o of g.children.slice()) gmWarmL.push(() => { if (GM.on) return; const t = new T.WebGLRenderTarget(16, 16), was = g.children.map((c) => c.visible); g.children.forEach((c) => { c.visible = c === o; }); try { R.setRenderTarget(t); draw0(g, g3cam); } finally { R.setRenderTarget(null); t.dispose(); g.children.forEach((c, i) => { c.visible = was[i]; }); } }); } return; }
     const f = gmWarmL.shift(); try { f(); } catch (e) { console.error('look', e); gmWarmL.length = 0; }
   }
   // the capsules in the dome: falling, rolling and pushing each other aside
@@ -2931,16 +3038,19 @@ void main(){vec3 N=normalize(n),V=normalize(cameraPosition-w);float nv=abs(dot(N
     const h = wire(heroMake(md)); h.id = it.id; h.jelly = it.id === 'jelly'; gmAdd(h); h.m.visible = h.s.visible = false; if (h.gl) h.gl.visible = false; const L = h.md, z0 = it.t === 'd' ? -(L.lo[2] + L.hi[2]) / 2 : 0, P = L.g.attributes.position.array, tm = it.t === 'd' ? .95 : .60; let w = 0; const F9 = L.g.attributes.aF.array, iR = L.bi.iR == null ? -1 : L.bi.iR; /* as wide as it gets while it turns; what it holds may reach over the edge of the stand */ for (let a = -3; a <= 3; a++) { const c = Math.cos(a / 3 * tm), q = Math.sin(a / 3 * tm); for (let i = 0; i < P.length; i += 9) w = Math.max(w, Math.abs(P[i] * c + (P[i + 2] + z0) * q) * (F9[i / 3 * 4] === iR ? .70 : 1)); } return { h, it, z0, w: w * 2, y0: Math.min(0, L.lo[1]), h1: L.hi[1] - Math.min(0, L.lo[1]) };
   }
   const gmDrop = (p) => { if (!p) return; const h = p.h; G3.remove(h.m); G3s.remove(h.s); if (h.gl) G3g.remove(h.gl); h.kill(); };
-  // the prize that comes next is made in small steps while you look at this one, so nothing hesitates when the lever is pulled
-  const gmStep = (o) => { if (!o.K) o.K = heroK(o.it.id, gmLv(o.it)); else if (!o.md) o.md = o.K.fin(); else o.pr = gmMake(o.it, o.md); };
-  function gmNext(it) { if (GM.nx) gmDrop(GM.nx.pr); const o = GM.nx = it ? { it } : null; if (!o) return; const go = () => { if (GM.nx !== o || !GM.on) return; gmStep(o); if (!o.pr) setTimeout(go, 50); }; setTimeout(go, 300); }
-  function gmPrize(it) { gmDrop(GM.pr); GM.pr = null; const o = GM.nx; if (o && it && o.it === it) { while (!o.pr) gmStep(o); GM.pr = o.pr; GM.nx = null; return; } if (!it) return gmNext(null); GM.pr = gmMake(it, heroOf(it.id, gmLv(it))); }
+  /* The prize that comes next. The background makes it from the moment it is known (gmNext), and as soon as it has arrived it is put on the stage, still unseen (gmTry, looked
+     at in every picture), so nothing hesitates when the capsule opens. If it isn't there by then, gmPrize makes it at once */
+  const gmPut = (it) => gmMake(it, mdGet(it.id, gmLv(it)));
+  function gmNext(it) { if (GM.nx) gmDrop(GM.nx.pr); GM.nx = it ? { it } : null; if (it) mdAsk(it.id, gmLv(it)); }
+  function gmTry() { const o = GM.nx; if (o && !o.pr && mdHas(o.it.id, gmLv(o.it))) o.pr = gmPut(o.it); }
+  function gmSoon(it) { if (GM.pr && GM.pr.it !== it) { gmDrop(GM.pr); GM.pr = null; } if (!GM.pr && !(GM.nx && GM.nx.it === it)) gmNext(it); }
+  function gmPrize(it) { gmDrop(GM.pr); GM.pr = null; const o = GM.nx; if (o && it && o.it === it) { GM.pr = o.pr || gmPut(it); GM.nx = null; return; } if (!it) return gmNext(null); GM.pr = gmPut(it); }
   const spk = (n, x, y, z, v, c, kind, life, s) => { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, b = Math.acos(Math.random() * 2 - 1), q = v * (.45 + Math.random() * .75); GM.sp.push({ x, y, z, vx: Math.cos(a) * Math.sin(b) * q, vy: Math.cos(b) * q + (kind ? v * .35 : 0), vz: Math.sin(a) * Math.sin(b) * q * .7, r: Math.random() * TAU, w: (Math.random() - .5) * 9, l: life * (.6 + Math.random() * .7), L: 0, s: s * (.6 + Math.random() * .8), c: typeof c === 'function' ? c(i) : c, k: kind || 0 }); } for (const p of GM.sp) if (!p.L) p.L = p.l; if (GM.sp.length > 290) GM.sp.splice(0, GM.sp.length - 290); };
   function gmEnter() { GM.on = 1; GM.lt = performance.now(); GM.sp.length = 0; GM.tier = 0; GM.cb = GM.cbT = 0; GM.open = 0; GM.show = 0; GM.quake = 0; document.documentElement.classList.add('g3'); wake(); }
   function gmLeave() { GM.on = 0; document.documentElement.classList.remove('g3'); gmPrize(null); LK.snapS = 1; wake(); }
   function gmDraw() {
-    const now = performance.now(), dt = GM.dt = Math.min(.05, (now - (GM.lt || now)) / 1000); GM.lt = now; GM.t += dt; const t = GM.t, u = gU(), ph = GM.ph, W = innerWidth, H = innerHeight, asp = W / H, k = (a) => Math.min(1, dt * a);
-    gmLight(); const r = GM.r, col = gcA.copy(RCOL[GM.tier]); if (GM.tier === 0) col.setRGB(.80, .84, .95); bgU.uC.value.lerp(col, k(9)); GM.ray += (GM.rayT - GM.ray) * k(4); GM.cb += clamp(GM.cbT - GM.cb, -dt * 2.4, dt * 1.75); const cb = ez(clamp(GM.cb, 0, 1));
+    const now = performance.now(), dt = GM.dt = Math.min(.05, (now - (GM.lt || now)) / 1000); GM.lt = now; GM.t += dt; const t = GM.t, u = gU(), ph = GM.ph, W = VW, H = VH, asp = W / H, k = (a) => Math.min(1, dt * a);
+    gmTry(); gmLight(); const r = GM.r, col = gcA.copy(RCOL[GM.tier]); if (GM.tier === 0) col.setRGB(.80, .84, .95); bgU.uC.value.lerp(col, k(9)); GM.ray += (GM.rayT - GM.ray) * k(4); GM.cb += clamp(GM.cbT - GM.cb, -dt * 2.4, dt * 1.75); const cb = ez(clamp(GM.cb, 0, 1));
     // the camera: the whole machine, or up where prizes are opened
     const tn = Math.tan(16 * Math.PI / 180), dA = Math.max(2.95 / tn, 2.02 / (tn * asp)), box = GM.box, dB = 9.4, ppu = H / (2 * dB * tn), offB = box ? (H / 2 - box.y) / ppu : .6, sw = Math.sin(t * .5) * .10 * (1 - cb), qk = GM.quake > 0 ? GM.quake * .16 : 0, shY = H < 560 ? .1 : .30; GM.quake = Math.max(0, GM.quake - dt * 1.6);
     const d1 = mix(dA, dB, cb), cy = mix(2.05 - shY, UPY - offB, cb), cx = Math.sin(sw) * d1 + (Math.random() - .5) * qk; gV.set(cx, cy + mix(.9, .55, cb) + (Math.random() - .5) * qk, -Math.cos(sw) * d1); gV2.set(0, cy, 0); g3cam.aspect = asp; g3cam.updateProjectionMatrix(); const X = window.__edge, yB = mix(.12, box ? 1 - box.y / H * 2 : .15, cb); if (X) X.fix(g3cam); g3cam.matrix.lookAt(gV, gV2, YAX); g3cam.matrix.setPosition(gV); g3cam.matrixWorld.copy(g3cam.matrix); g3cam.matrixWorldInverse.copy(g3cam.matrixWorld).invert(); const ab = (GM.t * .3) % 1;
@@ -2976,16 +3086,16 @@ void main(){vec3 N=normalize(n),V=normalize(cameraPosition-w);float nv=abs(dot(N
 
   /* ---- the words and buttons on top, and the order of things (the same steps, sounds and buzzes as the classic show) ---- */
   function gmLay(rev) { // the card with name and rarity: the prize gets the room that is left between Skip and the row below
-    const g = $('gm'); if (!g || !rev) return; const m = rev.querySelector('.mdl'), row = g.querySelector('.gmrow'), bt = g.querySelector('.gmbtns'), sk = g.querySelector('.gmskip'), top0 = (sk && getComputedStyle(sk).display !== 'none' ? sk.getBoundingClientRect().bottom : 12) + 6, lowB = row && row.children.length ? row.getBoundingClientRect().top : bt && getComputedStyle(bt).display !== 'none' ? bt.getBoundingClientRect().top : innerHeight - (GM.fast ? 128 : 96), lim = lowB - 8; if (m) m.style.height = '0px'; const room = lim - top0, jk = rev.querySelector('.jk'); if (jk) jk.style.display = ''; let words = rev.offsetHeight; if (jk && room - words < 84 && rev.classList.contains('st')) { jk.style.display = 'none'; words = rev.offsetHeight; } /* a very small screen with the stats open: the one-liner makes room */ const h = clamp(room - words, 70, Math.min(innerHeight * .50, innerWidth * .98, 460)); if (m) m.style.height = Math.round(h) + 'px'; const tot = words + h, y = Math.max(top0 + tot / 2, Math.min(innerHeight * .44, lim - tot / 2)); rev.style.top = Math.round(y) + 'px'; const b = m.getBoundingClientRect(); GM.box = { y: y - tot / 2 + h / 2, h, w: Math.min(innerWidth * .94, Math.max(b.width, h * 1.25)) };
+    const g = $('gm'); if (!g || !rev) return; const m = rev.querySelector('.mdl'), row = g.querySelector('.gmrow'), bt = g.querySelector('.gmbtns'), sk = g.querySelector('.gmskip'), top0 = (sk && getComputedStyle(sk).display !== 'none' ? sk.getBoundingClientRect().bottom : 12) + 6, lowB = row && row.children.length ? row.getBoundingClientRect().top : bt && getComputedStyle(bt).display !== 'none' ? bt.getBoundingClientRect().top : VH - (GM.fast ? 128 : 96), lim = lowB - 8; if (m) m.style.height = '0px'; const room = lim - top0, jk = rev.querySelector('.jk'); if (jk) jk.style.display = ''; let words = rev.offsetHeight; if (jk && room - words < 84 && rev.classList.contains('st')) { jk.style.display = 'none'; words = rev.offsetHeight; } /* a very small screen with the stats open: the one-liner makes room */ const h = clamp(room - words, 70, Math.min(VH * .50, VW * .98, 460)); if (m) m.style.height = Math.round(h) + 'px'; const tot = words + h, y = Math.max(top0 + tot / 2, Math.min(VH * .44, lim - tot / 2)); rev.style.top = Math.round(y) + 'px'; const b = m.getBoundingClientRect(); GM.box = { y: y - tot / 2 + h / 2, h, w: Math.min(VW * .94, Math.max(b.width, h * 1.25)) };
   }
   async function prizeShow(n) {
-    tutHide('menu'); gmSkip = 0; gmTS = n > 1 ? 1.25 : 1.4; const old = $('gm'); if (old) old.remove(); const L = lastRoll.slice(); gmBuild(); gmNext(null); if (L[0]) gmPrize(L[0].it); /* before the curtain opens, where nobody can see it take a moment */ gmEnter(); GM.fast = n > 1; GM.big = innerHeight < 560 ? .7 : 1; GM.box = null; const g = document.createElement('div'); g.id = 'gm';
+    tutHide('menu'); gmSkip = 0; gmTS = n > 1 ? 1.25 : 1.4; const old = $('gm'); if (old) old.remove(); const L = lastRoll.slice(); gmBuild(); gmPrize(null); if (L[0]) gmNext(L[0].it); for (const x of L.slice(1, 11)) mdAsk(x.it.id, gmLv(x.it)); gmEnter(); GM.fast = n > 1; GM.big = VH < 560 ? .7 : 1; GM.box = null; const g = document.createElement('div'); g.id = 'gm';
     g.innerHTML = '<button class=gmskip onclick="gmSkipNow()">SKIP ▶▶</button><div class=gmhint></div><div class=gmrev></div><div class=gmrow></div><div class=gmbtns></div><div class=gmfl></div>'; document.body.appendChild(g); g.onclick = (e) => { if (e.target.closest('.gmb,.gmskip,.mdl,.gmst,.chip')) return; const t = gmTap; if (t) { gmTap = null; t(); } };
     const q = (s) => g.querySelector(s), rev = q('.gmrev'), row = q('.gmrow'), fl = q('.gmfl'), fast = n > 1, live = () => document.body.contains(g), chip = (x) => row.insertAdjacentHTML('beforeend', `<div class=chip onclick="gcShow('${x.it.id}')" style="--rc:${RAR[x.it.r].c}">${icE(x.it)}<b>${x.it.n}</b>${x.nw ? '<i>NEW</i>' : ''}</div>`);
     GM.tier = 0; GM.rayT = .12; gph('pay', 620); AU.sfx('select'); await gsl(440);
     for (let i = 0; i < L.length; i++) {
       const x = L[i], r = x.it.r, col = RAR[r].c; if (!live()) return; if (gmSkip && fast) { chip(x); continue; } GM.r = r; g.style.setProperty('--rc', col); const f = fast ? (r >= 3 ? .6 : .3) : 1;
-      GM.tier = 0; GM.rayT = .12; GM.cbT = 0; GM.cn = fast ? 1 : 2; for (const c of GM.cap) if (c.k <= 0) { c.k = .05; c.p.set((Math.random() - .5) * .3, .62, (Math.random() - .5) * .3); c.o.copy(c.p); } const cm = fast ? 360 : 1250; gph('crank', cm * gmTS); AU.sfx('crank', fast); await gsl(50); if (live() && (!GM.pr || GM.pr.it !== x.it)) gmPrize(x.it); await gsl(cm - 50);
+      GM.tier = 0; GM.rayT = .12; GM.cbT = 0; GM.cn = fast ? 1 : 2; for (const c of GM.cap) if (c.k <= 0) { c.k = .05; c.p.set((Math.random() - .5) * .3, .62, (Math.random() - .5) * .3); c.o.copy(c.p); } const cm = fast ? 360 : 1250; gph('crank', cm * gmTS); AU.sfx('crank', fast); await gsl(50); if (live()) gmSoon(x.it); await gsl(cm - 50);
       if (!live()) return; { let b = null, bd = 1e9; for (const c of GM.cap) { const d = c.p.y * 1.5 + c.p.z + Math.abs(c.p.x) * .5; if (d < bd) { bd = d; b = c; } } if (b) b.k = 0; } GM.show = 0; GM.yaw = 0; GM.yaw0 = 0; const dm = fast ? 300 : 620; gph('drop', dm * gmTS); AU.sfx('drop'); await gsl(dm); GM.cbT = 1; GM.box = null; const fm = fast ? 420 : 760; gph('fly', fm * gmTS); await gsl(fm);
       if (r >= 3) GM.rayT = .55; gph('sus', 1000); const st1 = [350, 600, 900, 1300, 1800, 2400][r] * f / (r + 1); for (let k = 0; k <= r; k++) { if (!live()) return; if (k) { GM.tier = k; GM.rayT = Math.max(GM.rayT, .16 + k * .09); AU.sfx('tier', k); hap(k >= 3 ? 'medium' : 'light'); spk(5 + k * 4, 0, UPY, -.5, 3.4, RCOL[k], 0, .8, .26); } await gsl(st1); }
       if (!live()) return; GM.tier = r; GM.cb = GM.cbT = 1; bgU.uC.value.copy(r ? RCOL[r] : gcB.setRGB(.80, .84, .95)); rev.innerHTML = `<div class=mdl></div><div class=nm>${x.it.n}</div><div class=rk>${RAR[r].k} ${x.it.t === 'c' ? 'Character' : 'Ride'}</div><div class=jk>${SAY[x.it.id] || ''}</div>${x.nw ? '<span class=tg>NEW!</span>' : x.rf ? `<span class="tg r">Duplicate +${x.rf}💎</span>` : ''}<small class=gmtip>👆 Tap it for stats</small><div class=gmst>${effHTML(x.it)}</div>`; rev.classList.remove('st', 'show'); rev.querySelector('.mdl').onclick = () => { rev.classList.toggle('st'); gmLay(rev); }; gmLay(rev);
@@ -2997,6 +3107,65 @@ void main(){vec3 N=normalize(n),V=normalize(cameraPosition-w);float nv=abs(dot(N
     const b = q('.gmbtns'); b.innerHTML = gmBtns(n); b.style.display = 'flex'; if (!fast) gmLay(rev);
   }
   { const p0 = window.gmPlay, f0 = window.gmFit; window.gmPlay = (n) => { if (!LK.on || !GM.ok) return p0(n); return prizeShow(n).catch((e) => { LK.err = String(e && e.stack || e).slice(0, 600); console.error('look', LK.err); GM.ok = 0; gmLeave(); p0(n); }); }; window.gmFit = (r) => GM.on ? gmLay(r) : f0(r); addEventListener('resize', () => { if (GM.on) { const g = $('gm'), r = g && g.querySelector('.gmrev'); if (r && r.classList.contains('show')) gmLay(r); } }); }
+  /* ================= WHAT NOBODY SEES =================
+     In the menu cards, buttons and the tab bar lie over the picture: in the Garage over more than a third of it, just where the grass is closest and dearest. A few plates right in front
+     of the camera (no colour, only depth), drawn before anything else, tell the graphics chip, and it skips everything behind them. They stay well inside the rounded corners, only come
+     when the page has stood still for a moment, and go at once when it changes. (A panel over the whole width is cut off with a scissor instead, see sheet() in 90-main) */
+  const CV = { m: null, k: '', t: 0, r: '', n: 0, a: 0 }, CVN = 16; LK.cover = CV;
+  function mkCover() {
+    const g = new T.BufferGeometry(), ix = []; for (let i = 0; i < CVN; i++) ix.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4 + 2, i * 4 + 1, i * 4 + 3); g.setAttribute('position', new T.BufferAttribute(new Float32Array(CVN * 12), 3)); g.setIndex(ix); g.setDrawRange(0, 0);
+    CV.m = still(new T.Mesh(g, new T.ShaderMaterial({ colorWrite: false, side: T.DoubleSide, fog: false, toneMapped: false, vertexShader: 'void main(){gl_Position=vec4(position.xy,-.99999,1.);}', fragmentShader: 'void main(){gl_FragColor=vec4(0.);}' }))); CV.m.renderOrder = -1000; CV.m.visible = false;
+  }
+  function coverStep(now) {
+    const m = CV.m, menu = $('menu'); if (st !== 'menu' || LK.noCover || menu.style.display === 'none') { m.visible = false; CV.k = ''; return; }
+    const k = window.__mnN + '|' + (setOpen ? 1 : 0) + '|' + tab + '|' + VW + 'x' + VH; if (k !== CV.k) { CV.k = k; CV.t = now + 450; CV.r = ''; m.visible = false; return; }
+    if (now < CV.t) return; CV.t = now + (m.visible ? 1200 : 150); const cb = R.domElement.getBoundingClientRect(), P = m.geometry.attributes.position, A = P.array, L = []; let n = 0, area = 0;
+    for (const e of (setOpen ? document : menu).querySelectorAll(setOpen ? '#setm' : '.card,.tabs,.sb,.panel')) { // only what is really there, and can't be seen through
+      if (n >= CVN) break; const b = e.getBoundingClientRect(), s = getComputedStyle(e), c = /^rgba?\(([^)]+)\)$/.exec(s.backgroundColor); if (b.width < 40 || b.height < 40 || !c || +(c[1].split(/[\s,/]+/)[3] || 1) < .99) continue;
+      let ok = 1; for (let q = e; q && q !== document.documentElement; q = q.parentElement) { const z = q === e ? s : getComputedStyle(q); if (+z.opacity < 1 || z.visibility !== 'visible' || z.display === 'none') { ok = 0; break; } } if (!ok) continue;
+      const i = 4 + .3 * Math.max(parseFloat(s.borderTopLeftRadius) || 0, parseFloat(s.borderTopRightRadius) || 0, parseFloat(s.borderBottomLeftRadius) || 0, parseFloat(s.borderBottomRightRadius) || 0), x0 = Math.max(b.left + i, cb.left), x1 = Math.min(b.right - i, cb.right), y0 = Math.max(b.top + i, cb.top), y1 = Math.min(b.bottom - i, cb.bottom); if (x1 - x0 < 20 || y1 - y0 < 20) continue;
+      L.push(Math.round(x0), Math.round(y0), Math.round(x1), Math.round(y1)); const X = (x) => (x - cb.left) / cb.width * 2 - 1, Y = (y) => 1 - (y - cb.top) / cb.height * 2; A.set([X(x0), Y(y0), 0, X(x1), Y(y0), 0, X(x0), Y(y1), 0, X(x1), Y(y1), 0], n * 12); area += (x1 - x0) * (y1 - y0) / (cb.width * cb.height); n++;
+    }
+    const r = L.join(); if (r === CV.r) { m.visible = n > 0; return; } CV.r = r; CV.n = n; CV.a = area; P.needsUpdate = true; m.geometry.setDrawRange(0, n * 6); if (m.visible) CV.t = now + 150; m.visible = false; // used once two looks in a row agree
+  }
+  addEventListener('scroll', () => { CV.k = ''; }, { capture: true, passive: true });
+  /* ================= SHADERS, READY BEFORE YOU SEE ANYTHING =================
+     The look has about fifty programs for the graphics chip. After an install or an update the phone has to translate each of them once (an iPhone takes about a twentieth of a second for
+     each, some phones longer); afterwards it remembers them. Done one by one in the Garage, every one of them is a stutter. So all of them are made while the opening picture is still
+     there, for 2.6 seconds at most; whatever is left then follows in quiet moments (lateStep in 90-main.js).
+     Many browsers can translate in the background and several at once (KHR_parallel_shader_compile). three.js can't make use of that: it asks for the result straight away and waits. So a
+     program is made in three steps: three.js writes its text but is stopped before it makes anything (pxStart), the browser translates it in the background, and when it is ready
+     three.js does the same once more and is handed the finished program (pxAdopt) */
+  const pxG = R.getContext(), PX = window.__noPx ? null : pxG.getExtension('KHR_parallel_shader_compile'), pxK = ['createProgram', 'createShader', 'shaderSource', 'compileShader', 'attachShader', 'bindAttribLocation', 'linkProgram'], pxO = {}, pxStop = {}, pxW = []; let pxF = null, pxLost = 0;
+  LK.px = { on: PX ? 1 : 0, made: 0, bad: 0, wait: pxW };
+  if (PX) { for (const k of pxK) { const f = pxG[k]; pxO[k] = (a, b, c) => f.call(pxG, a, b, c); pxG[k] = function (a, b, c) { return pxF ? pxF[k](a, b, c) : f.call(pxG, a, b, c); }; } R.domElement.addEventListener('webglcontextlost', () => { pxLost = 1; pxW.length = 0; }); }
+  // a stand-in for a scene with one thing in it, but with the lights and the fog of the real one: the text of a program depends on them
+  const cpSc = new Map(), cpOf = (sc, o) => { let f = cpSc.get(sc); if (!f) cpSc.set(sc, f = { isScene: true, environment: null, o: null, traverseVisible: (g) => sc.traverseVisible(g), traverse: (g) => g(f.o) }); f.fog = sc.fog; f.o = o; return f; };
+  function pxStart(sc, o) {
+    const j = { sc, o, s: [], at: [], sh: [], P: null, key: '' }; pxF = { createProgram: () => j, createShader: (t) => ({ t }), shaderSource: (s, x) => { j.s.push([s.t, x]); }, compileShader() {}, attachShader() {}, bindAttribLocation: (p, i, n) => { j.at.push([i, n]); }, linkProgram() { throw pxStop; } };
+    try { R.compile(cpOf(sc, o), cam); return; /* three.js has it already */ } catch (e) { if (e !== pxStop) throw e; } finally { pxF = null; }
+    j.key = j.s.map((q) => q[1]).join('\n//\n'); pxW.push(j); if (pxW.some((q) => q !== j && q.P && q.key === j.key)) return; // the same program is on its way already
+    j.P = pxO.createProgram(); for (const [t, x] of j.s) { const s = pxO.createShader(t); pxO.shaderSource(s, x); pxO.compileShader(s); pxO.attachShader(j.P, s); j.sh.push(s); } for (const [i, n] of j.at) pxO.bindAttribLocation(j.P, i, n); pxO.linkProgram(j.P);
+  }
+  const pxReady = (j) => !j.P || pxG.getProgramParameter(j.P, PX.COMPLETION_STATUS_KHR) !== false;
+  function pxAdopt(j) {
+    let bad = 0, used = 0; if (j.P) pxF = { createProgram: () => { used = 1; return j.P; }, createShader: (t) => j.sh[j.s.findIndex((q) => q[0] === t)], shaderSource: (s, x) => { if (j.s[j.sh.indexOf(s)][1] !== x) { bad = 1; pxO.shaderSource(s, x); pxO.compileShader(s); } }, compileShader() {}, attachShader() {}, bindAttribLocation: (p, i, n) => { if (!j.at.some((q) => q[0] === i && q[1] === n)) { bad = 1; pxO.bindAttribLocation(p, i, n); } }, linkProgram: (p) => { if (bad) { LK.px.bad++; pxO.linkProgram(p); } pxF = null; /* anything else is made the usual way */ } };
+    try { R.compile(cpOf(j.sc, j.o), cam); } catch (_) {} finally { pxF = null; } if (used) LK.px.made++; else if (j.P) { pxG.deleteProgram(j.P); for (const s of j.sh) pxG.deleteShader(s); }
+  }
+  // makes programs for up to ms milliseconds; 1: there is more to do
+  function shaderStep(ms) {
+    const P = R.info.programs, n = P.length, t0 = performance.now(), more = () => performance.now() - t0 < ms;
+    if (PX && !pxLost) { while (late.length && pxW.length < 64 && more()) pxStart(...late.shift()); for (let i = 0; i < pxW.length && more();) if (pxReady(pxW[i])) pxAdopt(pxW.splice(i, 1)[0]); else i++; }
+    else do { const q = late.shift(); if (q) try { R.compile(cpOf(q[0], q[1]), cam); } catch (_) {} } while (late.length && more());
+    if (P.length !== n && ranN) canRun(); return late.length + pxW.length ? 1 : 0;
+  }
+  /* The opening: while the start picture is there (bootGo in index.html waits for LK.busy), nothing is drawn yet; the shaders are made, and in the time in between already some of the
+     models. The first picture comes when everything is ready, or after 2.6 seconds */
+  let opSt = 0, opT = 0; LK.busy = () => LK.on && opSt < 2;
+  function opening(now) {
+    if (opSt === 2) return false; if (!opSt) { opSt = 1; opT = now; if (!$('boot') || window.__noOpen) { opSt = 2; return false; } } const m = shaderStep(PX && !pxLost ? 24 : 60); LK.openN = (LK.openN || 0) + 1;
+    if (m && now - opT < 2600) { const t0 = performance.now(); while (PX && todo.length && performance.now() - t0 < 8) pool(todo.pop()); return true; } opSt = 2; LK.openMs = Math.round(now - opT); return false;
+  }
 
   /* ================= SWITCHING AND DRAWING ================= */
   let inited = 0, saved = null, lastK = -1, lastSky = -1, lastT = 0; const first = (a) => (SCN[1].ed.some((e) => e[0] === a) || SCN[0].ed.some((e) => e[0] === a) ? 1 : 0), todo = Object.keys(M).sort((a, b) => first(a) - first(b));
@@ -3004,24 +3173,21 @@ void main(){vec3 N=normalize(n),V=normalize(cameraPosition-w);float nv=abs(dot(N
     if (inited) return; inited = 1; cols.forEach((c, k) => kOf.set(c, k)); hemi = S.children.find((o) => o.isHemisphereLight);
     cmpFind();
     saved = { hs: hemi.color.clone(), hg: hemi.groundColor.clone(), hi: hemi.intensity, sc: sun.color.clone(), si: sun.intensity, sp: sun.position.clone() };
-    mkMats(); mkTerrain(); mkSky(); mkHeights(); mkAir(); mkFx(); mkGlow(); mkExtras(); mkActors(); mkHills(); mkRig(); shadowsInit();
+    mkMats(); mkTerrain(); mkSky(); mkHeights(); mkAir(); mkFx(); mkGlow(); mkExtras(); mkActors(); mkHills(); mkRig(); mkCover(); shadowsInit();
   }
-  const ours = () => [terr, hills, dome, stars, shoot, clouds, cluR, air, pfM, trail, shaft];
-  /* Shaders. The first picture makes the ones it needs. All the others are made after it, one at a time while the menu is quiet, the most likely
-     ones first: so the game opens sooner, and nothing has to be made ready in the middle of a run. They are only slow the first time after an
-     install (an iPhone takes about a twentieth of a second for each); after that the device remembers them */
-  const late = [], lateSc = new Map();
+  const ours = () => [terr, hills, dome, stars, shoot, clouds, cluR, air, pfM, trail, shaft, CV.m];
+  /* Shaders: the list of everything that needs one, the most likely ones first. 89-shaders.js makes them behind the opening picture, and what is left after that one at a time
+     while the menu is quiet, so nothing has to be made ready in the middle of a run */
+  const late = [];
   function warmUp() {
-    if (LK.warm) return; LK.warm = 1; const q = new T.PlaneGeometry(1, 1), seen = new Set(), job = (sc, o) => { for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m && !seen.has(m)) { seen.add(m); late.push([sc, o]); } }, mats = (sc, L) => { for (const m of L) job(sc, new T.Mesh(q, m)); };
+    if (LK.warm) return; LK.warm = 1; const q = new T.PlaneGeometry(1, 1), seen = new Set(), job = (sc, o) => { const A = Array.isArray(o.material); for (const m of A ? o.material : [o.material]) { const k = m && m.uuid + (sc === G3 ? 'p' : ''); /* the stage has no lights of three.js: a program of its own */ if (m && !seen.has(k)) { seen.add(k); late.push([sc, A ? Object.create(o, { material: { value: m } }) : o]); } } }, mats = (sc, L) => { for (const m of L) job(sc, new T.Mesh(q, m)); };
     job(hS, hM); job(hS, HUD.lab(new T.Texture())); // the playing screen: needed the moment you tap Play
-    mats(S, [terM[0], terM[1], propM, birdM, grassM, carpM, roadM, cluM, cluE, RG.p.m.material]); mats(GS, [terGm[0], terGm[1], terGm[2], propG, roadG, RG.p.gl.material]); mats(SS, [propD]); mats(RSc, [RG.p.s.material]);
-    for (const sc of [GS, SS, RSc]) sc.traverse((o) => job(sc, o)); for (const o of ours()) job(S, o); S.traverse((o) => job(S, o)); // last what three.js still draws by itself
+    const he = heroMake({ g: q, bones: [0], em: 1 }); /* what all characters and rides are drawn with */ mats(S, [terM[0], terM[1], propM, birdM, grassM, carpM, roadM, cluM, cluE, he.m.material]); mats(GS, [terGm[0], terGm[1], terGm[2], propG, roadG, he.gl.material]); mats(SS, [propD]); mats(RSc, [he.s.material]);
+    for (const sc of [GS, SS, RSc]) sc.traverse((o) => job(sc, o)); for (const o of ours()) job(S, o); S.traverse((o) => job(S, o)); // what three.js still draws by itself
+    const hn = heroMany({ g: q, bones: [0], em: 1 }, 1); /* and last the prize machine's stage */ mats(G3, [gmM.bg, gmM.fl, gmM.gs, hn.m.material, he.m.material]); mats(G3s, [hn.s.material]); mats(G3g, [hn.gl.material]);
   }
   function lateStep() {
-    const P = R.info.programs, n = P.length, t0 = performance.now(); while (late.length && P.length === n && performance.now() - t0 < 4) {
-      const [sc, o] = late.shift(); let f = lateSc.get(sc); if (!f) lateSc.set(sc, f = { isScene: true, environment: null, o: null, traverseVisible: (g) => sc.traverseVisible(g), traverse: (g) => g(f.o) }); f.fog = sc.fog; f.o = o; try { R.compile(f, cam); } catch (_) {}
-    }
-    if (P.length !== n) canRun();
+    if (PX && !pxLost) return shaderStep(3); const P = R.info.programs, n = P.length, t0 = performance.now(); while (late.length && P.length === n && performance.now() - t0 < 4) { const [sc, o] = late.shift(); try { R.compile(cpOf(sc, o), cam); } catch (_) {} } if (P.length !== n) canRun();
   }
   // a device that can't run one of our shaders simply keeps the classic look
   let ranN = 0; function canRun() { ranN = R.info.programs.length; if (!R.info.programs.some((p) => p.diagnostics && p.diagnostics.runnable === false)) return; LK.ok = false; LK.err = 'shader'; console.error('look: this device cannot run it, classic look stays'); LK.set(0); }
@@ -3033,15 +3199,24 @@ void main(){vec3 N=normalize(n),V=normalize(cameraPosition-w);float nv=abs(dot(N
       hudOn(1); warmUp(); ranN = 0;
     } else {
       hudOn(0); R.toneMapping = T.NoToneMapping; R.toneMappingExposure = 1; S.fog = null; for (const m of [bgM, bgM2, snowM]) m.needsUpdate = true;
-      S.remove(...ours()); for (const m of [...roads.keys()]) roadDrop(m); offPuffs(); actorsOff(); rigOff(); for (const c of cols) S.add(c.m, c.tr, c.lf, c.bd); S.add(bg, cld); for (const n in pools) for (const m of [pools[n].m, pools[n].r]) if (m) S.remove(m);
+      S.remove(...ours()); for (const m of [...roads.keys()]) roadDrop(m); offPuffs(); actorsOff(); rigOff(); for (const c of cols) { place0(c); if (sky) c.m.visible = c.tr.visible = c.lf.visible = c.bd.visible = false; S.add(c.m, c.tr, c.lf, c.bd); } S.add(bg, cld); for (const n in pools) for (const m of [pools[n].m, pools[n].r]) if (m) S.remove(m);
       hemi.color.copy(saved.hs); hemi.groundColor.copy(saved.hg); hemi.intensity = saved.hi; sun.color.copy(saved.sc); sun.intensity = saved.si; sun.position.copy(saved.sp);
     }
   };
   const offPuffs = () => { for (const p of skPuff) for (const m of p.g.children) m.visible = true; cloudsGone(); };
-  const place0 = place; window.place = (c) => { place0(c); if (LK.on) { strip(c); rowX(c); } };
-  let force = false, lateN = 0;
+  /* one metre of road: the new look writes its own strip and never builds the Classic one (LK.set(0) catches up on them) */
+  const place0 = place; window.place = (c) => { if (!LK.on) return place0(c); strip(c); rowX(c); };
+  let force = false, whole = true, lateN = 0; // whole: this very picture has to be complete (after switching the look, for pictures and tests)
+  /* What is needed later is made ready bit by bit, never two things in one picture: shaders (only while nothing moves), then the models of all the lands, the sky
+     and Space (one in three pictures, also during a ride if somebody starts at once), the next ground, and the prize machine */
+  let hTxV = -1; function quietStep() {
+    lateN++; const still = st === 'menu' || st === 'idle' && !dragging; if (lateN === 12) { mdStart(); for (const s of gmTodo) for (const [id, o] of s[0]) mdAsk(id, o); } /* the background makes the prize machine's models straight away, so it is ready for somebody who goes there first */
+    if (still && hTx && lateN > 100 && lateN % 32 === 1) { hFace(); if (hTx.version !== hTxV) { hTxV = hTx.version; R.initTexture(hTx); return; } } // letters, icons and your face are on the chip before the first ride
+    if (lateN > 60 && lateN % 4 === 2 && rigMore(0)) return;
+    if ((late.length || pxW.length) && still && ranN) { if (lateN & 1) lateStep(); } else if (st === 'menu' && tab === 'gacha' && !GM.rdy && lateN & 1) gmPrep(); /* in front of the machine its stage comes first */ else if (todo.length) { if (lateN % 3 === 0 && st !== 'count') { while (todo.length && pools[todo[todo.length - 1]]) todo.pop(); if (todo.length) pool(todo.pop()); } } else if (st === 'menu') { if (!hasTex(1, LK.opt.floor) && hasTex(0, LK.opt.floor)) wantTex(1, LK.opt.floor); else if (!(lateN & 3) || !HUD.prep()) gmPrep(); }
+  }
   function frame(dt) {
-    const t = clock.elapsedTime, inSp = !!(sky && spc), D = Math.max(0, d), k = areaI(Math.max(0, dist + 34)), inC = !!sky && !inSp, L = sky ? (inSp ? SPACE : daySet(dayT())) : AREA[k], id = sky ? (inSp ? 'S' : 'C') : k, now = sky ? 1 + (inSp ? 1 : 0) : 0, jump = lastSky !== now || lastK === -1 || !!LK.snap; LK.snap = 0; force = jump || !!LK.snapS;
+    const t = clock.elapsedTime, inSp = !!(sky && spc), D = Math.max(0, d), k = areaI(Math.max(0, dist + 34)), inC = !!sky && !inSp, L = sky ? (inSp ? SPACE : daySet(dayT())) : AREA[k], id = sky ? (inSp ? 'S' : 'C') : k, now = sky ? 1 + (inSp ? 1 : 0) : 0, jump = lastSky !== now || lastK === -1 || !!LK.snap; whole = lastK === -1 || !!LK.snap; LK.snap = 0; force = jump || !!LK.snapS;
     lastK = id; lastSky = now;
     lookTo(L, jump || inC ? 1 : Math.min(1, dt * .9)); /* (the clouds' day already runs smoothly by itself) */ U.UT.value = skyU.UT.value = t % 4000; U.uFl.value = 1 + .06 * Math.sin(t * 7.3) + .05 * Math.sin(t * 11.9); if (!sky) groundFor(D);
     const pf = Pf(d), th = pf.t; if (jump) cur.th = th; cur.th += (th - cur.th) * Math.min(1, dt * .5); const s = Math.sin(cur.th), c = Math.cos(cur.th);
@@ -3053,7 +3228,7 @@ void main(){vec3 N=normalize(n),V=normalize(cameraPosition-w);float nv=abs(dot(N
     skyU.top.value.copy(cur.top); skyU.hor.value.copy(cur.hor); skyU.bot.value.copy(cur.bot); skyU.gl.value.copy(cur.gl); skyU.sk.value = cur.sk; skyU.wisp.value = inSp ? 0 : cur.star > .3 ? .15 : .75; skyU.wc.value.setRGB(1, 1, 1).lerp(cur.gl, .35); skyU.aur.value = cur.aur; skyU.neb.value = inSp ? 1 : 0; skyU.sd.value.set(c * cur.sdx + s, cur.sdy, s * cur.sdx - c); dayStep(inC);
     dome.position.copy(cam.position); clouds.visible = !sky && cur.star < .5; clouds.position.copy(cld.position); clouds.rotation.copy(cld.rotation); clouds.material.uniforms.co.value.setRGB(1, 1, 1).lerp(cur.hor, .10).lerp(cur.gl, .05);
     stars.visible = cur.star > .02 && !inSp; stars.material.uniforms.op.value = cur.star; if (stars.visible) stars.position.set(cam.position.x, cam.position.y - 60, cam.position.z); shoot.visible = cur.shoot > .02 && !inSp; if (shoot.visible) { shoot.material.uniforms.op.value = cur.shoot; shoot.material.uniforms.az.value = cur.th; }
-    terr.visible = !sky; hills.visible = !sky && d < 40 && (st === 'menu' || cb > 0); rowsStep(t); flush(); if (late.length && (st === 'menu' || st === 'idle' && !dragging) && ranN && (lateN ^= 1)) lateStep(); else if (st === 'menu') { if (todo.length) pool(todo.pop()); else if (!hasTex(1, LK.opt.floor) && hasTex(0, LK.opt.floor)) wantTex(1, LK.opt.floor); else gmPrep(); }
+    terr.visible = !sky; hills.visible = !sky && d < 40 && (st === 'menu' || cb > 0); rowsStep(t); flush(); quietStep();
     actors(dt, t, inSp); heights(inSp, t); airStep(dt, t, inSp); fxStep(dt, t); extras(dt, t, inSp); sendAll(); poolStep(force); LK.snapS = 0;
   }
   /* keeps it smooth on slower phones, and as sharp as each phone can take. If the picture stays below about 52 a second, it is drawn a little
@@ -3063,10 +3238,12 @@ void main(){vec3 N=normalize(n),V=normalize(cameraPosition-w);float nv=abs(dot(N
      Older chips begin at the step that suits them. The step in use is remembered */
   const LV = [1, .885, .77, .67, .58, .58, .52]; let qT = 0, qN = 0, qHold = 1, qB = 0, qCap = 0, qLast = 0, qOK = 0, qSum = 0, qF = 0, qTry = 0, qW = 0;
   const ratio = (n) => { const m = Math.min(devicePixelRatio * (window.__uiS || 1), 2.6); return !SET.gfx ? 1 : LK.on ? Math.max(Math.min(1, m), m * LV[n]) : m; };
-  function setLvl(n) { LK.lvl = n; try { const pr = ratio(n); if (Math.abs(R.getPixelRatio() - pr) > .01) { R.setPixelRatio(pr); R.setSize(innerWidth, innerHeight); } } catch (_) {} }
+  const lvNow = () => st === 'menu' ? Math.max(LK.lvl, Math.min(4, LK.lvl + qS.m)) : LK.lvl; let fitSt = '';
+  function setLvl(n) { LK.lvl = n; fit(); }
+  function fit() { fitSt = st; try { const pr = ratio(lvNow()); if (Math.abs(R.getPixelRatio() - pr) > .01) { R.setPixelRatio(pr); R.setSize(innerWidth, innerHeight); } } catch (_) {} }
   addEventListener('uifit', () => { if (LK.on) setLvl(LK.lvl); });
   LK.setLvl = setLvl; LK.refresh = () => { if (!LK.on) return; gk = ''; RC.clear(); BGC.clear(); setLvl(LK.lvl); LK.snapS = 1; lastE = -1e9; cols.forEach(strip); cols.forEach(rowX); };
-  let qS = { l: /Mali-G76\b/i.test(CHIP) ? 1 : CLS, f: -1, t: 0 }; /* (measured on a Mate 20 Pro: 60 a second everywhere, even at the finest step) */ /* the step in use, the finest one that was too much, and when that was */ try { const s = JSON.parse(localStorage.getItem('ss_lk3')); if (s && s.l >= 0 && s.l < 7) qS = { l: s.l | 0, f: s.f == null ? -1 : s.f | 0, t: +s.t || 0 }; } catch (_) {} LK.lvl = Math.min(qS.l, 5);
+  let qS = { l: /Mali-G76\b/i.test(CHIP) ? 1 : CLS, f: -1, t: 0, m: 0, h: 0, mt: 0 }; /* (measured on a Mate 20 Pro: 60 a second everywhere, even at the finest step) */ /* the step in use, the finest one that was too much, and when that was */ try { const s = JSON.parse(localStorage.getItem('ss_lk3')); if (s && s.l >= 0 && s.l < 7) qS = { l: s.l | 0, f: s.f == null ? -1 : s.f | 0, t: +s.t || 0, m: 0, h: 0, mt: +s.mt || 0 }; if (s.mt && Date.now() - s.mt < 2592e5) { qS.m = Math.min(3, s.m | 0); qS.h = s.h ? 1 : 0; } } catch (_) {} LK.lvl = Math.min(qS.l, 5);
   const keepLvl = (n, fail) => { qS.l = n; if (fail != null) { qS.f = fail; qS.t = Date.now(); } try { localStorage.setItem('ss_lk3', JSON.stringify(qS)); } catch (_) {} };
   const finer = () => { let n = LK.lvl - 1; if (n < 0) return -1; while (n > 0 && LK.lvl < 4 && Math.abs(ratio(n) - ratio(LK.lvl)) < .02) n--; return n <= qS.f && Date.now() - qS.t < 864e5 ? -1 : n; };
   function quality(now) {
@@ -3076,21 +3253,31 @@ void main(){vec3 N=normalize(n),V=normalize(cameraPosition-w);float nv=abs(dot(N
     if (qTry) { if (f > qF * 1.15) { const n = LK.lvl; setLvl(qTry); keepLvl(qTry, n); qTry = 0; qHold = 1; return; } if (--qW <= 0) { qTry = 0; keepLvl(LK.lvl); } } // a finer step on trial: about six seconds decide
     if (f > (LK.lvl < 4 ? 1 / 52 : 1 / 45)) { if (!qB) qB = f; if (LK.lvl < 6) { let n = LK.lvl + (f > 1 / 34 && LK.lvl < 3 ? 2 : 1); while (n < 4 && Math.abs(ratio(n) - ratio(LK.lvl)) < .02) n++; const was = LK.lvl; setLvl(n); keepLvl(n, was); qHold = 1; qTry = qOK = qSum = 0; } else { if (f > qB * .85) { setLvl(0); qS.f = -1; keepLvl(0); } qCap = 1; } } else if (f < 1 / 57) { qB = 0; qOK++; qSum += f; } else qOK = qSum = 0;
   }
+  /* The menus and the prize machine have a control of their own, because other things are on the screen there: if the picture stays below about 52 a second (the few worst of 90 pictures don't
+     count), only the menu is drawn a little less finely, up to three small steps. If that changes nothing, the phone itself holds the speed down, and it is taken back. Only if it helped and
+     the picture is still below 40, every second picture is left out: 30 even ones look better than 38 uneven ones. Remembered for three days */
+  const MQ = { a: new Float32Array(90), n: 0, t: 0, hold: 1, f0: 0, cap: 0 }; LK.menuQ = MQ;
+  function menuQ(now) {
+    const dt = now - MQ.t; MQ.t = now; if (LK.noAuto || MQ.cap || qS.h || late.length || pxW.length || todo.length || dt > 250 || document.hidden) { MQ.n = 0; return; } MQ.a[MQ.n++] = dt; if (MQ.n < 90) return; MQ.n = 0; MQ.a.sort(); let s = 0; for (let i = 0; i < 82; i++) s += MQ.a[i];
+    const f = s / 82e3; LK.info.mms = +(f * 1000).toFixed(1); if (MQ.hold > 0) { MQ.hold--; return; } if (f <= 1 / 52) { MQ.f0 = 0; return; } if (!MQ.f0) MQ.f0 = f; const keep = () => { qS.mt = Date.now(); keepLvl(qS.l); fit(); MQ.hold = 1; };
+    if (qS.m < 3 && LK.lvl + qS.m < 4) { qS.m++; while (qS.m < 3 && LK.lvl + qS.m < 4 && Math.abs(ratio(LK.lvl + qS.m) - ratio(LK.lvl)) < .02) qS.m++; return keep(); } MQ.cap = 1; if (f > MQ.f0 * .92) { qS.m = 0; return keep(); } if (f > 1 / 40) { qS.h = 1; keep(); }
+  }
   /* Menus. While a window covers the picture (or the run is paused) the picture stands still, so the phone can give everything to the window.
-     Behind a sheet only the part you can see is drawn. Older chips draw the menu's picture 30 times a second instead of 60. */
+     Behind a sheet only the part you can see is drawn, and nothing behind the Garage's cards (88-cover.js) */
   let calmN = 0, calmT = 0, calmK = -1, shN = -1, shH = 0, shTop = 0, mfr = 0; const wake = () => { calmN = 0; shN = -1; }; for (const e of ['resize', 'orientationchange', 'uifit', 'pageshow', 'focus']) addEventListener(e, wake); document.addEventListener('visibilitychange', wake); R.domElement.addEventListener('webglcontextrestored', wake);
-  const winOpen = () => !!($('lbm') || $('gm') || $('rsum') || $('fbm') || $('dlm') || $('udm') || $('cfm') || $('gcp') || gPause && $('pzm'));
+  const winOpen = () => !!($('lbm') || $('gm') || $('rsum') || $('fbm') || $('dlm') || $('wnm') || $('udm') || $('cfm') || $('gcp') || gPause && $('pzm'));
   const calm = (now) => { const k = window.__mnN * 2 + (setOpen ? 1 : 0); if (k !== calmK) { calmK = k; calmN = 0; } /* the menu behind changed: draw it afresh first */ if (!winOpen()) { calmN = 0; return false; } if (calmN < 3 || now - calmT > 3000) { calmN++; calmT = now; return false; } return true; };
-  const sheet = () => { if (st !== 'menu') return 0; const k = window.__mnN * 2 + (setOpen ? 1 : 0); if (k !== shN || shH !== innerHeight) { shN = k; shH = innerHeight; const e = setOpen ? $('setm') : tab === 'garage' ? null : document.querySelector('#menu .panel'); const b = e && e.getBoundingClientRect(); shTop = b && b.left < 1 && b.right > innerWidth - 1 ? Math.min(innerHeight, b.top + 36) : 0; /* on tablets and computers a sheet is narrower than the screen: then everything is drawn */ } return shTop; };
-  let bad = 0, bad0 = 0;
+  const sheet = () => { if (st !== 'menu') return 0; const k = window.__mnN * 2 + (setOpen ? 1 : 0); if (k !== shN || shH !== VH) { shN = k; shH = VH; const e = setOpen ? $('setm') : tab === 'garage' ? null : document.querySelector('#menu .panel'); const b = e && e.getBoundingClientRect(); shTop = b && b.left < 1 && b.right > VW - 1 ? Math.min(VH, b.top + 36) : 0; /* on tablets and computers a sheet is narrower than the screen: then everything is drawn */ } return shTop; };
+  let bad = 0, bad0 = 0; LK.pics = 0; LK.tm = null; // pictures really drawn; tm(name): the test page measures the steps of a picture with it
   R.render = (sc, c) => {
-    if (sc !== S || !LK.on) return draw0(sc, c); if (GM.on) { if (!$('gm')) gmLeave(); else { try { gmDraw(); } catch (e) { LK.err = String(e && e.stack || e).slice(0, 600); console.error('look', LK.err); if (++GM.bad > 2) { GM.ok = 0; gmLeave(); } } return; } } const now = performance.now(); if (!LK.noCalm && (calm(now) || st === 'menu' && CLS > 1 && (mfr ^= 1))) return; const dt = Math.min(.05, (now - lastT) / 1000 || .016); lastT = now; quality(now); c.updateMatrixWorld();
-    try { frame(dt); } catch (e) { LK.err = String(e && e.stack || e).slice(0, 600); console.error('look', LK.err); LK.set(0); return draw0(sc, c); }
+    if (sc !== S || !LK.on) return draw0(sc, c); if (GM.on) { if (!$('gm')) gmLeave(); else { menuQ(performance.now()); LK.pics++; try { gmDraw(); } catch (e) { LK.err = String(e && e.stack || e).slice(0, 600); console.error('look', LK.err); if (++GM.bad > 2) { GM.ok = 0; gmLeave(); } } return; } } const now = performance.now(); if (!LK.noCalm && (calm(now) || st === 'menu' && qS.h && (mfr ^= 1))) return; if (st !== fitSt && qS.m) fit(); if (st === 'menu') menuQ(now); coverStep(now); LK.pics++; const tm = LK.tm; const dt = Math.min(.05, (now - lastT) / 1000 || .016); lastT = now; quality(now); c.updateMatrixWorld();
+    if (opSt < 2 && opening(now)) return; // behind the opening picture
+    if (tm) tm(''); try { frame(dt); } catch (e) { LK.err = String(e && e.stack || e).slice(0, 600); console.error('look', LK.err); LK.set(0); return draw0(sc, c); }
     if (!LK.on) return draw0(sc, c); // a shader made just now was refused
     const pl = skPl.visible, ar = R.info.autoReset; skPl.visible = false; for (const p of skPuff) if (p.g.visible) for (const m of p.g.children) if (m.visible) m.visible = false; // the look has clouds of its own
     shd.position.y += liftG; // your round shadow lies on top of the grass
     squash(); R.info.autoReset = false; R.info.reset();
-    try { rigStep(dt); shadowStep(dt, force); riderShadow(); const gl = glowOK(), cut = sheet(); if (gl) glowPre(c); if (cut) { const X = window.__edge || { t: 0, b: 0 }; R.setScissor(0, X.b + innerHeight - cut, innerWidth, cut + X.t); R.setScissorTest(true); } R.setRenderTarget(null); draw0(sc, c); if (gl) glowPost(); if (cut) R.setScissorTest(false); hudDraw(dt, now); }
+    if (tm) tm('land'); try { rigStep(dt); if (tm) tm('rider'); shadowStep(dt, force); riderShadow(); if (tm) tm('shadows'); const gl = glowOK(), cut = sheet(); if (gl) glowPre(c); if (tm) tm('glow'); if (cut) { const X = window.__edge || { t: 0, b: 0 }; R.setScissor(0, X.b + VH - cut, VW, cut + X.t); R.setScissorTest(true); } R.setRenderTarget(null); draw0(sc, c); if (tm) tm('drawing'); if (gl) glowPost(); if (cut) R.setScissorTest(false); hudDraw(dt, now); if (tm) tm('display'); }
     catch (e) { LK.err = String(e && e.stack || e).slice(0, 600); console.error('look', LK.err); bad++; } // never hide a fault: after three in a row the classic look takes over
     finally { R.info.autoReset = ar; rider.scale.copy(rs0); shd.position.y -= liftG; skPl.visible = pl; R.setRenderTarget(null); R.setScissorTest(false); }
     if (!ranN && LK.on && !bad) canRun(); // after the first picture
