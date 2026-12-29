@@ -1937,8 +1937,7 @@ const fmtE=(k,v)=>k==='shield'?(v>0?'+':'')+v:(v>0?'+':'')+(v<0?Math.round(v*100
 const dup=id=>Math.min(5,Math.max(0,(save.own[id]|0)-1));
 function recalcMods(){const T={};[ITM[save.char],ITM[save.dev]].forEach(it=>{if(!it)return;const f=1+.05*dup(it.id);for(const k in it.adv)T[k]=(T[k]||0)+(k==='shield'?it.adv[k]:it.adv[k]*f);for(const k in it.dis)T[k]=(T[k]||0)+it.dis[k]});
  const g=k=>T[k]||0;M={tc:TOP_BASE*Math.max(.3,1+g('top')),ac:ACC_BASE*Math.max(.3,1+g('acc')),pow:Math.max(.3,1+g('pow')),fr:Math.max(.2,1-g('slide')),dr:Math.max(.2,1-g('drag')),st:Math.max(.3,1+g('steer')),co:Math.max(.2,1+g('coin')),xp:Math.max(.2,1+g('xp')),pad:Math.max(.3,1+g('pad')),fl:Math.max(.3,1-g('float')),hm:g('tough')*.4,mg:Math.max(.3,1+g('magnet')),sh:Math.max(0,Math.round(g('shield')))}}
-/* In Brazil and Belgium games may not sell prizes that are drawn at random, and diamonds can be bought. So there the prize machine is switched off; the collection stays, with everything
-   somebody owns. setCC: the country, as the store (apps, native.js) or the server (website, web.js) knows it, in two or three letters. The last one known counts for starts without a connection */
+/* Countries where the prize machine is switched off. The collection stays, with everything somebody owns, and so do the Special deals. setCC: the country, as the store (apps, native.js) or the server (website, web.js) knows it, in two or three letters. The last one known counts for starts without a connection */
 const NOROLL=['BR','BRA','BE','BEL'];let ccNow='';try{ccNow=localStorage.getItem('ss_cc')||''}catch(e){}
 const noRoll=()=>NOROLL.includes(ccNow);
 function setCC(c){c=String(c||'').toUpperCase();if(!/^[A-Z]{2,3}$/.test(c)||c===ccNow)return;const was=noRoll();ccNow=c;try{localStorage.setItem('ss_cc',c)}catch(e){}if(noRoll()!==was){tutHide('menu');if(st==='menu')showMenu(lastMsg)}}
@@ -2686,4 +2685,4 @@ lbInit();
  setTimeout(()=>{for(const v of new Set(Object.values(MAP))){const i=new Image();i.src='icons/'+v+'.webp'}if(wnDue())for(const id of WN.ids)new Image().src='icons/m_'+id+'.webp'/* the What's new window is about to open */},300);
  setTimeout(()=>{for(const p of PACKS)new Image().src='icons/n_gems'+p[0]+'.webp'},5000)/* the shop's big pictures, a little later */})();
 </script>
-<script src="look.js?v=32d7f8dd"></script><script>bootGo()</script><script src="native.js?v=9a0d24b8"></script><script src="keys.js?v=07ad5704"></script><script src="fullscreen.js?v=2a21892b"></script><script src="panel.js?v=7ecb6fec"></script></body></html>
+<script src="look.js?v=32d7f8dd"></script><script>bootGo()</script><script src="native.js?v=aa10e5e4"></script><script src="keys.js?v=07ad5704"></script><script src="fullscreen.js?v=2a21892b"></script><script src="panel.js?v=b137b968"></script></body></html>

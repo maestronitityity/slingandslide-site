@@ -68,6 +68,16 @@
   };
   const errText = (e) => String((e && (e.message || e.errorMessage)) || e || 'Unknown error');
 
+  // One question at a time. On Android the plugin has a single connection to Google Play, and every new call ends the one before it: a question asked during a purchase
+  // would cut the purchase off from its answer. So every call to the store waits here until the one before it is through.
+  let line = Promise.resolve();
+  const SLOW = 'The store isn\u2019t answering.';
+  const turn = (ask, ms = 25000) => {
+    const p = line.then(() => (ms ? Promise.race([ask(), new Promise((_, no) => setTimeout(() => no(new Error(SLOW)), ms))]) : ask()));
+    line = p.catch(() => {});
+    return p;
+  };
+
   // Transaction IDs already credited, so a purchase can never be granted twice
   // (e.g. if the app closes between paying and finishing the transaction).
   const seen = () => (save.iapTx = Array.isArray(save.iapTx) ? save.iapTx : []);
@@ -78,6 +88,7 @@
     if (list.length > 200) list.splice(0, list.length - 200);
   };
 
+  let got = 0; // how many purchases were handed over since the start
   function grant(productId, txId) {
     if (txId && seen().includes(String(txId))) return false;
     const i = PACK_IDS.indexOf(productId);
@@ -98,7 +109,7 @@
     } else {
       return false; // unknown product: leave the transaction alone
     }
-    remember(txId);
+    remember(txId); got++;
     try { fxOk = 1; } catch (_) {}
     persist();
     if (msg) say(msg);
@@ -109,12 +120,11 @@
     if (!tx || !tx.transactionId) return;
     try {
       if (platform === 'ios') {
-        await NP.finishTransaction({ transactionId: tx.transactionId });
+        await turn(() => NP.finishTransaction({ transactionId: tx.transactionId }));
       } else if (tx.purchaseToken) {
         // Google Play: diamond packs are consumed so they can be bought again;
         // the Starter Pack and the Special deals are acknowledged instead: once per account.
-        if (ONCE.includes(tx.productIdentifier)) await NP.acknowledgePurchase({ purchaseToken: tx.purchaseToken });
-        else await NP.consumePurchase({ purchaseToken: tx.purchaseToken });
+        await turn(() => NP[ONCE.includes(tx.productIdentifier) ? 'acknowledgePurchase' : 'consumePurchase']({ purchaseToken: tx.purchaseToken }));
       }
     } catch (_) {}
   }
@@ -210,18 +220,19 @@
 
   NP.configure({ autoFinishTransactions: false }).catch(() => {});
 
-  // Purchases completed outside the buy button (Ask to Buy approval, a purchase
-  // interrupted by the app closing, etc.) arrive here.
-  NP.addListener('transactionUpdated', async (tx) => {
-    if (!tx || ALL_IDS.indexOf(tx.productIdentifier) < 0) return;
-    if (tx.revocationDate) return;
+  // Purchases completed outside the buy button arrive here: Ask to Buy, a payment that came through later (cash), the app was closed in the middle of one.
+  const arrived = async (tx) => {
+    if (!tx || !ALL_IDS.includes(tx.productIdentifier) || tx.revocationDate) return;
     grant(tx.productIdentifier, tx.transactionId);
     await finish(tx);
-  }).catch(() => {});
+  };
+  NP.addListener('transactionUpdated', arrived).catch(() => {});
+  // Google Play never tells us, and the App Store may tell before this page listens. So the game also asks: what is paid for, but not handed over yet?
+  const recover = () => turn(() => NP.getUnfinishedTransactions()).then(async (r) => { for (const tx of (r && r.transactions) || []) await arrived(tx); }).catch(() => {});
 
   // Show the store's real, localised prices (e.g. "A$1.49") instead of the
   // placeholder dollar prices in the game.
-  NP.getProducts({ productIdentifiers: ALL_IDS, productType: 'inapp' })
+  const prices = () => turn(() => NP.getProducts({ productIdentifiers: ALL_IDS, productType: 'inapp' }))
     .then(({ products }) => {
       for (const p of products || []) {
         const i = PACK_IDS.indexOf(p.identifier);
@@ -230,42 +241,59 @@
         const k = DEAL_IDS.indexOf(p.identifier);
         if (k >= 0 && p.priceString) IAP.deals[DEALS[k][0]] = p.priceString; // without a price there is no Deals button
       }
-      IAP.ready = true;
+      IAP.ready = !!(products && products.length);
       try { if (st === 'menu' && (tab === 'shop' || tab === 'garage')) showMenu(lastMsg); } catch (_) {}
     })
     .catch(() => {});
 
   // The country of the player's store account (two letters on Android, three on iOS). In some countries the prize machine is switched off (setCC in index.html).
-  // Asked again when the app comes back, because it can be changed in the phone's settings
-  const country = () => NP.getStorefront().then((s) => setCC(s && s.countryCode), () => {});
-  country(); C.registerPlugin('App').addListener('appStateChange', (s) => { if (s && s.isActive) country(); }).catch(() => {});
+  const country = () => turn(() => NP.getStorefront()).then((s) => setCC(s && s.countryCode), () => {});
 
-  const owned = async () => ((await NP.getPurchases({ productType: 'inapp', onlyCurrentEntitlements: true })).purchases || []).filter((t) => t && !t.revocationDate).map((t) => t.productIdentifier);
+  // At the start, and whenever the player comes back to the game: prices (if there was no connection before), the country (it can be changed in the phone's settings), and
+  // what was paid for in the meantime. During a purchase nothing is asked. If its answer hasn't come 15 seconds after the player is back, it isn't coming any more (lost)
+  let lost = null, backT = 0;
+  const ask = () => { if (!IAP.ready) prices(); country(); recover(); };
+  ask();
+  C.registerPlugin('App').addListener('appStateChange', (s) => {
+    clearTimeout(backT);
+    if (!s || !s.isActive) return;
+    if (IAP.busy) backT = setTimeout(() => { if (lost) lost(); }, 15000); else ask();
+  }).catch(() => {});
+
+  const owned = async () => ((await turn(() => NP.getPurchases({ productType: 'inapp', onlyCurrentEntitlements: true }))).purchases || []).filter((t) => t && !t.revocationDate).map((t) => t.productIdentifier);
   const owns = (id) => owned().then((l) => l.includes(id), () => false);
 
   // tell: where a problem is shown (the Shop's own line, unless a window says otherwise)
   IAP.buy = async (productId, tell = say) => {
     if (IAP.busy) return;
     IAP.busy = true;
+    let gone = 0;
     try {
-      const tx = await NP.purchaseProduct({
-        productIdentifier: productId,
-        productType: 'inapp',
-        quantity: 1,
-        isConsumable: !ONCE.includes(productId),
-        autoAcknowledgePurchases: false,
-      });
+      const tx = await turn(() => {
+        const answer = NP.purchaseProduct({
+          productIdentifier: productId,
+          productType: 'inapp',
+          quantity: 1,
+          isConsumable: !ONCE.includes(productId),
+          autoAcknowledgePurchases: false,
+        });
+        answer.then((t) => { if (gone) arrived(t); }, () => {}); // it did come after all
+        return Promise.race([answer, new Promise((_, no) => { lost = () => { gone = 1; no(new Error(SLOW)); }; })]);
+      }, 0);
       if (tx && tx.productIdentifier) {
         grant(tx.productIdentifier, tx.transactionId);
         await finish(tx);
       }
     } catch (e) {
       const m = errText(e);
-      if (/cancel/i.test(m)) return;
+      if (/cancel/i.test(m + ' ' + ((e && e.code) || ''))) return; // (Google Play says it in the code only)
+      if (/pending/i.test(m)) { tell('Your payment is on its way. You get everything as soon as it arrives.'); return; }
+      const n = got; await recover(); if (got > n) return; // it was paid for after all, now or an earlier time
       // this deal was bought before with this account, but this save doesn't know it (a new phone, or progress was reset): it is given, nothing is charged
       const k = DEAL_IDS.indexOf(productId); if (k >= (save.dn | 0) && k >= 0 && (await owns(productId))) { dealGive(DEALS[k][0]); return; }
       tell('Purchase didn’t go through: ' + m);
     } finally {
+      lost = null;
       IAP.busy = false;
     }
   };
@@ -276,7 +304,8 @@
     IAP.busy = true;
     say('Restoring purchases…');
     try {
-      await NP.restorePurchases();
+      await turn(() => NP.restorePurchases());
+      await recover();
       const have = await owned(), back = [];
       if (have.includes(STARTER_ID) && !save.st1) {
         save.st1 = true;
