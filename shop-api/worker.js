@@ -31,7 +31,7 @@ export const ITEMS = {
   starter: { name: 'Starter Pack', aud: 299, gems: 200, coins: 10000, once: true },
   // Special deals: surprise Legendaries, then surprise Mythics, characters or rides the player doesn't have yet. Each step is a product of its own.
   // The game knows which one is due and how many it holds, draws them, and shows the odds before anybody pays (DEALS in the game).
-  ...Object.fromEntries([['legend', 100, 'Surprise Legendary'], ['legend2', 300, '2 Surprise Legendaries'], ['mythic', 500, 'Surprise Mythic'], ['mythic2', 800, '2 Surprise Mythics'], ['mythic3', 1500, '2 More Surprise Mythics'], ['mythic4', 2500, 'Another 2 Surprise Mythics']].map(([id, aud, name]) => [id, { name, aud, gems: 0, coins: 0, deal: 1, not: ['BR', 'BE'] }])),
+  ...Object.fromEntries([['legend', 100, 'Surprise Legendary'], ['legend2', 300, '2 Surprise Legendaries'], ['mythic', 500, 'Surprise Mythic'], ['mythic2', 800, '2 Surprise Mythics'], ['mythic3', 1500, '2 More Surprise Mythics'], ['mythic4', 2500, 'Another 2 Surprise Mythics']].map(([id, aud, name]) => [id, { name, aud, gems: 0, coins: 0, deal: 1 }])),
 };
 
 const ALLOWED_ORIGINS = [
@@ -132,13 +132,10 @@ const reward = (itemId) => {
   return { item: itemId, gems: it.gems, coins: it.coins, once: !!it.once, name: it.name, ...(it.deal ? { deal: 1 } : {}) };
 };
 
-// Paid surprises are banned in Brazil and in Belgium: not offered and not sold there
-const banned = (req, it) => !!it.not && it.not.includes((req.cf && req.cf.country) || '');
-
 async function checkout(req, env, h) {
   const b = await readJson(req);
   const it = Object.hasOwn(ITEMS, b.item) && ITEMS[b.item];
-  if (!it || banned(req, it)) return json({ error: 'unknown_item' }, 400, h);
+  if (!it) return json({ error: 'unknown_item' }, 400, h);
   if (!DEVICE_RE.test(b.device || '')) return json({ error: 'bad_device' }, 400, h);
   const base = env.SITE_URL || SITE, zone = zoneOf(req);
   // b.world: somebody in Australia whose card is from another country (the game asks for it after such a card was turned down)
@@ -359,8 +356,8 @@ export default {
       if (ACCOUNT_PATHS.includes(pathname)) return await account(req, env, ctx, h, pathname);
       if (!env.STRIPE_KEY) return json({ error: 'not_configured' }, 503, h);
       if (m === 'GET' && pathname === '/config') {
-        const items = Object.fromEntries(Object.entries(ITEMS).filter(([, v]) => !banned(req, v)).map(([k, v]) => [k, { aud: v.aud }]));
-        return json({ mode: modeOf(env.STRIPE_KEY), currency: 'aud', countries: COUNTRIES, zone: zoneOf(req), items, google: env.GOOGLE_CLIENT_ID || null, accounts: !!env.HUB }, 200, h);
+        const items = Object.fromEntries(Object.entries(ITEMS).map(([k, v]) => [k, { aud: v.aud }]));
+        return json({ mode: modeOf(env.STRIPE_KEY), currency: 'aud', countries: COUNTRIES, zone: zoneOf(req), cc: (req.cf && req.cf.country) || '', items, google: env.GOOGLE_CLIENT_ID || null, accounts: !!env.HUB }, 200, h);
       }
       if (m === 'POST' && pathname === '/checkout') return await checkout(req, env, h);
       if (m === 'POST' && pathname === '/claim') return await claim(req, env, h);

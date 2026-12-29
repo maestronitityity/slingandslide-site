@@ -147,6 +147,7 @@
     // Prices first, then any purchase result, so the result message isn't redrawn away.
     fetch(API + '/config').then((r) => r.json()).then((c) => {
       if (!c || !c.items) return;
+      if (typeof setCC === 'function') setCC(c.cc); // the visitor's country: in a few the prize machine is switched off
       if (c.mode === 'live' || ss.get('ss_shoptest') === '1') {
         shopOn = true; if (/^(home|world|none)$/.test(c.zone)) zone = c.zone;
         try { PACKS.forEach((p, i) => { const it = c.items[ITEM_OF[i]]; if (it) p[1] = money(it.aud); }); } catch (_) {}
