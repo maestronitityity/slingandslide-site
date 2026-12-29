@@ -542,7 +542,7 @@
   const L = () => down.has('KeyA') || down.has('ArrowLeft');
   const Rt = () => down.has('KeyD') || down.has('ArrowRight');
   const DIVE = ['KeyW', 'KeyS', 'ArrowUp', 'ArrowDown'], PULL = ['Space', ...DIVE];
-  const overlay = () => !!($('lbm') || $('acm') || $('gm') || $('pzm') || $('gcp') || $('cfm') || (typeof setOpen !== 'undefined' && setOpen));
+  const overlay = () => !!($('lbm') || $('acm') || $('gm') || $('pzm') || $('gcp') || $('cfm') || $('udm') || $('fbm') || (typeof setOpen !== 'undefined' && setOpen));
   const SCROLL = ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
 
   function tick(now) {
@@ -594,6 +594,9 @@
         if (st === 'run' && gPause) gameResume(); else if (st === 'run' && !tutPz) gamePause();
         return;
       }
+      // the windows that greet you (what's new, login reward): Space or Enter press their button, and no ride starts behind them
+      const greet = st === 'menu' && ($('wnm') || $('dlm'));
+      if (greet) { if (k === 'Space' || k === 'Enter') { const b = greet.querySelector('.wnx,.dls'); if (b) b.click(); } return; }
       if (st === 'menu' && !overlay() && (k === 'Space' || k === 'Enter')) { play(); return; }
       if (st === 'pick' && /^Digit[1-9]$/.test(k)) { const b = d.querySelectorAll('#pick .pc')[+k.slice(5) - 1]; if (b) b.click(); return; }
       if (st === 'idle' && PULL.includes(k) && !kPull && !dragging) { kPull = true; dragging = true; pull = 0; aim = 0; }

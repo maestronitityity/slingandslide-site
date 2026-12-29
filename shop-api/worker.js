@@ -31,7 +31,7 @@ export const ITEMS = {
   starter: { name: 'Starter Pack', aud: 299, gems: 200, coins: 10000, once: true },
   // Special deals: surprise Legendaries, then surprise Mythics, characters or rides the player doesn't have yet. Each step is a product of its own.
   // The game knows which one is due and how many it holds, draws them, and shows the odds before anybody pays (DEALS in the game).
-  ...Object.fromEntries([['legend', 100, 'Surprise Legendary'], ['legend2', 300, '2 Surprise Legendaries'], ['mythic', 500, 'Surprise Mythic'], ['mythic2', 800, '2 Surprise Mythics'], ['mythic3', 1500, '3 Surprise Mythics']].map(([id, aud, name]) => [id, { name, aud, gems: 0, coins: 0, deal: 1, not: ['BR', 'BE'] }])),
+  ...Object.fromEntries([['legend', 100, 'Surprise Legendary'], ['legend2', 300, '2 Surprise Legendaries'], ['mythic', 500, 'Surprise Mythic'], ['mythic2', 800, '2 Surprise Mythics'], ['mythic3', 1500, '2 More Surprise Mythics'], ['mythic4', 2500, 'Another 2 Surprise Mythics']].map(([id, aud, name]) => [id, { name, aud, gems: 0, coins: 0, deal: 1, not: ['BR', 'BE'] }])),
 };
 
 const ALLOWED_ORIGINS = [
