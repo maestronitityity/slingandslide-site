@@ -793,7 +793,7 @@ function lbRender(){const l=$('lbl');if(!l)return;const L=lbList(lbCat,lbPer),mi
  l.innerHTML=h;
  hourRoll();const mv=lbPer==='u'?[save.hr.d,save.hr.s,save.hr.h]:lbPer==='m'?[save.mo.d,save.mo.s,save.mo.h]:[Math.floor(save.best),save.bs|0,save.bh|0],my=mv[['b','s','h'].indexOf(lbCat)];
  $('lbs').textContent=(lbDb&&lbUid&&r?'Your rank: #'+r+' of '+L.length+' · ':'')+(lbPer==='u'?'Your day: ':lbPer==='m'?'Your month: ':'Your best: ')+u(my);
- const c=lbCat;$('lbf').innerHTML=((lbPer==='u'?`Daily prizes · 🥇💎${rwH(c,1)} 🥈💎${rwH(c,2)} 🥉💎${rwH(c,3)} · Top 10 💎${rwH(c,10)} · resets in ${dayLeft()}.`:lbPer==='m'?`Monthly prizes · 🥇💎${rwFor(c,1)} 🥈💎${rwFor(c,2)} 🥉💎${rwFor(c,3)} · Top 10 💎${rwFor(c,10)} · Top 25 💎${rwFor(c,25)} · Top 50 💎${rwFor(c,50)}`:'All-time hall of fame — records never reset.')+(c==='s'?' Score is the most prestigious title.':'')+(lbCan===false?' View-only access: ask for Contributor access to post your score.':'')).replace(/(?:Top \d+ |🥇|🥈|🥉)💎\d+/gu,'<nobr>$&</nobr>')}
+ const c=lbCat;$('lbf').innerHTML=((lbPer==='u'?`Daily prizes · 🥇💎${rwH(c,1)} 🥈💎${rwH(c,2)} 🥉💎${rwH(c,3)} · Top 10 💎${rwH(c,10)} · resets in ${dayLeft()}.`:lbPer==='m'?`Monthly prizes · 🥇💎${rwFor(c,1)} 🥈💎${rwFor(c,2)} 🥉💎${rwFor(c,3)} · Top 10 💎${rwFor(c,10)} · Top 25 💎${rwFor(c,25)} · Top 50 💎${rwFor(c,50)}.`:'All-time hall of fame — records never reset.')+(c==='s'?' Score is the most prestigious title.':'')+(lbCan===false?' View-only access: ask for Contributor access to post your score.':'')).replace(/(?:Top \d+ |🥇|🥈|🥉)💎\d+/gu,'<nobr>$&</nobr>')}
 /* The lands. d: where one starts. The Meadow is 2 km long, Autumn Hills 4, Red Canyon 6, and all after that 8 km (about as long as
    its song), except the last one, which never ends. r: how hard it is. mu: its song in
    music/. To add a land: another entry here, its light and scenery in look/src, its song. */
@@ -2731,4 +2731,4 @@ lbInit();
  setTimeout(()=>{for(const v of new Set(Object.values(MAP))){const i=new Image();i.src='icons/'+v+'.webp'}if(wnDue())for(const id of WN.ids)new Image().src='icons/m_'+id+'.webp'/* the What's new window is about to open */},300);
  setTimeout(()=>{for(const p of PACKS)new Image().src='icons/n_gems'+p[0]+'.webp'},5000)/* the shop's big pictures, a little later */})();
 </script>
-<script src="look.js?v=ecaa4f9a"></script><script>bootGo()</script><script src="native.js?v=13d904e0"></script><script src="keys.js?v=07ad5704"></script><script src="fullscreen.js?v=2a21892b"></script><script src="panel.js?v=f246e2b0"></script></body></html>
+<script src="look.js?v=ecaa4f9a"></script><script>bootGo()</script><script src="native.js?v=13d904e0"></script><script src="keys.js?v=07ad5704"></script><script src="fullscreen.js?v=2a21892b"></script><script src="panel.js?v=883d4af4"></script></body></html>
