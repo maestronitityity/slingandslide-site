@@ -51,7 +51,9 @@
   const PRE = 'com.slingandslide.game.';
   const PACK_IDS = PACKS.map((p) => PRE + 'gems' + p[0]); // gems80 … gems14000
   const STARTER_ID = PRE + 'starter';
-  const ALL_IDS = [...PACK_IDS, STARTER_ID];
+  const DEAL_IDS = DEALS.map((d) => PRE + d[0]); // Special deals: surprise Legendaries, then surprise Mythics (the ladder is in the game: DEALS)
+  const ONCE = [STARTER_ID, ...DEAL_IDS]; // the store sells these once per account; the diamond packs can be bought again
+  const ALL_IDS = [...PACK_IDS, STARTER_ID, ...DEAL_IDS];
   const LB_ALL_TIME = 'best_distance';
   // every run posts its distance and its score to all-time, weekly and daily boards (no hourly boards)
   const LB_DISTANCE = ['best_distance', 'weekly_distance', 'daily_distance'];
@@ -66,6 +68,16 @@
   };
   const errText = (e) => String((e && (e.message || e.errorMessage)) || e || 'Unknown error');
 
+  // One question at a time. On Android the plugin has a single connection to Google Play, and every new call ends the one before it: a question asked during a purchase
+  // would cut the purchase off from its answer. So every call to the store waits here until the one before it is through.
+  let line = Promise.resolve();
+  const SLOW = 'The store isn\u2019t answering.';
+  const turn = (ask, ms = 25000) => {
+    const p = line.then(() => (ms ? Promise.race([ask(), new Promise((_, no) => setTimeout(() => no(new Error(SLOW)), ms))]) : ask()));
+    line = p.catch(() => {});
+    return p;
+  };
+
   // Transaction IDs already credited, so a purchase can never be granted twice
   // (e.g. if the app closes between paying and finishing the transaction).
   const seen = () => (save.iapTx = Array.isArray(save.iapTx) ? save.iapTx : []);
@@ -76,6 +88,7 @@
     if (list.length > 200) list.splice(0, list.length - 200);
   };
 
+  let got = 0; // how many purchases were handed over since the start
   function grant(productId, txId) {
     if (txId && seen().includes(String(txId))) return false;
     const i = PACK_IDS.indexOf(productId);
@@ -90,10 +103,13 @@
         save.st1 = true;
         msg = 'Starter Pack: +200 💎 +10,000 🪙';
       }
+    } else if (DEAL_IDS.includes(productId)) {
+      const k = DEAL_IDS.indexOf(productId);
+      if (k >= (save.dn | 0)) dealGive(DEALS[k][0]); // draws it, keeps it and shows it (after a run, if one is going on). A step this save has already had is never given twice
     } else {
       return false; // unknown product: leave the transaction alone
     }
-    remember(txId);
+    remember(txId); got++;
     try { fxOk = 1; } catch (_) {}
     persist();
     if (msg) say(msg);
@@ -104,12 +120,11 @@
     if (!tx || !tx.transactionId) return;
     try {
       if (platform === 'ios') {
-        await NP.finishTransaction({ transactionId: tx.transactionId });
+        await turn(() => NP.finishTransaction({ transactionId: tx.transactionId }));
       } else if (tx.purchaseToken) {
         // Google Play: diamond packs are consumed so they can be bought again;
-        // the one-time Starter Pack is acknowledged instead.
-        if (tx.productIdentifier === STARTER_ID) await NP.acknowledgePurchase({ purchaseToken: tx.purchaseToken });
-        else await NP.consumePurchase({ purchaseToken: tx.purchaseToken });
+        // the Starter Pack and the Special deals are acknowledged instead: once per account.
+        await turn(() => NP[ONCE.includes(tx.productIdentifier) ? 'acknowledgePurchase' : 'consumePurchase']({ purchaseToken: tx.purchaseToken }));
       }
     } catch (_) {}
   }
@@ -167,6 +182,11 @@
     .then((i) => { window.APP_VER = i.version + ' (' + i.build + ')'; try { if (setOpen) renderSet(); } catch (_) {} })
     .catch(() => {});
 
+  // ---- Pause when the phone takes over -------------------------------------
+  // A call, Control Centre, the app switcher: the page itself is not told about these, because it stays visible underneath.
+  // gamePause() only does something during a run.
+  C.registerPlugin('App').addListener('appStateChange', (s) => { try { if (s && s.isActive === false) gamePause(); } catch (_) {} }).catch(() => {});
+
   // ---- Android back button -------------------------------------------------
   // Registering a listener stops Capacitor's default (which closes the app).
   // Back closes whatever is on top, pauses a run, and only leaves the app from
@@ -178,6 +198,7 @@
       try {
         const rs = $('rsum');
         if ($('udm')) { AppP.minimizeApp().catch(() => AppP.exitApp()); return; }
+        if ($('wnm')) { wnClose(); return; }
         if (rs) { if (!rs.classList.contains('out')) { rs.classList.add('out'); setTimeout(() => rs.remove(), 300); } return; }
         if ($('gm')) { gmClose(); return; }
         if ($('lbm')) { lbHide(); return; }
@@ -195,72 +216,104 @@
   }
 
   // ---- In-app purchases ----------------------------------------------------
-  const IAP = (window.IAP = { native: true, ready: false, busy: false, starterPrice: null });
+  const IAP = (window.IAP = { native: true, ready: false, busy: false, starterPrice: null, deals: {} });
 
   NP.configure({ autoFinishTransactions: false }).catch(() => {});
 
-  // Purchases completed outside the buy button (Ask to Buy approval, a purchase
-  // interrupted by the app closing, etc.) arrive here.
-  NP.addListener('transactionUpdated', async (tx) => {
-    if (!tx || ALL_IDS.indexOf(tx.productIdentifier) < 0) return;
-    if (tx.revocationDate) return;
+  // Purchases completed outside the buy button arrive here: Ask to Buy, a payment that came through later (cash), the app was closed in the middle of one.
+  const arrived = async (tx) => {
+    if (!tx || !ALL_IDS.includes(tx.productIdentifier) || tx.revocationDate) return;
     grant(tx.productIdentifier, tx.transactionId);
     await finish(tx);
-  }).catch(() => {});
+  };
+  NP.addListener('transactionUpdated', arrived).catch(() => {});
+  // Google Play never tells us, and the App Store may tell before this page listens. So the game also asks: what is paid for, but not handed over yet?
+  const recover = () => turn(() => NP.getUnfinishedTransactions()).then(async (r) => { for (const tx of (r && r.transactions) || []) await arrived(tx); }).catch(() => {});
 
   // Show the store's real, localised prices (e.g. "A$1.49") instead of the
   // placeholder dollar prices in the game.
-  NP.getProducts({ productIdentifiers: ALL_IDS, productType: 'inapp' })
+  const prices = () => turn(() => NP.getProducts({ productIdentifiers: ALL_IDS, productType: 'inapp' }))
     .then(({ products }) => {
       for (const p of products || []) {
         const i = PACK_IDS.indexOf(p.identifier);
         if (i >= 0 && p.priceString) PACKS[i][1] = p.priceString;
         if (p.identifier === STARTER_ID && p.priceString) IAP.starterPrice = p.priceString;
+        const k = DEAL_IDS.indexOf(p.identifier);
+        if (k >= 0 && p.priceString) IAP.deals[DEALS[k][0]] = p.priceString; // without a price there is no Deals button
       }
-      IAP.ready = true;
-      try { if (st === 'menu' && tab === 'shop') showMenu(lastMsg); } catch (_) {}
+      IAP.ready = !!(products && products.length);
+      try { if (st === 'menu' && (tab === 'shop' || tab === 'garage')) showMenu(lastMsg); } catch (_) {}
     })
     .catch(() => {});
 
-  IAP.buy = async (productId) => {
+  // The country of the player's store account (two letters on Android, three on iOS). In some countries the prize machine is switched off (setCC in index.html).
+  const country = () => turn(() => NP.getStorefront()).then((s) => setCC(s && s.countryCode), () => {});
+
+  // At the start, and whenever the player comes back to the game: prices (if there was no connection before), the country (it can be changed in the phone's settings), and
+  // what was paid for in the meantime. During a purchase nothing is asked. If its answer hasn't come 15 seconds after the player is back, it isn't coming any more (lost)
+  let lost = null, backT = 0;
+  const ask = () => { if (!IAP.ready) prices(); country(); recover(); };
+  ask();
+  C.registerPlugin('App').addListener('appStateChange', (s) => {
+    clearTimeout(backT);
+    if (!s || !s.isActive) return;
+    if (IAP.busy) backT = setTimeout(() => { if (lost) lost(); }, 15000); else ask();
+  }).catch(() => {});
+
+  const owned = async () => ((await turn(() => NP.getPurchases({ productType: 'inapp', onlyCurrentEntitlements: true }))).purchases || []).filter((t) => t && !t.revocationDate).map((t) => t.productIdentifier);
+  const owns = (id) => owned().then((l) => l.includes(id), () => false);
+
+  // tell: where a problem is shown (the Shop's own line, unless a window says otherwise)
+  IAP.buy = async (productId, tell = say) => {
     if (IAP.busy) return;
     IAP.busy = true;
+    let gone = 0;
     try {
-      const tx = await NP.purchaseProduct({
-        productIdentifier: productId,
-        productType: 'inapp',
-        quantity: 1,
-        isConsumable: productId !== STARTER_ID,
-        autoAcknowledgePurchases: false,
-      });
+      const tx = await turn(() => {
+        const answer = NP.purchaseProduct({
+          productIdentifier: productId,
+          productType: 'inapp',
+          quantity: 1,
+          isConsumable: !ONCE.includes(productId),
+          autoAcknowledgePurchases: false,
+        });
+        answer.then((t) => { if (gone) arrived(t); }, () => {}); // it did come after all
+        return Promise.race([answer, new Promise((_, no) => { lost = () => { gone = 1; no(new Error(SLOW)); }; })]);
+      }, 0);
       if (tx && tx.productIdentifier) {
         grant(tx.productIdentifier, tx.transactionId);
         await finish(tx);
       }
     } catch (e) {
       const m = errText(e);
-      if (!/cancel/i.test(m)) say('Purchase didn’t go through: ' + m);
+      if (/cancel/i.test(m + ' ' + ((e && e.code) || ''))) return; // (Google Play says it in the code only)
+      if (/pending/i.test(m)) { tell('Your payment is on its way. You get everything as soon as it arrives.'); return; }
+      const n = got; await recover(); if (got > n) return; // it was paid for after all, now or an earlier time
+      // this deal was bought before with this account, but this save doesn't know it (a new phone, or progress was reset): it is given, nothing is charged
+      const k = DEAL_IDS.indexOf(productId); if (k >= (save.dn | 0) && k >= 0 && (await owns(productId))) { dealGive(DEALS[k][0]); return; }
+      tell('Purchase didn’t go through: ' + m);
     } finally {
+      lost = null;
       IAP.busy = false;
     }
   };
 
-  // Apple requires a way to restore one-time purchases (the Starter Pack).
+  // Apple requires a way to restore one-time purchases (the Starter Pack and the Special deals).
   IAP.restore = async () => {
     if (IAP.busy) return;
     IAP.busy = true;
     say('Restoring purchases…');
     try {
-      await NP.restorePurchases();
-      const { purchases } = await NP.getPurchases({ productType: 'inapp', onlyCurrentEntitlements: true });
-      const owned = (purchases || []).some((t) => t.productIdentifier === STARTER_ID && !t.revocationDate);
-      if (owned && !save.st1) {
+      await turn(() => NP.restorePurchases());
+      await recover();
+      const have = await owned(), back = [];
+      if (have.includes(STARTER_ID) && !save.st1) {
         save.st1 = true;
         persist();
-        say('Starter Pack restored');
-      } else {
-        say(owned ? 'Purchases are up to date' : 'Nothing to restore');
+        back.push('Starter Pack');
       }
+      DEAL_IDS.forEach((id, k) => { if (!have.includes(id) || k < (save.dn | 0)) return; dealGive(DEALS[k][0]); back.push(dealName(DEALS[k])); });
+      say(back.length ? back.join(' and ') + ' restored' : ONCE.some((id) => have.includes(id)) ? 'Purchases are up to date' : 'Nothing to restore');
     } catch (e) {
       say('Restore failed: ' + errText(e));
     } finally {
@@ -271,6 +324,8 @@
   // Route the shop's buttons to the real store.
   window.testBuy = (i) => IAP.buy(PACK_IDS[i]);
   window.buyStarter = () => { if (!save.st1) IAP.buy(STARTER_ID); };
+  IAP.buyDeal = () => IAP.buy(PRE + dealId(), (m) => { if (document.getElementById('lbm')) dealShow(m); else say(m); });
+  try { if (st === 'menu') showMenu(lastMsg); } catch (_) {} // the page was drawn before it knew that real prices are coming
 
   const offline = () => { try { return !!offPlay; } catch (_) { return false; } };
 
@@ -368,7 +423,7 @@
   // The store achievements mirror the in-game Awards (ACH in index.html, store/achievements.json).
   // Each is unlocked when earned, and everything already earned is re-sent whenever the player signs in.
   // Play Games ids come from Play Console (scripts/play-achievements.mjs prints this map).
-  const PG_ACH = {'h20':'CgkI9Oaj5dAMEAIQEA','h40':'CgkI9Oaj5dAMEAIQFA','h60':'CgkI9Oaj5dAMEAIQAw','h80':'CgkI9Oaj5dAMEAIQFg','h100':'CgkI9Oaj5dAMEAIQBw','v50':'CgkI9Oaj5dAMEAIQDA','v60':'CgkI9Oaj5dAMEAIQCg','v70':'CgkI9Oaj5dAMEAIQFw','v80':'CgkI9Oaj5dAMEAIQBA','v90':'CgkI9Oaj5dAMEAIQCQ','v100':'CgkI9Oaj5dAMEAIQCw','v150':'CgkI9Oaj5dAMEAIQBQ','v200':'CgkI9Oaj5dAMEAIQFQ','v250':'CgkI9Oaj5dAMEAIQEw','v300':'CgkI9Oaj5dAMEAIQDQ','v350':'CgkI9Oaj5dAMEAIQEg','v400':'CgkI9Oaj5dAMEAIQAg','v500':'CgkI9Oaj5dAMEAIQGA','asky':'CgkI9Oaj5dAMEAIQDg','a5':'CgkI9Oaj5dAMEAIQBg','a10':'CgkI9Oaj5dAMEAIQCA','a20':'CgkI9Oaj5dAMEAIQEQ','a35':'CgkI9Oaj5dAMEAIQDw','a50':'CgkI9Oaj5dAMEAIQGQ'};
+  const PG_ACH = {'h20':'CgkI9Oaj5dAMEAIQEA','h40':'CgkI9Oaj5dAMEAIQFA','h60':'CgkI9Oaj5dAMEAIQAw','h80':'CgkI9Oaj5dAMEAIQFg','h100':'CgkI9Oaj5dAMEAIQBw','v50':'CgkI9Oaj5dAMEAIQDA','v60':'CgkI9Oaj5dAMEAIQCg','v70':'CgkI9Oaj5dAMEAIQFw','v80':'CgkI9Oaj5dAMEAIQBA','v90':'CgkI9Oaj5dAMEAIQCQ','v100':'CgkI9Oaj5dAMEAIQCw','v150':'CgkI9Oaj5dAMEAIQBQ','v200':'CgkI9Oaj5dAMEAIQFQ','v250':'CgkI9Oaj5dAMEAIQEw','v300':'CgkI9Oaj5dAMEAIQDQ','v350':'CgkI9Oaj5dAMEAIQEg','v400':'CgkI9Oaj5dAMEAIQAg','v500':'CgkI9Oaj5dAMEAIQGA','asky':'CgkI9Oaj5dAMEAIQDg','a5':'CgkI9Oaj5dAMEAIQBg','a10':'CgkI9Oaj5dAMEAIQCA','a20':'CgkI9Oaj5dAMEAIQEQ','a35':'CgkI9Oaj5dAMEAIQDw','a50':'CgkI9Oaj5dAMEAIQGQ','a75':'CgkI9Oaj5dAMEAIQGg','a100':'CgkI9Oaj5dAMEAIQHA','a150':'CgkI9Oaj5dAMEAIQHg','a200':'CgkI9Oaj5dAMEAIQIQ','a500':'CgkI9Oaj5dAMEAIQIw','b10':'CgkI9Oaj5dAMEAIQJA','b100':'CgkI9Oaj5dAMEAIQJQ','b500':'CgkI9Oaj5dAMEAIQIg','m10':'CgkI9Oaj5dAMEAIQHQ','m100':'CgkI9Oaj5dAMEAIQHw','m500':'CgkI9Oaj5dAMEAIQGw','r5':'CgkI9Oaj5dAMEAIQIA','r25':'CgkI9Oaj5dAMEAIQLw','r100':'CgkI9Oaj5dAMEAIQLQ','u1':'CgkI9Oaj5dAMEAIQJw','u10':'CgkI9Oaj5dAMEAIQKA','u40':'CgkI9Oaj5dAMEAIQKQ','s1':'CgkI9Oaj5dAMEAIQMA','s25':'CgkI9Oaj5dAMEAIQLA','sb1':'CgkI9Oaj5dAMEAIQMQ','p5':'CgkI9Oaj5dAMEAIQKg','p10':'CgkI9Oaj5dAMEAIQJg','p16':'CgkI9Oaj5dAMEAIQLg','p25':'CgkI9Oaj5dAMEAIQKw'};
   const sendAch = (ids) => {
     if (!GC.ok || !ids || !ids.length) return;
     if (GCP) GCP.reportAchievements({ ids: ids.map((id) => 'ss_ach_' + id) }).catch(() => {});

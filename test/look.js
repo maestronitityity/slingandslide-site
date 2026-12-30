@@ -3310,10 +3310,10 @@ void main(){vec3 N=normalize(n),V=normalize(cameraPosition-w);float nv=abs(dot(N
     if (!LK.on) return draw0(sc, c); // a shader made just now was refused
     const pl = skPl.visible, ar = R.info.autoReset; skPl.visible = false; for (const p of skPuff) if (p.g.visible) for (const m of p.g.children) if (m.visible) m.visible = false; // the look has clouds of its own
     shd.position.y += liftG; // your round shadow lies on top of the grass
-    squash(); R.info.autoReset = false; R.info.reset();
+    squash(); R.info.autoReset = false; R.info.reset(); const bg0 = S.background;
     if (tm) tm('land'); try { rigStep(dt); if (tm) tm('rider'); shadowStep(dt, force); riderShadow(); if (tm) tm('shadows'); const gl = glowOK(), cut = sheet(); if (gl) glowPre(c); if (tm) tm('glow'); if (cut) { const X = window.__edge || { t: 0, b: 0 }; R.setScissor(0, X.b + VH - cut, VW, cut + X.t); R.setScissorTest(true); } R.setRenderTarget(null); draw0(sc, c); if (tm) tm('drawing'); if (gl) glowPost(); if (cut) R.setScissorTest(false); hudDraw(dt, now); if (tm) tm('display'); }
     catch (e) { LK.err = String(e && e.stack || e).slice(0, 600); console.error('look', LK.err); bad++; } // never hide a fault: after three in a row the classic look takes over
-    finally { R.info.autoReset = ar; rider.scale.copy(rs0); shd.position.y -= liftG; skPl.visible = pl; R.setRenderTarget(null); R.setScissorTest(false); }
+    finally { if (S.background !== bg0) { S.background = bg0; S.autoUpdate = R.autoClear = true; } /* stopped halfway: the game goes on in Classic */ R.info.autoReset = ar; rider.scale.copy(rs0); shd.position.y -= liftG; skPl.visible = pl; R.setRenderTarget(null); R.setScissorTest(false); }
     if (!ranN && LK.on && !bad) canRun(); // after the first picture
     if (bad !== bad0) { bad0 = bad; if (bad > 2) { bad = bad0 = 0; LK.set(0); } } else if (bad) bad = bad0 = 0;
   };
