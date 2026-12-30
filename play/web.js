@@ -32,12 +32,13 @@
     ls.set('ss_dev', device);
   }
 
-  const say = (msg, open) => {
+  const sayShop = (msg, open) => {
     try {
       smsg = msg;
       if (st === 'menu') { if (open) tab = 'shop'; showMenu(lastMsg); }
     } catch (_) {}
   };
+  const say = sayShop;
   // Where the server sees this player: 'home' (Australia), 'world' (the other checkout) or 'none' (only Australian cards)
   let zone = 'home', shopOn = false, busy = false;
   const money = (c) => (zone === 'home' ? '$' : 'A$') + (c / 100).toFixed(2);
@@ -62,6 +63,7 @@
     save.wp.push(id); if (save.wp.length > 50) save.wp = save.wp.slice(-50);
     save.gems += rw.gems | 0; save.coins += rw.coins | 0;
     if (rw.once) save.st1 = true;
+    if (rw.deal && typeof dealGive === 'function') dealGive(rw.item); // Special deals: drawn, kept and shown by the game
     persist();
     try { fxOk = 1; } catch (_) {}
     return true;
@@ -92,7 +94,7 @@
     if (again && ++tries < 30) setTimeout(claimAll, Math.min(tries * 10, 120) * 1000, 'again');
     if (got.length) {
       const g = got.reduce((a, r) => a + (r.gems | 0), 0), c = got.reduce((a, r) => a + (r.coins | 0), 0);
-      say('Thank you! +' + g.toLocaleString() + ' 💎' + (c ? ' +' + c.toLocaleString() + ' 🪙' : ''), true);
+      say('Thank you!' + (g ? ' +' + g.toLocaleString() + ' 💎' : '') + (c ? ' +' + c.toLocaleString() + ' 🪙' : ''), true);
     } else if (notes.length) say(notes[0], true);
     else if (fromReturn === 'restore') say('All your web purchases are already added', true);
     else if (fromReturn === 'cancel') say("Checkout cancelled. You haven't been charged.", true);
@@ -101,6 +103,7 @@
   async function buy(item) {
     if (!shopOn) return toApp();
     if (busy) return;
+    const say = (m) => (/^(legend|mythic)/.test(item) && document.getElementById('lbm') ? dealShow(m) : sayShop(m)); // in the window the player is looking at
     if (ls.get('ss_dev') !== device) return say("This browser isn't saving anything for the game, so a purchase couldn't be kept. Please allow cookies for this site or use another browser.");
     busy = true; say('Opening secure checkout…');
     try {
@@ -116,8 +119,9 @@
   }
 
   window.IAP = {
-    native: false, web: true, ready: true, busy: false, starterPrice: 'In app',
+    native: false, web: true, ready: true, busy: false, starterPrice: 'In app', deals: {}, // no price, no Deals button
     buy: (i) => buy(ITEM_OF[i]),
+    buyDeal: () => buy(dealId()),
     restore: () => (API ? claimAll('restore') : toApp()),
   };
   try { PACKS.forEach((p) => { p[1] = 'In app'; }); } catch (_) {}
@@ -129,7 +133,7 @@
     const how = { home: 'AUD', world: 'Australian dollars', none: 'AUD, Australian cards' }[zone];
     return shopOn ? h.replace('<div class=gh>Diamonds</div>', `<div class=gh>Diamonds · ${how}</div>`) : h;
   };
-  const redraw = () => { try { if (st === 'menu' && tab === 'shop') showMenu(lastMsg); } catch (_) {} };
+  const redraw = () => { try { if (st === 'menu' && (tab === 'shop' || tab === 'garage')) showMenu(lastMsg); } catch (_) {} };
   redraw();
 
   // Returning from Stripe Checkout
@@ -143,10 +147,12 @@
     // Prices first, then any purchase result, so the result message isn't redrawn away.
     fetch(API + '/config').then((r) => r.json()).then((c) => {
       if (!c || !c.items) return;
+      if (typeof setCC === 'function') setCC(c.cc); // the visitor's country: in a few the prize machine is switched off
       if (c.mode === 'live' || ss.get('ss_shoptest') === '1') {
         shopOn = true; if (/^(home|world|none)$/.test(c.zone)) zone = c.zone;
         try { PACKS.forEach((p, i) => { const it = c.items[ITEM_OF[i]]; if (it) p[1] = money(it.aud); }); } catch (_) {}
         if (c.items.starter) window.IAP.starterPrice = money(c.items.starter.aud);
+        if (typeof DEALS !== 'undefined') for (const [id] of DEALS) if (c.items[id]) window.IAP.deals[id] = money(c.items[id].aud);
         redraw();
       }
     }).catch(() => {}).then(() => {
@@ -525,8 +531,8 @@
 })();
 
 // Keyboard controls (computers). Touch and mouse keep working as before.
-//   Slingshot:  hold Space (or W / ↑) to pull back, release to launch; A/D or ←/→ aim
-//   Run:        A/D or ←/→ steer · W/↑ dive · Space jump · R rocket · P pause (Esc too, it also leaves full screen)
+//   Slingshot:  hold Space (or W, S, ↑, ↓) to pull back, release to launch; A/D or ←/→ aim
+//   Run:        A/D or ←/→ steer · W, S, ↑ or ↓ dive · Space jump · R rocket · P pause (Esc too, it also leaves full screen)
 //   Menus:      Space/Enter play · 1-4 pick a power-up · Space/Enter close a tip
 (() => {
   'use strict';
@@ -536,8 +542,8 @@
   const typing = (e) => { const t = e.target; return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable); };
   const L = () => down.has('KeyA') || down.has('ArrowLeft');
   const Rt = () => down.has('KeyD') || down.has('ArrowRight');
-  const DIVE = ['KeyW', 'ArrowUp'], PULL = ['Space', 'KeyW', 'ArrowUp'];
-  const overlay = () => !!($('lbm') || $('acm') || $('gm') || $('pzm') || $('gcp') || $('cfm') || (typeof setOpen !== 'undefined' && setOpen));
+  const DIVE = ['KeyW', 'KeyS', 'ArrowUp', 'ArrowDown'], PULL = ['Space', ...DIVE];
+  const overlay = () => !!($('lbm') || $('acm') || $('gm') || $('pzm') || $('gcp') || $('cfm') || $('udm') || $('fbm') || (typeof setOpen !== 'undefined' && setOpen));
   const SCROLL = ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
 
   function tick(now) {
@@ -589,6 +595,9 @@
         if (st === 'run' && gPause) gameResume(); else if (st === 'run' && !tutPz) gamePause();
         return;
       }
+      // the windows that greet you (what's new, login reward): Space or Enter press their button, and no ride starts behind them
+      const greet = st === 'menu' && ($('wnm') || $('dlm'));
+      if (greet) { if (k === 'Space' || k === 'Enter') { const b = greet.querySelector('.wnx,.dls'); if (b) b.click(); } return; }
       if (st === 'menu' && !overlay() && (k === 'Space' || k === 'Enter')) { play(); return; }
       if (st === 'pick' && /^Digit[1-9]$/.test(k)) { const b = d.querySelectorAll('#pick .pc')[+k.slice(5) - 1]; if (b) b.click(); return; }
       if (st === 'idle' && PULL.includes(k) && !kPull && !dragging) { kPull = true; dragging = true; pull = 0; aim = 0; }
@@ -619,7 +628,7 @@
     if (n >= 3) return;
     try { localStorage.setItem('ss_keys', String(n + 1)); } catch (_) {}
     const g = d.createElement('div'); g.id = 'sskeys';
-    g.innerHTML = '<b>⌨️ Keyboard</b><span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> steer</span><span><kbd>W</kbd> / <kbd>↑</kbd> dive</span><span><kbd>Space</kbd> jump</span><span><kbd>R</kbd> rocket</span><span><kbd>P</kbd> pause</span>';
+    g.innerHTML = '<b>⌨️ Keyboard</b><span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> steer</span><span><kbd>W</kbd><kbd>S</kbd> / <kbd>↑</kbd><kbd>↓</kbd> dive</span><span><kbd>Space</kbd> jump</span><span><kbd>R</kbd> rocket</span><span><kbd>P</kbd> pause</span>';
     g.style.cssText = 'position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 56px);transform:translateX(-50%);z-index:60;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;max-width:calc(100% - 24px);box-sizing:border-box;padding:9px 14px;border-radius:14px;background:rgba(19,40,61,.9);color:#fff;font:700 12px/1.6 system-ui,-apple-system,sans-serif;pointer-events:none;transition:opacity .6s';
     const css = d.createElement('style');
     css.textContent = '#sskeys b{color:#ffd23d;margin-right:2px}#sskeys kbd{display:inline-block;min-width:16px;padding:0 5px;margin:0 1px;border-radius:5px;background:#fff;color:#13283d;font:800 11px/18px system-ui,sans-serif;text-align:center;box-shadow:0 2px 0 #8aa0b8}#hint b{color:#ffd23d}';

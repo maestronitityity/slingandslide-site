@@ -52,7 +52,7 @@ html.nu #menu .card:active{transform:none!important}
 html.nu #menu .ch{font:400 16px/1.1 var(--big);padding:0 1px 0 3px}
 html.nu #menu .ch em{background:var(--row2);color:var(--ink2);border-radius:12px;font:400 14px/1 var(--big)}
 html.nu #menu .card .ic{border-radius:14px;margin:7px 0 6px;padding:7px 0;font-size:42px;line-height:1.2;background:var(--t1)}
-html.nu #menu .card .ic .ico{height:1.4em;width:1.4em;margin:-.13em 0}
+html.nu #menu .card .ic .ico{height:1.4em;width:2.24em;margin:-.13em 0}
 html.nu #menu .card:nth-child(2) .ic{background:var(--t2)}html.nu #menu .card:nth-child(3) .ic{background:var(--t3)}
 html.nu #menu .st{font:500 12.5px/1.25 var(--txt);color:var(--ink2);opacity:1}
 html.nu #menu .pips{gap:3px;margin-bottom:9px}
