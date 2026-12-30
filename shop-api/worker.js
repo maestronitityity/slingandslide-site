@@ -29,6 +29,9 @@ export const ITEMS = {
   p4: { name: '6,500 Diamonds', aud: 4999, gems: 6500, coins: 0 },
   p5: { name: '14,000 Diamonds', aud: 9999, gems: 14000, coins: 0 },
   starter: { name: 'Starter Pack', aud: 299, gems: 200, coins: 10000, once: true },
+  // Special deals: Legendaries, then Mythics, characters or rides the player doesn't have yet. Each step is a product of its own.
+  // The game knows which one is due, how many it holds and how they are found; it shows all of that before anybody pays (DEALS in the game).
+  ...Object.fromEntries([['legend', 100, '1 Legendary'], ['legend2', 300, '2 Legendaries'], ['mythic', 500, '1 Mythic'], ['mythic2', 800, '2 Mythics'], ['mythic3', 1500, '2 More Mythics'], ['mythic4', 2500, 'Another 2 Mythics']].map(([id, aud, name]) => [id, { name, aud, gems: 0, coins: 0, deal: 1 }])),
 };
 
 const ALLOWED_ORIGINS = [
@@ -126,7 +129,7 @@ async function stripe(env, method, path, params, version = '2024-06-20') {
 
 const reward = (itemId) => {
   const it = ITEMS[itemId];
-  return { item: itemId, gems: it.gems, coins: it.coins, once: !!it.once, name: it.name };
+  return { item: itemId, gems: it.gems, coins: it.coins, once: !!it.once, name: it.name, ...(it.deal ? { deal: 1 } : {}) };
 };
 
 async function checkout(req, env, h) {
@@ -354,7 +357,7 @@ export default {
       if (!env.STRIPE_KEY) return json({ error: 'not_configured' }, 503, h);
       if (m === 'GET' && pathname === '/config') {
         const items = Object.fromEntries(Object.entries(ITEMS).map(([k, v]) => [k, { aud: v.aud }]));
-        return json({ mode: modeOf(env.STRIPE_KEY), currency: 'aud', countries: COUNTRIES, zone: zoneOf(req), items, google: env.GOOGLE_CLIENT_ID || null, accounts: !!env.HUB }, 200, h);
+        return json({ mode: modeOf(env.STRIPE_KEY), currency: 'aud', countries: COUNTRIES, zone: zoneOf(req), cc: (req.cf && req.cf.country) || '', items, google: env.GOOGLE_CLIENT_ID || null, accounts: !!env.HUB }, 200, h);
       }
       if (m === 'POST' && pathname === '/checkout') return await checkout(req, env, h);
       if (m === 'POST' && pathname === '/claim') return await claim(req, env, h);
