@@ -475,7 +475,7 @@ html.nu #pw{visibility:hidden}
 <div id="hud"><div class="hl"><span id="d">0 m</span><span id="c">Meadow</span></div><span id="m"></span></div><div id="ht"></div><button id="pzb" aria-label="Pause"><i></i><i></i></button>
 <div id="hint">Pull back &amp; release · then drag left/right to steer</div>
 <div id="menu"></div><div id="pick"></div><div id="up"></div><div id="xpb"><b id="xpl">Lv 1</b><div class="tr"><i id="xpf"></i></div></div><div id="lvup"></div><div id="nb"></div><div id="dp">+1 💎</div><div id="setm"></div><div id="skf"></div><div id="skb"></div><div id="ab"></div><div id="prog"><div class=ic>🏆</div><div class="trk"><i id="pgf"></i></div><div class="hd" id="pgh"></div><div class="lb" id="pgl"></div></div><div id="spd"><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="40" stroke-dasharray="188.5 251.3"/><circle class="fl" id="spf" cx="50" cy="50" r="40" stroke="#5ff0ff" stroke-dasharray="0 251.3"/></svg><div class="num"><b id="spn">0</b><small>KM/H</small></div></div><div id="pbar"><i></i></div><div id="pbl">MAX</div><button id="jb" aria-label="Jump" style="display:none"><span>🪽</span><b>JUMP</b><i></i></button><button id="rb" aria-label="Rocket" style="display:none"><div class="fuel"></div><span>🚀</span><b>ROCKET</b></button><div id="pts"></div><div id="sp"></div><div id="cd"></div><div id="pw"></div>
-<script src="shim.js?v=7685d06a"></script><script src="vendor/capacitor.js?v=3333389c"></script><script src="vendor/three.min.js?v=9274bbce"></script>
+<script src="shim.js?v=33f52f53"></script><script src="vendor/capacitor.js?v=3333389c"></script><script src="vendor/three.min.js?v=9274bbce"></script>
 <script>
 const $=id=>document.getElementById(id);
 let save={q:null,coins:0,gems:0,sl:0,gl:0,inc:0,ck:0,ld:0,best:0,xp:0,lvl:0,sp:0,sk:{},runs:0,tot:0,char:'chick',dev:'lid',own:{chick:1,lid:1},pity:0,npity:0};
@@ -838,6 +838,43 @@ function mdlFill(g){const f=g&&g.userData.mk;if(!f)return;const m=f();delete g.u
 function mdlAll(){for(const L of[feats,gHold?gHold.feats:[],dms])for(const f of L)mdlFill(f.m);for(const L of[bouls,birds])for(const b of L)mdlFill(b.g);for(const k in gates)mdlFill(gates[k])}
 // ---- procedural terrain profile (forward distance i -> height). Smoothed slope = rounded ramps ----
 let H,q,cur,sc,ph,PX,PZ,TH,gates={},rockI=-99,rdB=0;const feats=[];
+/* ---- Hills that are not the same height from one side to the other (being tried out: HL.on is 0 in the game, the test page switches it on) ----
+   H[i] is the height of the road at metre i, as ever. WR[i] is what the ground adds to it at 17 places across the road, one metre apart, from the left
+   edge (-8) to the right one (8); null where the road is level from side to side. Everything asks hxA(d,x) for it: the ride, rocks, pads,
+   diamonds, shadows and both looks, and between the 17 places it is a straight line for all of them, so what you see is what you ride on.
+   on: 0 off, 1 on. k: how strong (1 normal). only: one type of HK all the time, '' for all of them in turn. */
+const HL={on:window.__hills?1:0,k:window.__hills||1,only:''},HLA=13;let WR=[null],gF=1,hS0=[0],hSC=[0],hL=[],hN=0,hBag=[],hKn=[];
+const hB=t=>t<=0?0:t>=1?1:t*t*(3-2*t),hT=(u,r)=>hB(u/r)*hB((1-u)/r),hR=(a,b)=>a+Math.random()*(b-a);
+/* The types. l: how long (metres), A: how high (metres), f(u,s,A,p): the height at u (0 where it begins, 1 where it ends) and s (-1 to 1 across,
+   1 is the side it leans to or stands on), p: what is different each time. slant: the hills that were there anyway, but with a crest that runs
+   across the road at an angle, so that one side is on top before the other. That one goes on under all the others, only weaker. */
+const HK={
+ slant:{n:'Slanted hills'},
+ lean:{n:'Leaning road',l:[48,86],A:[2,3.1],f:(u,s,A)=>A*s*hT(u,.32)},
+ side:{n:'Side hill',l:[30,50],A:[3.3,5.2],f:(u,s,A)=>A*Math.pow(Math.sin(Math.PI*u),2)*hB((s+.3)/1.05)},
+ ramp:{n:'Side ramp',l:[26,34],A:[2.9,3.9],f:(u,s,A)=>A*Math.pow(Math.min(1,u/.8),1.6)*(1-hB((u-.8)/.2))*hB((s+.35)/.9)},
+ pipe:{n:'Half-pipe',l:[62,108],A:[3,4.6],f:(u,s,A)=>A*Math.pow(Math.abs(s),1.7)*hT(u,.26)},
+ ridge:{n:'Ridge',l:[38,70],A:[2.2,3.4],f:(u,s,A)=>A*(1-Math.pow(Math.abs(s),1.7))*hT(u,.36)},
+ bumps:{n:'Bumps',l:[50,78],A:[1.8,2.6],f:(u,s,A,p)=>{let h=0;for(let j=0;j<p.n;j++){const a=(u*(p.n+.6)-j-.8)/.8,b=(s-(j&1?.5:-.5))/.72;if(Math.abs(a)<1&&Math.abs(b)<1)h+=A*Math.pow(Math.cos(a*1.5708)*Math.cos(b*1.5708),2)}return h}},
+ wave:{n:'Waves',l:[74,120],A:[1.8,2.8],f:(u,s,A,p)=>A*s*Math.sin(6.2832*p.c*u)*hT(u,.2)},
+ split:{n:'Two levels',l:[58,96],A:[2,2.8],f:(u,s,A)=>A*Math.tanh(2.3*s)/.98*hT(u,.2)}};
+/* how much of all that at metre i: none at the start, at the gates between two lands and at your record's line; about half in the first 2,000 m */
+function hEnv(i){let e=hB((i-95)/70)*(1-.45*ez(i));for(const c of CH)if(c.d&&Math.abs(i-c.d)<32)e*=hB((Math.abs(i-c.d)-9)/20);const b=Math.floor(save.best)-(st==='run'?Math.round(trip-dist):0)+2;if(save.best>=60&&Math.abs(i-b)<22)e*=hB((Math.abs(i-b)-4)/14);return e*HL.k}
+function hPlan(i){let k=HL.only;if(k==='slant'){hN=1e9;return}
+ if(!k){const E=['lean','side','wave','pipe'],easy=i<700;if(!hBag.length){hBag=Object.keys(HK).filter(t=>t!=='slant');for(let j=hBag.length-1;j>0;j--){const r=Math.random()*(j+1)|0,t=hBag[j];hBag[j]=hBag[r];hBag[r]=t}}k=easy?E[Math.random()*4|0]:hBag.pop()}
+ const T=HK[k],a=i+(HL.only?hR(16,30):hR(10,46)),l=hR(T.l[0],T.l[1]),A=hR(T.A[0],T.A[1]),p={n:Math.max(3,Math.round(l/10)),c:l>95?2:1};let sd=Math.random()<.5?-1:1;
+ if(k==='lean'){const c=Th(a+l*.5+8)-Th(a+l*.5-8);if(Math.abs(c)>.02&&Math.random()<.7)sd=c>0?-1:1}/* mostly like the bends of a race track: the outer side is the higher one */
+ hL.push({k,a,b:a+l,A,sd,p});hN=a+l}
+const hSl=i=>{const n=Math.floor(i/58),k=j=>hKn[j]!=null?hKn[j]:hKn[j]=(Math.random()<.5?-1:1)*(.5+.5*Math.random()),u=i/58-n;return k(n)+(k(n+1)-k(n))*hB((u-.2)/.6)};/* how far the crests are turned: metres further along per metre across */
+function hRow(i){if(!HL.on||i<95)return null;while(hN<=i+2)hPlan(Math.max(i+2,hN));const e=hEnv(i);if(e<=.001)return null;const W=new Float32Array(17);let q0=HL.only&&HL.only!=='slant'?0:1.15;
+ for(let j=hL.length-1;j>=0;j--){const s=hL[j];if(s.b<i-400){hL.splice(j,1);continue}if(i<s.a||i>s.b)continue;const u=(i-s.a)/(s.b-s.a),f=HK[s.k].f;for(let k=0;k<17;k++)W[k]+=f(u,(k-8)/8*s.sd,s.A,s.p);q0*=1-.65*hT(u,.2)}
+ if(q0>0){const c=Math.max(-1.3,Math.min(1.3,hSl(i)*q0*HL.k));for(let k=0;k<17;k++){const z=i+c*(k-8),n=Math.floor(z),t=z-n;W[k]+=(H[n]+(H[n+1]-H[n])*t-H[i])/HL.k}}/* (the road is made HLA metres ahead: far enough for this) */
+ let m=0;for(let k=0;k<16;k++)m=Math.max(m,Math.abs(W[k+1]-W[k]));const g=e*Math.min(1,.8/Math.max(.001,m*e));/* never steeper to the side than about 39 degrees */for(let k=0;k<17;k++)W[k]*=g;return W}
+const hEd=(W,x)=>{if(!W)return 0;const a=Math.abs(x);return a<=8?hAt(W,x):(x<0?W[0]:W[16])*(1-hB((a-9)/36))};
+const hAt=(W,x)=>{if(!W)return 0;const u=x<=-8?0:x>=8?16:x+8,k=u>=16?15:u|0;return W[k]+(W[k+1]-W[k])*(u-k)},hxOn=d=>{if(!HL.on||d<0)return-1;const i=Math.floor(d);if(gF<=i+2)gen(i+2);return i};
+const hxA=(d,x)=>{const i=hxOn(d);if(i<0)return 0;const a=hAt(WR[i],x);return a+(hAt(WR[i+1],x)-a)*(d-i)},/* what the ground adds at road metre d, x metres to the side */
+ hxD=(d,x)=>{const i=hxOn(d);return i<0?0:hAt(WR[i+1],x)-hAt(WR[i],x)},/* how much steeper that makes the road there */
+ hxS=(d,x)=>{const i=hxOn(d);if(i<0)return 0;const t=d-i,z=x<-7?-7:x>7?7:x,f=W=>(hAt(W,z+1)-hAt(W,z-1))/2,a=f(WR[i]);return a+(f(WR[i+1])-a)*t};/* and the slope to the side: positive when the right is higher */
 function Th(i){return Math.min(1,Math.max(0,(i-20)/80))*Math.min(1.8,1+i/1500)*(.45*Math.sin(i*.008+ph)+.2*Math.sin(i*.02+ph*2))}
 let qx=0,qz=0,qt=0;const pp={x:0,z:0,t:0};
 function Q(i){if(i<0){qx=0;qz=-i;qt=0}else{qx=PX[i];qz=PZ[i];qt=TH[i]}}
@@ -863,10 +900,13 @@ function jit(r,sy){const g=new THREE.DodecahedronGeometry(r,1),p=g.attributes.po
 function mkRock(){const g=new THREE.Group();for(let k=0;k<3;k++){const r=k?.28+Math.random()*.25:.7,m=new THREE.Mesh(jit(r,.75),new THREE.MeshLambertMaterial({color:new THREE.Color().setHSL(.08,.06,.32+Math.random()*.2),flatShading:true}));m.position.set(k?(Math.random()-.5)*1.5:0,r*.5,k?Math.random()-.5:0);m.rotation.y=Math.random()*6;g.add(m)}return g}
 const rkTint=()=>({tint:new THREE.Color().setHSL(.08,.06,.32+Math.random()*.2).getHex()});
 function addF(i,t,lx0){const m=t==='rock'?mdl(mkRock,rkTint):mdl(mkPad),rs=t==='rock'?.55+1.25*Math.pow(Math.random(),1.6):1,rl=()=>(Math.random()-.5)*(t==='boost'&&i<600?6:10)*TWS;put3(m);
- let lx=lx0!=null?lx0:rl();if(lx0==null&&t==='rock')for(let n=0;n<8&&padQ.some(p=>rockOn(p[0],p[1],i+.5,lx,rs));n++)lx=rl();Q(i);m.position.set(qx+Math.cos(qt)*lx,H[i]+(t==='rock'?0:.06),qz+Math.sin(qt)*lx);if(t==='rock'){m.scale.setScalar(rs);m.rotation.y=Math.random()*3}else{m.rotation.order='YXZ';m.rotation.set(Math.atan(sc),-qt,0)}feats.push({d:i+.5,lx,t,m,u:0,rs});if(t==='rock')padOff(feats[feats.length-1])}
-function gen(n){while(H.length<=n){const i=H.length;if(cur.l<=0){if(!q.length)pick(i);cur=q.shift();}
- const e=ez(i),g=grade(i);rdB+=g;sc+=(cur.s-sc)*.3;H.push(H[i-1]+sc+(g-sc)*.45*e*Math.min(1,Math.max(0,(i-200)/90))+(i>8?(rdB-H[i-1])*.015+(1-.3*e)*(.09*Math.sin(i*.45+ph)+.07*Math.sin(i*.13+ph*2)+.14*Math.sin(i*.04+ph*3)):0));cur.l--;TH.push(Th(i));PX.push(PX[i-1]+Math.sin(TH[i-1]));PZ.push(PZ[i-1]-Math.cos(TH[i-1]));
- if(sky)continue;if(i>30&&cur.s<=0&&Math.random()<(.035+.045*chAt(i).r)*(1-.3*e)){if(i-rockI<7*e)continue;rockI=i;addF(i,'rock');if(Math.random()<.25*(1-.85*e)){const f=feats[feats.length-1],lx2=Math.max(-5,Math.min(5,f.lx+(Math.random()<.5?-1:1)*(2+Math.random()*2)));addRockAt(i,lx2)}}else if(i>30){if(Math.random()<padP(i))padOwe++;if(padOwe&&addBoost(i))padOwe--}}}
+ let lx=lx0!=null?lx0:rl();if(lx0==null&&t==='rock')for(let n=0;n<8&&padQ.some(p=>rockOn(p[0],p[1],i+.5,lx,rs));n++)lx=rl();Q(i);const w0=hAt(WR[i],lx);m.position.set(qx+Math.cos(qt)*lx,H[i]+w0+(t==='rock'?0:.06),qz+Math.sin(qt)*lx);if(t==='rock'){m.scale.setScalar(rs);m.rotation.y=Math.random()*3}else{m.rotation.order='YXZ';m.rotation.set(Math.atan(WR[i]||WR[i+1]?(hAt(WR[i+2],lx)-hAt(WR[i-1],lx)+H[i+2]-H[i-1])/3:hSC[i]),-qt,WR[i]?Math.atan((hAt(WR[i],lx+1)-hAt(WR[i],lx-1))/2):0)}feats.push({d:i+.5,lx,t,m,u:0,rs});if(t==='rock')padOff(feats[feats.length-1])}
+function gen1(){const i=H.length;if(cur.l<=0){if(!q.length)pick(i);cur=q.shift();}
+ const e=ez(i),g=grade(i);rdB+=g;sc+=(cur.s-sc)*.3;hS0[i]=cur.s;hSC[i]=sc;H.push(H[i-1]+sc+(g-sc)*.45*e*Math.min(1,Math.max(0,(i-200)/90))+(i>8?(rdB-H[i-1])*.015+(1-.3*e)*(.09*Math.sin(i*.45+ph)+.07*Math.sin(i*.13+ph*2)+.14*Math.sin(i*.04+ph*3)):0));cur.l--;TH.push(Th(i));PX.push(PX[i-1]+Math.sin(TH[i-1]));PZ.push(PZ[i-1]-Math.cos(TH[i-1]))}
+/* rows of road up to metre n, each with what stands on it. Up in the clouds only its course goes on, the ground road waits (groundHold) */
+function gen(n){if(sky){while(H.length<=n)gen1();return}
+ const la=HL.on?HLA:0;while(gF<=n){const i=gF;while(H.length<=i+la)gen1();gF++;if(HL.on)while(WR.length<=i+2){WR.push(hRow(WR.length));if(WR.length>1600)WR[WR.length-1600]=null/* long behind you */}const e=ez(i);
+ if(i>30&&hS0[i]<=0&&Math.random()<(.035+.045*chAt(i).r)*(1-.3*e)){if(i-rockI<7*e)continue;rockI=i;addF(i,'rock');if(Math.random()<.25*(1-.85*e)){const f=feats[feats.length-1],lx2=Math.max(-5,Math.min(5,f.lx+(Math.random()<.5?-1:1)*(2+Math.random()*2)));addRockAt(i,lx2)}}else if(i>30){if(Math.random()<padP(i))padOwe++;if(padOwe&&addBoost(i))padOwe--}}}
 /* Boost pads on the ground: the usual rate, then from 20,000 m they thin out forever
    (half as many by 35,000 m, a third by 50,000 m, a fifth by 80,000 m...). */
 const padP=i=>.03/(1+Math.max(0,i-20000)/15000);
@@ -879,30 +919,34 @@ const rockOn=(pd,px,rd,rx,rs)=>Math.abs(pd-rd)<1.7+1.3*rs&&Math.abs(px-rx)<1.3+1
 function addBoost(i){const dd=i+.5,w=(i<600?6:10)*TWS;while(padQ.length&&padQ[0][0]<dd-40)padQ.shift();
  for(let n=0;n<10;n++){const lx=(Math.random()-.5)*w;let ok=!padQ.some(p=>Math.abs(p[0]-dd)<PAD_DD&&Math.abs(p[1]-lx)<PAD_DX);
   for(let k=feats.length-1,m=0;ok&&k>=0&&m<60;k--,m++){const o=feats[k];if(o.t==='rock'&&rockOn(dd,lx,o.d,o.lx,o.rs))ok=false}
-  if(ok){padQ.push([dd,lx]);addF(i,'boost',lx);return true}}return false}
+  if(ok&&HL.on&&!padFlat(i,lx))ok=false;if(ok){padQ.push([dd,lx]);addF(i,'boost',lx);return true}}return false}
+/* a pad is a flat plate: it only goes where the ground under it is nearly even (WR and H reach two metres further than i) */
+function padFlat(i,x){if(!WR[i]&&!WR[i+1]&&!WR[i-1])return true;const h=(j,z)=>H[j]+hAt(WR[j],z),m=h(i,x);return Math.abs((h(i+2,x)+h(i-2,x))/2-m)<.24&&Math.abs((h(i,x-1.2)+h(i,x+1.2))/2-m)<.12&&Math.abs(h(i+1,x+1.2)-h(i+1,x-1.2)-h(i-1,x+1.2)+h(i-1,x-1.2))<.3}
 function padOff(f){for(let k=feats.length-1;k>=0;k--){const o=feats[k];if(o.t==='boost'&&!o.sk&&!o.u&&rockOn(o.d,o.lx,f.d,f.lx,f.rs)){freeObj(o.m);feats.splice(k,1);const j=padQ.findIndex(p=>p[0]===o.d&&p[1]===o.lx);if(j>=0)padQ.splice(j,1);padOwe++}}}
 const Hv=i=>i<0?0:(gen(i+1),H[i]);
 let sky=0;
 const Ht=d=>{const i=Math.floor(d);if(i<0)return 0;gen(i+2);return H[i]+(H[i+1]-H[i])*(d-i)};
 const St=d=>{const i=Math.floor(d);if(i<0)return 0;gen(i+2);return H[i+1]-H[i]};
 const Hf=d=>sky?skH(d):Ht(d),slope=d=>sky?skSl(d):St(d);
+/* the same x metres to the side of the middle, and the slope to the side there */
+const Hq=(d,x)=>sky?skH(d):Ht(d)+hxA(d,x),slq=(d,x)=>sky?skSl(d):St(d)+hxD(d,x),sdq=(d,x)=>sky?0:hxS(d,x);
 // ---- ground strips: 8 lateral verts/row = valley floor, cliff walls, hills; trees + boulders; recycled ----
-const W=26,NC=200,BEH=64,TWS=1,XS=[-60,-W,-16,-10,-8,8,10,16,W,60].map(v=>v*TWS),cols=[],idx=[],trunkG=new THREE.BoxGeometry(.7,1.8,.7),leafG=new THREE.BoxGeometry(2.4,2.2,2.4),trunkM=new THREE.MeshLambertMaterial({color:0x7a5230}),bdG=jit(1.6,.8),bdM=new THREE.MeshLambertMaterial({color:0x7d776f,flatShading:true});
-for(let k=0;k<9;k++)idx.push(k,k+1,10+k,k+1,11+k,10+k);
+const W=26,NC=200,BEH=64,TWS=1,XS=[-60,-W,-16,-10,-8,-6,-4,-2,0,2,4,6,8,10,16,W,60].map(v=>v*TWS),XN=XS.length,cols=[],idx=[],trunkG=new THREE.BoxGeometry(.7,1.8,.7),leafG=new THREE.BoxGeometry(2.4,2.2,2.4),trunkM=new THREE.MeshLambertMaterial({color:0x7a5230}),bdG=jit(1.6,.8),bdM=new THREE.MeshLambertMaterial({color:0x7d776f,flatShading:true});
+for(let k=0;k<XN-1;k++)idx.push(k,k+1,XN+k,k+1,XN+1+k,XN+k);
 const hs=i=>((i*2654435761)>>>0)%1000/1000,lerp=(a,b,t)=>a+(b-a)*t;
-for(let k=0;k<NC;k++){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(60),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(60),3));g.setIndex(idx);
+for(let k=0;k<NC;k++){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(XN*6),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(XN*6),3));g.setIndex(idx);
  const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true,side:THREE.DoubleSide}));m.frustumCulled=false;
  const tr=new THREE.Mesh(trunkG,new THREE.MeshLambertMaterial()),lf=new THREE.Mesh(leafG,new THREE.MeshLambertMaterial({flatShading:true})),bd=new THREE.Mesh(bdG,new THREE.MeshLambertMaterial({flatShading:true}));S.add(m,tr,lf,bd);cols.push({i:0,m,tr,lf,bd});}
 const offs=i=>{const a=.5+.5*Math.sin(i*.19)*Math.cos(i*.073),b=.5+.5*Math.sin(i*.17+2)*Math.cos(i*.05+1),j=hs(i)*.9;return[30+b*7,8+b*7,3+a*3,1.5+a*2.5+j,0,0,1.5+b*2.5+j,3+b*3,8+a*7,30+a*7]};
 function place(c){const i=c.i,ch=chAt(i),o=offs(i),o1=offs(i+1),p=c.m.geometry.attributes.position,cl=c.m.geometry.attributes.color,
- gc=new THREE.Color(ch.g).offsetHSL(0,0,(i%2)*.03-.03),dk=gc.clone().offsetHSL(0,0,-.1),rk=new THREE.Color(ch.c).offsetHSL(0,0,hs(i+3)*.12-.06),cs=[dk,dk,gc,rk,gc,gc,rk,gc,dk,dk];
- for(let r=0;r<2;r++){const y=Hv(i+r),oo=r?o1:o;Q(i+r);for(let k=0;k<10;k++){const n=r*10+k;p.setXYZ(n,qx+Math.cos(qt)*XS[k],y+oo[k],qz+Math.sin(qt)*XS[k]);cs[k].toArray(cl.array,n*3)}}
+ gc=new THREE.Color(ch.g).offsetHSL(0,0,(i%2)*.03-.03),dk=gc.clone().offsetHSL(0,0,-.1),rk=new THREE.Color(ch.c).offsetHSL(0,0,hs(i+3)*.12-.06),cs=[dk,dk,gc,rk,gc,gc,gc,gc,gc,gc,gc,gc,gc,rk,gc,dk,dk];
+ for(let r=0;r<2;r++){const y=Hv(i+r),oo=r?o1:o,w=WR[i+r];Q(i+r);for(let k=0;k<XN;k++){const n=r*XN+k;p.setXYZ(n,qx+Math.cos(qt)*XS[k],y+(k<4?oo[k]:k<13?0:oo[k-7])+hEd(w,XS[k]),qz+Math.sin(qt)*XS[k]);cs[k].toArray(cl.array,n*3)}}
  p.needsUpdate=cl.needsUpdate=true;c.m.geometry.computeVertexNormals();
  const y0=Hv(i),h=hs(i),on=h<.3&&i>5;c.tr.visible=c.lf.visible=on;
  if(on){const sd=h<.15?-1:1,ax=12+(h*97%1)*11,A=sd>0?[o[6],o[7],o[8]]:[o[3],o[2],o[1]],oy=ax<16?lerp(A[0],A[1],(ax-10)/6):lerp(A[1],A[2],(ax-16)/10);
-  Q(i);const tx=qx+Math.cos(qt)*sd*ax*TWS,tz=qz+Math.sin(qt)*sd*ax*TWS;c.tr.scale.set(1,ch.st,1);c.lf.scale.set(ch.lx,ch.ly,ch.lx);c.tr.position.set(tx,y0+oy+.9*ch.st,tz);c.lf.position.set(tx,y0+oy+1.8*ch.st+1.1*ch.ly,tz);c.tr.rotation.y=c.lf.rotation.y=-qt;c.tr.material.color.set(ch.k);c.lf.material.color.set(ch.t).offsetHSL(0,0,(hs(i+17)-.5)*.1)}
+  Q(i);const tx=qx+Math.cos(qt)*sd*ax*TWS,tz=qz+Math.sin(qt)*sd*ax*TWS,ow=hEd(WR[i],sd*ax);c.tr.scale.set(1,ch.st,1);c.lf.scale.set(ch.lx,ch.ly,ch.lx);c.tr.position.set(tx,y0+oy+ow+.9*ch.st,tz);c.lf.position.set(tx,y0+oy+ow+1.8*ch.st+1.1*ch.ly,tz);c.tr.rotation.y=c.lf.rotation.y=-qt;c.tr.material.color.set(ch.k);c.lf.material.color.set(ch.t).offsetHSL(0,0,(hs(i+17)-.5)*.1)}
  const bh=hs(i+11);c.bd.visible=bh<.25;
- if(bh<.25){const sd=bh<.12?-1:1,sz=.5+hs(i+9)*.8;c.bd.scale.setScalar(sz);c.bd.material.color.set(ch.c).offsetHSL(0,0,.06);c.bd.rotation.y=bh*40;{const bx=sd*(9.8+hs(i+5)*1.5)*TWS;Q(i);c.bd.position.set(qx+Math.cos(qt)*bx,y0+(sd>0?o[6]:o[3])+.3,qz+Math.sin(qt)*bx)}}}
+ if(bh<.25){const sd=bh<.12?-1:1,sz=.5+hs(i+9)*.8;c.bd.scale.setScalar(sz);c.bd.material.color.set(ch.c).offsetHSL(0,0,.06);c.bd.rotation.y=bh*40;{const bx=sd*(9.8+hs(i+5)*1.5)*TWS;Q(i);c.bd.position.set(qx+Math.cos(qt)*bx,y0+(sd>0?o[6]:o[3])+.3+hEd(WR[i],bx),qz+Math.sin(qt)*bx)}}}
 
 // ---- boost pad glow: blue energy that starts below and travels with the rider ----
 let boostT=0,gFx=null;
@@ -918,8 +962,8 @@ function padFxInit(){const sm=t=>new THREE.MeshBasicMaterial({map:t,transparent:
 function padBlob(x,y,z,th,sl,sz,life,rot){const b=gFx.bl.find(m=>m.userData.l<=0);if(!b)return;b.position.set(x,y,z);if(rot)b.rotation.copy(rot);else b.rotation.set(-Math.atan(sl),-th,0);b.userData.l=life;b.userData.L=life;b.userData.s=sz;b.visible=true}
 function padHit(m){AU.sfx('boost');hap('light');if(!gFx)padFxInit();boostT=.8;const p=m.position;padBlob(p.x,p.y+.1,p.z,0,0,1.4,.7,m.rotation)}
 function padFxStep(dt,wx,wz,th,spd){if(!gFx)return;if(st!=='run')boostT=0;const on=boostT>0;if(on)boostT-=dt;
- const k=on?Math.min(1,(.8-boostT)/.08,boostT/.3):0,gy=Hf(d),sl=Hf(d+1)-gy,P=gFx,t=clock.elapsedTime;
- P.gp.visible=k>0.01;if(P.gp.visible){P.gp.position.set(wx,gy+.08,wz);P.gp.rotation.set(-Math.atan(sl),-th,0);const cy=Math.max(.85,y-gy+.8),pu=1+.08*Math.sin(t*14);
+ const k=on?Math.min(1,(.8-boostT)/.08,boostT/.3):0,gy=Hq(d,px),sl=Hq(d+1,px)-gy,P=gFx,t=clock.elapsedTime;
+ P.gp.visible=k>0.01;if(P.gp.visible){P.gp.position.set(wx,gy+.08,wz);P.gp.rotation.set(-Math.atan(sl),-th,HL.on?Math.atan(sdq(d,px)):0);const cy=Math.max(.85,y-gy+.8),pu=1+.08*Math.sin(t*14);
   P.under.material.opacity=.7*k;P.under.scale.set(pu,1,pu);
   P.a1.position.y=cy;P.a2.position.y=cy;P.a1.material.opacity=.75*k;P.a2.material.opacity=.38*k;P.a1.scale.set(3.4*pu,3.4*pu,1);P.a2.scale.set(5.6*(2-pu),5.6*(2-pu),1);
   P.sp.forEach((q,i)=>{const a=t*3+i*.897,r=.95+.3*Math.sin(t*4+i),h=((t*.9+i/7)%1);q.position.set(Math.cos(a)*r,cy-.9+h*2.1,Math.sin(a)*r);q.material.opacity=k*Math.sin(h*Math.PI)*.95})}
@@ -1170,9 +1214,9 @@ function skyReset(){groundDrop();upFly=0;spReset();skMy.clear();skS.forEach(s=>{
    aside; when you fall you come down over the very spot you left. dist is that place on the road (areas, birds, boulders). trip is every metre of
    the run, on the road, in the clouds or in Space: the distance you see, best distance, rankings, awards, points, coins and power-ups. */
 let gHold=null;
-function groundHold(){gHold={d,n:H.length,q:q.map(o=>({l:o.l,s:o.s})),cur:{l:cur.l,s:cur.s},sc,feats:feats.splice(0)};for(const f of gHold.feats)S.remove(f.m)}
+function groundHold(){gHold={d,n:H.length,gF,q:q.map(o=>({l:o.l,s:o.s})),cur:{l:cur.l,s:cur.s},sc,feats:feats.splice(0)};for(const f of gHold.feats)S.remove(f.m)}
 function groundDrop(){if(gHold){for(const f of gHold.feats)freeObj(f.m);gHold=null}}
-function groundBack(){const g=gHold;if(!g)return;gHold=null;const y0=y,up=Math.min(100,Math.max(72,y-Ht(d)));for(const f of feats)freeObj(f.m);feats.length=0;H.length=PX.length=PZ.length=TH.length=g.n;q=g.q;cur=g.cur;sc=g.sc;skSmC.clear();
+function groundBack(){const g=gHold;if(!g)return;gHold=null;const y0=y,i=Math.floor(d);while(H.length<=i+2)gen1();const up=Math.min(100,Math.max(72,y-H[i]-(H[i+1]-H[i])*(d-i)));for(const f of feats)freeObj(f.m);feats.length=0;H.length=PX.length=PZ.length=TH.length=g.n;gF=g.gF;/* (its rocks and pads had only been made up to there) */q=g.q;cur=g.cur;sc=g.sc;skSmC.clear();
  for(const f of g.feats){feats.push(f);put3(f.m)}d=lastD=g.d;px=Math.max(-7,Math.min(7,px));y=Ht(d)+up;cam.position.y+=y-y0;ly+=y-y0}
 function enterSky(){if(sky)return;groundHold();try{AU.spLoad()}catch(e){}qAdd('cloud',1);clearBirds();if(skVis)skReN++;sky=1;AU.sfx('sky');const back=skVis;skCont=skVis&&skRoadR>=0;skD0=d+4;skA=y-6;lv=0;px=Math.max(-7,Math.min(7,px));skS.length=0;skEv.length=0;skDy.length=0;skRoadN=skCont?skRoadR:0;clearFb();skGm=1;skSt=1;SKY_CH.n='The Clouds';skEnd=skD0;skMod=0;skI=0;skLo=0;skFall=0;if(y>skA+1)gr=false;
  vy=Math.min(vy,4);vx=Math.min(56,Math.max(vx,42));
@@ -1244,7 +1288,7 @@ function fbSpawn(){const R=Math.random,sp=Math.max(25,gr?v:vx),H0=Math.max(fbTop
  const gap=c=>{let g=1e9;for(const f of fbs){const q=Math.hypot(f.d-c[0],f.lx-c[1]);if(q<g)g=q}return g};
  let best=null,bg=-1;for(let i=0;i<14;i++){const c=pick(),g=gap(c);if(g>bg){bg=g;best=c;if(g>=MS)break}}
  if(bg<MS*.8)return false;
- const dt=best[0],lx=best[1],pf=Pf(dt),wx=pf.x+Math.cos(pf.t)*lx,wz=pf.z+Math.sin(pf.t)*lx,gy=Hf(dt);
+ const dt=best[0],lx=best[1],pf=Pf(dt),wx=pf.x+Math.cos(pf.t)*lx,wz=pf.z+Math.sin(pf.t)*lx,gy=Hq(dt,lx);
  const g=new THREE.Group(),a=new THREE.Mesh(fbG,fbMc),b=new THREE.Mesh(fbG,fbMg),c=new THREE.Mesh(fbTail,fbMg);b.scale.setScalar(1.7);c.position.y=6.5;g.add(a,b,c);put3(g);
  const sh=new THREE.Mesh(fbDisc,fbMs);sh.rotation.x=-Math.PI/2;sh.position.set(wx,gy+.25,wz);put3(sh);fbs.push({d:dt,lx,wx,wz,gy,t:0,T,H:Math.max(H0,y-gy+22),g,sh,boom:0});return true}
 // ---- fireball death: slow-mo blast + ragdoll, then back to the menu ----
@@ -1254,7 +1298,7 @@ const dyBM=new THREE.MeshBasicMaterial({color:0xff8a20,transparent:true,opacity:
 function fbDie(){if(st==='dying')return;rkT=0;rkDetach();const sp=gr?v:vx,pf=Pf(d),wx=pf.x+Math.cos(pf.t)*px,wz=pf.z+Math.sin(pf.t)*px,R=Math.random;
  st='dying';dyT=0;AU.sfx('crash');hap('error');dy0=performance.now();dyTap=0;dvx=Math.max(10,sp*.4);dvy=gr?16:Math.max(vy,0)+8;dlv=(R()<.5?-1:1)*(4+R()*5);dsp=[(R()-.5)*14,(R()-.5)*10,(R()<.5?-1:1)*(7+R()*6)];drot=[0,0,0];hold=false;steer=0;inv=0;
  dyBall=new THREE.Mesh(fbG,dyBM);dyWhite=new THREE.Mesh(fbG,dyWM);dyRing=new THREE.Mesh(new THREE.RingGeometry(.8,1.3,28),dyRM);dyRing.rotation.x=-Math.PI/2;
- dyBall.position.set(wx,y+.8,wz);dyWhite.position.copy(dyBall.position);dyRing.position.set(wx,Hf(d)+.3,wz);S.add(dyBall,dyWhite,dyRing);
+ dyBall.position.set(wx,y+.8,wz);dyWhite.position.copy(dyBall.position);dyRing.position.set(wx,Hq(d,px)+.3,wz);S.add(dyBall,dyWhite,dyRing);
  for(let i=0;i<18;i++){const m=new THREE.Mesh(dyDG,dyDM[i%3]),a=R()*6.28,e=.3+R()*.9,sv=9+R()*14;m.position.set(wx,y+.8,wz);put3(m);dyDeb.push({m,vx:Math.cos(a)*sv*Math.cos(e),vy:Math.sin(e)*sv+4,vz:Math.sin(a)*sv*Math.cos(e)})}
  shake=1.2;
  let el=$('dy');if(!el){el=document.createElement('div');el.id='dy';el.innerHTML='BLOWN UP!<small>Tap to continue</small>';document.body.appendChild(el)}dySaid=0;el.style.display='none'}
@@ -1262,7 +1306,7 @@ function dyClean(){for(const o of[dyBall,dyWhite,dyRing])if(o){S.remove(o)}dyBal
 function dyEnd(){dyClean();window.__blown=1;end()}
 function dyStep(dt){const sd=dt*.65;dyT=(performance.now()-dy0)/1000;const gy=Hf(d);
  d+=dvx*sd;px=Math.max(-7.5*TWS,Math.min(7.5*TWS,px+dlv*sd));y+=dvy*sd;dvy-=32*sd;let rest=false;
- if(y<Hf(d)+.3){y=Hf(d)+.3;if(dvy<-4){dvy=-dvy*.45;dvx*=.65;dlv*=.6}else{dvy=0;rest=true;dvx*=Math.pow(.03,sd);dlv*=Math.pow(.03,sd)}}
+ if(y<Hq(d,px)+.3){y=Hq(d,px)+.3;if(dvy<-4){dvy=-dvy*.45;dvx*=.65;dlv*=.6}else{dvy=0;rest=true;dvx*=Math.pow(.03,sd);dlv*=Math.pow(.03,sd)}}
  for(let i=0;i<3;i++){drot[i]+=dsp[i]*sd;if(rest)dsp[i]*=Math.pow(.02,sd)}
  {const t=dyT;if(dyBall){const k=1-Math.exp(-t*5);dyBall.scale.setScalar(1.5+9*k);dyBM.opacity=Math.max(0,.9-t*1.1);dyWhite.scale.setScalar(.8+16*k);dyWM.opacity=Math.max(0,.95-t*3.2);dyRing.scale.setScalar(1+t*26);dyRM.opacity=Math.max(0,.8-t*1.3)}}
  for(const q of dyDeb){q.m.position.x+=q.vx*sd;q.m.position.y+=q.vy*sd;q.m.position.z+=q.vz*sd;q.vy-=30*sd;q.m.rotation.x+=6*sd;q.m.rotation.z+=5*sd;q.m.scale.setScalar(Math.max(0,1-Math.max(0,dyT-1.4)/1.2))}
@@ -1540,7 +1584,7 @@ function makeBest(bi){const g=new THREE.Group(),y0=H[bi],[bt,ft,gt]=bestTex();be
  const wide=new THREE.Mesh(new THREE.PlaneGeometry(15.6,3),new THREE.MeshBasicMaterial(Object.assign({color:0xffc83d,opacity:.7},am)));wide.rotation.x=-Math.PI/2;lg.add(wide);
  const core=new THREE.Mesh(new THREE.PlaneGeometry(15.6,.5),new THREE.MeshBasicMaterial(Object.assign({color:0xffffff,opacity:.95},am)));core.rotation.x=-Math.PI/2;core.position.y=.03;lg.add(core);
  const cur=new THREE.Mesh(new THREE.PlaneGeometry(15.6,8),new THREE.MeshBasicMaterial(Object.assign({map:gt,opacity:.55},am)));cur.position.y=4;lg.add(cur);
- bestLine={wide,core,cur};g.position.set(0,0,0);Q(bi);g.position.set(qx,0,qz);g.rotation.y=-qt;g.scale.x=TWS;return g}
+ bestLine={wide,core,cur};g.position.set(0,0,0);{const W=WR[bi];if(W){lg.position.y+=(W[0]+W[16])/2;lg.rotation.order='ZXY';lg.rotation.z=Math.atan((W[16]-W[0])/16)}}Q(bi);g.position.set(qx,0,qz);g.rotation.y=-qt;g.scale.x=TWS;return g}
 function animBest(t){{const dz=Math.abs(d-bestBi),k=Math.min(1,Math.max(.08,(dz-1)/9));bestLine.cur.material.opacity=(.45+.2*Math.sin(t*6+1))*k;bestLine.wide.material.opacity=(.6+.3*Math.sin(t*6))*Math.max(.35,k)}
  bestFl.forEach(F=>{const p=F.geo.attributes.position,o=F.o;for(let i=0;i<p.count;i++){const u=Math.min(1,Math.max(0,F.s>0?(o[i*3]+3.2)/6.4:(3.2-o[i*3])/6.4));p.array[i*3+2]=Math.sin(u*6-t*5)*u*1.1}p.needsUpdate=true})}
 function bestStep(){if(save.best<60)return;const bi=Math.floor(save.best)-(st==='menu'?0/* the last run is over: in the Garage the line stands where the next run finds it */:Math.round(trip-dist))+2;/* metres ridden above bring the line on the road closer */
@@ -1551,7 +1595,7 @@ function bestStep(){if(save.best<60)return;const bi=Math.floor(save.best)-(st===
  if(nbT>0){nbT-=1/60;if(nbT<=0)$('nb').style.display='none'}}
 function clearBest(){if(bestG){freeObj(bestG);bestG=null}bestFl=[];bestLine=null;pbHit=0;nbT=0;const e=$('nb');if(e)e.style.display='none'}
 
-function newWorld(){skyReset();clearBirds();H=[0];PX=[0];PZ=[0];TH=[0];rockI=-99;rdB=0;q=[{l:6,s:0},{l:45,s:-.32}];cur={l:0,s:0};sc=0;ph=Math.random()*6;Object.values(gates).forEach(g=>freeObj(g));gates={};clearBest();feats.forEach(f=>freeObj(f.m));feats.length=0;padQ.length=0;padOwe=0;clearB();clearX();cols.forEach((c,k)=>{c.i=k-BEH;/* as far back as during a run: in the menu you look that way */place(c)});}
+function newWorld(){skyReset();clearBirds();H=[0];PX=[0];PZ=[0];TH=[0];WR=[null];gF=1;hS0=[0];hSC=[0];hL=[];hN=0;hBag=[];hKn=[];hLt=0;rockI=-99;rdB=0;q=[{l:6,s:0},{l:45,s:-.32}];cur={l:0,s:0};sc=0;ph=Math.random()*6;Object.values(gates).forEach(g=>freeObj(g));gates={};clearBest();feats.forEach(f=>freeObj(f.m));feats.length=0;padQ.length=0;padOwe=0;clearB();clearX();cols.forEach((c,k)=>{c.i=k-BEH;/* as far back as during a run: in the menu you look that way */place(c)});}
 // ---- rider: chick and lid are separate, tier-based builders ----
 function makeLid(t){const g=new THREE.Group(),m=new THREE.MeshLambertMaterial({color:[0x9aa0a6,0x4aa3ff,0xffc83d][Math.min(t,2)],flatShading:true});
  const disc=new THREE.Mesh(new THREE.CylinderGeometry(1.15,.85,.24,10),m);disc.position.y=.12;g.add(disc);
@@ -1651,11 +1695,11 @@ function rkAttach(){rkDetach();rkG=new THREE.Group();const mt=new THREE.MeshLamb
   g.rotation.x=Math.PI/2;g.position.set(sd*.52,.5,.2);rkG.add(g);rkG.userData.fl.push(fl,fl2)});rider.add(rkG)}
 let rkPend=0,RKH=4,RKVY=7;
 function rkFire(){hap('heavy');const lv=Math.max(1,rkLv());rkT=1.15+.1*(lv-1);rkMax=rkT;AU.sfx('rocket',rkT);{const v0=gr?v:vx,tg=96+3*lv;rkV=Math.max(v0,v0+(tg-v0)*.5)}
- if(gr){const sl=slope(d),n=Math.hypot(1,sl);vx=v/n;vy=v*sl/n+10;gr=false;airT=0}else vy=Math.max(vy,0)+6;shake=Math.max(shake,.4);rkAttach()}
+ if(gr){const sl=slq(d,px),n=Math.hypot(1,sl);vx=v/n;vy=v*sl/n+10;gr=false;airT=0}else vy=Math.max(vy,0)+6;shake=Math.max(shake,.4);rkAttach()}
 function doRocket(){if(st==='run'&&rkLv()<1){scorePop('🔒 Unlock Rocket in Skills','#cfd8e6');return}if(st!=='run'||rkUsed||rkLv()<1||skFall)return;rkUsed=1;hap('heavy');qAdd('rocket',1);rkC=0;rkT=1.15+.1*(rkLv()-1);rkMax=rkT;AU.sfx('rocket',rkT);{const v0=gr?v:vx,tg=96+3*rkLv();rkV=Math.max(v0,v0+(tg-v0)*.5)}
- if(gr){const sl=slope(d),n=Math.hypot(1,sl);vx=v/n;vy=v*sl/n+10;gr=false;airT=0}else vy=Math.max(vy,0)+6;
+ if(gr){const sl=slq(d,px),n=Math.hypot(1,sl);vx=v/n;vy=v*sl/n+10;gr=false;airT=0}else vy=Math.max(vy,0)+6;
  shake=Math.max(shake,.4);rkAttach();0}
-function rkStep(dt){rkT-=dt;if(vx<rkV)vx+=37*dt;const hh=y-Hf(d);if(hh<RKH)vy+=50*dt;if(vy>RKVY)vy=RKVY;if(rkT<=0){rkT=0;rkDetach()}}
+function rkStep(dt){rkT-=dt;if(vx<rkV)vx+=37*dt;const hh=y-Hq(d,px);if(hh<RKH)vy+=50*dt;if(vy>RKVY)vy=RKVY;if(rkT<=0){rkT=0;rkDetach()}}
 const shbM=new THREE.MeshBasicMaterial({color:0x4db8ff,transparent:true,opacity:.28,depthWrite:false}),shb=new THREE.Mesh(new THREE.SphereGeometry(1.45,20,14),shbM);shb.position.y=.75;shb.scale.y=.9;shb.visible=false;rider.add(shb);let shbPrev=0,shbF=0;
 function shbStep(dt){const on=shield>0&&(st==='run'||st==='pick'||st==='count');if(shield<shbPrev&&shb.visible)shbF=1;shbPrev=shield;shbF=Math.max(0,shbF-dt*3);
  if(!on&&shbF<=0){shb.visible=false;return}shb.visible=true;const t=performance.now()/1000,k=1+shbF*.9;shb.scale.set(k,.9*k,k);shbM.opacity=on?.24+.07*Math.sin(t*4)+shbF*.3:shbF*.5}
@@ -1673,7 +1717,7 @@ addEventListener('pointerdown',e=>{const q=cvHud&&window.HUD&&HUD.pz;if(!q||st!=
 /* Jump: upward boost from the ground (g) and in the air (a). For wt seconds after a jump (or until you land) you weigh
    heavy x more, so jumps peak lower and don't float; slingshot flights are unaffected. (Was 15.5 / 13, no extra weight.) */
 const JMP={g:14.5,a:12.2,heavy:1.12,wt:1.4};let jWt=0;
-function doJump(){if(st!=='run'||jl<=0||jcd>0||jmpN()<1)return;AU.sfx('jump',jl<jmpN()?1:0);qAdd('jump',1);jl--;jcd=.18;jWt=upFly&&sky&&!spc?0:JMP.wt;if(hold)dvOff=1;{const jk=spc?SPACE_J:1;if(gr){const s=slope(d),n=Math.hypot(1,s);vx=v/n;vy=v*s/n+JMP.g*jk;gr=false;airT=0}else{vy=Math.max(vy,0)+JMP.a*jk;airT=0}}sq=.5;shake=Math.max(shake,.12);if(!wingG)wingG=mkWings();if(chickG&&wingG.parent!==chickG)chickG.add(wingG);wingT=1;if(typeof padBlob==='function'&&gFx)padBlob(rider.position.x,Hf(d)+.1,rider.position.z,0,0,1.2,.4,rider.rotation)}
+function doJump(){if(st!=='run'||jl<=0||jcd>0||jmpN()<1)return;AU.sfx('jump',jl<jmpN()?1:0);qAdd('jump',1);jl--;jcd=.18;jWt=upFly&&sky&&!spc?0:JMP.wt;if(hold)dvOff=1;{const jk=spc?SPACE_J:1;if(gr){const s=slq(d,px),n=Math.hypot(1,s);vx=v/n;vy=v*s/n+JMP.g*jk;gr=false;airT=0}else{vy=Math.max(vy,0)+JMP.a*jk;airT=0}}sq=.5;shake=Math.max(shake,.12);if(!wingG)wingG=mkWings();if(chickG&&wingG.parent!==chickG)chickG.add(wingG);wingT=1;if(typeof padBlob==='function'&&gFx)padBlob(rider.position.x,Hq(d,px)+.1,rider.position.z,0,0,1.2,.4,rider.rotation)}
 /* The slingshot looks as strong as it is. slF: 0 for a new account (17 m/s), 1 for a strong one (42 m/s and more). The pull-back (slP: 0..1, times 4 m),
    the strap, the squash, the dust, the sound and the buzz all follow it. slA: how hard the last launch really was, 0..1 */
 const slF=()=>Math.max(0,Math.min(1,(pwr()-17)/25)),slP=()=>pull?pull*(.42+.58*slF()):0;let slA=1;
@@ -2423,7 +2467,7 @@ function cfStart(coins,gems,succ){cfAssets();cfClear();cfT0=performance.now();cf
 /* the ground below a coin: how far ahead of you it is along the road, and how high the road is there */
 let cfSh=null;const cfM4=new THREE.Matrix4(),cfQ=new THREE.Quaternion(),cfV=new THREE.Vector3(),cfN3=new THREE.Vector3(),cfZ=new THREE.Vector3(0,0,1),cfE=new THREE.Vector3();
 function cfGround(c,th){const p=c.m.position;c.d=Math.max(0,d+(p.x-rider.position.x)*Math.sin(th)-(p.z-rider.position.z)*Math.cos(th));
- if(c.run&&sky){const f=Pf(c.d);return c.g=hzDeck(c.d,(p.x-f.x)*Math.cos(f.t)+(p.z-f.z)*Math.sin(f.t))?skH(c.d):-1e9}/* thrown while riding: they land on the platforms and fall past their edges */return c.g=sky?cfY0:Hf(c.d)}
+ if(c.run&&sky){const f=Pf(c.d);return c.g=hzDeck(c.d,(p.x-f.x)*Math.cos(f.t)+(p.z-f.z)*Math.sin(f.t))?skH(c.d):-1e9}/* thrown while riding: they land on the platforms and fall past their edges */if(HL.on&&!sky){const f=Pf(c.d);return c.g=Hq(c.d,(p.x-f.x)*Math.cos(f.t)+(p.z-f.z)*Math.sin(f.t))}return c.g=sky?cfY0:Hf(c.d)}
 function cfShInit(){if(cfSh)return;cfSh=new THREE.InstancedMesh(new THREE.CircleGeometry(.52,16),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.2,depthWrite:false}),180);cfSh.count=0;cfSh.visible=false;cfSh.frustumCulled=false;S.add(cfSh)}
 function cfShadows(th){const on=!cvHud&&!sky&&fnCoins.length>0;if(!on){if(cfSh)cfSh.visible=false;return}cfShInit();let n=0;const fx=Math.sin(th),fz=-Math.cos(th);for(const c of fnCoins){if(n>=180)break;const p=c.m.position;if(Math.hypot(p.x-rider.position.x,p.z-rider.position.z)<.8)continue;/* right above you: your own shadow is there */const h=Math.max(0,p.y-c.g),sl=slope(c.d),k=c.m.scale.x*Math.max(.35,1-h*.075);cfQ.setFromUnitVectors(cfZ,cfN3.set(-fx*sl,1,-fz*sl).normalize());cfM4.compose(cfV.set(p.x,c.g+.07,p.z),cfQ,cfE.set(k,k,1));cfSh.setMatrixAt(n++,cfM4)}cfSh.count=n;cfSh.visible=true;cfSh.instanceMatrix.needsUpdate=true}
 function cfOne(gem){const m=new THREE.Mesh(gem?cfGG:cfGeo,gem?cfGM:cfMat),R=Math.random,a=R()*6.283,h=1.1+R()*2.4;
@@ -2489,12 +2533,12 @@ function flatAt(d0){for(let k=0;k<45;k++){const i=Math.floor(d0)+k;gen(i+4);if(M
 const pick1=a=>{let r=Math.random()*a.reduce((x,k)=>x+k[1],0);for(const k of a){if((r-=k[1])<=0)return k[0]}return a[0][0]};
 function spawnDm(d0,t){t=t||'e';let cr=-1;for(let i=Math.floor(d0);i<d0+70;i++){gen(i+3);const s0=H[i+1]-H[i],s1=H[i+2]-H[i+1];if(s0>.3&&s1<s0-.35){cr=i+1;break}}
  const lx=Math.max(-6.5*TWS,Math.min(6.5*TWS,(Math.random()-.5)*10*TWS)),dia=t==='d',sg=Math.random()<.5?-1:1,fl=flatAt(d0+Math.random()*25),gl=sg*(1.2+Math.random()*3.3);
- const crest=()=>addDm(cr+(dia?11:10),lx,H[cr]+(dia?4.4+Math.random()*1.4:2.9+Math.random()*1),0,t);
+ const crest=()=>addDm(cr+(dia?11:10),lx,H[cr]+hAt(WR[cr],lx)+(dia?4.4+Math.random()*1.4:2.9+Math.random()*1),0,t);
  const plain=()=>addDm(d0+Math.random()*20,lx,null,1.5,t);
  if(t==='e'){const k=pick1([['n',60],['over',25],['edge',15]]);
   if(k==='edge'&&fl>0){const e=sg*6.3;addRockAt(fl,e-sg*2.6);addDm(fl+.5,e,null,1.4,t);return}
-  if(k==='over'&&fl>0){addRockAt(fl,gl);addDm(fl+.5,gl,H[fl]+2.7,0,t);return}
-  if(cr>0&&Math.random()<.7){const base=H[cr]+2.2+Math.random()*1.6,n=1;for(let j=0;j<n;j++)addDm(cr+9,lx,base,0,t)}else plain();return}
+  if(k==='over'&&fl>0){addRockAt(fl,gl);addDm(fl+.5,gl,H[fl]+hAt(WR[fl],gl)+2.7,0,t);return}
+  if(cr>0&&Math.random()<.7){const base=H[cr]+hAt(WR[cr],lx)+2.2+Math.random()*1.6,n=1;for(let j=0;j<n;j++)addDm(cr+9,lx,base,0,t)}else plain();return}
  // rubies & diamonds: a different kind of challenge every time (diamonds are tighter / higher)
  let k=pick1(dia?[['crest',25],['lane',15],['wall',20],['edge',15],['slalom',15]]:[['crest',20],['lane',15],['wall',20],['edge',15],['slalom',10],['over',10]]);
  if((k==='crest'&&cr<0)||(k!=='crest'&&fl<0))k=cr>0?'crest':'plain';
@@ -2504,7 +2548,7 @@ function spawnDm(d0,t){t=t||'e';let cr=-1;for(let i=Math.floor(d0);i<d0+70;i++){
  else if(k==='edge'){const e=sg*6.5;addRockAt(fl,e-sg*(dia?2.2:2.6));if(dia)addRockAt(fl+5,e-sg*2.4);addDm(fl+.5,e,null,1.4,t)}
  else if(k==='slalom'){const n=dia?5:4;for(let j=0;j<n;j++)addRockAt(fl+j*7,(j%2?1:-1)*sg*2.3);addDm(fl+n*7-3,-(n%2?1:-1)*sg*0,null,1.4,t);if(dia)addRockAt(fl+n*7+1.5,0)}
  else if(k==='trail'){const n=4;for(let j=0;j<n;j++)addDm(fl+j*4,sg*5.4*j/n,null,1.4,'e');addDm(fl+n*4+1,sg*5.6,null,1.4,t)}
- else if(k==='over'){addRockAt(fl,gl);addDm(fl+.5,gl,H[fl]+3.3,0,t)}
+ else if(k==='over'){addRockAt(fl,gl);addDm(fl+.5,gl,H[fl]+hAt(WR[fl],gl)+3.3,0,t)}
  else plain()}
 function dmPing(tx,col){AU.sfx('gem');if(cvHud)return hudSay('dp',tx||'+1 💎','',col||'#7fd8ff',.7);const e=$('dp');e.textContent=tx||'+1 💎';e.style.color=col||'#7fd8ff';e.style.display='block';e.style.animation='none';e.offsetWidth;e.style.animation='dpup .7s ease-out forwards';clearTimeout(dpT);dpT=setTimeout(()=>e.style.display='none',700)}
 let skJD=-1e9;
@@ -2512,18 +2556,18 @@ function dmStep(){const sc=Math.pow(.96,eL('c5'));let gt=null;if(sky){nextDmD=Ma
  if(gt){const at=gt==='d'?nextDiD:gt==='r'?nextRbD:nextDmD;spawnDm(at,gt);lastGemD=at;
   if(gt==='e')nextDmD+=3.4*(70+Math.random()*100)*sc;else if(gt==='r')nextRbD+=7*(70+Math.random()*100)*sc;else nextDiD+=(2500+Math.random()*1800)*Math.max(.7,sc);
   const lo=lastGemD+MING;nextDmD=Math.max(nextDmD,lo+Math.random()*60);nextRbD=Math.max(nextRbD,lo+Math.random()*60);nextDiD=Math.max(nextDiD,lo+Math.random()*60)}
- const rm=(1+.15*eL('c2'))*M.mg;for(const g of dms){if(g.c)continue;const ty=g.ay!=null?g.ay:Hf(g.d)+g.hr;if(Math.abs(g.d-d)<1.5*rm&&Math.abs(px-g.lx)<1.6*rm&&Math.abs(y+.8-ty)<1.8*rm){const T=JT[g.t];g.c=.001;nudge(1.2*(g.t==='e'?1:g.t==='r'?1.5:2.2));save.gems+=T.v;dmRun+=T.v;addScore(T.s);qAdd('dia',1);dmPing('+'+T.v+' 💎',T.c);tutShow('dm')}}}
+ const rm=(1+.15*eL('c2'))*M.mg;for(const g of dms){if(g.c)continue;const ty=g.ay!=null?g.ay:Hq(g.d,g.lx)+g.hr;if(Math.abs(g.d-d)<1.5*rm&&Math.abs(px-g.lx)<1.6*rm&&Math.abs(y+.8-ty)<1.8*rm){const T=JT[g.t];g.c=.001;nudge(1.2*(g.t==='e'?1:g.t==='r'?1.5:2.2));save.gems+=T.v;dmRun+=T.v;addScore(T.s);qAdd('dia',1);dmPing('+'+T.v+' 💎',T.c);tutShow('dm')}}}
 function dmUpdate(dt){const t=clock.elapsedTime;for(let i=dms.length-1;i>=0;i--){const g=dms[i];
   if(g.c){g.c+=dt*5;if(g.c>1){freeObj(g.m);dms.splice(i,1);continue}}else if(g.d<d-25){freeObj(g.m);dms.splice(i,1);continue}
-  const pf=Pf(g.d),by=g.ay!=null?g.ay:Hf(g.d)+g.hr;g.m.position.set(pf.x+Math.cos(pf.t)*g.lx,by+.2*Math.sin(t*2.6+g.ph)+(g.c?g.c*1.4:0),pf.z+Math.sin(pf.t)*g.lx);g.m.rotation.y=t*2+g.ph;g.m.scale.setScalar(JT[g.t].sz*(1+g.c*1.2)*(1-Math.max(0,g.c-.6)*2));g.m.userData.sp.forEach((q,k)=>{const w=.72+.28*Math.sin(t*(5+k*3)+g.ph*3+k);q.scale.setScalar(q.userData.b*w*(g.c?1+g.c*2:1));q.material.opacity=Math.min(1,(k?.95:.55)*w)*(g.c?Math.max(0,1-g.c):1)})}}
+  const pf=Pf(g.d),by=g.ay!=null?g.ay:Hq(g.d,g.lx)+g.hr;g.m.position.set(pf.x+Math.cos(pf.t)*g.lx,by+.2*Math.sin(t*2.6+g.ph)+(g.c?g.c*1.4:0),pf.z+Math.sin(pf.t)*g.lx);g.m.rotation.y=t*2+g.ph;g.m.scale.setScalar(JT[g.t].sz*(1+g.c*1.2)*(1-Math.max(0,g.c-.6)*2));g.m.userData.sp.forEach((q,k)=>{const w=.72+.28*Math.sin(t*(5+k*3)+g.ph*3+k);q.scale.setScalar(q.userData.b*w*(g.c?1+g.c*2:1));q.material.opacity=Math.min(1,(k?.95:.55)*w)*(g.c?Math.max(0,1-g.c):1)})}}
 function spawnRow(d0){const n=3+(Math.random()*4|0),lx=(Math.random()-.5)*10*TWS,zz=(Math.random()-.5)*.8;for(let j=0;j<n;j++){const m=new THREE.Mesh(xpG,xpM);m.scale.setScalar(.55);put3(m);gems.push({m,d:d0+j*3.2,lx:Math.max(-7*TWS,Math.min(7*TWS,lx+Math.sin(j*.9)*zz*3)),ph:Math.random()*6,c:0})}}
 function nudge(a){if(st!=='run')return;if(gr)v+=a;else vx+=a}
 function addXp(n){n*=(1+.03*eL('c4'))*(1+.01*en('c8'));save.xp+=n;xpRun+=n;xpT=2.6;let up=0;while(save.xp>=need(save.lvl)){save.xp-=need(save.lvl);save.lvl++;save.sp++;save.sp+=2;up++}if(up){lvPts=(lvUp>0?lvPts:0)+3*up;lvUp=1.6;AU.sfx('lvl');confetti(120,'both');hap('success');persist()}}
 function xpStep(){if(d+130>nextXd){spawnRow(nextXd);nextXd+=70+Math.random()*110}
- const rm=(1+.15*eL('c2'))*M.mg;for(const g of gems){if(g.c)continue;if(Math.abs(g.d-d)<1.4*rm&&Math.abs(px-g.lx)<1.5*rm&&Math.abs(y+.8-(Hf(g.d)+1.5))<1.7*rm){g.c=.001;nudge(.5);AU.sfx('star');qAdd('star',1);addScore(SC.star);addXp(3*M.xp);tutShow('star')}}}
+ const rm=(1+.15*eL('c2'))*M.mg;for(const g of gems){if(g.c)continue;if(Math.abs(g.d-d)<1.4*rm&&Math.abs(px-g.lx)<1.5*rm&&Math.abs(y+.8-(Hq(g.d,g.lx)+1.5))<1.7*rm){g.c=.001;nudge(.5);AU.sfx('star');qAdd('star',1);addScore(SC.star);addXp(3*M.xp);tutShow('star')}}}
 function gemsUpdate(dt){const t=clock.elapsedTime;for(let i=gems.length-1;i>=0;i--){const g=gems[i];
   if(g.c){g.c+=dt*5;if(g.c>1){freeObj(g.m);gems.splice(i,1);continue}}else if(g.d<d-25){freeObj(g.m);gems.splice(i,1);continue}
-  const pf=Pf(g.d),gy=Hf(g.d);g.m.position.set(pf.x+Math.cos(pf.t)*g.lx,gy+1.5+.18*Math.sin(t*3+g.ph)+(g.c?g.c*1.2:0),pf.z+Math.sin(pf.t)*g.lx);g.m.rotation.y=t*2.4+g.ph;g.m.scale.setScalar(.55*(1+g.c*1.2)*(1-Math.max(0,g.c-.6)*2))}}
+  const pf=Pf(g.d),gy=Hq(g.d,g.lx);g.m.position.set(pf.x+Math.cos(pf.t)*g.lx,gy+1.5+.18*Math.sin(t*3+g.ph)+(g.c?g.c*1.2:0),pf.z+Math.sin(pf.t)*g.lx);g.m.rotation.y=t*2.4+g.ph;g.m.scale.setScalar(.55*(1+g.c*1.2)*(1-Math.max(0,g.c-.6)*2))}}
 function xpUI(dt){const el=$('xpb');if(st==='run'){if(xpT>0)xpT-=dt}else if(st!=='count'&&st!=='pick')xpT=0;
  if(cvHud){if(lvUp>0){if(lvUp>=1.6)hudSay('lv','LEVEL UP!','⭐ +'+lvPts+' skill points','#ffdf4d',1.6);lvUp-=dt}return}
  const on=xpT>0;el.style.display=on?'flex':'none';if(on){el.style.opacity=xpT<.4?xpT/.4:1;$('xpl').textContent='Lv '+(save.lvl+1);$('xpf').style.width=(save.xp/need(save.lvl)*100)+'%'}
@@ -2537,7 +2581,7 @@ function boul(dt){
  if(dist>=nextBd){const sp=gr?v:vx,dd=d+Math.min(110,Math.max(55,sp*1.9+25));spawnB(dd);if(dist>700&&Math.random()<Math.min(.5,(dist-700)/6000))spawnB(dd+10+Math.random()*10);nextBd=dist+Math.max(60,220-dist*.04)*(.7+Math.random()*.6)}
  const sp0=gr?v:vx;for(let i=bouls.length-1;i>=0;i--){const b=bouls[i];if(!b.go){const tr=(b.d-d)/Math.max(4,sp0),tc=Math.abs(b.lx-px)/Math.max(1,Math.abs(b.vx));if(tr<=tc*b.f*(sp0<40?1.5:1)||b.d-d<6)b.go=1}if(b.go)b.lx+=b.vx*dt;b.s=Math.min(1,b.s+dt*3);
   if(Math.abs(b.lx)>8.8*TWS||b.d<d-20){freeObj(b.g);bouls.splice(i,1);continue}
-  const pf=Pf(b.d),gy=Hf(b.d);b.g.position.set(pf.x+Math.cos(pf.t)*b.lx,gy+1.0*b.s,pf.z+Math.sin(pf.t)*b.lx);b.g.rotation.y=-pf.t;b.g.userData.m.rotation.z-=b.vx*dt/1.05;b.g.scale.setScalar(Math.max(.01,b.s));
+  const pf=Pf(b.d),gy=Hq(b.d,b.lx);b.g.position.set(pf.x+Math.cos(pf.t)*b.lx,gy+1.0*b.s,pf.z+Math.sin(pf.t)*b.lx);b.g.rotation.y=-pf.t;b.g.userData.m.rotation.z-=b.vx*dt/1.05;b.g.scale.setScalar(Math.max(.01,b.s));
   if(!b.hit&&Math.abs(b.d-d)<1.2&&Math.abs(px-b.lx)<1.5&&y<gy+1.9){b.hit=1;if(inv>0)continue;if(shUse(.3))continue;shake=.6;scoreHit();{const hm=Math.min(.9,.45+.02*eL('a3')+M.hm);if(gr)v*=hm;else{vx*=hm;vy*=hm}}lv+=Math.sign(b.vx)*6}}}
 // ---- birds: an airborne obstacle on the ground from 5,000 m ----
 // Every bird steers toward you and matches your height. Gulls (from 5 km) are the smallest and
@@ -2570,7 +2614,7 @@ function spawnBird(type,dd,lx,h,ph){gen(Math.floor(dd)+3);const g=mdl(()=>mkBird
  birds.push(b);bdPlace(b);if(!(save.tut&&save.tut.bird))tutShow('bird');return b}
 function bdKill(b){S.remove(b.g);S.remove(b.sh);S.remove(b.mk)}
 function clearBirds(){for(const b of birds)bdKill(b);birds.length=0;for(const f of bdFt)S.remove(f.m);bdFt.length=0}
-function bdPlace(b){const pf=Pf(b.d),gy=Hf(b.d),wx=pf.x+Math.cos(pf.t)*b.lx,wz=pf.z+Math.sin(pf.t)*b.lx;b.h=b.ay-gy;b.y=b.ay+(b.ko?0:.25*Math.sin(b.t*2.3+b.ph));
+function bdPlace(b){const pf=Pf(b.d),gy=Hq(b.d,b.lx),wx=pf.x+Math.cos(pf.t)*b.lx,wz=pf.z+Math.sin(pf.t)*b.lx;b.h=b.ay-gy;b.y=b.ay+(b.ko?0:.25*Math.sin(b.t*2.3+b.ph));
  b.g.position.set(wx,b.y,wz);b.g.rotation.set(b.ko?b.t*7:-.25*Math.max(-1,Math.min(1,(b.vy||0)/4)),-pf.t,b.ko?b.t*5:-.06*b.vl);b.sh.position.set(wx,gy+.08,wz);const k=Math.max(.35,1.6-b.h*.04);b.sh.scale.set(k,k,1);b.sh.visible=!b.ko&&b.h<30;
  b.mk.position.set(wx,b.y+.4+.7*b.sz,wz);const ah=b.d-d;b.mk.visible=!!SET.bdw&&!b.hit&&!b.ko&&ah>16&&ah<340;}/* Settings › Bird warnings hides the red ! */
 /* Birds per wave from 50 km: 1-3, then the range moves up by one every 30 km (2-4 at 80 km, 3-5 at 110 km ...), so it keeps getting harder; at most 10 in a wave. */
@@ -2591,13 +2635,13 @@ function birdStep(dt){
  const spP=Math.max(1,gr?v:vx),cy=y+.7;bdPv+=(((px-bdPx)/Math.max(dt,1e-4))-bdPv)*Math.min(1,dt*8);bdPx=px;
  for(let i=birds.length-1;i>=0;i--){const b=birds[i];b.t+=dt;
   if(b.ko){b.ay+=b.kvy*dt;b.kvy-=22*dt;b.d+=spP*.55*dt;bdPlace(b);if(b.t>1.6||b.h<-2){bdKill(b);birds.splice(i,1)}continue}
-  b.d-=b.sp*dt;const ah=b.d-d,tti=ah/(spP+b.sp),gyB=Hf(b.d);
+  b.d-=b.sp*dt;const ah=b.d-d,tti=ah/(spP+b.sp),gyB=Hq(b.d,b.lx);
   if(!b.cm&&ah>0&&tti<b.tc){b.cm=1}
   if(!b.caw&&ah>0&&tti<2.2){b.caw=1;AU.sfx('caw')}
   let vl=0,vh=0;
   /* aim where you will be when it reaches you: it reads your fall (gravity) and, more the further you go, your sideways drift */
   /* height is tracked right up to impact; the sideways line locks just under a second out, so steering always dodges */
-  if(ah>0){const t=Math.min(tti,1.6),pf=Math.min(1,.8+.03*bdLv()),tx=px+bdPv*t*pf,ty=gr?cy+2.5:Math.max(Hf(d+spP*t)+.7,cy+vy*t-12*t*t),ks=Math.max(1,spP/30);/* faster riders move further per second, so birds home in faster too */
+  if(ah>0){const t=Math.min(tti,1.6),pf=Math.min(1,.8+.03*bdLv()),tx=px+bdPv*t*pf,ty=gr?cy+2.5:Math.max(Hq(d+spP*t,px)+.7,cy+vy*t-12*t*t),ks=Math.max(1,spP/30);/* faster riders move further per second, so birds home in faster too */
    if(b.lat&&!b.cm){const dl=tx-b.lx;vl=Math.sign(dl)*Math.min(Math.abs(dl)/dt,b.lat*ks)}if(b.vr){const dh=ty-b.ay;vh=Math.sign(dh)*Math.min(Math.abs(dh)/dt,b.vr*ks)}}
   /* altitude is absolute, so a bird that has committed holds its line over hills; it never drops below its safe height over the ground */
   b.ay+=vh*dt;b.lx+=vl*dt;b.vl+=(vl-b.vl)*Math.min(1,dt*6);b.vy=vh;b.ay=Math.max(gyB+b.hb.lo,Math.min(gyB+80,b.ay));{const W=8*TWS;b.lx=Math.max(-W,Math.min(W,b.lx))}
@@ -2615,22 +2659,25 @@ const PAD_HB=1.08;/* boost pad hit box, 8% larger to match the pad's look */
 function step(dt){const sp=Math.abs(gr?v:vx),n=Math.min(12,Math.max(1,Math.ceil(sp*dt/.7)));for(let i=0;i<n&&st==='run';i++)step1(dt/n);achStep()}
 let pruneT=0;
 function pruneFeats(){for(let i=feats.length-1;i>=0;i--){const f=feats[i];if(f.d>=d-90)continue;freeObj(f.m);feats.splice(i,1)}}
-function step1(dt){if(++pruneT>=20){pruneT=0;pruneFeats()}if(rkT>0&&gr){const sl=slope(d),n=Math.hypot(1,sl);vx=v/n;vy=Math.max(v*sl/n,0)+9;gr=false;airT=0}inv=Math.max(0,inv-dt);shG=Math.max(0,shG-dt);jcd=Math.max(0,jcd-dt);
- if(gr){roF=0;const s=slope(d),n=Math.hypot(1,s),c=1/n,sn=s/n;
+let hLt=0;/* metres to the side per metre forward, from the last step */
+function step1(dt){const px0=px;if(++pruneT>=20){pruneT=0;pruneFeats()}if(rkT>0&&gr){const sl=slq(d,px),n=Math.hypot(1,sl);vx=v/n;vy=Math.max(v*sl/n,0)+9;gr=false;airT=0}inv=Math.max(0,inv-dt);shG=Math.max(0,shG-dt);jcd=Math.max(0,jcd-dt);
+ if(gr){roF=0;const s=HL.on?slq(d,px)+sdq(d,px)*hLt:slope(d),n=Math.hypot(1,s),c=1/n,sn=s/n;
   v+=-18.5*(sn>0?Math.pow(.75,pw.wind|0):M.ac)*sn*dt;v-=(sky?.4:1)*(fr()*Math.pow(.82,pw.slick|0)+drg()*v*v)*dt;v=Math.min(v,600);{const ex=v-vcap();if(ex>0)v-=(ex*1.2+ex*ex*.04)*dt}
-  d+=v*c*dt;const ny=Hf(d),kk=slope(d+1)-slope(d),vh=v*c;
+  d+=v*c*dt;const ny=Hq(d,px),kk=slq(d+1,px)-slq(d,px),vh=v*c;
   if(sky&&!onDeck(d,px)){gr=false;vx=vh;vy=v*sn;airT=0;y=ny+.02;roF=1;roD=d;roV=vy}else if(v>6&&kk<-30/(vh*vh)-.02){gr=false;vx=vh;vy=v*sn;airT=0;y=ny+.02}else y=ny;
- }else{airT+=dt;airRun+=dt;if(jWt>0)jWt=Math.max(0,jWt-dt);vy-=(hold&&!dvOff&&rkT<=0&&sk('dv')>=1?55*(1+.03*eL('dv')):(rkT>0?.08:1)*(jWt>0?JMP.heavy:1)*26.5*Math.max(.62,Math.pow(.88,pw.wings|0)*Math.pow(.97,eL('b2'))*M.fl)*skGm*(1+Math.min(.5,Math.max(0,vx-52)*.008))*(sky?1.2:1))*dt;if(rkT>0)rkStep(dt);if(skFall&&vy<-42)vy=-42;if(skFall)roF=0;const yP=y;if(roF){if(vy>roV+3||rkT>0||jcd>.1)roF=0;else if(d-roD>roCap())vx*=Math.exp(-14*dt)}d+=vx*dt;y+=vy*dt;{const ex=vx-vcap();if(ex>0)vx-=(ex*1.2+ex*ex*.04)*dt}const gy=sky?((onDeck(d,px)&&yP>=skH(d)-SK_F)?skH(d):-1e9):Hf(d);
-  if(y<=gy){const s=slope(d),n=Math.hypot(1,s),tx=1/n,ty=s/n;let vt=vx*tx+vy*ty;const imp=Math.abs(-vx*ty+vy*tx);
+ }else{airT+=dt;airRun+=dt;if(jWt>0)jWt=Math.max(0,jWt-dt);vy-=(hold&&!dvOff&&rkT<=0&&sk('dv')>=1?55*(1+.03*eL('dv')):(rkT>0?.08:1)*(jWt>0?JMP.heavy:1)*26.5*Math.max(.62,Math.pow(.88,pw.wings|0)*Math.pow(.97,eL('b2'))*M.fl)*skGm*(1+Math.min(.5,Math.max(0,vx-52)*.008))*(sky?1.2:1))*dt;if(rkT>0)rkStep(dt);if(skFall&&vy<-42)vy=-42;if(skFall)roF=0;const yP=y;if(roF){if(vy>roV+3||rkT>0||jcd>.1)roF=0;else if(d-roD>roCap())vx*=Math.exp(-14*dt)}d+=vx*dt;y+=vy*dt;{const ex=vx-vcap();if(ex>0)vx-=(ex*1.2+ex*ex*.04)*dt}const gy=sky?((onDeck(d,px)&&yP>=skH(d)-SK_F)?skH(d):-1e9):Hq(d,px);
+  if(y<=gy){const s=slq(d,px),n=Math.hypot(1,s),tx=1/n,ty=s/n;let vt=vx*tx+vy*ty;const imp=Math.abs(-vx*ty+vy*tx);if(HL.on)lv=Math.max(-9,Math.min(9,lv-sdq(d,px)*Math.min(imp,24)*.3));/* coming down on a slope pushes you to its lower side */
    y=gy;skFall=0;jWt=0;sq=Math.min(1,imp/10);if(imp>4&&airT>.25){AU.sfx('land',imp);if(imp>22)hap('medium');else if(imp>13)hap('light')}/* only real thuds, softer than before */if(imp>13)shake=.4;
    const nb=imp*(hold&&sk('dv')>=1?.1:.18);/* bounce off hard landings: much smaller than before (.48/.3) so Jump matters */jl=jmpN();dvOff=0;upFly=0;
    if(imp>30&&-vx*ty+vy*tx<0){const vx0=vx;vx=Math.max(vt*tx-nb*ty,vx0);vy=vt*ty+nb*tx;y=gy+.03;airT=0;shake=Math.max(shake,Math.min(.5,imp/90));bnN++}
    else{if(imp<=13&&airT>.45){vt+=2.5;if(!sky)qAdd('land',1)}v=Math.max(vt,vx*n);gr=true;bnN=0}}}
- {const sp=gr?v:vx;px+=steer*11.5*(1+.25*(pw.steer|0)+.06*eL('b3'))*(1+.03*Math.max(0,sp-30))*M.st*skSt*dt+lv*dt;if(sky&&skIce){lv+=steer*10*(1+.03*Math.max(0,sp-30))*M.st*dt;lv=Math.max(-16,Math.min(16,lv))}}lv*=Math.max(0,1-(sky&&skIce?.1:1.4)*dt);{const i=Math.floor(d);if(i>=0){gen(i+2);const sp=gr?v:vx;px-=(sky?.12:1)*(1-Math.min(.15,Math.max(0,sp-40)*.005))*(TH[i+1]-TH[i])*sp*Math.min(sp,30+Math.max(0,sp-30)*.17)*.5*Math.max(.1,1-.04*eL('b5'))*dt}}if(sky&&Math.abs(px)>34)px=Math.sign(px)*34;if(!sky){const B0=7.5*TWS,tg=B0+(gr?0:Math.min(30,Math.max(0,y-Hf(d)-3)*.8));wl=Math.max(tg,wl-(gr?24:12)*dt);const ex=Math.abs(px)-wl;if(ex>0){if(inv<=0&&shield>0){shield=0;shake=Math.max(shake,.3);scorePop('🛡️ SHIELD BROKEN','#9fe8ff');AU.sfx('shbreak')}if(!wlT&&inv<=0){const sp1=gr?v:vx,im=Math.min(.6,2*(.04+ex*.1)*Math.min(1.4,Math.max(.4,sp1/60))*(gr?1.5:1));if(gr)v*=1-im;else{vx*=1-im;vy*=1-im*.5}AU.sfx('thud');shake=Math.max(shake,.25)}wlT=.15;px=Math.sign(px)*wl;{const sp0=gr?v:vx,f=inv>0?1:Math.max(0,1-1.5*1.1*(gr?2:1)*(.7+Math.max(0,sp0)/80)*Math.max(.1,1-.06*eL('b6'))*dt);if(gr)v*=f;else vx*=f}}else wlT=Math.max(0,wlT-dt)}
- for(const f of feats){if(f.u||(!f.sk)===!!sky||Math.abs(d-f.d)>(f.t==='boost'?.9*PAD_HB:f.rs?.5+.4*f.rs:.9)||Math.abs(px-f.lx)>(f.t==='rock'?1.3*(f.rs||1):1.5*PAD_HB))continue;const gy=Hf(f.d);
+ if(HL.on&&gr&&!sky){const z=sdq(d,px);lv-=17.5*z/(1+z*z)*dt}/* the ground is higher on one side: you slide towards the other */
+ {const sp=gr?v:vx;px+=steer*11.5*(1+.25*(pw.steer|0)+.06*eL('b3'))*(1+.03*Math.max(0,sp-30))*M.st*skSt*dt+lv*dt;if(sky&&skIce){lv+=steer*10*(1+.03*Math.max(0,sp-30))*M.st*dt;lv=Math.max(-16,Math.min(16,lv))}}lv*=Math.max(0,1-(sky&&skIce?.1:1.4)*dt);{const i=Math.floor(d);if(i>=0){gen(i+2);const sp=gr?v:vx;px-=(sky?.12:1)*(1-Math.min(.15,Math.max(0,sp-40)*.005))*(TH[i+1]-TH[i])*sp*Math.min(sp,30+Math.max(0,sp-30)*.17)*.5*Math.max(.1,1-.04*eL('b5'))*dt}}if(sky&&Math.abs(px)>34)px=Math.sign(px)*34;if(!sky){const B0=7.5*TWS,tg=B0+(gr?0:Math.min(30,Math.max(0,y-Hq(d,px)-3)*.8));wl=Math.max(tg,wl-(gr?24:12)*dt);const ex=Math.abs(px)-wl;if(ex>0){if(inv<=0&&shield>0){shield=0;shake=Math.max(shake,.3);scorePop('🛡️ SHIELD BROKEN','#9fe8ff');AU.sfx('shbreak')}if(!wlT&&inv<=0){const sp1=gr?v:vx,im=Math.min(.6,2*(.04+ex*.1)*Math.min(1.4,Math.max(.4,sp1/60))*(gr?1.5:1));if(gr)v*=1-im;else{vx*=1-im;vy*=1-im*.5}AU.sfx('thud');shake=Math.max(shake,.25)}wlT=.15;px=Math.sign(px)*wl;{const sp0=gr?v:vx,f=inv>0?1:Math.max(0,1-1.5*1.1*(gr?2:1)*(.7+Math.max(0,sp0)/80)*Math.max(.1,1-.06*eL('b6'))*dt);if(gr)v*=f;else vx*=f}}else wlT=Math.max(0,wlT-dt)}
+ if(HL.on&&!sky){hLt=Math.max(-.6,Math.min(.6,(px-px0)/Math.max(.05,(gr?v:vx)*dt)));if(gr)y=Hq(d,px)}
+ for(const f of feats){if(f.u||(!f.sk)===!!sky||Math.abs(d-f.d)>(f.t==='boost'?.9*PAD_HB:f.rs?.5+.4*f.rs:.9)||Math.abs(px-f.lx)>(f.t==='rock'?1.3*(f.rs||1):1.5*PAD_HB))continue;const gy=Hq(f.d,f.lx);
   if(f.t==='rock'&&y<gy+.9*(f.rs||1)){f.u=1;f.m.visible=false;if(inv>0)continue;if(shUse(.2))continue;shake=.4;scoreHit();{const hm0=Math.max(.3,Math.min(.95,.55+.02*eL('a3')+M.hm-.1*((f.rs||1)-1))),hm=Math.max(.2,1-(1-hm0)*1.1);if(gr)v*=hm;else{vx*=hm;vy*=hm}}}
   else if(f.t==='boost'&&y<gy+.7){f.u=1;qAdd('pad',1);padHit(f.m);addScore(SC.pad);const pb=8*.85*(1+.1*(pw.pad|0)+.01*eL('a2'))*(1+.01*sk('a6'))*(1+.01*en('a8'))*M.pad;if(gr)v+=pb;else vx+=pb}}
- if(!sky)dist=Math.max(0,d-2);{const dd=d-lastD;if(dd>0){score+=dd*SC.d*scMul();trip+=dd;lastD=d}const hh=sky?(spc?SPACE_H:CLOUD_H)+Math.max(0,y-skH(d)):y-Hf(d);if(!gr&&!skFall&&hh>maxH)maxH=hh;{const sp9=2*(gr?v:Math.hypot(vx,vy));if(st==='run'&&sp9>maxV)maxV=sp9}}if(sky){skMore(d+270);skTileFx(dt);gpStep();spaceStep(dt);xpStep();dmStep();fbStep(dt);hzStep(dt);if(!gr&&y<skH(d)-9){if(spc)spaceFall();else exitSky()}}else{boul(dt);birdStep(dt);xpStep();dmStep();rgStep();cloudCheck();fbStep(dt)}
+ if(!sky)dist=Math.max(0,d-2);{const dd=d-lastD;if(dd>0){score+=dd*SC.d*scMul();trip+=dd;lastD=d}const hh=sky?(spc?SPACE_H:CLOUD_H)+Math.max(0,y-skH(d)):y-Hq(d,px);if(!gr&&!skFall&&hh>maxH)maxH=hh;{const sp9=2*(gr?v:Math.hypot(vx,vy));if(st==='run'&&sp9>maxV)maxV=sp9}}if(sky){skMore(d+270);skTileFx(dt);gpStep();spaceStep(dt);xpStep();dmStep();fbStep(dt);hzStep(dt);if(!gr&&y<skH(d)-9){if(spc)spaceFall();else exitSky()}}else{boul(dt);birdStep(dt);xpStep();dmStep();rgStep();cloudCheck();fbStep(dt)}
  if(gr&&v<1.2&&inv<=0){slow+=dt;if(slow>.7)end()}else slow=0;
 }
 // ---- loop ----
@@ -2641,7 +2688,7 @@ function rcvBox(msg,btn){if(!lpOv){lpOv=document.createElement('div');lpOv.style
 function rcvHide(){if(lpOv)lpOv.style.display='none'}
 function loopErr(e){lpErr++;window.__lastErr=String(e&&e.stack||e).slice(0,400);if(lpErr===3){try{skyReset()}catch(_){}try{if(st==='run'||st==='pick'||st==='count')end()}catch(_){st='menu'}try{rcvBox('Something glitched, so the run was ended safely.<br><small style="opacity:.7;font-weight:400">'+String(e&&e.message||e).slice(0,120)+'</small>',0);setTimeout(rcvHide,2600)}catch(_){}}else if(lpErr>=90){rcvBox('The game hit a problem.',1)}}
 function loop(){requestAnimationFrame(loop);try{if(st==='run'&&!(isFinite(d)&&isFinite(y)&&isFinite(px)))throw new Error('bad state '+d+','+y+','+px);loopB();if(lpErr&&lpErr<90)lpErr=0}catch(e){loopErr(e)}}
-let pzbOn=false,camLift=0;const camV3=new THREE.Vector3(),camBox=new THREE.Box3();
+let pzbOn=false,camLift=0,hRl=0;/* hRl: how far the ride leans because the ground does */const camV3=new THREE.Vector3(),camBox=new THREE.Box3();
 /* lowest point on screen of the visible character and ride: samples the rim of their footprint (the ride is round) */
 function riderFootY(){const bx=camBox.makeEmpty();rider.updateMatrixWorld();rider.traverse(o=>{if(!o.isMesh)return;for(let q=o;q&&q!==rider.parent;q=q.parent)if(!q.visible)return;bx.expandByObject(o)});if(bx.isEmpty())return 0;
  const cx=(bx.min.x+bx.max.x)/2,cz=(bx.min.z+bx.max.z)/2,rx=(bx.max.x-bx.min.x)/2,rz=(bx.max.z-bx.min.z)/2;let m=0;for(let k=0;k<16;k++){const a=k/16*6.2832;camV3.set(cx+Math.cos(a)*rx,bx.min.y,cz+Math.sin(a)*rz).project(cam);m=Math.max(m,(1-camV3.y)/2*VH)}return m}
@@ -2657,15 +2704,15 @@ function loopB(){const dt0=Math.min(clock.getDelta(),.033),pz=(tutPz||gPause)&&s
  /* (rocket: a steady buzz for as long as it burns, above) */
  if(st==='count'){cd-=dt;const n=Math.ceil(cd);if(n!==lastN&&n>0){lastN=n;AU.sfx('beep');hap('tick');if(cvHud)hudSay('cd',String(n),'','#ffffff',.98);const c=$('cd');c.textContent=n;c.style.animation='none';c.offsetWidth;c.style.animation='pop .5s ease-out'}if(cd<=0){st='run';AU.sfx('go');hap('medium');if(cdResume){cdResume=0;if(!tutCur&&tutQ.length)setTimeout(()=>tutShow(tutQ.shift()),300)}else{if(rkPend){rkPend=0;rkFire()}inv=2;if(!gr){jl=jmpN();jcd=0}}$('cd').style.display='none'}}
  const pb=slP(),pf=Pf(d-pb*4),th=pf.t,wx=pf.x+Math.cos(th)*px,wz=pf.z+Math.sin(th)*px;rider.position.set(wx,y+(st==='menu'?.05*Math.sin(clock.elapsedTime*2.4):0),wz);
- const air=st==='run'&&!gr,tp=air?Math.atan2(vy,vx):Math.atan(slope(d))+pb*.35;pitch+=(tp-pitch)*Math.min(1,dt*(air?3.2:10));rider.rotation.x=pitch;
- rider.rotation.z=-steer*.35;rider.rotation.y=-th-steer*.3;
+ const air=st==='run'&&!gr,tp=air?Math.atan2(vy,vx):Math.atan(slq(d,px))+pb*.35;pitch+=(tp-pitch)*Math.min(1,dt*(air?3.2:10));rider.rotation.x=pitch;
+ const sdS=HL.on?sdq(d,px):0;hRl+=((air?0:Math.atan(sdS))-hRl)*Math.min(1,dt*(air?2.4:12));rider.rotation.z=-steer*.35+hRl;rider.rotation.y=-th-steer*.3;
  chickG.userData.w.forEach((w,j)=>w.rotation.z=air?(j?1:-1)*(.7+.5*Math.sin(clock.elapsedTime*20)):0);
  rider.scale.y=1-.3*sq;rider.visible=!(inv>0&&st==='run'&&!pz&&Math.floor(clock.elapsedTime*14)%2);sq=Math.max(0,sq-dt*4);if(st==='dying')dyPose();else tbPose(st==='run'&&!pz?dt:0);
- const gy0=Hf(d);shd.position.set(wx,gy0+.06,wz);shd.rotation.set(-Math.PI/2+Math.atan(slope(d)),-th,0);{const sh=Math.max(0,y-gy0);shd.scale.setScalar(Math.max(.3,1-sh*.08));shd.material.opacity=Math.max(.08,.3-sh*.02);if(sky&&y<gy0-1)shd.visible=false}
+ const gy0=Hq(d,px);shd.position.set(wx,gy0+.06,wz);shd.rotation.set(-Math.PI/2+Math.atan(slope(d)),-th,0);if(sdS||HL.on&&!sky){const sl=slq(d,px),C=Math.cos(th),Z=Math.sin(th);shd.quaternion.setFromUnitVectors(cfZ,cfN3.set(-sdS*C-sl*Z,1,-sdS*Z+sl*C).normalize())}{const sh=Math.max(0,y-gy0);shd.scale.setScalar(Math.max(.3,1-sh*.08));shd.material.opacity=Math.max(.08,.3-sh*.02);if(sky&&y<gy0-1)shd.visible=false}
  const spd=st==='run'?(gr?v:Math.hypot(vx,vy)):0;windUpdate(dt,th,spd,pitch);spdShow(st==='pick'||st==='count'?spS:spd,dt);progUpdate();dustUpdate(dt,wx,wz,th,y,spd,gr);wingStep(dt);jbUpdate();rbUpdate();rkFx(dt);birdFx(dt);shbStep(dt);abStep(dt);padFxStep(dt,wx,wz,th,spd);sling.visible=st!=='menu';{const on=!cvHud&&st==='menu'&&d<40;if(on&&!bkH)bkH=mkBackHills();if(bkH)bkH.visible=on}gemsUpdate(dt);dmUpdate(dt);rgUpdate(dt);skyFrame(dt);xpUI(dt);band();{gen(Math.floor(d)+155);const tg=Math.min(cam.position.y*.85,Math.max(Hf(d+150)+12,cam.position.y-45));bgY=Math.abs(tg-bgY)>60?tg:bgY+(tg-bgY)*Math.min(1,dt*3);bg.position.set(cam.position.x+Math.sin(th)*140,bgY,cam.position.z-Math.cos(th)*140);bg.rotation.y=-th;cld.position.set(bg.position.x,cam.position.y*.85,bg.position.z);cld.rotation.y=-th}{const nx=chX(dist+110),kk2=Math.min(1,dt*1.5);mcol.lerp(tc2.setHex(nx.m),kk2);pcol.lerp(tc2.setHex(nx.p),kk2);bgM.color.copy(mcol);bgM2.color.copy(mcol).lerp(S.background,.3);snowM.color.copy(pcol)}
  const k=Math.min(1,dt*5);shake=Math.max(0,shake-dt*1.5);
- const Zd=8.8*SET.zoom;cam.position.x=wx-Math.sin(th)*(Zd-.5*pb)+(Math.random()-.5)*shake*SET.sh;cam.position.y+=(Math.max(y+4.1*SET.zoom*SET.ch,Hf(Math.max(d-Zd,0))+2.8)-cam.position.y)*k;cam.position.z=wz+Math.cos(th)*(Zd-.5*pb);
- ly+=((.55*Hf(d+16)+.45*y+1.4)-ly)*Math.min(1,dt*3);ctv.set(wx+Math.sin(th)*16,ly,wz-Math.cos(th)*16);
+ const Zd=8.8*SET.zoom;cam.position.x=wx-Math.sin(th)*(Zd-.5*pb)+(Math.random()-.5)*shake*SET.sh;cam.position.y+=(Math.max(y+4.1*SET.zoom*SET.ch,Hq(Math.max(d-Zd,0),px)+2.8)-cam.position.y)*k;cam.position.z=wz+Math.cos(th)*(Zd-.5*pb);
+ ly+=((.55*Hq(d+16,px*.6)+.45*y+1.4)-ly)*Math.min(1,dt*3);ctv.set(wx+Math.sin(th)*16,ly,wz-Math.cos(th)*16);
  tabOff+=((tab==='garage'&&!setOpen?0:1)-tabOff)*Math.min(1,dt*6);if(st==='menu')cb=1;else if(cb>0)cb=Math.max(0,cb-dt*1.8);
  let vs=0;if(cb>0){const e=cb*cb*(3-2*cb);if(!mDrag)mT+=dt;if(!FREECAM.includes(tab)){const dk=Math.min(1,dt*3);mAz-=mAz*dk;mEl-=mEl*dk}const an=.55*Math.sin(mT*.45)+.15+mAz,dd=(5.7+1.1*tabOff)*SET.zoom;mpv.set(wx+Math.sin(an)*dd,y+(2.05+.85*tabOff)*SET.zoom*(1+(SET.ch-1)*tabOff)/* the Garage looks from lower down, whatever the camera height in play: hills and sky behind the ride */+mEl*3.2,wz-Math.cos(an)*dd);mtv.set(wx,y+.9,wz);cam.position.lerp(mpv,e);ctv.lerp(mtv,e);vs=e*(.155+.055*tabOff)}
  cam.lookAt(ctv);
@@ -2732,4 +2779,4 @@ lbInit();
  setTimeout(()=>{for(const v of new Set(Object.values(MAP))){const i=new Image();i.src='icons/'+v+'.webp'}if(wnDue())for(const id of WN.ids)new Image().src='icons/m_'+id+'.webp'/* the What's new window is about to open */},300);
  setTimeout(()=>{for(const p of PACKS)new Image().src='icons/n_gems'+p[0]+'.webp'},5000)/* the shop's big pictures, a little later */})();
 </script>
-<script src="look.js?v=ecaa4f9a"></script><script>bootGo()</script><script src="native.js?v=13d904e0"></script><script src="keys.js?v=07ad5704"></script><script src="fullscreen.js?v=2a21892b"></script><script src="panel.js?v=a33c520d"></script></body></html>
+<script src="look.js?v=d4999f8d"></script><script>bootGo()</script><script src="native.js?v=13d904e0"></script><script src="keys.js?v=07ad5704"></script><script src="fullscreen.js?v=2a21892b"></script><script src="panel.js?v=2701612a"></script></body></html>
