@@ -124,6 +124,7 @@ html.nu #lbm .lbh{margin:0 -12px;padding:12px 12px 12px 18px;background:linear-g
 html.nu #lbm .lbh b{font:400 24px/1.1 var(--big);text-shadow:0 2px 0 rgba(10,50,110,.35)}
 html.nu #lbm .lbh button{width:38px;height:38px;padding:0;border-radius:13px;font-size:17px;--e:var(--we2)}
 html.nu #lbm .qtabs{gap:8px;margin:12px 0 4px}html.nu #lbm .qtabs button{font-size:14px;padding:9px 4px 10px;border-radius:13px;box-shadow:inset 0 2px 0 var(--hi),0 4px 0 var(--e)!important}
+html.nu #lbm .lbso{margin:10px 0 4px;padding:9px 13px 10px;border-radius:16px}html.nu #lbm .lbso b{font:400 min(20px,5vw)/1.1 var(--big)}html.nu #lbm .lbso small{font:600 13px/1.25 var(--txt)}html.nu #lbm .lbso i{font:400 18px/1.1 var(--big)}html.nu #lbm .lbso>.ico{font-size:29px}
 html.nu #lbm .qtabs button:not(.on){--a:var(--qa);--b:var(--qb);--e:var(--qe);--f:var(--ink2);--s:none}
 html.nu #lbm .qtabs button.on{--a:#80caff;--b:#3b96f5;--e:#1e69bb;--f:#fff;--s:0 1.5px 0 rgba(10,50,110,.35);--hi:rgba(255,255,255,.5)}
 html.nu #lbm .lbs{font:500 13px/1.35 var(--txt);color:var(--ink2);opacity:1;margin:8px 2px 8px}

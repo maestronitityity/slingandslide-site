@@ -187,6 +187,11 @@
   // gamePause() only does something during a run.
   C.registerPlugin('App').addListener('appStateChange', (s) => { try { if (s && s.isActive === false) gamePause(); } catch (_) {} }).catch(() => {});
 
+  // ---- Links into the game --------------------------------------------------
+  // slingandslide://slide-off is behind the Open button of an event in the App Store: it shows this month's ranking (rankOpen in index.html).
+  // The app is also told when the link itself started it. Anybody can make such links, so this one address is the only one that does anything.
+  C.registerPlugin('App').addListener('appUrlOpen', (e) => { try { if (/^slingandslide:\/\/slide-off\/?$/i.test(String((e && e.url) || ''))) rankOpen(); } catch (_) {} }).catch(() => {});
+
   // ---- Android back button -------------------------------------------------
   // Registering a listener stops Capacitor's default (which closes the app).
   // Back closes whatever is on top, pauses a run, and only leaves the app from
