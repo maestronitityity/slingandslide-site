@@ -53,8 +53,10 @@
   const STARTER_ID = PRE + 'starter';
   // Special deals: the ladder is in the game (DEALS). DEALX: what was sold until 1.3.1, for those who paid for one then. DSTEP: which step of the ladder a product is
   const DEAL_IDS = [...DEALS, ...DEALX].map((d) => PRE + d[0]), DSTEP = [...DEALS.map((d, k) => k), ...DEALX.map((d) => d[6])], dealOfId = (id) => id.slice(PRE.length);
-  const ONCE = [STARTER_ID, ...DEAL_IDS]; // the store sells these once per account; the diamond packs can be bought again
-  const ALL_IDS = [...PACK_IDS, STARTER_ID, ...DEAL_IDS], ON_SALE = ALL_IDS.slice(0, PACK_IDS.length + 1 + DEALS.length);
+  // The Premium Pass: one product for every month. The day of the purchase says which one it is for (bought before the first one begins: for that one)
+  const PASS_ID = PRE + 'pass', passMonth = (tx) => { const t = Date.parse((tx && tx.purchaseDate) || ''); return t > 0 ? [psMon(t), PS_1].sort()[1] : ''; };
+  const ONCE = [STARTER_ID, ...DEAL_IDS]; // the store sells these once per account; the diamond packs and the pass can be bought again
+  const ALL_IDS = [...PACK_IDS, PASS_ID, ...ONCE], ON_SALE = ALL_IDS.slice(0, PACK_IDS.length + 2 + DEALS.length);
   const LB_ALL_TIME = 'best_distance';
   // every run posts its distance and its score to all-time, weekly and daily boards (no hourly boards)
   const LB_DISTANCE = ['best_distance', 'weekly_distance', 'daily_distance'];
@@ -90,7 +92,7 @@
   };
 
   let got = 0; // how many purchases were handed over since the start
-  function grant(productId, txId) {
+  function grant(productId, txId, tx) {
     if (txId && seen().includes(String(txId))) return false;
     const i = PACK_IDS.indexOf(productId);
     let msg = null;
@@ -107,6 +109,8 @@
     } else if (DEAL_IDS.includes(productId)) {
       const k = DSTEP[DEAL_IDS.indexOf(productId)];
       if (k >= (save.dn | 0)) dealGive(dealOfId(productId)); // draws it, keeps it and shows it (after a run, if one is going on). A step this save has already had is never given twice
+    } else if (productId === PASS_ID) {
+      passGive('pass' + passMonth(tx));
     } else {
       return false; // unknown product: leave the transaction alone
     }
@@ -222,14 +226,14 @@
   }
 
   // ---- In-app purchases ----------------------------------------------------
-  const IAP = (window.IAP = { native: true, ready: false, busy: false, starterPrice: null, deals: {} });
+  const IAP = (window.IAP = { native: true, ready: false, busy: false, starterPrice: null, deals: {}, passPrice: '' });
 
   NP.configure({ autoFinishTransactions: false }).catch(() => {});
 
   // Purchases completed outside the buy button arrive here: Ask to Buy, a payment that came through later (cash), the app was closed in the middle of one.
   const arrived = async (tx) => {
     if (!tx || !ALL_IDS.includes(tx.productIdentifier) || tx.revocationDate) return;
-    grant(tx.productIdentifier, tx.transactionId);
+    grant(tx.productIdentifier, tx.transactionId, tx);
     await finish(tx);
   };
   NP.addListener('transactionUpdated', arrived).catch(() => {});
@@ -249,6 +253,7 @@
         const i = PACK_IDS.indexOf(p.identifier);
         if (i >= 0 && p.priceString) PACKS[i][1] = p.priceString;
         if (p.identifier === STARTER_ID && p.priceString) IAP.starterPrice = p.priceString;
+        if (p.identifier === PASS_ID && p.priceString) IAP.passPrice = p.priceString; // without a price there is only the free side
         const k = DEAL_IDS.indexOf(p.identifier);
         if (k >= 0 && p.priceString) IAP.deals[dealOfId(p.identifier)] = p.priceString; // without a price there is no Deals button
       }
@@ -271,7 +276,8 @@
     if (IAP.busy) backT = setTimeout(() => { if (lost) lost(); }, 15000); else ask();
   }).catch(() => {});
 
-  const owned = async () => ((await turn(() => NP.getPurchases({ productType: 'inapp', onlyCurrentEntitlements: true }))).purchases || []).filter((t) => t && !t.revocationDate).map((t) => t.productIdentifier);
+  const bought = async (now) => ((await turn(() => NP.getPurchases({ productType: 'inapp', onlyCurrentEntitlements: now }))).purchases || []).filter((t) => t && !t.revocationDate);
+  const owned = async () => (await bought(true)).map((t) => t.productIdentifier);
   const owns = (id) => owned().then((l) => l.includes(id), () => false);
 
   // tell: where a problem is shown (the Shop's own line, unless a window says otherwise)
@@ -292,7 +298,7 @@
         return Promise.race([answer, new Promise((_, no) => { lost = () => { gone = 1; no(new Error(SLOW)); }; })]);
       }, 0);
       if (tx && tx.productIdentifier) {
-        grant(tx.productIdentifier, tx.transactionId);
+        grant(tx.productIdentifier, tx.transactionId, tx);
         await finish(tx);
       }
     } catch (e) {
@@ -309,7 +315,15 @@
     }
   };
 
-  // Apple requires a way to restore one-time purchases (the Starter Pack and the Special deals).
+  // The months of the Premium Pass that this account has paid for and this save doesn't know (a new phone, or progress was reset). Only the App Store remembers them: there
+  // the pass is a non-renewing subscription, as Apple wants it for battle passes. The same order as when they were bought: a second one in the same month was for the next one
+  const passes = async () => {
+    const S = new Set(), day = (t) => Date.parse(t.purchaseDate) || 0;
+    for (const t of (await bought(false)).filter((t) => t.productIdentifier === PASS_ID && day(t)).sort((a, b) => day(a) - day(b))) { let m = passMonth(t); while (S.has(m)) m = psNext(m); S.add(m); }
+    return [...S];
+  };
+
+  // Apple requires a way to restore what can be restored (the Starter Pack, the Special deals, and the Premium Pass).
   IAP.restore = async () => {
     if (IAP.busy) return;
     IAP.busy = true;
@@ -317,14 +331,16 @@
     try {
       await turn(() => NP.restorePurchases());
       await recover();
-      const have = await owned(), back = [];
+      const have = await owned(), back = [], pass = platform === 'ios' ? await passes() : [];
       if (have.includes(STARTER_ID) && !save.st1) {
         save.st1 = true;
         persist();
         back.push('Starter Pack');
       }
       DEAL_IDS.map((id, i) => [id, DSTEP[i]]).sort((a, b) => a[1] - b[1]).forEach(([id, k]) => { if (!have.includes(id) || k < (save.dn | 0)) return; dealGive(dealOfId(id)); back.push(dealAll(dealOf(dealOfId(id)))); });
-      say(back.length ? back.join(' and ') + ' restored' : ONCE.some((id) => have.includes(id)) ? 'Purchases are up to date' : 'Nothing to restore');
+      const more = pass.filter((m) => PS_M[m] && !psPaid(m)).sort(); // (a month that is over gives its first look back, the running one all of Premium)
+      if (more.length) { for (const m of more) passGive('pass' + m); back.push('Premium Pass'); }
+      say(back.length ? back.join(' and ') + ' restored' : pass.length || ONCE.some((id) => have.includes(id)) ? 'Purchases are up to date' : 'Nothing to restore');
     } catch (e) {
       say('Restore failed: ' + errText(e));
     } finally {
@@ -336,6 +352,7 @@
   window.testBuy = (i) => IAP.buy(PACK_IDS[i]);
   window.buyStarter = () => { if (!save.st1) IAP.buy(STARTER_ID); };
   IAP.buyDeal = () => IAP.buy(PRE + dealId(), (m) => { if (document.getElementById('lbm')) dealShow(m); else say(m); });
+  IAP.buyPass = () => IAP.buy(PASS_ID, (m) => { if (document.getElementById('lbm')) psShow(1, m); else say(m); });
   try { if (st === 'menu') showMenu(lastMsg); } catch (_) {} // the page was drawn before it knew that real prices are coming
 
   const offline = () => { try { return !!offPlay; } catch (_) { return false; } };

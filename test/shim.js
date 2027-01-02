@@ -14,7 +14,8 @@
     window.__testSave = (fresh) => { P.setItem = () => {}; /* the running game must not save over it */ for (const k of Object.keys(L)) if (k.startsWith(X) && k !== X + 'hills') D.call(L, k); if (fresh) W.call(L, X + 'new', '1'); location.reload(); };
   } catch (_) {}
   // the login reward asks the server what day it is; here this page answers itself, so it works the same and nothing leaves it
-  { const F = window.fetch; window.fetch = function (u) { return /\/time$/.test(String(u)) ? Promise.resolve(new Response(JSON.stringify({ t: Date.now() }))) : F.apply(this, arguments); }; }
+  try { window.__tm = +localStorage.getItem('tm') || 0; } catch (_) { window.__tm = 0; } // how far the panel has moved this page into the future (the monthly pass)
+  { const F = window.fetch; window.fetch = function (u) { return /\/time$/.test(String(u)) ? Promise.resolve(new Response(JSON.stringify({ t: Date.now() + (window.__tm || 0) }))) : F.apply(this, arguments); }; }
   window.__lookTest = 1; // (the What's new window and the login reward come here as in the real game)
   try { if (sessionStorage.getItem('looktest-speed')) window.__noAA = 1; } catch (_) {} // second part of the speed test: no edge smoothing
 })();
