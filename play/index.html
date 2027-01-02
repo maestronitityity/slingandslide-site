@@ -799,24 +799,25 @@ function lbRender(){const l=$('lbl');if(!l)return;const L=lbList(lbCat,lbPer),mi
  hourRoll();const mv=lbPer==='u'?[save.hr.d,save.hr.s,save.hr.h]:lbPer==='m'?[save.mo.d,save.mo.s,save.mo.h]:[Math.floor(save.best),save.bs|0,save.bh|0],my=mv[['b','s','h'].indexOf(lbCat)];
  $('lbs').textContent=(lbDb&&lbUid&&r?'Your rank: #'+r+' of '+L.length+' · ':'')+(lbPer==='u'?'Your day: ':lbPer==='m'?'Your month: ':'Your best: ')+u(my);
  const c=lbCat;$('lbf').innerHTML=((lbPer==='u'?`Daily prizes · 🥇💎${rwH(c,1)} 🥈💎${rwH(c,2)} 🥉💎${rwH(c,3)} · Top 10 💎${rwH(c,10)} · resets in ${dayLeft()}.`:lbPer==='m'?`Monthly prizes · 🥇💎${rwFor(c,1)} 🥈💎${rwFor(c,2)} 🥉💎${rwFor(c,3)} · Top 10 💎${rwFor(c,10)} · Top 25 💎${rwFor(c,25)} · Top 50 💎${rwFor(c,50)}.`:'All-time hall of fame — records never reset.')+(c==='s'?' Score is the most prestigious title.':'')+(lbCan===false?' View-only access: ask for Contributor access to post your score.':'')).replace(/(?:Top \d+ |🥇|🥈|🥉)💎\d+/gu,'<nobr>$&</nobr>')}
-/* The lands. d: where one starts. The Meadow is 2 km long, Autumn Hills 4, Red Canyon 6, and all after that 8 km (about as long as
-   its song), except the last one, which never ends. r: how hard it is. mu: its song in
+/* The lands. d: where one starts. The Meadow is 2 km long, every other land 4 km, except the last one, which never ends. mu: its song in
    music/. To add a land: another entry here, its light and scenery in look/src, its song. */
 const CH=[
-{n:'Meadow',d:0,r:.6,g:0x7aa862,s:0xaecfdc,t:0x5f8f4a,k:0x7a5230,st:1,lx:1,ly:1,m:0x8fa8b8,p:0xe9eef0,c:0x8a8478},
-{n:'Autumn Hills',mu:'autumn-hills',d:2000,r:1,g:0xc29356,s:0xe6d3b0,t:0xb5622a,k:0x6a4428,st:1,lx:1.15,ly:1,m:0xb09a85,p:0xf0e6d8,c:0x8d7b68},
-{n:'Red Canyon',mu:'red-canyon',d:6000,r:1.4,g:0xb87a62,s:0xe2bfa8,t:0x9c4a36,k:0x6e4034,st:.6,lx:1.6,ly:.7,m:0xa8685a,p:0xd9a58f,c:0x9a5a48},
-{n:'Frostline',mu:'frostline',d:12000,r:1.8,g:0xdde7ee,s:0xc6d6e2,t:0x3f6f58,k:0x5a4636,st:1.3,lx:.7,ly:1.8,m:0x9fb4c6,p:0xffffff,c:0x8e99a3},
-{n:'Cherry Grove',mu:'cherry-grove',d:18000,r:2,g:0x8dbb7d,s:0xeed3dc,t:0xe9a6c0,k:0x6b4a4a,st:1.1,lx:1.5,ly:1,m:0xb9a3b5,p:0xfbeef2,c:0x9b8a8a},
-{n:'Desert Dunes',mu:'desert-dunes',d:24000,r:2.2,g:0xd8bb7f,s:0xf2dfb2,t:0x6f9a55,k:0x6f9a55,st:1.4,lx:.35,ly:.9,m:0xc9a56e,p:0xe9d3a0,c:0xb08a55},
-{n:'Mushroom Marsh',mu:'mushroom-marsh',d:30000,r:2.3,g:0x5e8f7f,s:0xa9c9bd,t:0xc4534a,k:0xe8dcc4,st:.8,lx:1.8,ly:.55,m:0x6f8f8a,p:0xcfe0d8,c:0x6d7d73},
-{n:'Volcano',mu:'volcano',d:36000,r:2.4,g:0x4a4440,s:0x9c6a52,t:0x2e2a28,k:0x1f1a18,st:1.2,lx:.5,ly:1.5,m:0x5a4a44,p:0xff7a3d,c:0x3a3431},
-{n:'Twilight Crystals',mu:'twilight-crystals',d:42000,r:2.4,g:0x6b5fa0,s:0x7f78b0,t:0x9fe6ff,k:0x8a7fc0,st:.25,lx:.5,ly:2.2,m:0x5b5590,p:0xd6ccff,c:0x514a7a},
-{n:'Jade Peaks',mu:'jade-peaks',d:48000,r:2.5,h:1.08,g:0x5aa07a,s:0xbfe3d4,t:0x2f6e4f,k:0x4a3a2a,st:1.2,lx:1,ly:1.6,m:0x6f9c8a,p:0xeafff4,c:0x6d8478},
-{n:'Aurora Tundra',mu:'aurora-tundra',d:54000,r:2.6,h:1.16,g:0xcfe4ef,s:0x6fa8c9,t:0x2e5a4f,k:0x4a3a30,st:1.4,lx:.6,ly:1.9,m:0x7f9fb8,p:0xb6ffe0,c:0x8098a8},
-{n:'Sunset Mesa',mu:'sunset-mesa',d:60000,r:2.7,h:1.24,g:0xd08a5a,s:0xf6b38a,t:0x8a5a3a,k:0x5a3a2a,st:.7,lx:1.4,ly:.8,m:0xb8704a,p:0xffd29a,c:0x9a6040},
-{n:'Obsidian Wastes',mu:'obsidian-waste',d:66000,r:2.8,h:1.32,g:0x3a3640,s:0x5a4a6a,t:0x7a2a8a,k:0x1a1820,st:1,lx:.6,ly:1.3,m:0x4a4258,p:0xc07aff,c:0x2e2a36},
-{n:'Starfall Summit',mu:'starfall-summit',d:72000,r:2.9,h:1.4,g:0x2e3a6a,s:0x1a2450,t:0xffe08a,k:0x6a5a9a,st:.5,lx:.6,ly:2,m:0x3a4680,p:0xfff3b0,c:0x3a3f6a}];
+{n:'Meadow',d:0,g:0x7aa862,s:0xaecfdc,t:0x5f8f4a,k:0x7a5230,st:1,lx:1,ly:1,m:0x8fa8b8,p:0xe9eef0,c:0x8a8478},
+{n:'Autumn Hills',mu:'autumn-hills',d:2000,g:0xc29356,s:0xe6d3b0,t:0xb5622a,k:0x6a4428,st:1,lx:1.15,ly:1,m:0xb09a85,p:0xf0e6d8,c:0x8d7b68},
+{n:'Red Canyon',mu:'red-canyon',d:6000,g:0xb87a62,s:0xe2bfa8,t:0x9c4a36,k:0x6e4034,st:.6,lx:1.6,ly:.7,m:0xa8685a,p:0xd9a58f,c:0x9a5a48},
+{n:'Frostline',mu:'frostline',d:10000,g:0xdde7ee,s:0xc6d6e2,t:0x3f6f58,k:0x5a4636,st:1.3,lx:.7,ly:1.8,m:0x9fb4c6,p:0xffffff,c:0x8e99a3},
+{n:'Cherry Grove',mu:'cherry-grove',d:14000,g:0x8dbb7d,s:0xeed3dc,t:0xe9a6c0,k:0x6b4a4a,st:1.1,lx:1.5,ly:1,m:0xb9a3b5,p:0xfbeef2,c:0x9b8a8a},
+{n:'Desert Dunes',mu:'desert-dunes',d:18000,g:0xd8bb7f,s:0xf2dfb2,t:0x6f9a55,k:0x6f9a55,st:1.4,lx:.35,ly:.9,m:0xc9a56e,p:0xe9d3a0,c:0xb08a55},
+{n:'Mushroom Marsh',mu:'mushroom-marsh',d:22000,g:0x5e8f7f,s:0xa9c9bd,t:0xc4534a,k:0xe8dcc4,st:.8,lx:1.8,ly:.55,m:0x6f8f8a,p:0xcfe0d8,c:0x6d7d73},
+{n:'Volcano',mu:'volcano',d:26000,g:0x4a4440,s:0x9c6a52,t:0x2e2a28,k:0x1f1a18,st:1.2,lx:.5,ly:1.5,m:0x5a4a44,p:0xff7a3d,c:0x3a3431},
+{n:'Twilight Crystals',mu:'twilight-crystals',d:30000,g:0x6b5fa0,s:0x7f78b0,t:0x9fe6ff,k:0x8a7fc0,st:.25,lx:.5,ly:2.2,m:0x5b5590,p:0xd6ccff,c:0x514a7a},
+{n:'Jade Peaks',mu:'jade-peaks',d:34000,g:0x5aa07a,s:0xbfe3d4,t:0x2f6e4f,k:0x4a3a2a,st:1.2,lx:1,ly:1.6,m:0x6f9c8a,p:0xeafff4,c:0x6d8478},
+{n:'Aurora Tundra',mu:'aurora-tundra',d:38000,g:0xcfe4ef,s:0x6fa8c9,t:0x2e5a4f,k:0x4a3a30,st:1.4,lx:.6,ly:1.9,m:0x7f9fb8,p:0xb6ffe0,c:0x8098a8},
+{n:'Sunset Mesa',mu:'sunset-mesa',d:42000,g:0xd08a5a,s:0xf6b38a,t:0x8a5a3a,k:0x5a3a2a,st:.7,lx:1.4,ly:.8,m:0xb8704a,p:0xffd29a,c:0x9a6040},
+{n:'Obsidian Wastes',mu:'obsidian-waste',d:46000,g:0x3a3640,s:0x5a4a6a,t:0x7a2a8a,k:0x1a1820,st:1,lx:.6,ly:1.3,m:0x4a4258,p:0xc07aff,c:0x2e2a36},
+{n:'Starfall Summit',mu:'starfall-summit',d:50000,g:0x2e3a6a,s:0x1a2450,t:0xffe08a,k:0x6a5a9a,st:.5,lx:.6,ly:2,m:0x3a4680,p:0xfff3b0,c:0x3a3f6a}];
+/* How hard it is goes by the distance, whatever the land: [from this metre on, how many rocks, how high the hills]. */
+const HARD=[[0,.6,1],[2000,1,1],[6000,1.4,1],[12000,1.8,1],[18000,2,1],[24000,2.2,1],[30000,2.3,1],[36000,2.4,1],[48000,2.5,1.08],[54000,2.6,1.16],[60000,2.7,1.24],[66000,2.8,1.32],[72000,2.9,1.4]],hardAt=i=>{let h=HARD[0];for(const k of HARD){if(i<k[0])break;h=k}return h};
 const chAt=d=>{let c=CH[0];for(const k of CH)if(d>=k.d)c=k;return c};
 /* Colour pop: every 3D material gets a little more saturation in its own shader (no extra render pass), and the sky colour
    gets the same treatment in code. Menus and HUD are plain HTML and stay exactly as they are. */
@@ -889,8 +890,8 @@ function Pf(d){const i=Math.floor(d);if(i<0){pp.x=0;pp.z=-d;pp.t=0;return pp}gen
    any more (there were nearly twice as many as later on). So how far you get is up to you. look/tools/bot.mjs plays hundreds of runs
    and says how far they go, ground.mjs counts hills, rocks and pads. grade: the slope of the road without its hills. */
 const EASE=[2000,3000],ez=i=>i<=EASE[0]?1:i>=EASE[1]?0:(EASE[1]-i)/(EASE[1]-EASE[0]),grade=i=>-(.05+.06*Math.max(0,1-i/800))-.065*ez(i);
-function pick(i){const n0=q.length;pick0(i);const h=chAt(i).h||1;if(h!==1)for(let j=n0;j<q.length;j++)q[j].s*=h}
-function pick0(i){const r=Math.random()*(.45+.55*Math.min(1,i/700)),k=chAt(i).r,rn=Math.random,U=(a,b)=>a+rn()*(b-a);
+function pick(i){const n0=q.length;pick0(i);const h=hardAt(i)[2];if(h!==1)for(let j=n0;j<q.length;j++)q[j].s*=h}
+function pick0(i){const r=Math.random()*(.45+.55*Math.min(1,i/700)),k=hardAt(i)[1],rn=Math.random,U=(a,b)=>a+rn()*(b-a);
  if(i<300){q.push({l:U(14,38)|0,s:-U(.1,.34)});return}
  if(r<.22)q.push({l:U(14,38)|0,s:-U(.08,.34)});
  else if(r<.4)q.push({l:U(10,24)|0,s:U(.15,.38)+.05*k},{l:U(14,30)|0,s:-U(.25,.55)});
@@ -911,7 +912,7 @@ function gen1(){const i=H.length;if(cur.l<=0){if(!q.length)pick(i);cur=q.shift()
 /* rows of road up to metre n, each with what stands on it. Up in the clouds only its course goes on, the ground road waits (groundHold) */
 function gen(n){if(sky){while(H.length<=n)gen1();return}
  const la=HL.on?HLA:0;while(gF<=n){const i=gF;while(H.length<=i+la)gen1();gF++;if(HL.on)while(WR.length<=i+2){WR.push(hRow(WR.length));if(WR.length>1600)WR[WR.length-1600]=null/* long behind you */}const e=ez(i);
- if(i>30&&hS0[i]<=0&&Math.random()<(.035+.045*chAt(i).r)*(1-.3*e)){if(i-rockI<7*e)continue;rockI=i;addF(i,'rock');if(Math.random()<.25*(1-.85*e)){const f=feats[feats.length-1],lx2=Math.max(-5,Math.min(5,f.lx+(Math.random()<.5?-1:1)*(2+Math.random()*2)));addRockAt(i,lx2)}}else if(i>30){if(Math.random()<padP(i))padOwe++;if(padOwe&&addBoost(i))padOwe--}}}
+ if(i>30&&hS0[i]<=0&&Math.random()<(.035+.045*hardAt(i)[1])*(1-.3*e)){if(i-rockI<7*e)continue;rockI=i;addF(i,'rock');if(Math.random()<.25*(1-.85*e)){const f=feats[feats.length-1],lx2=Math.max(-5,Math.min(5,f.lx+(Math.random()<.5?-1:1)*(2+Math.random()*2)));addRockAt(i,lx2)}}else if(i>30){if(Math.random()<padP(i))padOwe++;if(padOwe&&addBoost(i))padOwe--}}}
 /* Boost pads on the ground: the usual rate, then from 20,000 m they thin out forever
    (half as many by 35,000 m, a third by 50,000 m, a fifth by 80,000 m...). */
 const padP=i=>.03/(1+Math.max(0,i-20000)/15000);
@@ -977,12 +978,12 @@ function padFxStep(dt,wx,wz,th,spd){if(!gFx)return;if(st!=='run')boostT=0;const 
 
 // ---- score, height & sky rings ----
 let score=0,lastD=2,trip=0/* every metre of this run, clouds and Space included: this is the distance players see and get ranked by */,maxH=0,maxV=0,scD=0,coinD=0,ringRun=0;
-const SC={d:1,star:25,dm:150,pad:60,ring:1000,hit:.1};
+const SC={d:1,star:25,dm:150,pad:60,ring:1000,hit:.01};
 function scorePop(t,c){if(cvHud)return hudSay('sp',t,'',c||'#ffe9a6',1.1);const e=$('sp');e.textContent=t;e.style.color=c||'#ffe9a6';e.style.animation='none';e.offsetWidth;e.style.animation='spup 1.1s ease-out forwards'}
 /* points multiplier: clouds x2, Space x2.5 (25% more than the clouds, the hardest part of the game) */
 const scMul=()=>sky?(spc?2.5:2):1;
 function addScore(n){score+=n*scMul()}
-function scoreHit(){runHits++;AU.sfx('hit');hap('heavy');const l=Math.floor(score*SC.hit);score-=l;scorePop('−'+Math.round(SC.hit*100)+'% points  ('+(-l)+')','#ff8a7a')}
+function scoreHit(){runHits++;AU.sfx('hit');hap('heavy');const l=Math.floor(score*SC.hit);score-=l;scorePop('−'+Math.round(SC.hit*100)+'% points'+(l?'  (−'+l+')':''),'#ff8a7a')}
 let gpRun=0;/* coins from golden plates in this run */
 const liveCoin=()=>Math.floor(effD(trip)/1.09*(mul()+.1*(pw.coin|0))*COIN_RATE)+gpRun;
 const rgG=new THREE.TorusGeometry(6,.65,8,28),rgG2=new THREE.TorusGeometry(6,.2,6,28),rgD=new THREE.CircleGeometry(5.4,24),rgs=[];let nextRgD=0;
@@ -1219,9 +1220,10 @@ function skyReset(){groundDrop();upFly=0;spReset();skMy.clear();skS.forEach(s=>{
    aside; when you fall you come down over the very spot you left. dist is that place on the road (areas, birds, boulders). trip is every metre of
    the run, on the road, in the clouds or in Space: the distance you see, best distance, rankings, awards, points, coins and power-ups. */
 let gHold=null;
-function groundHold(){gHold={d,n:H.length,gF,q:q.map(o=>({l:o.l,s:o.s})),cur:{l:cur.l,s:cur.s},sc,feats:feats.splice(0)};for(const f of gHold.feats)S.remove(f.m)}
+function groundHold(){gHold={d,n:H.length,gF,rdB,q:q.map(o=>({l:o.l,s:o.s})),cur:{l:cur.l,s:cur.s},sc,feats:feats.splice(0)};for(const f of gHold.feats)S.remove(f.m)}
 function groundDrop(){if(gHold){for(const f of gHold.feats)freeObj(f.m);gHold=null}}
-function groundBack(){const g=gHold;if(!g)return;gHold=null;const y0=y,i=Math.floor(d);while(H.length<=i+2)gen1();const up=Math.min(100,Math.max(72,y-H[i]-(H[i+1]-H[i])*(d-i)));for(const f of feats)freeObj(f.m);feats.length=0;H.length=PX.length=PZ.length=TH.length=g.n;gF=g.gF;/* (its rocks and pads had only been made up to there) */q=g.q;cur=g.cur;sc=g.sc;skSmC.clear();
+function groundBack(){const g=gHold;if(!g)return;gHold=null;/* The land's course went on up there, and with it the level it runs down to (rdB): without this line
+   the road ahead broke away like a cliff after a long stay, hundreds of metres deep. What is left is the short steep slide you land on. */rdB=Math.max(rdB,g.rdB-60);const y0=y,i=Math.floor(d);while(H.length<=i+2)gen1();const up=Math.min(100,Math.max(72,y-H[i]-(H[i+1]-H[i])*(d-i)));for(const f of feats)freeObj(f.m);feats.length=0;H.length=PX.length=PZ.length=TH.length=g.n;gF=g.gF;/* (its rocks and pads had only been made up to there) */q=g.q;cur=g.cur;sc=g.sc;skSmC.clear();
  for(const f of g.feats){feats.push(f);put3(f.m)}d=lastD=g.d;px=Math.max(-7,Math.min(7,px));y=Ht(d)+up;cam.position.y+=y-y0;ly+=y-y0}
 function enterSky(){if(sky)return;groundHold();try{AU.spLoad()}catch(e){}qAdd('cloud',1);clearBirds();if(skVis)skReN++;sky=1;AU.sfx('sky');const back=skVis;skCont=skVis&&skRoadR>=0;skD0=d+4;skA=y-6;lv=0;px=Math.max(-7,Math.min(7,px));skS.length=0;skEv.length=0;skDy.length=0;skRoadN=skCont?skRoadR:0;clearFb();skGm=1;skSt=1;SKY_CH.n='The Clouds';skEnd=skD0;skMod=0;skI=0;skLo=0;skFall=0;if(y>skA+1)gr=false;
  vy=Math.min(vy,4);vx=Math.min(56,Math.max(vx,42));
@@ -2359,7 +2361,10 @@ function renderSet(){const e=$('setm');if(!e)return;if(!setOpen){e.style.display
  <div class=spl><a href="${SITE}terms.html" target=_blank rel=noopener>Terms of Service</a><a href="${SITE}privacy.html" target=_blank rel=noopener>Privacy Policy</a></div>
  <div class=spv>Sling &amp; Slide · Version ${window.APP_VER||PATCH.v+' (web)'}</div></div>`);if(sy)e.querySelector('.spb').scrollTop=sy}
 /* ---- What's new (Settings): only the latest update; earlier ones are in the store listings ---- */
-const PATCH={v:'1.3.0',n:[
+const PATCH={v:'1.3.1',n:[
+ 'Fixed: if you stayed up in the Clouds and Space for a long time and then fell, the screen could stay empty. Now you always land back on the road.',
+ 'Hits hurt less: you only lose 1% of your points instead of 10%, and rocks and birds slow you down less.',
+ 'You reach new lands sooner: most of them are a third shorter. It gets harder at the same distance as before.',
  'Wild hills! One side of the road is often higher than the other now: half-pipes, leaning roads, side ramps, ridges, bumps, waves and more, in every land. You slide towards the lower side, so steer against it or let it carry you.',
  'Birds are fairer: there are never more than five at one time. But the further you get, the shorter the breaks between them.',
  'No more bare patches in the grass near the start.',
@@ -2368,7 +2373,7 @@ const PATCH={v:'1.3.0',n:[
  'Smoother all over: the menus run at full speed on older phones too, and there are far fewer little pauses while you ride, reach the Clouds or Space, or open the prize machine.',
  'More personality: nearly every character has a new face, and most Legendaries and Mythics look completely new. Meet the Neon ninja, the Rose Knight, the Sea Serpent and the Sunfire Empress!',
  '24 new awards: for dodging birds, meteors, asteroids and UFO lasers, for your trips to Space, and for very long runs, up to 500,000 m.',
- 'Every area has its own song now, each flowing gently into the next, and the areas are longer. There is much more to see and hear on the way to Starfall Summit.',
+ 'Every land has its own song now, each flowing gently into the next. There is much more to see and hear on the way to Starfall Summit.',
  'An easier start: fewer rocks and lower hills in the first 2,000 m. There are fewer boost pads there too, so how far you get is up to you.',
  'Skills: your first Jump is free now, and the second one only costs 3 ⭐. Then come Dive and the Rocket Pack. If you had already paid for Jump, you got the points back.',
  'Starfall Summit: moonlight, and golden stars to fly through.',
@@ -2594,7 +2599,7 @@ function boul(dt){
  const sp0=gr?v:vx;for(let i=bouls.length-1;i>=0;i--){const b=bouls[i];if(!b.go){const tr=(b.d-d)/Math.max(4,sp0),tc=Math.abs(b.lx-px)/Math.max(1,Math.abs(b.vx));if(tr<=tc*b.f*(sp0<40?1.5:1)||b.d-d<6)b.go=1}if(b.go)b.lx+=b.vx*dt;b.s=Math.min(1,b.s+dt*3);
   if(Math.abs(b.lx)>8.8*TWS||b.d<d-20){freeObj(b.g);bouls.splice(i,1);continue}
   const pf=Pf(b.d),gy=Hq(b.d,b.lx);b.g.position.set(pf.x+Math.cos(pf.t)*b.lx,gy+1.0*b.s,pf.z+Math.sin(pf.t)*b.lx);b.g.rotation.y=-pf.t;b.g.userData.m.rotation.z-=b.vx*dt/1.05;b.g.scale.setScalar(Math.max(.01,b.s));
-  if(!b.hit&&Math.abs(b.d-d)<1.2&&Math.abs(px-b.lx)<1.5&&y<gy+1.9){b.hit=1;if(inv>0)continue;if(shUse(.3))continue;shake=.6;scoreHit();{const hm=Math.min(.9,.45+.02*eL('a3')+M.hm);if(gr)v*=hm;else{vx*=hm;vy*=hm}}lv+=Math.sign(b.vx)*6}}}
+  if(!b.hit&&Math.abs(b.d-d)<1.2&&Math.abs(px-b.lx)<1.5&&y<gy+1.9){b.hit=1;if(inv>0)continue;if(shUse(.3))continue;shake=.6;scoreHit();{const hm=Math.min(.9,.505+.02*eL('a3')+M.hm);if(gr)v*=hm;else{vx*=hm;vy*=hm}}lv+=Math.sign(b.vx)*6}}}
 // ---- birds: an airborne obstacle on the ground from 5,000 m ----
 // Every bird steers toward you and matches your height. Gulls (from 5 km) are the smallest and
 // slowest, hawks (10 km+) are bigger and quicker, eagles (20 km+) are the biggest and quickest.
@@ -2607,9 +2612,9 @@ const BIRD_D=5000;let birds=[],nextBird=BIRD_D,runHits=0,airRun=0,bdFt=[],bdPx=0
 /* How hard the birds are goes by this distance: from the first ones on it runs slower than the road (what used to come at 20 km comes at 30) */
 const BD_EASE=.75,bdD=D=>D<BIRD_D?D:BIRD_D+(D-BIRD_D)*BD_EASE;
 const bdLv=()=>Math.max(0,(bdD(dist)-BIRD_D)/5000);
-/* keep: share of your speed left after a hit (gull 40%, hawk 25%, eagle 5%, before Iron Legs / hit resistance);
+/* keep: share of your speed left after a hit (gull 46%, hawk 32%, eagle 14%, before Iron Legs / hit resistance);
    size, base speed (m/s), sideways and up/down turn speed [base, per level, cap]; hit box and lowest flight scale with size */
-const BT={gull:{keep:.4,sz:1.3,sp:11,lat:[5,.4,8],vr:[4.5,.35,7]},hawk:{keep:.25,sz:1.65,sp:13,lat:[6.5,.45,9.5],vr:[5.5,.4,8.5]},eagle:{keep:.05,sz:2,sp:15,lat:[8,.5,11],vr:[6.5,.45,10]}};
+const BT={gull:{keep:.46,sz:1.3,sp:11,lat:[5,.4,8],vr:[4.5,.35,7]},hawk:{keep:.325,sz:1.65,sp:13,lat:[6.5,.45,9.5],vr:[5.5,.4,8.5]},eagle:{keep:.145,sz:2,sp:15,lat:[8,.5,11],vr:[6.5,.45,10]}};
 const bdHB=t=>{const k=BT[t].sz/1.3;return{w:1.7*k,h:1.45*k,lo:1.45*k+2}};
 /* metres between waves: 420 at first, 101 at 50 km, and from there half as many every 250 km, down to 40 */
 const bdGap=D0=>{const D=bdD(D0),L=Math.max(0,(D-BIRD_D)/5000);return D<50000?420/(1+.35*L):Math.max(40,420/(1+.35*9)*Math.pow(.5,(D-50000)/250000))};
@@ -2688,7 +2693,7 @@ function step1(dt){const px0=px;if(++pruneT>=20){pruneT=0;pruneFeats()}if(rkT>0&
  {const sp=gr?v:vx;px+=steer*11.5*(1+.25*(pw.steer|0)+.06*eL('b3'))*(1+.03*Math.max(0,sp-30))*M.st*skSt*dt+lv*dt;if(sky&&skIce){lv+=steer*10*(1+.03*Math.max(0,sp-30))*M.st*dt;lv=Math.max(-16,Math.min(16,lv))}}lv*=Math.max(0,1-(sky&&skIce?.1:1.4)*dt);{const i=Math.floor(d);if(i>=0){gen(i+2);const sp=gr?v:vx;px-=(sky?.12:1)*(1-Math.min(.15,Math.max(0,sp-40)*.005))*(TH[i+1]-TH[i])*sp*Math.min(sp,30+Math.max(0,sp-30)*.17)*.5*Math.max(.1,1-.04*eL('b5'))*dt}}if(sky&&Math.abs(px)>34)px=Math.sign(px)*34;if(!sky){const B0=7.5*TWS,tg=B0+(gr?0:Math.min(30,Math.max(0,y-Hq(d,px)-3)*.8));wl=Math.max(tg,wl-(gr?24:12)*dt);const ex=Math.abs(px)-wl;if(ex>0){if(inv<=0&&shield>0){shield=0;shake=Math.max(shake,.3);scorePop('🛡️ SHIELD BROKEN','#9fe8ff');AU.sfx('shbreak')}if(!wlT&&inv<=0){const sp1=gr?v:vx,im=Math.min(.6,2*(.04+ex*.1)*Math.min(1.4,Math.max(.4,sp1/60))*(gr?1.5:1));if(gr)v*=1-im;else{vx*=1-im;vy*=1-im*.5}AU.sfx('thud');shake=Math.max(shake,.25)}wlT=.15;px=Math.sign(px)*wl;{const sp0=gr?v:vx,f=inv>0?1:Math.max(0,1-1.5*1.1*(gr?2:1)*(.7+Math.max(0,sp0)/80)*Math.max(.1,1-.06*eL('b6'))*dt);if(gr)v*=f;else vx*=f}}else wlT=Math.max(0,wlT-dt)}
  if(HL.on&&!sky){hLt=Math.max(-.6,Math.min(.6,(px-px0)/Math.max(.05,(gr?v:vx)*dt)));if(gr)y=Hq(d,px)}
  for(const f of feats){if(f.u||(!f.sk)===!!sky||Math.abs(d-f.d)>(f.t==='boost'?.9*PAD_HB:f.rs?.5+.4*f.rs:.9)||Math.abs(px-f.lx)>(f.t==='rock'?1.3*(f.rs||1):1.5*PAD_HB))continue;const gy=Hq(f.d,f.lx);
-  if(f.t==='rock'&&y<gy+.9*(f.rs||1)){f.u=1;f.m.visible=false;if(inv>0)continue;if(shUse(.2))continue;shake=.4;scoreHit();{const hm0=Math.max(.3,Math.min(.95,.55+.02*eL('a3')+M.hm-.1*((f.rs||1)-1))),hm=Math.max(.2,1-(1-hm0)*1.1);if(gr)v*=hm;else{vx*=hm;vy*=hm}}}
+  if(f.t==='rock'&&y<gy+.9*(f.rs||1)){f.u=1;f.m.visible=false;if(inv>0)continue;if(shUse(.2))continue;shake=.4;scoreHit();{const hm0=Math.max(.37,Math.min(.95,.595+.02*eL('a3')+M.hm-.09*((f.rs||1)-1))),hm=Math.max(.28,1-(1-hm0)*1.1);if(gr)v*=hm;else{vx*=hm;vy*=hm}}}
   else if(f.t==='boost'&&y<gy+.7){f.u=1;qAdd('pad',1);padHit(f.m);addScore(SC.pad);const pb=8*.85*(1+.1*(pw.pad|0)+.01*eL('a2'))*(1+.01*sk('a6'))*(1+.01*en('a8'))*M.pad;if(gr)v+=pb;else vx+=pb}}
  if(!sky)dist=Math.max(0,d-2);{const dd=d-lastD;if(dd>0){score+=dd*SC.d*scMul();trip+=dd;lastD=d}const hh=sky?(spc?SPACE_H:CLOUD_H)+Math.max(0,y-skH(d)):y-Hq(d,px);if(!gr&&!skFall&&hh>maxH)maxH=hh;{const sp9=2*(gr?v:Math.hypot(vx,vy));if(st==='run'&&sp9>maxV)maxV=sp9}}if(sky){skMore(d+270);skTileFx(dt);gpStep();spaceStep(dt);xpStep();dmStep();fbStep(dt);hzStep(dt);if(!gr&&y<skH(d)-9){if(spc)spaceFall();else exitSky()}}else{boul(dt);birdStep(dt);xpStep();dmStep();rgStep();cloudCheck();fbStep(dt)}
  if(gr&&v<1.2&&inv<=0){slow+=dt;if(slow>.7)end()}else slow=0;
