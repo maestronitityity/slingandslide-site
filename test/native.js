@@ -51,9 +51,10 @@
   const PRE = 'com.slingandslide.game.';
   const PACK_IDS = PACKS.map((p) => PRE + 'gems' + p[0]); // gems80 … gems14000
   const STARTER_ID = PRE + 'starter';
-  const DEAL_IDS = DEALS.map((d) => PRE + d[0]); // Special deals: surprise Legendaries, then surprise Mythics (the ladder is in the game: DEALS)
+  // Special deals: the ladder is in the game (DEALS). DEALX: what was sold until 1.3.1, for those who paid for one then. DSTEP: which step of the ladder a product is
+  const DEAL_IDS = [...DEALS, ...DEALX].map((d) => PRE + d[0]), DSTEP = [...DEALS.map((d, k) => k), ...DEALX.map((d) => d[6])], dealOfId = (id) => id.slice(PRE.length);
   const ONCE = [STARTER_ID, ...DEAL_IDS]; // the store sells these once per account; the diamond packs can be bought again
-  const ALL_IDS = [...PACK_IDS, STARTER_ID, ...DEAL_IDS];
+  const ALL_IDS = [...PACK_IDS, STARTER_ID, ...DEAL_IDS], ON_SALE = ALL_IDS.slice(0, PACK_IDS.length + 1 + DEALS.length);
   const LB_ALL_TIME = 'best_distance';
   // every run posts its distance and its score to all-time, weekly and daily boards (no hourly boards)
   const LB_DISTANCE = ['best_distance', 'weekly_distance', 'daily_distance'];
@@ -104,8 +105,8 @@
         msg = 'Starter Pack: +200 💎 +10,000 🪙';
       }
     } else if (DEAL_IDS.includes(productId)) {
-      const k = DEAL_IDS.indexOf(productId);
-      if (k >= (save.dn | 0)) dealGive(DEALS[k][0]); // draws it, keeps it and shows it (after a run, if one is going on). A step this save has already had is never given twice
+      const k = DSTEP[DEAL_IDS.indexOf(productId)];
+      if (k >= (save.dn | 0)) dealGive(dealOfId(productId)); // draws it, keeps it and shows it (after a run, if one is going on). A step this save has already had is never given twice
     } else {
       return false; // unknown product: leave the transaction alone
     }
@@ -237,14 +238,19 @@
 
   // Show the store's real, localised prices (e.g. "A$1.49") instead of the
   // placeholder dollar prices in the game.
-  const prices = () => turn(() => NP.getProducts({ productIdentifiers: ALL_IDS, productType: 'inapp' }))
+  const prices = () => turn(() => NP.getProducts({ productIdentifiers: ON_SALE, productType: 'inapp' }))
     .then(({ products }) => {
+      // the same prices as numbers, for the sign on the deals (dealWorth): only if the store tells all of them, in one currency
+      const num = (p) => (p && p.price > 0 && p.currencyCode ? +p.price : 0), cur = new Set((products || []).map((p) => p.currencyCode));
+      PKV = PACK_IDS.map((id) => (cur.size === 1 ? num((products || []).find((p) => p.identifier === id)) : 0));
+      DV = Object.fromEntries((products || []).filter((p) => DEAL_IDS.includes(p.identifier)).map((p) => [dealOfId(p.identifier), num(p)]));
+      if (cur.size === 1) { const c = [...cur][0]; IAP.money = (v) => { try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: c }).format(v); } catch (_) { return c + ' ' + v.toFixed(2); } }; }
       for (const p of products || []) {
         const i = PACK_IDS.indexOf(p.identifier);
         if (i >= 0 && p.priceString) PACKS[i][1] = p.priceString;
         if (p.identifier === STARTER_ID && p.priceString) IAP.starterPrice = p.priceString;
         const k = DEAL_IDS.indexOf(p.identifier);
-        if (k >= 0 && p.priceString) IAP.deals[DEALS[k][0]] = p.priceString; // without a price there is no Deals button
+        if (k >= 0 && p.priceString) IAP.deals[dealOfId(p.identifier)] = p.priceString; // without a price there is no Deals button
       }
       IAP.ready = !!(products && products.length);
       try { if (st === 'menu' && (tab === 'shop' || tab === 'garage')) showMenu(lastMsg); } catch (_) {}
@@ -295,7 +301,7 @@
       if (/pending/i.test(m)) { tell('Your payment is on its way. You get everything as soon as it arrives.'); return; }
       const n = got; await recover(); if (got > n) return; // it was paid for after all, now or an earlier time
       // this deal was bought before with this account, but this save doesn't know it (a new phone, or progress was reset): it is given, nothing is charged
-      const k = DEAL_IDS.indexOf(productId); if (k >= (save.dn | 0) && k >= 0 && (await owns(productId))) { dealGive(DEALS[k][0]); return; }
+      const k = DSTEP[DEAL_IDS.indexOf(productId)]; if (k >= (save.dn | 0) && (await owns(productId))) { dealGive(dealOfId(productId)); return; }
       tell('Purchase didn’t go through: ' + m);
     } finally {
       lost = null;
@@ -317,7 +323,7 @@
         persist();
         back.push('Starter Pack');
       }
-      DEAL_IDS.forEach((id, k) => { if (!have.includes(id) || k < (save.dn | 0)) return; dealGive(DEALS[k][0]); back.push(dealName(DEALS[k])); });
+      DEAL_IDS.map((id, i) => [id, DSTEP[i]]).sort((a, b) => a[1] - b[1]).forEach(([id, k]) => { if (!have.includes(id) || k < (save.dn | 0)) return; dealGive(dealOfId(id)); back.push(dealAll(dealOf(dealOfId(id)))); });
       say(back.length ? back.join(' and ') + ' restored' : ONCE.some((id) => have.includes(id)) ? 'Purchases are up to date' : 'Nothing to restore');
     } catch (e) {
       say('Restore failed: ' + errText(e));
